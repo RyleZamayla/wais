@@ -1,4 +1,5 @@
 import 'package:cashcompass/core/db/database.dart';
+import 'package:cashcompass/core/db/defaults.dart';
 import 'package:cashcompass/core/db/drift_repositories.dart';
 import 'package:cashcompass/core/db/repositories.dart';
 import 'package:cashcompass/core/db/tables.dart';
@@ -21,8 +22,12 @@ void main() {
 
   test('first run creates Cash/Accounts/Card groups and starter categories, once', () async {
     final groups = await accounts.watchGroups().first;
-    expect(groups.map((g) => g.name), ['Cash', 'Accounts', 'Card']);
-    expect(groups.last.kind, AccountKind.card);
+    expect(groups.map((g) => g.name), [
+      'Cash', 'Accounts', 'Card', 'Debit Card', 'Savings', 'Top-up/Prepaid',
+      'Investments', 'Overdrafts', 'Loan and Insurance', 'Others',
+    ]);
+    expect(groups[2].kind, AccountKind.card);
+    expect(groups.where((g) => g.kind == AccountKind.card).length, 1);
     final all = await cats.watchAll().first;
     expect(all.where((c) => c.type == TxType.income), isNotEmpty);
     expect(all.where((c) => c.type == TxType.expense), isNotEmpty);
@@ -47,7 +52,7 @@ void main() {
 
     final groups = await accounts.watchGroups().first;
     await accounts.reorderGroups(groups.reversed.map((x) => x.id).toList());
-    expect((await accounts.watchGroups().first).first.name, 'Card');
+    expect((await accounts.watchGroups().first).first.name, 'Others');
   });
 
   test('deleting an account removes its transactions, including transfers touching it', () async {
@@ -71,8 +76,9 @@ void main() {
     expect(await accounts.deleteGroup(g.id), isFalse);
     final newGroup = await accounts.addGroup('Savings', AccountKind.asset);
     expect(await accounts.deleteGroup(newGroup), isTrue);
-    await accounts.renameGroup(g.id, 'Renamed');
-    expect((await accounts.watchGroups().first).first.name, 'Renamed');
+    await accounts.updateGroup(g.id, 'Renamed', AccountKind.card);
+    final updated = (await accounts.watchGroups().first).first;
+    expect((updated.name, updated.kind), ('Renamed', AccountKind.card));
   });
 
   test('deleting a category removes subcategories and leaves transactions uncategorised', () async {
@@ -95,5 +101,20 @@ void main() {
     await cats.reorder([b, a]);
     final order = (await cats.watchAll().first).where((c) => c.id == a || c.id == b).map((c) => c.name).toList();
     expect(order, ['Yak', 'Zed']);
+  });
+
+  test('upgrade adds only the missing default groups, keeps user edits, and is idempotent', () async {
+    final groups = await accounts.watchGroups().first;
+    // Simulate a pre-v2 database: only the original three groups, one renamed by the user.
+    for (final g in groups.skip(3)) {
+      await accounts.deleteGroup(g.id);
+    }
+    await accounts.updateGroup(groups.first.id, 'My Wallet', AccountKind.asset);
+    await addMissingDefaultGroups(db);
+    await addMissingDefaultGroups(db);
+    final names = (await accounts.watchGroups().first).map((g) => g.name).toList();
+    expect(names.take(3), ['My Wallet', 'Accounts', 'Card']);
+    expect(names.skip(3), ['Debit Card', 'Savings', 'Top-up/Prepaid', 'Investments', 'Overdrafts', 'Loan and Insurance', 'Others']);
+    expect(names.length, names.toSet().length);
   });
 }

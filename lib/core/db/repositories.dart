@@ -20,7 +20,7 @@ abstract class AccountRepository {
   Future<void> deleteAccount(int id);
 
   Future<int> addGroup(String name, AccountKind kind);
-  Future<void> renameGroup(int id, String name);
+  Future<void> updateGroup(int id, String name, AccountKind kind);
   Future<void> reorderGroups(List<int> orderedIds);
 
   /// Returns false (and does nothing) if the group still has accounts.

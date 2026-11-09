@@ -104,8 +104,8 @@ class DriftAccountRepository implements AccountRepository {
   }
 
   @override
-  Future<void> renameGroup(int id, String name) =>
-      (db.update(db.accountGroups)..where((g) => g.id.equals(id))).write(AccountGroupsCompanion(name: Value(name)));
+  Future<void> updateGroup(int id, String name, AccountKind kind) =>
+      (db.update(db.accountGroups)..where((g) => g.id.equals(id))).write(AccountGroupsCompanion(name: Value(name), kind: Value(kind)));
 
   @override
   Future<void> reorderGroups(List<int> orderedIds) => db.transaction(() async {

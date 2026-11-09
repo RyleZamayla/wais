@@ -23,7 +23,7 @@ class AccountGroupsScreen extends ConsumerWidget {
           title: Text(g == null ? l.addGroup : l.renameGroup),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: ctrl, autofocus: true, textCapitalization: TextCapitalization.words, decoration: InputDecoration(labelText: l.name)),
-            if (g == null) ...[
+            ...[
               const SizedBox(height: 12),
               DropdownButtonFormField<AccountKind>(
                 initialValue: kind,
@@ -50,7 +50,7 @@ class AccountGroupsScreen extends ConsumerWidget {
     if (g == null) {
       await repo.addGroup(name, kind);
     } else {
-      await repo.renameGroup(g.id, name);
+      await repo.updateGroup(g.id, name, kind);
     }
   }
 

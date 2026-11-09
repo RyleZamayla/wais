@@ -21,10 +21,38 @@ Future<void> insertDefaultsIfNeeded(AppDatabase db) async {
   await db.into(db.appSettings).insertOnConflictUpdate(AppSettingsCompanion.insert(key: 'defaults_seeded', value: '1'));
 }
 
+/// Default account groups, in display order. All are editable in More > Accounts Setting.
+const List<(String, AccountKind)> kDefaultGroups = [
+  ('Cash', AccountKind.asset),
+  ('Accounts', AccountKind.asset),
+  ('Card', AccountKind.card),
+  ('Debit Card', AccountKind.asset),
+  ('Savings', AccountKind.asset),
+  ('Top-up/Prepaid', AccountKind.asset),
+  ('Investments', AccountKind.asset),
+  ('Overdrafts', AccountKind.asset),
+  ('Loan and Insurance', AccountKind.asset),
+  ('Others', AccountKind.asset),
+];
+
 Future<void> insertDefaultGroups(AppDatabase db) async {
-  await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(name: 'Cash', kind: AccountKind.asset, sortOrder: const Value(0)));
-  await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(name: 'Accounts', kind: AccountKind.asset, sortOrder: const Value(1)));
-  await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(name: 'Card', kind: AccountKind.card, sortOrder: const Value(2)));
+  for (var i = 0; i < kDefaultGroups.length; i++) {
+    await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(
+        name: kDefaultGroups[i].$1, kind: kDefaultGroups[i].$2, sortOrder: Value(i)));
+  }
+}
+
+/// Upgrade from v1: adds the groups introduced in v2 (everything after the original
+/// Cash/Accounts/Card) unless a group with that name (case-insensitive) already exists.
+/// The original three are never re-added, so a user's renames are respected.
+Future<void> addMissingDefaultGroups(AppDatabase db) async {
+  final existing = await db.select(db.accountGroups).get();
+  final names = existing.map((g) => g.name.trim().toLowerCase()).toSet();
+  var order = existing.fold<int>(-1, (m, g) => g.sortOrder > m ? g.sortOrder : m) + 1;
+  for (final (name, kind) in kDefaultGroups.skip(3)) {
+    if (names.contains(name.toLowerCase())) continue;
+    await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(name: name, kind: kind, sortOrder: Value(order++)));
+  }
 }
 
 /// (name, icon index into kCategoryIcons, colour). Own palette, not copied from other apps.
