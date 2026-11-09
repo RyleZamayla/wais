@@ -3,63 +3,84 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/db/providers.dart';
-import '../../core/db/repositories.dart';
-import '../../core/db/tables.dart';
-import '../../core/theme/app_theme.dart';
-import '../../core/utils/category_icons.dart';
 import '../../l10n/app_localizations.dart';
+import 'transaction_providers.dart';
+import 'transaction_widgets.dart';
+import 'views/calendar_view.dart';
+import 'views/daily_view.dart';
+import 'views/description_view.dart';
+import 'views/monthly_view.dart';
+import 'views/summary_view.dart';
 
-/// TEMPORARY Trans tab: a plain newest-first list so transactions can be added and edited.
-/// Phase 4 replaces this with the Daily / Calendar / Monthly / Summary / Description views.
-class TransactionsHomeScreen extends ConsumerWidget {
+/// The Trans tab: search, bookmarks and filter, a period navigator, and five views of the same data.
+class TransactionsHomeScreen extends ConsumerStatefulWidget {
   const TransactionsHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TransactionsHomeScreen> createState() => _TransactionsHomeScreenState();
+}
+
+class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen> with SingleTickerProviderStateMixin {
+  static const _monthlyTab = 2;
+  late final TabController _tab = TabController(length: 5, vsync: this);
+
+  @override
+  void dispose() {
+    _tab.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final fmt = ref.watch(moneyFormatterProvider);
-    final mc = Theme.of(context).extension<MoneyColors>()!;
-    final txs = (ref.watch(allTransactionsProvider).value ?? const <TxRecord>[]).reversed.toList();
-    final cats = {for (final c in ref.watch(allCategoriesProvider).value ?? const <CategoryInfo>[]) c.id: c};
-    final names = {for (final a in ref.watch(accountsProvider).value ?? const <AccountInfo>[]) a.id: a.name};
-    final df = DateFormat.MMMd(Localizations.localeOf(context).toString());
+    final filterOn = ref.watch(txFilterProvider).isActive;
+    final month = ref.watch(selectedMonthProvider);
+    final notifier = ref.read(selectedMonthProvider.notifier);
+    final locale = Localizations.localeOf(context).toString();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.transTitle)),
+      appBar: AppBar(
+        leading: IconButton(tooltip: l.searchTitle, icon: const Icon(Icons.search), onPressed: () => context.push('/transactions/search')),
+        title: Text(l.transTitle),
+        actions: [
+          IconButton(tooltip: l.bookmarksTitle, icon: const Icon(Icons.star_border), onPressed: () => context.push('/transactions/bookmarks')),
+          IconButton(
+            tooltip: filterOn ? l.filterActive : l.filterTitle,
+            icon: Badge(isLabelVisible: filterOn, smallSize: 9, child: const Icon(Icons.filter_list)),
+            onPressed: () => context.push('/filter'),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.newTransaction,
         onPressed: () => context.push('/transactions/new'),
         child: const Icon(Icons.add),
       ),
-      body: txs.isEmpty
-          ? Center(child: Text(l.noTransactionsHint, style: const TextStyle(color: AppColors.muted)))
-          : ListView.separated(
-              padding: const EdgeInsets.only(bottom: 96),
-              itemCount: txs.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, i) {
-                final t = txs[i];
-                final cat = cats[t.categoryId];
-                final isTransfer = t.type == TxType.transfer;
-                final color = switch (t.type) { TxType.income => mc.income, TxType.expense => mc.expense, TxType.transfer => mc.muted };
-                final title = isTransfer ? l.transferLabel : (cat?.name ?? l.uncategorised);
-                final where = isTransfer ? '${names[t.accountId] ?? '?'} → ${names[t.toAccountId] ?? '?'}' : (names[t.accountId] ?? '?');
-                return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: (cat == null ? AppColors.muted : Color(cat.colorValue)).withValues(alpha: 0.2),
-                    child: Icon(isTransfer ? Icons.swap_horiz : categoryIcon(cat?.iconIndex ?? 21), color: cat == null ? AppColors.muted : Color(cat.colorValue)),
-                  ),
-                  title: Text(title),
-                  subtitle: Text([df.format(t.date), where, if ((t.note ?? '').isNotEmpty) t.note!].join(' · ')),
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    if (t.bookmarked) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.star, size: 16, color: Color(0xFFFFB454))),
-                    Text(fmt.withSymbol(t.amount), style: TextStyle(color: color, fontWeight: FontWeight.w600)),
-                  ]),
-                  onTap: () => context.push('/transactions/${t.id}'),
-                );
-              },
-            ),
+      body: Column(children: [
+        // The Monthly tab is a year view, so its arrows move by year.
+        ListenableBuilder(
+          listenable: _tab,
+          builder: (context, _) {
+            final yearly = _tab.index == _monthlyTab;
+            return PeriodNavigator(
+              label: yearly ? '${month.year}' : DateFormat.yMMM(locale).format(month),
+              todayTooltip: yearly ? l.goToThisYear : l.goToThisMonth,
+              onPrevious: () => yearly ? notifier.shiftYears(-1) : notifier.shiftMonths(-1),
+              onNext: () => yearly ? notifier.shiftYears(1) : notifier.shiftMonths(1),
+              onToday: notifier.goToToday,
+            );
+          },
+        ),
+        TabBar(
+          controller: _tab,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          tabs: [Tab(text: l.tabDaily), Tab(text: l.tabCalendar), Tab(text: l.tabMonthly), Tab(text: l.tabSummary), Tab(text: l.tabDescription)],
+        ),
+        Expanded(
+          child: TabBarView(controller: _tab, children: const [DailyView(), CalendarView(), MonthlyView(), SummaryView(), DescriptionView()]),
+        ),
+      ]),
     );
   }
 }

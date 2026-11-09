@@ -19,7 +19,7 @@ class AccountDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final fmt = ref.watch(moneyFormatterProvider);
+    final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final accounts = ref.watch(accountsProvider).value ?? const <AccountInfo>[];
     final account = accounts.where((a) => a.id == accountId).firstOrNull;

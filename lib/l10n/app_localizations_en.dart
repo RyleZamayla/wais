@@ -476,4 +476,201 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search notes, categories, accounts…';
+
+  @override
+  String get searchPrompt => 'Type to search all your transactions';
+
+  @override
+  String get noMatches => 'No matches';
+
+  @override
+  String get bookmarksTitle => 'Bookmarks';
+
+  @override
+  String get noBookmarks =>
+      'No bookmarked transactions yet. Open one and tap the star.';
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterApply => 'Apply';
+
+  @override
+  String get filterReset => 'Reset';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterHint => 'Choose what to include in the Trans views';
+
+  @override
+  String get filterAccount => 'Account';
+
+  @override
+  String get transferInLabel => 'Transfer in';
+
+  @override
+  String get transferOutLabel => 'Transfer out';
+
+  @override
+  String get filterActive => 'Filter is on';
+
+  @override
+  String get noTransactionsPeriod => 'No transactions in this period.';
+
+  @override
+  String get noTransactionsDay => 'Nothing recorded on this day.';
+
+  @override
+  String get summaryByGroup => 'Expenses by account group';
+
+  @override
+  String get summaryNoExpenses => 'No expenses in this period.';
+
+  @override
+  String get budgetTitle => 'Budget';
+
+  @override
+  String get budgetTotal => 'Total budget';
+
+  @override
+  String get budgetSpent => 'Spent';
+
+  @override
+  String get budgetRemaining => 'Remaining';
+
+  @override
+  String get budgetOver => 'Over budget';
+
+  @override
+  String get budgetNone =>
+      'No budget set. Budgets will be set in Settings (coming in a later phase).';
+
+  @override
+  String get budgetToday => 'Today';
+
+  @override
+  String get budgetPace => 'Spending is ahead of the calendar';
+
+  @override
+  String get descriptionSearchHint => 'Search descriptions';
+
+  @override
+  String get noDescriptions =>
+      'No transactions with a description in this period.';
+
+  @override
+  String get goToThisMonth => 'Go to this month';
+
+  @override
+  String get goToThisYear => 'Go to this year';
+
+  @override
+  String get previousPeriod => 'Previous';
+
+  @override
+  String get nextPeriod => 'Next';
+
+  @override
+  String get closeLabel => 'Close';
+
+  @override
+  String get netLabel => 'Net';
+
+  @override
+  String feeNote(String amount) {
+    return 'Fee $amount';
+  }
+
+  @override
+  String selectedOfTotal(int selected, int total) {
+    return '$selected of $total';
+  }
+
+  @override
+  String transactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String savingsRate(int percent) {
+    return 'Savings rate $percent%';
+  }
+
+  @override
+  String highestSpendingMonth(String month) {
+    return 'Highest spending: $month';
+  }
+
+  @override
+  String topCategoryChip(String category, String amount) {
+    return 'Top: $category $amount';
+  }
+
+  @override
+  String get transferFees => 'Transfer fees';
+
+  @override
+  String get exportExcel => 'Export data to Excel';
+
+  @override
+  String get exportTitle => 'Export transactions';
+
+  @override
+  String get exportAllTime => 'All time';
+
+  @override
+  String get exportFilterNote =>
+      'A filter is on, so only the matching transactions are exported.';
+
+  @override
+  String get exportNothing =>
+      'There are no transactions to export for this choice.';
+
+  @override
+  String get exportFormatXlsx => 'Excel (.xlsx)';
+
+  @override
+  String get exportFormatCsv => 'CSV (.csv)';
+
+  @override
+  String get exportFailed => 'Couldn\'t create the file. Please try again.';
+
+  @override
+  String get colType => 'Type';
+
+  @override
+  String get colSubcategory => 'Subcategory';
+
+  @override
+  String get colToAccount => 'To account';
+
+  @override
+  String get colAmount => 'Amount';
+
+  @override
+  String get colFee => 'Fee';
+
+  @override
+  String get colBookmarked => 'Bookmarked';
+
+  @override
+  String get exportYes => 'Yes';
+
+  @override
+  String get exportSheetName => 'Transactions';
 }

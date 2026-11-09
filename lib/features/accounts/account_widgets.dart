@@ -40,7 +40,7 @@ class AccountRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final fmt = ref.watch(moneyFormatterProvider);
+    final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final b = billing;
     return InkWell(
@@ -74,7 +74,7 @@ class CardBillingInfo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final fmt = ref.watch(moneyFormatterProvider);
+    final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final days = billing.daysToDue;
     final overdue = days != null && days < 0;

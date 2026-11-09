@@ -350,6 +350,30 @@ class DriftTagRepository implements TagRepository {
     if (existing != null) return existing.id;
     return db.into(db.tags).insert(TagsCompanion.insert(name: clean));
   }
+
+  @override
+  Future<Map<int, List<String>>> tagNamesByTransaction() async {
+    final rows = await db.select(db.transactionTags).join([innerJoin(db.tags, db.tags.id.equalsExp(db.transactionTags.tagId))]).get();
+    final out = <int, List<String>>{};
+    for (final r in rows) {
+      (out[r.readTable(db.transactionTags).transactionId] ??= []).add(r.readTable(db.tags).name);
+    }
+    for (final names in out.values) {
+      names.sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    }
+    return out;
+  }
+}
+
+class DriftBudgetRepository implements BudgetRepository {
+  DriftBudgetRepository(this.db);
+  final AppDatabase db;
+
+  @override
+  Stream<List<BudgetInfo>> watchAll() => db
+      .select(db.budgets)
+      .watch()
+      .map((rows) => [for (final b in rows) BudgetInfo(id: b.id, amount: b.amount, categoryId: b.categoryId)]);
 }
 
 class DriftSettingsRepository implements SettingsRepository {

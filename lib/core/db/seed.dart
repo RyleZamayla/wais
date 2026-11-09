@@ -37,20 +37,24 @@ Future<void> seedSampleData(AppDatabase db) async {
     final social = cat('Entertainment', TxType.expense);
     final bills = cat('Bills', TxType.expense);
 
+    // A sample overall monthly budget so the Summary tab has something to show.
+    await db.into(db.budgets).insert(BudgetsCompanion.insert(amount: 1500000));
+
     final now = DateTime.now();
-    Future<void> tx(TxType t, int daysAgo, int amt, int a, {int? to, int? c, String? note, int fee = 0}) =>
+    Future<void> tx(TxType t, int daysAgo, int amt, int a,
+            {int? to, int? c, String? note, int fee = 0, String? desc, bool starred = false}) =>
         db.into(db.transactions).insert(TransactionsCompanion.insert(
             type: t, date: DateTime(now.year, now.month, now.day).subtract(Duration(days: daysAgo)),
             amount: amt, accountId: a, toAccountId: Value(to), categoryId: Value(c),
-            note: Value(note), feeMinor: Value(fee)));
+            note: Value(note), feeMinor: Value(fee), description: Value(desc), bookmarked: Value(starred)));
 
     await tx(TxType.income, 8, 3500000, bank, c: salary, note: 'Monthly pay');
     await tx(TxType.income, 3, 450000, ewallet, c: side, note: 'Freelance payment');
     await tx(TxType.expense, 0, 35000, wallet, c: food, note: 'Lunch');
     await tx(TxType.expense, 1, 18000, wallet, c: transport, note: 'Ride');
     await tx(TxType.expense, 2, 60000, ewallet, c: social, note: 'Weekend outing');
-    await tx(TxType.expense, 5, 120000, bank, c: bills, note: 'Internet');
-    await tx(TxType.expense, 6, 250000, visa, c: food, note: 'Groceries');
+    await tx(TxType.expense, 5, 120000, bank, c: bills, note: 'Internet', desc: 'Fibre plan, paid early to avoid the late fee');
+    await tx(TxType.expense, 6, 250000, visa, c: food, note: 'Groceries', desc: 'Weekly shop, includes birthday cake for the office', starred: true);
     await tx(TxType.expense, 35, 90000, bank, c: bills, note: 'Electricity');
     await tx(TxType.transfer, 4, 200000, bank, to: ewallet, note: 'Top up', fee: 1500);
   });

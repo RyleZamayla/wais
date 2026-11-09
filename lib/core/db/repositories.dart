@@ -71,6 +71,13 @@ abstract class TagRepository {
 
   /// Returns the existing tag with this name (case-insensitive) or creates it.
   Future<int> add(String name);
+
+  /// Tag names (sorted) for every tagged transaction, keyed by transaction id.
+  Future<Map<int, List<String>>> tagNamesByTransaction();
+}
+
+abstract class BudgetRepository {
+  Stream<List<BudgetInfo>> watchAll();
 }
 
 abstract class SettingsRepository {
@@ -185,4 +192,11 @@ class TagInfo {
   const TagInfo({required this.id, required this.name});
   final int id;
   final String name;
+}
+
+/// A monthly budget. [categoryId] == null is the overall (total) budget.
+class BudgetInfo {
+  const BudgetInfo({required this.id, required this.amount, this.categoryId});
+  final int id, amount;
+  final int? categoryId;
 }

@@ -21,7 +21,7 @@ String frequencyLabel(AppLocalizations l, Frequency f) => switch (f) {
 /// Lets the user pick one account. Hidden accounts are offered only if already selected.
 Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int? selectedId, int? excludeId}) {
   final l = AppLocalizations.of(context)!;
-  final fmt = ref.read(moneyFormatterProvider);
+  final fmt = ref.readMoney();
   final groups = ref.read(groupsProvider).value ?? const <AccountGroupInfo>[];
   final accounts = (ref.read(accountsProvider).value ?? const <AccountInfo>[])
       .where((a) => a.id != excludeId && (!a.hidden || a.id == selectedId))
@@ -60,7 +60,7 @@ typedef CategoryChoice = ({int? id});
 
 Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef ref, {required TxType type, int? selectedId}) {
   final l = AppLocalizations.of(context)!;
-  final all = ref.read(categoriesOfTypeProvider(type));
+  final all = ref.readCategories(type);
   final top = all.where((c) => c.parentId == null).toList();
   return showModalBottomSheet<CategoryChoice>(
     context: context,

@@ -63,7 +63,7 @@ class TotalsHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final fmt = ref.watch(moneyFormatterProvider);
+    final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     Widget tile(String label, int v, Color c) => Expanded(
           child: Column(children: [
@@ -93,7 +93,7 @@ class _ViewList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final fmt = ref.watch(moneyFormatterProvider);
+    final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final today = DateTime.now();
     final shown = groups.where((g) => accounts.any((a) => a.groupId == g.id && !a.hidden)).toList();
