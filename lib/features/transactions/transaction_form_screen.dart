@@ -339,7 +339,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               style: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor),
               decoration: InputDecoration(
                 labelText: l.amount,
-                prefixText: '${ref.watch(currencyProvider).symbol} ',
+                prefixText: '${ref.watchCurrency().symbol} ',
                 prefixStyle: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor),
                 border: InputBorder.none,
                 filled: false,

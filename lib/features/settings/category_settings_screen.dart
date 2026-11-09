@@ -17,7 +17,7 @@ class CategorySettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final all = ref.watch(categoriesOfTypeProvider(type));
+    final all = ref.watchCategories(type);
     final top = all.where((c) => c.parentId == null).toList();
     final repo = ref.read(categoryRepoProvider);
     return Scaffold(
