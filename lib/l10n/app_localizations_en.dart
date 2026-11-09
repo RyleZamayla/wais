@@ -296,4 +296,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newGroup => 'New group…';
+
+  @override
+  String get typeIncome => 'Income';
+
+  @override
+  String get typeExpense => 'Expense';
+
+  @override
+  String get typeTransfer => 'Transfer';
+
+  @override
+  String get newTransaction => 'New transaction';
+
+  @override
+  String get editTransaction => 'Edit transaction';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get fromAccount => 'From';
+
+  @override
+  String get toAccount => 'To';
+
+  @override
+  String get swapAccounts => 'Swap accounts';
+
+  @override
+  String get fee => 'Fee (optional)';
+
+  @override
+  String get feeHelper =>
+      'Charged to the From account, as part of the transfer';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get selectCategory => 'Select category';
+
+  @override
+  String get selectAccount => 'Select account';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTag => 'Tag';
+
+  @override
+  String get newTagName => 'New tag';
+
+  @override
+  String get tagsTitle => 'Choose tags';
+
+  @override
+  String get descriptionHint => 'Description';
+
+  @override
+  String get moreDetails => 'More details';
+
+  @override
+  String get attachPhoto => 'Attach photo';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromLibrary => 'Choose from library';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get repeatInstall => 'Repeat / Installment';
+
+  @override
+  String get repeatNone => 'Does not repeat';
+
+  @override
+  String get repeatOption => 'Repeat';
+
+  @override
+  String get installmentOption => 'Installment';
+
+  @override
+  String get frequency => 'How often';
+
+  @override
+  String get frequencyDaily => 'Daily';
+
+  @override
+  String get frequencyWeekly => 'Weekly';
+
+  @override
+  String get frequencyMonthly => 'Monthly';
+
+  @override
+  String get frequencyYearly => 'Yearly';
+
+  @override
+  String get installmentsCount => 'Number of payments (including this one)';
+
+  @override
+  String get repeatLocked =>
+      'This transaction already repeats. Manage repeats in Settings.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get deleteTxTitle => 'Delete transaction?';
+
+  @override
+  String get deleteTxBody => 'This can\'t be undone.';
+
+  @override
+  String get sameAccountError => 'Choose two different accounts';
+
+  @override
+  String get amountRequired => 'Enter an amount greater than zero';
+
+  @override
+  String get accountRequired => 'Choose an account';
+
+  @override
+  String get noAccountsYet =>
+      'Add an account first, then come back to record a transaction.';
+
+  @override
+  String get noTransactionsHint => 'No transactions yet. Tap + to add one.';
+
+  @override
+  String get transferLabel => 'Transfer';
+
+  @override
+  String get transactionSaved => 'Saved';
+
+  @override
+  String get suggestionsFrom => 'Recent notes';
+
+  @override
+  String repeatSummaryRepeat(String frequency) {
+    return 'Repeats $frequency';
+  }
+
+  @override
+  String repeatSummaryInstallment(int count, String frequency) {
+    return '$count payments, $frequency';
+  }
+
+  @override
+  String photosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
 }

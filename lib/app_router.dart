@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 
 import 'core/db/tables.dart';
 import 'core/widgets/placeholder_screen.dart';
+import 'features/transactions/transaction_form_screen.dart';
+import 'features/transactions/transactions_home_screen.dart';
 import 'features/accounts/account_detail_screen.dart';
 import 'features/accounts/account_form_screen.dart';
 import 'features/accounts/account_groups_screen.dart';
@@ -19,7 +21,7 @@ GoRouter createAppRouter() => GoRouter(
       builder: (context, state, shell) => AppShell(shell: shell),
       branches: [
         StatefulShellBranch(routes: [
-          GoRoute(path: '/trans', builder: (c, s) => PlaceholderScreen(title: AppLocalizations.of(c)!.transTitle)),
+          GoRoute(path: '/trans', builder: (c, s) => const TransactionsHomeScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(path: '/stats', builder: (c, s) => PlaceholderScreen(title: AppLocalizations.of(c)!.tabStats)),
@@ -32,6 +34,12 @@ GoRouter createAppRouter() => GoRouter(
         ]),
       ],
     ),
+    // '/transactions/new' must precede '/transactions/:id'. Optional ?copy=<id> pre-fills from a transaction.
+    GoRoute(
+      path: '/transactions/new',
+      builder: (c, s) => TransactionFormScreen(copyFromId: int.tryParse(s.uri.queryParameters['copy'] ?? '')),
+    ),
+    GoRoute(path: '/transactions/:id', builder: (c, s) => TransactionFormScreen(txId: int.parse(s.pathParameters['id']!))),
     // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
     GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),
     GoRoute(path: '/accounts/:id', builder: (c, s) => AccountDetailScreen(accountId: int.parse(s.pathParameters['id']!))),

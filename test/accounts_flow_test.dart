@@ -7,28 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Lets database streams deliver (real async), then advances animations a bounded amount.
-/// Not pumpAndSettle: loading spinners animate forever.
-Future<void> settle(WidgetTester t) async {
-  for (var i = 0; i < 3; i++) {
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
-    await t.pump(const Duration(milliseconds: 400));
-  }
-}
-
-/// Dispose the tree inside the test so Drift's stream clean-up timers are flushed
-/// before the framework's pending-timer check.
-Future<void> finish(WidgetTester tester) async {
-  await tester.pumpWidget(const SizedBox());
-  await tester.pump(const Duration(seconds: 1));
-}
-
-/// A tall screen so the full group menu (11 entries) is visible without scrolling.
-void useTallScreen(WidgetTester tester) {
-  tester.view.physicalSize = const Size(800, 1800);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
-}
+import 'helpers/app_harness.dart';
 
 Future<AppDatabase> boot(WidgetTester tester) async {
   final db = AppDatabase(NativeDatabase.memory());

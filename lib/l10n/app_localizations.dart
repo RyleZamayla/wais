@@ -585,6 +585,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New group…'**
   String get newGroup;
+
+  /// No description provided for @typeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get typeIncome;
+
+  /// No description provided for @typeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get typeExpense;
+
+  /// No description provided for @typeTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get typeTransfer;
+
+  /// No description provided for @newTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get newTransaction;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get editTransaction;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @fromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fromAccount;
+
+  /// No description provided for @toAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get toAccount;
+
+  /// No description provided for @swapAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap accounts'**
+  String get swapAccounts;
+
+  /// No description provided for @fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee (optional)'**
+  String get fee;
+
+  /// No description provided for @feeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged to the From account, as part of the transfer'**
+  String get feeHelper;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get selectCategory;
+
+  /// No description provided for @selectAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Select account'**
+  String get selectAccount;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get noCategory;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// No description provided for @addTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get addTag;
+
+  /// No description provided for @newTagName.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get newTagName;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get tagsTitle;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionHint;
+
+  /// No description provided for @moreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get moreDetails;
+
+  /// No description provided for @attachPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach photo'**
+  String get attachPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get chooseFromLibrary;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @repeatInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat / Installment'**
+  String get repeatInstall;
+
+  /// No description provided for @repeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get repeatNone;
+
+  /// No description provided for @repeatOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeatOption;
+
+  /// No description provided for @installmentOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment'**
+  String get installmentOption;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get frequency;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get frequencyMonthly;
+
+  /// No description provided for @frequencyYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get frequencyYearly;
+
+  /// No description provided for @installmentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of payments (including this one)'**
+  String get installmentsCount;
+
+  /// No description provided for @repeatLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction already repeats. Manage repeats in Settings.'**
+  String get repeatLocked;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @bookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get bookmark;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @deleteTxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction?'**
+  String get deleteTxTitle;
+
+  /// No description provided for @deleteTxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get deleteTxBody;
+
+  /// No description provided for @sameAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different accounts'**
+  String get sameAccountError;
+
+  /// No description provided for @amountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero'**
+  String get amountRequired;
+
+  /// No description provided for @accountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get accountRequired;
+
+  /// No description provided for @noAccountsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first, then come back to record a transaction.'**
+  String get noAccountsYet;
+
+  /// No description provided for @noTransactionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet. Tap + to add one.'**
+  String get noTransactionsHint;
+
+  /// No description provided for @transferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transferLabel;
+
+  /// No description provided for @transactionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get transactionSaved;
+
+  /// No description provided for @suggestionsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent notes'**
+  String get suggestionsFrom;
+
+  /// No description provided for @repeatSummaryRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats {frequency}'**
+  String repeatSummaryRepeat(String frequency);
+
+  /// No description provided for @repeatSummaryInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} payments, {frequency}'**
+  String repeatSummaryInstallment(int count, String frequency);
+
+  /// No description provided for @photosCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String photosCount(int count);
 }
 
 class _AppLocalizationsDelegate
