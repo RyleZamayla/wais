@@ -23,6 +23,13 @@ Future<void> finish(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
+/// A tall screen so the full group menu (11 entries) is visible without scrolling.
+void useTallScreen(WidgetTester tester) {
+  tester.view.physicalSize = const Size(800, 1800);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+}
+
 Future<AppDatabase> boot(WidgetTester tester) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(() => tester.runAsync(db.close));
@@ -70,6 +77,54 @@ void main() {
     await tester.tap(find.text('Save'));
     await settle(tester);
     expect(find.text('Please enter a name'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('create a new group from the account form and use it', (tester) async {
+    useTallScreen(tester);
+    final db = await boot(tester);
+    await tester.tap(find.byTooltip('Add account'));
+    await settle(tester);
+
+    await tester.tap(find.byType(DropdownButtonFormField<int>));
+    await settle(tester);
+    await tester.tap(find.text('New group…'));
+    await settle(tester);
+
+    final dialog = find.byType(AlertDialog);
+    await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), 'Crypto');
+    await tester.tap(find.descendant(of: dialog, matching: find.text('Save')));
+    await settle(tester);
+
+    // The new group is selected in the dropdown and the dialog is gone.
+    expect(dialog, findsNothing);
+    expect(find.text('Crypto'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Name'), 'Coin Wallet');
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+
+    expect(find.text('Coin Wallet'), findsOneWidget);
+    final groups = await tester.runAsync(() => db.select(db.accountGroups).get());
+    final accts = await tester.runAsync(() => db.select(db.accounts).get());
+    final crypto = groups!.singleWhere((g) => g.name == 'Crypto');
+    expect(accts!.single.groupId, crypto.id);
+    await finish(tester);
+  });
+
+  testWidgets('cancelling New group keeps the previous group', (tester) async {
+    useTallScreen(tester);
+    await boot(tester);
+    await tester.tap(find.byTooltip('Add account'));
+    await settle(tester);
+    await tester.tap(find.byType(DropdownButtonFormField<int>));
+    await settle(tester);
+    await tester.tap(find.text('New group…'));
+    await settle(tester);
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Cancel')));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Cash'), findsOneWidget); // still the first group
     await finish(tester);
   });
 }

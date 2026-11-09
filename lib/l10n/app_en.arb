@@ -142,5 +142,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "newGroup": "New group…"
 }

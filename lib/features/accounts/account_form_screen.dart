@@ -7,6 +7,7 @@ import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/utils/money.dart';
 import '../../l10n/app_localizations.dart';
+import 'group_dialog.dart';
 
 /// Add (accountId == null) or edit an account. Card groups get billing-cycle fields.
 class AccountFormScreen extends ConsumerStatefulWidget {
@@ -27,6 +28,14 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   int? _statementDay, _dueDay;
   bool _includeInTotals = true;
   bool _loaded = false;
+
+  /// A group created from this form, kept until the groups stream catches up.
+  AccountGroupInfo? _createdGroup;
+
+  static const _newGroupValue = -1;
+
+  /// Bumped to force the group field to rebuild (e.g. after cancelling "New group…").
+  int _groupFieldVersion = 0;
 
   @override
   void dispose() {
@@ -76,7 +85,9 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final groups = ref.watch(groupsProvider).value ?? const <AccountGroupInfo>[];
+    final streamed = ref.watch(groupsProvider).value ?? const <AccountGroupInfo>[];
+    final created = _createdGroup;
+    final groups = [...streamed, if (created != null && !streamed.any((g) => g.id == created.id)) created];
     final accounts = ref.watch(accountsProvider).value;
     if (groups.isEmpty || accounts == null) {
       return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
@@ -103,10 +114,35 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
         key: _formKey,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           DropdownButtonFormField<int>(
+            key: ValueKey('$_groupId/$_groupFieldVersion'), // rebuild after a new group is chosen or the dialog is cancelled
             initialValue: _groupId,
             decoration: InputDecoration(labelText: l.group),
-            items: [for (final g in groups) DropdownMenuItem(value: g.id, child: Text(g.name))],
-            onChanged: (v) => setState(() => _groupId = v),
+            items: [
+              for (final g in groups) DropdownMenuItem(value: g.id, child: Text(g.name)),
+              DropdownMenuItem(
+                value: _newGroupValue,
+                child: Row(children: [
+                  Icon(Icons.add, size: 18, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 8),
+                  Text(l.newGroup, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                ]),
+              ),
+            ],
+            onChanged: (v) async {
+              if (v == _newGroupValue) {
+                final g = await showGroupDialog(context, ref);
+                if (g != null && mounted) {
+                  setState(() {
+                    _createdGroup = g;
+                    _groupId = g.id;
+                  });
+                } else if (mounted) {
+                  setState(() => _groupFieldVersion++); // snap the field back to the current group
+                }
+              } else {
+                setState(() => _groupId = v);
+              }
+            },
           ),
           const SizedBox(height: 12),
           TextFormField(

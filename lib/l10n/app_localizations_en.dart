@@ -293,4 +293,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String transferFrom(String name) {
     return 'Transfer from $name';
   }
+
+  @override
+  String get newGroup => 'New group…';
 }

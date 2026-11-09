@@ -579,6 +579,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer from {name}'**
   String transferFrom(String name);
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group…'**
+  String get newGroup;
 }
 
 class _AppLocalizationsDelegate
