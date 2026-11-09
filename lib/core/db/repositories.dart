@@ -1,3 +1,4 @@
+import '../utils/recurrence.dart';
 import 'tables.dart';
 
 /// Repository interfaces. UI and providers depend on these, never on Drift
@@ -48,8 +49,28 @@ abstract class TransactionRepository {
 
   /// Oldest first; includes transfers into the account.
   Stream<List<TxRecord>> watchForAccount(int accountId);
+
+  /// Everything the edit screen needs: the transaction plus tags, photos and repeat rule.
+  Future<TxDetail?> getDetail(int id);
+
+  /// Saves the transaction with its tags and photos. If [TxDraft.recurrence] is set, also
+  /// creates a repeat rule whose next date follows this one.
   Future<int> add(TxDraft draft);
+
+  /// Replaces fields, tags and photos. Photos removed here are deleted from storage.
+  /// A repeat rule is only created if the transaction has none yet.
+  Future<void> update(int id, TxDraft draft);
+  Future<void> setBookmarked(int id, bool bookmarked);
+
+  /// Also deletes the transaction's stored photos.
   Future<void> delete(int id);
+}
+
+abstract class TagRepository {
+  Stream<List<TagInfo>> watchAll();
+
+  /// Returns the existing tag with this name (case-insensitive) or creates it.
+  Future<int> add(String name);
 }
 
 abstract class SettingsRepository {
@@ -116,6 +137,7 @@ class TxDraft {
     required this.type, required this.date, required this.amount,
     required this.accountId, this.toAccountId, this.categoryId,
     this.feeMinor = 0, this.note, this.description,
+    this.tagIds = const [], this.photoPaths = const [], this.recurrence,
   });
   final TxType type;
   final DateTime date;
@@ -123,6 +145,11 @@ class TxDraft {
   final int? toAccountId, categoryId;
   final int feeMinor;
   final String? note, description;
+  final List<int> tagIds;
+
+  /// Relative paths of stored photos (see AttachmentFiles).
+  final List<String> photoPaths;
+  final RecurrenceDraft? recurrence;
 }
 
 class TxRecord {
@@ -130,10 +157,32 @@ class TxRecord {
     required this.id, required this.type, required this.date, required this.amount,
     required this.accountId, this.toAccountId, this.categoryId,
     this.feeMinor = 0, this.note, this.description,
+    this.bookmarked = false, this.recurringRuleId,
   });
   final int id, amount, accountId, feeMinor;
   final TxType type;
   final DateTime date;
-  final int? toAccountId, categoryId;
+  final int? toAccountId, categoryId, recurringRuleId;
   final String? note, description;
+  final bool bookmarked;
+}
+
+class TxDetail {
+  const TxDetail({
+    required this.record, this.tagIds = const [], this.photoPaths = const [],
+    this.frequency, this.installmentsTotal,
+  });
+  final TxRecord record;
+  final List<int> tagIds;
+  final List<String> photoPaths;
+
+  /// Set when the transaction belongs to a repeat rule.
+  final Frequency? frequency;
+  final int? installmentsTotal;
+}
+
+class TagInfo {
+  const TagInfo({required this.id, required this.name});
+  final int id;
+  final String name;
 }

@@ -6,6 +6,8 @@ import 'package:cashcompass/core/db/tables.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/fake_attachment_files.dart';
+
 void main() {
   late AppDatabase db;
   late DriftAccountRepository accounts;
@@ -16,7 +18,7 @@ void main() {
     db = AppDatabase(NativeDatabase.memory());
     accounts = DriftAccountRepository(db);
     cats = DriftCategoryRepository(db);
-    txs = DriftTransactionRepository(db);
+    txs = DriftTransactionRepository(db, FakeAttachmentFiles());
   });
   tearDown(() => db.close());
 

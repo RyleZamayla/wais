@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 
+import '../services/attachment_files.dart';
 import '../utils/balance.dart';
+import '../utils/recurrence.dart';
 import 'database.dart';
 import 'repositories.dart';
 import 'tables.dart';
@@ -196,13 +198,15 @@ class DriftCategoryRepository implements CategoryRepository {
 }
 
 class DriftTransactionRepository implements TransactionRepository {
-  DriftTransactionRepository(this.db);
+  DriftTransactionRepository(this.db, this.files);
   final AppDatabase db;
+  final AttachmentFiles files;
 
   TxRecord _map(Transaction t) => TxRecord(
         id: t.id, type: t.type, date: t.date, amount: t.amount, accountId: t.accountId,
         toAccountId: t.toAccountId, categoryId: t.categoryId, feeMinor: t.feeMinor,
-        note: t.note, description: t.description,
+        note: t.note, description: t.description, bookmarked: t.bookmarked,
+        recurringRuleId: t.recurringRuleId,
       );
 
   @override
@@ -228,14 +232,124 @@ class DriftTransactionRepository implements TransactionRepository {
           .map((rows) => rows.map(_map).toList());
 
   @override
-  Future<int> add(TxDraft d) => db.into(db.transactions).insert(TransactionsCompanion.insert(
-        type: d.type, date: d.date, amount: d.amount, accountId: d.accountId,
-        toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId),
-        feeMinor: Value(d.feeMinor), note: Value(d.note), description: Value(d.description),
-      ));
+  Future<TxDetail?> getDetail(int id) async {
+    final t = await (db.select(db.transactions)..where((x) => x.id.equals(id))).getSingleOrNull();
+    if (t == null) return null;
+    final tags = await (db.select(db.transactionTags)..where((x) => x.transactionId.equals(id))).get();
+    final photos = await (db.select(db.attachments)
+          ..where((x) => x.transactionId.equals(id))
+          ..orderBy([(x) => OrderingTerm(expression: x.id)]))
+        .get();
+    RecurringRule? rule;
+    if (t.recurringRuleId != null) {
+      rule = await (db.select(db.recurringRules)..where((r) => r.id.equals(t.recurringRuleId!))).getSingleOrNull();
+    }
+    return TxDetail(
+      record: _map(t),
+      tagIds: [for (final x in tags) x.tagId],
+      photoPaths: [for (final x in photos) x.localPath],
+      frequency: rule == null ? null : Frequency.fromName(rule.frequency),
+      installmentsTotal: rule?.installmentsTotal,
+    );
+  }
+
+  Future<void> _replaceTags(int txId, List<int> tagIds) async {
+    await (db.delete(db.transactionTags)..where((x) => x.transactionId.equals(txId))).go();
+    for (final tagId in tagIds.toSet()) {
+      await db.into(db.transactionTags).insert(TransactionTagsCompanion.insert(transactionId: txId, tagId: tagId));
+    }
+  }
+
+  Future<int> _createRule(int txId, TxDraft d) async {
+    final r = d.recurrence!;
+    final ruleId = await db.into(db.recurringRules).insert(RecurringRulesCompanion.insert(
+          type: d.type, amount: d.amount, accountId: d.accountId,
+          toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId), note: Value(d.note),
+          frequency: r.frequency.name, installmentsTotal: Value(r.installments),
+          nextDate: nextOccurrence(d.date, r.frequency),
+        ));
+    await (db.update(db.transactions)..where((t) => t.id.equals(txId))).write(TransactionsCompanion(recurringRuleId: Value(ruleId)));
+    return ruleId;
+  }
 
   @override
-  Future<void> delete(int id) => (db.delete(db.transactions)..where((t) => t.id.equals(id))).go();
+  Future<int> add(TxDraft d) => db.transaction(() async {
+        final id = await db.into(db.transactions).insert(TransactionsCompanion.insert(
+              type: d.type, date: d.date, amount: d.amount, accountId: d.accountId,
+              toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId),
+              feeMinor: Value(d.feeMinor), note: Value(d.note), description: Value(d.description),
+            ));
+        await _replaceTags(id, d.tagIds);
+        for (final path in d.photoPaths) {
+          await db.into(db.attachments).insert(AttachmentsCompanion.insert(transactionId: id, localPath: path));
+        }
+        if (d.recurrence != null) await _createRule(id, d);
+        return id;
+      });
+
+  @override
+  Future<void> update(int id, TxDraft d) async {
+    final removed = <String>[];
+    await db.transaction(() async {
+      final existing = await (db.select(db.transactions)..where((t) => t.id.equals(id))).getSingle();
+      await (db.update(db.transactions)..where((t) => t.id.equals(id))).write(TransactionsCompanion(
+        type: Value(d.type), date: Value(d.date), amount: Value(d.amount), accountId: Value(d.accountId),
+        toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId), feeMinor: Value(d.feeMinor),
+        note: Value(d.note), description: Value(d.description),
+      ));
+      await _replaceTags(id, d.tagIds);
+
+      final current = await (db.select(db.attachments)..where((a) => a.transactionId.equals(id))).get();
+      final keep = d.photoPaths.toSet();
+      for (final a in current) {
+        if (!keep.contains(a.localPath)) {
+          removed.add(a.localPath);
+          await (db.delete(db.attachments)..where((x) => x.id.equals(a.id))).go();
+        }
+      }
+      final have = current.map((a) => a.localPath).toSet();
+      for (final path in d.photoPaths) {
+        if (!have.contains(path)) {
+          await db.into(db.attachments).insert(AttachmentsCompanion.insert(transactionId: id, localPath: path));
+        }
+      }
+      if (d.recurrence != null && existing.recurringRuleId == null) await _createRule(id, d);
+    });
+    for (final path in removed) {
+      await files.delete(path); // only after the database change succeeded
+    }
+  }
+
+  @override
+  Future<void> setBookmarked(int id, bool bookmarked) =>
+      (db.update(db.transactions)..where((t) => t.id.equals(id))).write(TransactionsCompanion(bookmarked: Value(bookmarked)));
+
+  @override
+  Future<void> delete(int id) async {
+    final photos = await (db.select(db.attachments)..where((a) => a.transactionId.equals(id))).get();
+    await (db.delete(db.transactions)..where((t) => t.id.equals(id))).go(); // tags and attachment rows cascade
+    for (final a in photos) {
+      await files.delete(a.localPath);
+    }
+  }
+}
+
+class DriftTagRepository implements TagRepository {
+  DriftTagRepository(this.db);
+  final AppDatabase db;
+
+  @override
+  Stream<List<TagInfo>> watchAll() => (db.select(db.tags)..orderBy([(t) => OrderingTerm(expression: t.name.lower())]))
+      .watch()
+      .map((rows) => [for (final t in rows) TagInfo(id: t.id, name: t.name)]);
+
+  @override
+  Future<int> add(String name) async {
+    final clean = name.trim();
+    final existing = await (db.select(db.tags)..where((t) => t.name.lower().equals(clean.toLowerCase()))).getSingleOrNull();
+    if (existing != null) return existing.id;
+    return db.into(db.tags).insert(TagsCompanion.insert(name: clean));
+  }
 }
 
 class DriftSettingsRepository implements SettingsRepository {
