@@ -374,6 +374,19 @@ class DriftBudgetRepository implements BudgetRepository {
       .select(db.budgets)
       .watch()
       .map((rows) => [for (final b in rows) BudgetInfo(id: b.id, amount: b.amount, categoryId: b.categoryId)]);
+
+  @override
+  Future<void> replaceAll({int? overall, required Map<int, int> perCategory}) => db.transaction(() async {
+        await db.delete(db.budgets).go();
+        if (overall != null && overall > 0) {
+          await db.into(db.budgets).insert(BudgetsCompanion.insert(amount: overall));
+        }
+        for (final e in perCategory.entries) {
+          if (e.value > 0) {
+            await db.into(db.budgets).insert(BudgetsCompanion.insert(amount: e.value, categoryId: Value(e.key)));
+          }
+        }
+      });
 }
 
 class DriftSettingsRepository implements SettingsRepository {

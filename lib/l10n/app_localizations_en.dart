@@ -551,8 +551,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetOver => 'Over budget';
 
   @override
-  String get budgetNone =>
-      'No budget set. Budgets will be set in Settings (coming in a later phase).';
+  String get budgetNone => 'No budget set yet. Tap Budget Setting to add one.';
 
   @override
   String get budgetToday => 'Today';
@@ -673,4 +672,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetName => 'Transactions';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get periodQuarter => 'Quarter';
+
+  @override
+  String get periodYear => 'Year';
+
+  @override
+  String get budgetSetting => 'Budget Setting';
+
+  @override
+  String get budgetRemainingMonthly => 'Remaining (monthly)';
+
+  @override
+  String get budgetByCategory => 'By category';
+
+  @override
+  String get budgetNotBudgeted => 'Not budgeted';
+
+  @override
+  String get sortAmount => 'Amount';
+
+  @override
+  String get sortCount => 'Count';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortReverse => 'Reverse order';
+
+  @override
+  String get noNote => '(no note)';
+
+  @override
+  String get budgetNotSetShort => 'No budget set';
+
+  @override
+  String get overallBudget => 'Overall monthly budget';
+
+  @override
+  String get categoryBudgets => 'Category budgets (monthly)';
+
+  @override
+  String get budgetHelp =>
+      'Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.';
+
+  @override
+  String get budgetSaved => 'Budget saved';
+
+  @override
+  String get statsFiltersIgnored =>
+      'Stats always include every transaction, whatever the Trans filter says.';
+
+  @override
+  String quarterLabel(int quarter, int year) {
+    return 'Q$quarter $year';
+  }
+
+  @override
+  String periodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String budgetOfBudget(String spent, String budget) {
+    return '$spent of $budget';
+  }
 }

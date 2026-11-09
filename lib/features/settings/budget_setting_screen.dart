@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/db/providers.dart';
+import '../../core/db/repositories.dart';
+import '../../core/db/tables.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/category_icons.dart';
+import '../../core/utils/money.dart';
+import '../../l10n/app_localizations.dart';
+
+/// The monthly budget: one overall amount and, optionally, an amount per expense category.
+class BudgetSettingScreen extends ConsumerStatefulWidget {
+  const BudgetSettingScreen({super.key});
+
+  @override
+  ConsumerState<BudgetSettingScreen> createState() => _BudgetSettingScreenState();
+}
+
+class _BudgetSettingScreenState extends ConsumerState<BudgetSettingScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _overall = TextEditingController();
+  final Map<int, TextEditingController> _byCategory = {};
+  bool _loaded = false;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _overall.dispose();
+    for (final c in _byCategory.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor).replaceAll(',', '');
+
+  TextEditingController _controllerFor(int categoryId) => _byCategory.putIfAbsent(categoryId, () => TextEditingController());
+
+  void _load(List<BudgetInfo> budgets) {
+    _loaded = true;
+    for (final b in budgets) {
+      if (b.categoryId == null) {
+        _overall.text = _plain(b.amount);
+      } else {
+        _controllerFor(b.categoryId!).text = _plain(b.amount);
+      }
+    }
+  }
+
+  /// Empty means "no budget". Returns null for invalid text (the validator reports it).
+  int _amountOf(TextEditingController c) => c.text.trim().isEmpty ? 0 : (parseMinor(c.text) ?? 0);
+
+  String? _validate(String? v, AppLocalizations l) {
+    if (v == null || v.trim().isEmpty) return null;
+    final m = parseMinor(v);
+    return (m == null || m < 0) ? l.invalidAmount : null;
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate() || _saving) return;
+    _saving = true;
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    try {
+      await ref.read(budgetRepoProvider).replaceAll(
+            overall: _amountOf(_overall),
+            perCategory: {for (final e in _byCategory.entries) e.key: _amountOf(e.value)},
+          );
+      messenger.showSnackBar(SnackBar(content: Text(l.budgetSaved)));
+      router.pop();
+    } finally {
+      _saving = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final mc = Theme.of(context).extension<MoneyColors>()!;
+    final symbol = ref.watchCurrency().symbol;
+    final budgetsAsync = ref.watch(budgetsProvider);
+    final categories = ref.watchCategories(TxType.expense).where((c) => c.parentId == null).toList();
+    if (!budgetsAsync.hasValue) return Scaffold(appBar: AppBar(title: Text(l.budgetSetting)), body: const Center(child: CircularProgressIndicator()));
+    if (!_loaded) _load(budgetsAsync.value!);
+    const decimal = TextInputType.numberWithOptions(decimal: true);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.budgetSetting)),
+      body: Form(
+        key: _formKey,
+        child: ListView(keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+          TextFormField(
+            controller: _overall,
+            keyboardType: decimal,
+            decoration: InputDecoration(labelText: l.overallBudget, prefixText: '$symbol ', prefixIcon: const Icon(Icons.savings_outlined)),
+            validator: (v) => _validate(v, l),
+          ),
+          const SizedBox(height: 8),
+          Text(l.budgetHelp, style: TextStyle(color: mc.muted, fontSize: 12)),
+          const SizedBox(height: 24),
+          Text(l.categoryBudgets, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final c in categories)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: TextFormField(
+                controller: _controllerFor(c.id),
+                keyboardType: decimal,
+                decoration: InputDecoration(
+                  labelText: c.name,
+                  prefixText: '$symbol ',
+                  prefixIcon: Icon(categoryIcon(c.iconIndex), color: Color(c.colorValue)),
+                ),
+                validator: (v) => _validate(v, l),
+              ),
+            ),
+          const SizedBox(height: 20),
+          FilledButton(onPressed: _save, child: Padding(padding: const EdgeInsets.all(12), child: Text(l.save))),
+        ]),
+      ),
+    );
+  }
+}
