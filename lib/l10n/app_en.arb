@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appName": "CashCompass",
+  "tabStats": "Stats",
+  "tabAccounts": "Accounts",
+  "tabMore": "More",
+  "transTitle": "Trans.",
+  "income": "Income",
+  "expense": "Exp.",
+  "total": "Total",
+  "tabDaily": "Daily",
+  "tabCalendar": "Calendar",
+  "tabMonthly": "Monthly",
+  "tabSummary": "Summary",
+  "tabDescription": "Description",
+  "comingInPhase": "Coming in a later phase",
+  "settingsTitle": "Settings",
+  "myFeatures": "My Features",
+  "seedData": "Load sample data (debug)",
+  "seedDone": "Sample data loaded"
+}
