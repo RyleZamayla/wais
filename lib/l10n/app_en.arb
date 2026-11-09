@@ -143,5 +143,84 @@
       }
     }
   },
-  "newGroup": "New group…"
+  "newGroup": "New group…",
+  "typeIncome": "Income",
+  "typeExpense": "Expense",
+  "typeTransfer": "Transfer",
+  "newTransaction": "New transaction",
+  "editTransaction": "Edit transaction",
+  "amount": "Amount",
+  "date": "Date",
+  "category": "Category",
+  "account": "Account",
+  "fromAccount": "From",
+  "toAccount": "To",
+  "swapAccounts": "Swap accounts",
+  "fee": "Fee (optional)",
+  "feeHelper": "Charged to the From account, as part of the transfer",
+  "note": "Note",
+  "selectCategory": "Select category",
+  "selectAccount": "Select account",
+  "noCategory": "No category",
+  "tags": "Tags",
+  "addTag": "Tag",
+  "newTagName": "New tag",
+  "tagsTitle": "Choose tags",
+  "descriptionHint": "Description",
+  "moreDetails": "More details",
+  "attachPhoto": "Attach photo",
+  "takePhoto": "Take photo",
+  "chooseFromLibrary": "Choose from library",
+  "removePhoto": "Remove photo",
+  "repeatInstall": "Repeat / Installment",
+  "repeatNone": "Does not repeat",
+  "repeatOption": "Repeat",
+  "installmentOption": "Installment",
+  "frequency": "How often",
+  "frequencyDaily": "Daily",
+  "frequencyWeekly": "Weekly",
+  "frequencyMonthly": "Monthly",
+  "frequencyYearly": "Yearly",
+  "installmentsCount": "Number of payments (including this one)",
+  "repeatLocked": "This transaction already repeats. Manage repeats in Settings.",
+  "copy": "Copy",
+  "bookmark": "Bookmark",
+  "removeBookmark": "Remove bookmark",
+  "deleteTxTitle": "Delete transaction?",
+  "deleteTxBody": "This can't be undone.",
+  "sameAccountError": "Choose two different accounts",
+  "amountRequired": "Enter an amount greater than zero",
+  "accountRequired": "Choose an account",
+  "noAccountsYet": "Add an account first, then come back to record a transaction.",
+  "noTransactionsHint": "No transactions yet. Tap + to add one.",
+  "transferLabel": "Transfer",
+  "transactionSaved": "Saved",
+  "suggestionsFrom": "Recent notes",
+  "repeatSummaryRepeat": "Repeats {frequency}",
+  "@repeatSummaryRepeat": {
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatSummaryInstallment": "{count} payments, {frequency}",
+  "@repeatSummaryInstallment": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

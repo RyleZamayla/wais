@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../services/attachment_files.dart';
 import '../utils/money.dart';
 import 'tables.dart';
 import 'database.dart';
@@ -14,7 +15,10 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 final accountRepoProvider = Provider<AccountRepository>((ref) => DriftAccountRepository(ref.watch(databaseProvider)));
 final categoryRepoProvider = Provider<CategoryRepository>((ref) => DriftCategoryRepository(ref.watch(databaseProvider)));
-final transactionRepoProvider = Provider<TransactionRepository>((ref) => DriftTransactionRepository(ref.watch(databaseProvider)));
+final attachmentFilesProvider = Provider<AttachmentFiles>((ref) => DeviceAttachmentFiles());
+final transactionRepoProvider = Provider<TransactionRepository>(
+    (ref) => DriftTransactionRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
+final tagRepoProvider = Provider<TagRepository>((ref) => DriftTagRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
 
 final settingsMapProvider = StreamProvider<Map<String, String>>((ref) => ref.watch(settingsRepoProvider).watchAll());
@@ -24,6 +28,7 @@ class SettingKeys {
   static const currency = 'currency';
   static const monthStartDay = 'month_start_day';
   static const locale = 'locale';
+  static const lastAccountId = 'last_account_id';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }
 
@@ -58,3 +63,5 @@ final allCategoriesProvider = StreamProvider<List<CategoryInfo>>((ref) => ref.wa
 /// Categories of one type (income or expense), in display order.
 final categoriesOfTypeProvider = Provider.family<List<CategoryInfo>, TxType>((ref, type) =>
     (ref.watch(allCategoriesProvider).value ?? []).where((c) => c.type == type).toList());
+
+final tagsProvider = StreamProvider<List<TagInfo>>((ref) => ref.watch(tagRepoProvider).watchAll());
