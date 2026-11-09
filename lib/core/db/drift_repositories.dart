@@ -352,6 +352,17 @@ class DriftTagRepository implements TagRepository {
   }
 }
 
+class DriftBudgetRepository implements BudgetRepository {
+  DriftBudgetRepository(this.db);
+  final AppDatabase db;
+
+  @override
+  Stream<List<BudgetInfo>> watchAll() => db
+      .select(db.budgets)
+      .watch()
+      .map((rows) => [for (final b in rows) BudgetInfo(id: b.id, amount: b.amount, categoryId: b.categoryId)]);
+}
+
 class DriftSettingsRepository implements SettingsRepository {
   DriftSettingsRepository(this.db);
   final AppDatabase db;

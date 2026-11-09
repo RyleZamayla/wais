@@ -73,6 +73,10 @@ abstract class TagRepository {
   Future<int> add(String name);
 }
 
+abstract class BudgetRepository {
+  Stream<List<BudgetInfo>> watchAll();
+}
+
 abstract class SettingsRepository {
   Future<String?> get(String key);
   Future<void> set(String key, String value);
@@ -185,4 +189,11 @@ class TagInfo {
   const TagInfo({required this.id, required this.name});
   final int id;
   final String name;
+}
+
+/// A monthly budget. [categoryId] == null is the overall (total) budget.
+class BudgetInfo {
+  const BudgetInfo({required this.id, required this.amount, this.categoryId});
+  final int id, amount;
+  final int? categoryId;
 }

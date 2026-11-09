@@ -24,6 +24,21 @@ class MoneyFormatter {
   /// "1,234.56" with no symbol.
   String plain(int minor) => _fmt.format(minor / 100);
 
+  static final NumberFormat _whole = NumberFormat('#,##0', 'en_US');
+
+  /// Short form for tight spaces such as calendar cells: whole units, then k / M.
+  /// 260000 -> "2,600", 1250000 -> "12.5k", 250000000 -> "2.5M", negatives keep the sign.
+  String compact(int minor) {
+    final units = (minor.abs() / 100).round();
+    String oneDecimal(double v) => v.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
+    final body = units >= 1000000
+        ? '${oneDecimal(units / 1000000)}M'
+        : units >= 10000
+            ? '${oneDecimal(units / 1000)}k'
+            : _whole.format(units);
+    return minor < 0 && units > 0 ? '-$body' : body;
+  }
+
   /// "₱1,234.56" (negative: "-₱1,234.56").
   String withSymbol(int minor) {
     final abs = minor.abs();
