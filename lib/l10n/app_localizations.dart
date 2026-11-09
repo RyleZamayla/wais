@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetNone.
   ///
   /// In en, this message translates to:
-  /// **'No budget set. Budgets will be set in Settings (coming in a later phase).'**
+  /// **'No budget set yet. Tap Budget Setting to add one.'**
   String get budgetNone;
 
   /// No description provided for @budgetToday.
@@ -1263,6 +1263,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transactions'**
   String get exportSheetName;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get periodMonth;
+
+  /// No description provided for @periodQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get periodQuarter;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get periodYear;
+
+  /// No description provided for @budgetSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Setting'**
+  String get budgetSetting;
+
+  /// No description provided for @budgetRemainingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining (monthly)'**
+  String get budgetRemainingMonthly;
+
+  /// No description provided for @budgetByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get budgetByCategory;
+
+  /// No description provided for @budgetNotBudgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not budgeted'**
+  String get budgetNotBudgeted;
+
+  /// No description provided for @sortAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get sortAmount;
+
+  /// No description provided for @sortCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get sortCount;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortName;
+
+  /// No description provided for @sortReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse order'**
+  String get sortReverse;
+
+  /// No description provided for @noNote.
+  ///
+  /// In en, this message translates to:
+  /// **'(no note)'**
+  String get noNote;
+
+  /// No description provided for @budgetNotSetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set'**
+  String get budgetNotSetShort;
+
+  /// No description provided for @overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall monthly budget'**
+  String get overallBudget;
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets (monthly)'**
+  String get categoryBudgets;
+
+  /// No description provided for @budgetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.'**
+  String get budgetHelp;
+
+  /// No description provided for @budgetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get budgetSaved;
+
+  /// No description provided for @statsFiltersIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats always include every transaction, whatever the Trans filter says.'**
+  String get statsFiltersIgnored;
+
+  /// No description provided for @quarterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Q{quarter} {year}'**
+  String quarterLabel(int quarter, int year);
+
+  /// No description provided for @periodRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String periodRange(String start, String end);
+
+  /// No description provided for @budgetOfBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String budgetOfBudget(String spent, String budget);
 }
 
 class _AppLocalizationsDelegate

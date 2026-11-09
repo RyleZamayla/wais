@@ -247,7 +247,7 @@
   "budgetSpent": "Spent",
   "budgetRemaining": "Remaining",
   "budgetOver": "Over budget",
-  "budgetNone": "No budget set. Budgets will be set in Settings (coming in a later phase).",
+  "budgetNone": "No budget set yet. Tap Budget Setting to add one.",
   "budgetToday": "Today",
   "budgetPace": "Spending is ahead of the calendar",
   "descriptionSearchHint": "Search descriptions",
@@ -328,5 +328,57 @@
   "colFee": "Fee",
   "colBookmarked": "Bookmarked",
   "exportYes": "Yes",
-  "exportSheetName": "Transactions"
+  "exportSheetName": "Transactions",
+  "periodWeek": "Week",
+  "periodMonth": "Month",
+  "periodQuarter": "Quarter",
+  "periodYear": "Year",
+  "budgetSetting": "Budget Setting",
+  "budgetRemainingMonthly": "Remaining (monthly)",
+  "budgetByCategory": "By category",
+  "budgetNotBudgeted": "Not budgeted",
+  "sortAmount": "Amount",
+  "sortCount": "Count",
+  "sortName": "Name",
+  "sortReverse": "Reverse order",
+  "noNote": "(no note)",
+  "budgetNotSetShort": "No budget set",
+  "overallBudget": "Overall monthly budget",
+  "categoryBudgets": "Category budgets (monthly)",
+  "budgetHelp": "Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.",
+  "budgetSaved": "Budget saved",
+  "statsFiltersIgnored": "Stats always include every transaction, whatever the Trans filter says.",
+  "quarterLabel": "Q{quarter} {year}",
+  "@quarterLabel": {
+    "placeholders": {
+      "quarter": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "periodRange": "{start} – {end}",
+  "@periodRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOfBudget": "{spent} of {budget}",
+  "@budgetOfBudget": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  }
 }

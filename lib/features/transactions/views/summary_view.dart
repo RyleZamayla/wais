@@ -82,8 +82,11 @@ class SummaryView extends ConsumerWidget {
 
 /// Remaining amount, a progress bar with a "Today" marker, and spent vs total.
 class BudgetBar extends ConsumerWidget {
-  const BudgetBar({super.key, required this.progress});
+  const BudgetBar({super.key, required this.progress, this.remainingLabel});
   final BudgetProgress progress;
+
+  /// Replaces the default "Remaining" caption (the Stats tab says "Remaining (monthly)").
+  final String? remainingLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,7 +99,7 @@ class BudgetBar extends ConsumerWidget {
     final today = p.todayFraction;
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(p.isOver ? l.budgetOver : l.budgetRemaining, style: TextStyle(color: mc.muted, fontSize: 12)),
+      Text(p.isOver ? l.budgetOver : (remainingLabel ?? l.budgetRemaining), style: TextStyle(color: mc.muted, fontSize: 12)),
       Text(fmt.withSymbol(p.remaining), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: p.isOver ? mc.expense : null)),
       const SizedBox(height: 12),
       LayoutBuilder(builder: (context, box) {
