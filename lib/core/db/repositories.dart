@@ -71,6 +71,9 @@ abstract class TagRepository {
 
   /// Returns the existing tag with this name (case-insensitive) or creates it.
   Future<int> add(String name);
+
+  /// Tag names (sorted) for every tagged transaction, keyed by transaction id.
+  Future<Map<int, List<String>>> tagNamesByTransaction();
 }
 
 abstract class BudgetRepository {

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/attachment_files.dart';
+import '../services/file_sharer.dart';
 import '../utils/money.dart';
 import 'tables.dart';
 import 'database.dart';
@@ -16,6 +17,7 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 final accountRepoProvider = Provider<AccountRepository>((ref) => DriftAccountRepository(ref.watch(databaseProvider)));
 final categoryRepoProvider = Provider<CategoryRepository>((ref) => DriftCategoryRepository(ref.watch(databaseProvider)));
 final attachmentFilesProvider = Provider<AttachmentFiles>((ref) => DeviceAttachmentFiles());
+final fileSharerProvider = Provider<FileSharer>((ref) => DeviceFileSharer());
 final transactionRepoProvider = Provider<TransactionRepository>(
     (ref) => DriftTransactionRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final budgetRepoProvider = Provider<BudgetRepository>((ref) => DriftBudgetRepository(ref.watch(databaseProvider)));
