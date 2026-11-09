@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app_router.dart';
 import 'core/constants.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/tap_to_dismiss_keyboard.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
@@ -36,6 +37,7 @@ class _CashCompassAppState extends State<CashCompassApp> {
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.dark, // dark by default; settings will switch this later
       routerConfig: _router,
+      builder: (context, child) => TapToDismissKeyboard(child: child ?? const SizedBox.shrink()),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

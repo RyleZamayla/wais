@@ -112,7 +112,7 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
       appBar: AppBar(title: Text(widget.accountId == null ? l.addAccount : l.editAccount)),
       body: Form(
         key: _formKey,
-        child: ListView(padding: const EdgeInsets.all(16), children: [
+        child: ListView(keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, padding: const EdgeInsets.all(16), children: [
           DropdownButtonFormField<int>(
             key: ValueKey('$_groupId/$_groupFieldVersion'), // rebuild after a new group is chosen or the dialog is cancelled
             initialValue: _groupId,
