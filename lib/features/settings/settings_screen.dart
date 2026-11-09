@@ -27,6 +27,11 @@ class SettingsScreen extends ConsumerWidget {
           onTap: () => context.push('/more/categories/expense'),
         ),
         ListTile(
+          leading: const Icon(Icons.savings_outlined),
+          title: Text(l.budgetSetting),
+          onTap: () => context.push('/more/budget'),
+        ),
+        ListTile(
           leading: const Icon(Icons.account_balance_wallet_outlined),
           title: Text(l.accountsSetting),
           subtitle: Text(l.accountGroups),
