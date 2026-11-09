@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import 'defaults.dart';
 import 'tables.dart';
 
 part 'database.g.dart';
@@ -25,6 +26,7 @@ class AppDatabase extends _$AppDatabase {
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
+          await insertDefaultsIfNeeded(this);
         },
       );
 }

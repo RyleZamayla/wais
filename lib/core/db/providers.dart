@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../utils/money.dart';
+import 'tables.dart';
 import 'database.dart';
 import 'drift_repositories.dart';
 import 'repositories.dart';
@@ -12,6 +13,7 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 });
 
 final accountRepoProvider = Provider<AccountRepository>((ref) => DriftAccountRepository(ref.watch(databaseProvider)));
+final categoryRepoProvider = Provider<CategoryRepository>((ref) => DriftCategoryRepository(ref.watch(databaseProvider)));
 final transactionRepoProvider = Provider<TransactionRepository>((ref) => DriftTransactionRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
 
@@ -45,3 +47,14 @@ final currencyConverterProvider = Provider<CurrencyConverter>((ref) {
   }
   return CurrencyConverter(rates);
 });
+
+final groupsProvider = StreamProvider<List<AccountGroupInfo>>((ref) => ref.watch(accountRepoProvider).watchGroups());
+final accountsProvider = StreamProvider<List<AccountInfo>>((ref) => ref.watch(accountRepoProvider).watchAccounts());
+final allTransactionsProvider = StreamProvider<List<TxRecord>>((ref) => ref.watch(transactionRepoProvider).watchAll());
+final accountTransactionsProvider =
+    StreamProvider.family<List<TxRecord>, int>((ref, id) => ref.watch(transactionRepoProvider).watchForAccount(id));
+final allCategoriesProvider = StreamProvider<List<CategoryInfo>>((ref) => ref.watch(categoryRepoProvider).watchAll());
+
+/// Categories of one type (income or expense), in display order.
+final categoriesOfTypeProvider = Provider.family<List<CategoryInfo>, TxType>((ref, type) =>
+    (ref.watch(allCategoriesProvider).value ?? []).where((c) => c.type == type).toList());

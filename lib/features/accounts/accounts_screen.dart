@@ -1,0 +1,196 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/db/providers.dart';
+import '../../core/db/repositories.dart';
+import '../../core/db/tables.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/account_summary.dart';
+import '../../core/utils/card_billing.dart';
+import '../../core/utils/list_utils.dart';
+import '../../l10n/app_localizations.dart';
+import 'account_widgets.dart';
+
+class AccountsScreen extends ConsumerStatefulWidget {
+  const AccountsScreen({super.key});
+
+  @override
+  ConsumerState<AccountsScreen> createState() => _AccountsScreenState();
+}
+
+class _AccountsScreenState extends ConsumerState<AccountsScreen> {
+  bool _editing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final groups = ref.watch(groupsProvider).value ?? const <AccountGroupInfo>[];
+    final accounts = ref.watch(accountsProvider).value ?? const <AccountInfo>[];
+    final txs = ref.watch(allTransactionsProvider).value ?? const <TxRecord>[];
+    final totals = summarise(accounts);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.tabAccounts),
+        actions: [
+          IconButton(
+            tooltip: _editing ? l.done : l.edit,
+            icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
+            onPressed: () => setState(() => _editing = !_editing),
+          ),
+          IconButton(tooltip: l.addAccount, icon: const Icon(Icons.add), onPressed: () => context.push('/accounts/add')),
+        ],
+      ),
+      body: Column(children: [
+        TotalsHeader(totals: totals),
+        Expanded(
+          child: accounts.isEmpty && !_editing
+              ? Center(child: Text(l.noAccounts, style: TextStyle(color: AppColors.muted)))
+              : _editing
+                  ? _EditList(groups: groups, accounts: accounts)
+                  : _ViewList(groups: groups, accounts: accounts, txs: txs),
+        ),
+      ]),
+    );
+  }
+}
+
+class TotalsHeader extends ConsumerWidget {
+  const TotalsHeader({super.key, required this.totals});
+  final AccountTotals totals;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final fmt = ref.watch(moneyFormatterProvider);
+    final mc = Theme.of(context).extension<MoneyColors>()!;
+    Widget tile(String label, int v, Color c) => Expanded(
+          child: Column(children: [
+            Text(label, style: TextStyle(color: mc.muted, fontSize: 12)),
+            const SizedBox(height: 4),
+            FittedBox(child: Text(fmt.plain(v), style: TextStyle(color: c, fontSize: 18, fontWeight: FontWeight.w600))),
+          ]),
+        );
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
+      child: Row(children: [
+        tile(l.assets, totals.assets, mc.income),
+        tile(l.liabilities, totals.liabilities, mc.expense),
+        tile(l.total, totals.total, Theme.of(context).colorScheme.onSurface),
+      ]),
+    );
+  }
+}
+
+class _ViewList extends ConsumerWidget {
+  const _ViewList({required this.groups, required this.accounts, required this.txs});
+  final List<AccountGroupInfo> groups;
+  final List<AccountInfo> accounts;
+  final List<TxRecord> txs;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final fmt = ref.watch(moneyFormatterProvider);
+    final mc = Theme.of(context).extension<MoneyColors>()!;
+    final today = DateTime.now();
+    final shown = groups.where((g) => accounts.any((a) => a.groupId == g.id && !a.hidden)).toList();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      children: [
+        for (final g in shown)
+          GroupCard(
+            title: g.name,
+            trailing: Text(
+              fmt.withSymbol(accounts.where((a) => a.groupId == g.id && !a.hidden && a.includeInTotals).fold<int>(0, (s, a) => s + a.balance)),
+              style: TextStyle(color: mc.muted, fontWeight: FontWeight.w600),
+            ),
+            children: [
+              for (final a in accounts.where((a) => a.groupId == g.id && !a.hidden))
+                AccountRow(
+                  account: a,
+                  isCard: g.kind == AccountKind.card,
+                  billing: g.kind == AccountKind.card ? computeCardBilling(account: a, txs: txs, today: today) : null,
+                  onTap: () => context.push('/accounts/${a.id}'),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _EditList extends ConsumerWidget {
+  const _EditList({required this.groups, required this.accounts});
+  final List<AccountGroupInfo> groups;
+  final List<AccountInfo> accounts;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final repo = ref.read(accountRepoProvider);
+    return ReorderableListView(
+      buildDefaultDragHandles: false,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      onReorder: (o, n) => repo.reorderGroups([for (final g in reordered(groups, o, n)) g.id]),
+      children: [
+        for (var i = 0; i < groups.length; i++)
+          Container(
+            key: ValueKey('g${groups[i].id}'),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
+            child: Column(children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+                child: Row(children: [
+                  Expanded(child: Text(groups[i].name, style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600))),
+                  ReorderableDragStartListener(index: i, child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle))),
+                ]),
+              ),
+              _EditAccounts(group: groups[i], accounts: accounts.where((a) => a.groupId == groups[i].id).toList()),
+            ]),
+          ),
+      ],
+    );
+  }
+}
+
+class _EditAccounts extends ConsumerWidget {
+  const _EditAccounts({required this.group, required this.accounts});
+  final AccountGroupInfo group;
+  final List<AccountInfo> accounts;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final repo = ref.read(accountRepoProvider);
+    return ReorderableListView(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      buildDefaultDragHandles: false,
+      onReorder: (o, n) => repo.reorderAccounts([for (final a in reordered(accounts, o, n)) a.id]),
+      children: [
+        for (var i = 0; i < accounts.length; i++)
+          ListTile(
+            key: ValueKey('a${accounts[i].id}'),
+            leading: IconButton(
+              tooltip: l.delete,
+              icon: const Icon(Icons.remove_circle, color: AppColors.expenseRed),
+              onPressed: () => confirmDeleteAccount(context, ref, accounts[i]),
+            ),
+            title: Text(accounts[i].name, style: TextStyle(color: accounts[i].hidden ? AppColors.muted : null)),
+            onTap: () => context.push('/accounts/${accounts[i].id}/edit'),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                tooltip: accounts[i].hidden ? l.showAccount : l.hideAccount,
+                icon: Icon(accounts[i].hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                onPressed: () => repo.setHidden(accounts[i].id, !accounts[i].hidden),
+              ),
+              ReorderableDragStartListener(index: i, child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle))),
+            ]),
+          ),
+      ],
+    );
+  }
+}

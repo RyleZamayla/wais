@@ -1,11 +1,18 @@
 import 'package:go_router/go_router.dart';
 
+import 'core/db/tables.dart';
 import 'core/widgets/placeholder_screen.dart';
+import 'features/accounts/account_detail_screen.dart';
+import 'features/accounts/account_form_screen.dart';
+import 'features/accounts/account_groups_screen.dart';
+import 'features/accounts/accounts_screen.dart';
+import 'features/settings/category_settings_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'shell.dart';
 
-final appRouter = GoRouter(
+/// Each app instance owns its router (keeps tests and hot restarts isolated).
+GoRouter createAppRouter() => GoRouter(
   initialLocation: '/trans',
   routes: [
     StatefulShellRoute.indexedStack(
@@ -18,12 +25,21 @@ final appRouter = GoRouter(
           GoRoute(path: '/stats', builder: (c, s) => PlaceholderScreen(title: AppLocalizations.of(c)!.tabStats)),
         ]),
         StatefulShellBranch(routes: [
-          GoRoute(path: '/accounts', builder: (c, s) => PlaceholderScreen(title: AppLocalizations.of(c)!.tabAccounts)),
+          GoRoute(path: '/accounts', builder: (c, s) => const AccountsScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(path: '/more', builder: (c, s) => const SettingsScreen()),
         ]),
       ],
+    ),
+    // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
+    GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),
+    GoRoute(path: '/accounts/:id', builder: (c, s) => AccountDetailScreen(accountId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/accounts/:id/edit', builder: (c, s) => AccountFormScreen(accountId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/more/account-groups', builder: (c, s) => const AccountGroupsScreen()),
+    GoRoute(
+      path: '/more/categories/:type',
+      builder: (c, s) => CategorySettingsScreen(type: s.pathParameters['type'] == 'income' ? TxType.income : TxType.expense),
     ),
   ],
 );

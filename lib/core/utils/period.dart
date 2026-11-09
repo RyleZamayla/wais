@@ -57,3 +57,15 @@ DateTime nextDayOfMonth(DateTime from, int day) {
   if (!thisMonth.isBefore(f)) return thisMonth;
   return DateTime(f.year, f.month + 1, _clampDay(f.year, f.month + 1, day));
 }
+
+/// Most recent occurrence of a day-of-month on or before [from] (e.g. last statement date).
+DateTime previousDayOfMonth(DateTime from, int day) {
+  final f = dateOnly(from);
+  final thisMonth = DateTime(f.year, f.month, _clampDay(f.year, f.month, day));
+  if (!thisMonth.isAfter(f)) return thisMonth;
+  return DateTime(f.year, f.month - 1, _clampDay(f.year, f.month - 1, day));
+}
+
+/// Whole calendar days from [from] to [to] (negative if [to] is earlier).
+int daysBetween(DateTime from, DateTime to) =>
+    DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;

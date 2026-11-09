@@ -11,8 +11,21 @@ void main() {
   runApp(const ProviderScope(child: CashCompassApp()));
 }
 
-class CashCompassApp extends StatelessWidget {
+class CashCompassApp extends StatefulWidget {
   const CashCompassApp({super.key});
+
+  @override
+  State<CashCompassApp> createState() => _CashCompassAppState();
+}
+
+class _CashCompassAppState extends State<CashCompassApp> {
+  final _router = createAppRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +35,7 @@ class CashCompassApp extends StatelessWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.dark, // dark by default; settings will switch this later
-      routerConfig: appRouter,
+      routerConfig: _router,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

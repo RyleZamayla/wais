@@ -17,5 +17,130 @@
   "settingsTitle": "Settings",
   "myFeatures": "My Features",
   "seedData": "Load sample data (debug)",
-  "seedDone": "Sample data loaded"
+  "seedDone": "Sample data loaded",
+  "assets": "Assets",
+  "liabilities": "Liabilities",
+  "balancePayable": "Balance payable",
+  "outstandingBalance": "Outstanding",
+  "owed": "Owed",
+  "done": "Done",
+  "add": "Add",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "group": "Group",
+  "name": "Name",
+  "openingBalance": "Opening balance",
+  "amountOwed": "Amount owed",
+  "description": "Description",
+  "includeInTotals": "Include in totals",
+  "hiddenAccount": "Hidden",
+  "showAccount": "Show",
+  "hideAccount": "Hide",
+  "statementDay": "Statement day",
+  "paymentDueDay": "Payment due day",
+  "creditLimit": "Credit limit",
+  "notSet": "Not set",
+  "dueToday": "Due today",
+  "noPaymentDue": "Nothing due",
+  "addAccount": "Add account",
+  "editAccount": "Edit account",
+  "accountsSetting": "Accounts Setting",
+  "accountGroups": "Account groups",
+  "addGroup": "Add group",
+  "renameGroup": "Rename group",
+  "groupType": "Type",
+  "kindAsset": "Cash / bank / wallet",
+  "kindCard": "Credit card",
+  "groupNotEmpty": "Move or delete the accounts in this group first.",
+  "incomeCategorySetting": "Income Category Setting",
+  "expenseCategorySetting": "Expenses Category Setting",
+  "addCategory": "Add category",
+  "addSubcategory": "Add subcategory",
+  "editCategory": "Edit category",
+  "color": "Colour",
+  "icon": "Icon",
+  "nameRequired": "Please enter a name",
+  "invalidAmount": "Enter a valid amount",
+  "noTransactions": "No transactions yet",
+  "noAccounts": "No accounts yet. Tap + to add one.",
+  "openingBalanceRow": "Opening balance",
+  "uncategorised": "Uncategorised",
+  "deleteAccountTitle": "Delete account?",
+  "deleteCategoryTitle": "Delete category?",
+  "categoryHasSubs": "Its subcategories will be deleted too.",
+  "currentBalance": "Current balance",
+  "statement": "Statement",
+  "creditUsed": "Limit used",
+  "dueInDays": "{n, plural, =1{Due tomorrow} other{Due in {n} days}}",
+  "@dueInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueDays": "{n, plural, =1{Overdue by 1 day} other{Overdue by {n} days}}",
+  "@overdueDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayOfMonth": "Day {day}",
+  "@dayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "percentUsed": "{percent}% used",
+  "@percentUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAccountBody": "“{name}” will be deleted together with its {count, plural, =0{no transactions} =1{1 transaction} other{{count} transactions}}. This can't be undone.",
+  "@deleteAccountBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteCategoryBody": "“{name}” will be removed. {count, plural, =0{No transactions use it.} =1{1 transaction will become uncategorised.} other{{count} transactions will become uncategorised.}}",
+  "@deleteCategoryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transferTo": "Transfer to {name}",
+  "@transferTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transferFrom": "Transfer from {name}",
+  "@transferFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

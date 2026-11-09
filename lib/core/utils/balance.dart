@@ -1,3 +1,4 @@
+import '../db/repositories.dart';
 import '../db/tables.dart';
 
 /// Derived balance: opening balance + all effects of transactions on [accountId].
@@ -20,4 +21,25 @@ int computeBalance({
     }
   }
   return bal;
+}
+
+/// Effect of one transaction on [accountId]'s balance (0 if it doesn't touch it).
+int txEffect(TxRecord t, int accountId) {
+  switch (t.type) {
+    case TxType.income:
+      return t.accountId == accountId ? t.amount : 0;
+    case TxType.expense:
+      return t.accountId == accountId ? -t.amount : 0;
+    case TxType.transfer:
+      var e = 0;
+      if (t.accountId == accountId) e -= t.amount + t.feeMinor;
+      if (t.toAccountId == accountId) e += t.amount;
+      return e;
+  }
+}
+
+/// Balance after each transaction. [txsOldestFirst] must be sorted oldest first.
+List<int> runningBalances(int opening, List<TxRecord> txsOldestFirst, int accountId) {
+  var bal = opening;
+  return [for (final t in txsOldestFirst) bal += txEffect(t, accountId)];
 }

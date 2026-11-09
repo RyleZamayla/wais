@@ -4,13 +4,50 @@ import 'tables.dart';
 /// directly, so a cloud-sync implementation can be swapped in later.
 
 abstract class AccountRepository {
-  Stream<List<AccountWithBalance>> watchAccounts();
+  Stream<List<AccountGroupInfo>> watchGroups();
+
+  /// Ordered by group, then position. Balances are derived from transactions.
+  Stream<List<AccountInfo>> watchAccounts();
   Future<int> addAccount(AccountDraft draft);
+  Future<void> updateAccount(int id, AccountDraft draft);
+  Future<void> setHidden(int id, bool hidden);
+
+  /// [orderedIds] are the accounts of one group in their new order.
+  Future<void> reorderAccounts(List<int> orderedIds);
+  Future<int> countTransactions(int accountId);
+
+  /// Also deletes the account's transactions (transfers touching it) and recurring rules.
   Future<void> deleteAccount(int id);
+
+  Future<int> addGroup(String name, AccountKind kind);
+  Future<void> renameGroup(int id, String name);
+  Future<void> reorderGroups(List<int> orderedIds);
+
+  /// Returns false (and does nothing) if the group still has accounts.
+  Future<bool> deleteGroup(int id);
+}
+
+abstract class CategoryRepository {
+  Stream<List<CategoryInfo>> watchAll();
+  Future<int> add(CategoryDraft draft);
+  Future<void> update(int id, CategoryDraft draft);
+
+  /// [orderedIds] are siblings (same parent) in their new order.
+  Future<void> reorder(List<int> orderedIds);
+
+  /// Transactions using the category or its subcategories.
+  Future<int> countUsage(int id);
+
+  /// Deletes the category and its subcategories; their transactions become uncategorised.
+  Future<void> delete(int id);
 }
 
 abstract class TransactionRepository {
+  Stream<List<TxRecord>> watchAll();
   Stream<List<TxRecord>> watchRange(DateTime startInclusive, DateTime endExclusive);
+
+  /// Oldest first; includes transfers into the account.
+  Stream<List<TxRecord>> watchForAccount(int accountId);
   Future<int> add(TxDraft draft);
   Future<void> delete(int id);
 }
@@ -21,26 +58,57 @@ abstract class SettingsRepository {
   Stream<Map<String, String>> watchAll();
 }
 
+class AccountGroupInfo {
+  const AccountGroupInfo({required this.id, required this.name, required this.kind, required this.sortOrder});
+  final int id, sortOrder;
+  final String name;
+  final AccountKind kind;
+}
+
 class AccountDraft {
   AccountDraft({
     required this.groupId, required this.name, this.openingBalance = 0,
-    this.description, this.statementDay, this.paymentDueDay, this.creditLimit,
+    this.description, this.includeInTotals = true,
+    this.statementDay, this.paymentDueDay, this.creditLimit,
   });
   final int groupId;
   final String name;
   final int openingBalance;
   final String? description;
+  final bool includeInTotals;
   final int? statementDay, paymentDueDay, creditLimit;
 }
 
-class AccountWithBalance {
-  const AccountWithBalance({
-    required this.id, required this.groupId, required this.name,
+class AccountInfo {
+  const AccountInfo({
+    required this.id, required this.groupId, required this.name, required this.openingBalance,
     required this.balance, required this.hidden, required this.includeInTotals,
+    this.description, this.statementDay, this.paymentDueDay, this.creditLimit,
   });
-  final int id, groupId, balance;
+  final int id, groupId, openingBalance, balance;
   final String name;
+  final String? description;
   final bool hidden, includeInTotals;
+  final int? statementDay, paymentDueDay, creditLimit;
+}
+
+class CategoryDraft {
+  CategoryDraft({required this.name, required this.type, this.parentId, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6});
+  final String name;
+  final TxType type; // income or expense
+  final int? parentId;
+  final int iconIndex, colorValue;
+}
+
+class CategoryInfo {
+  const CategoryInfo({
+    required this.id, required this.name, required this.type, required this.iconIndex,
+    required this.colorValue, required this.sortOrder, this.parentId,
+  });
+  final int id, iconIndex, colorValue, sortOrder;
+  final int? parentId;
+  final String name;
+  final TxType type;
 }
 
 class TxDraft {

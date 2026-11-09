@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/db/providers.dart';
+import '../../core/db/repositories.dart';
+import '../../core/db/tables.dart';
+import '../../core/utils/money.dart';
+import '../../l10n/app_localizations.dart';
+
+/// Add (accountId == null) or edit an account. Card groups get billing-cycle fields.
+class AccountFormScreen extends ConsumerStatefulWidget {
+  const AccountFormScreen({super.key, this.accountId});
+  final int? accountId;
+
+  @override
+  ConsumerState<AccountFormScreen> createState() => _AccountFormScreenState();
+}
+
+class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _amount = TextEditingController();
+  final _desc = TextEditingController();
+  final _limit = TextEditingController();
+  int? _groupId;
+  int? _statementDay, _dueDay;
+  bool _includeInTotals = true;
+  bool _loaded = false;
+
+  @override
+  void dispose() {
+    for (final c in [_name, _amount, _desc, _limit]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _load(AccountInfo a, bool isCard) {
+    _loaded = true;
+    _groupId = a.groupId;
+    _name.text = a.name;
+    // Cards store money owed as a negative opening balance but show it as a positive amount.
+    final shown = isCard ? -a.openingBalance : a.openingBalance;
+    _amount.text = shown == 0 ? '' : MoneyFormatter(AppCurrency.php).plain(shown).replaceAll(',', '');
+    _desc.text = a.description ?? '';
+    _statementDay = a.statementDay;
+    _dueDay = a.paymentDueDay;
+    _includeInTotals = a.includeInTotals;
+    if (a.creditLimit != null) _limit.text = MoneyFormatter(AppCurrency.php).plain(a.creditLimit!).replaceAll(',', '');
+  }
+
+  Future<void> _save(bool isCard) async {
+    if (!_formKey.currentState!.validate()) return;
+    final amt = parseMinor(_amount.text) ?? 0;
+    final limit = parseMinor(_limit.text);
+    final draft = AccountDraft(
+      groupId: _groupId!,
+      name: _name.text.trim(),
+      openingBalance: isCard ? -amt : amt,
+      description: _desc.text.trim().isEmpty ? null : _desc.text.trim(),
+      includeInTotals: _includeInTotals,
+      statementDay: isCard ? _statementDay : null,
+      paymentDueDay: isCard ? _dueDay : null,
+      creditLimit: isCard ? limit : null,
+    );
+    final repo = ref.read(accountRepoProvider);
+    if (widget.accountId == null) {
+      await repo.addAccount(draft);
+    } else {
+      await repo.updateAccount(widget.accountId!, draft);
+    }
+    if (mounted) context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final groups = ref.watch(groupsProvider).value ?? const <AccountGroupInfo>[];
+    final accounts = ref.watch(accountsProvider).value;
+    if (groups.isEmpty || accounts == null) {
+      return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
+    }
+    final existing = widget.accountId == null ? null : accounts.where((a) => a.id == widget.accountId).firstOrNull;
+    if (!_loaded) {
+      if (existing != null) {
+        _load(existing, groups.firstWhere((g) => g.id == existing.groupId).kind == AccountKind.card);
+      } else {
+        _loaded = true;
+        _groupId = groups.first.id;
+      }
+    }
+    final isCard = groups.firstWhere((g) => g.id == _groupId, orElse: () => groups.first).kind == AccountKind.card;
+    final days = <DropdownMenuItem<int?>>[
+      DropdownMenuItem(value: null, child: Text(l.notSet)),
+      for (var d = 1; d <= 31; d++) DropdownMenuItem(value: d, child: Text(l.dayOfMonth(d))),
+    ];
+    const decimal = TextInputType.numberWithOptions(decimal: true, signed: true);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.accountId == null ? l.addAccount : l.editAccount)),
+      body: Form(
+        key: _formKey,
+        child: ListView(padding: const EdgeInsets.all(16), children: [
+          DropdownButtonFormField<int>(
+            initialValue: _groupId,
+            decoration: InputDecoration(labelText: l.group),
+            items: [for (final g in groups) DropdownMenuItem(value: g.id, child: Text(g.name))],
+            onChanged: (v) => setState(() => _groupId = v),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _name,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: l.name),
+            validator: (v) => (v == null || v.trim().isEmpty) ? l.nameRequired : null,
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _amount,
+            keyboardType: decimal,
+            decoration: InputDecoration(labelText: isCard ? l.amountOwed : l.openingBalance),
+            validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
+          ),
+          const SizedBox(height: 12),
+          TextFormField(controller: _desc, decoration: InputDecoration(labelText: l.description)),
+          if (isCard) ...[
+            const SizedBox(height: 12),
+            DropdownButtonFormField<int?>(
+              initialValue: _statementDay,
+              decoration: InputDecoration(labelText: l.statementDay),
+              items: days,
+              onChanged: (v) => setState(() => _statementDay = v),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<int?>(
+              initialValue: _dueDay,
+              decoration: InputDecoration(labelText: l.paymentDueDay),
+              items: days,
+              onChanged: (v) => setState(() => _dueDay = v),
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _limit,
+              keyboardType: decimal,
+              decoration: InputDecoration(labelText: l.creditLimit),
+              validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
+            ),
+          ],
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.includeInTotals),
+            value: _includeInTotals,
+            onChanged: (v) => setState(() => _includeInTotals = v),
+          ),
+          const SizedBox(height: 8),
+          FilledButton(onPressed: () => _save(isCard), child: Padding(padding: const EdgeInsets.all(12), child: Text(l.save))),
+        ]),
+      ),
+    );
+  }
+}
