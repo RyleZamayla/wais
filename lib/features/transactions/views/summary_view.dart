@@ -9,6 +9,7 @@ import '../../../core/utils/period.dart';
 import '../../../core/utils/tx_aggregates.dart';
 import '../../../l10n/app_localizations.dart';
 import '../transaction_providers.dart';
+import '../export_sheet.dart';
 import '../transaction_widgets.dart';
 
 /// Expenses by account group, and how the month is going against the budget.
@@ -66,6 +67,14 @@ class SummaryView extends ConsumerWidget {
         budget <= 0
             ? Text(l.budgetNone, style: TextStyle(color: mc.muted))
             : BudgetBar(progress: computeBudget(budget: budget, spent: spent, range: range, today: DateTime.now())),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        child: OutlinedButton.icon(
+          onPressed: () => showExportSheet(context),
+          icon: const Icon(Icons.table_chart_outlined),
+          label: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(l.exportExcel)),
+        ),
       ),
     ]);
   }

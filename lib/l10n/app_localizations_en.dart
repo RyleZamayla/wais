@@ -623,4 +623,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transferFees => 'Transfer fees';
+
+  @override
+  String get exportExcel => 'Export data to Excel';
+
+  @override
+  String get exportTitle => 'Export transactions';
+
+  @override
+  String get exportAllTime => 'All time';
+
+  @override
+  String get exportFilterNote =>
+      'A filter is on, so only the matching transactions are exported.';
+
+  @override
+  String get exportNothing =>
+      'There are no transactions to export for this choice.';
+
+  @override
+  String get exportFormatXlsx => 'Excel (.xlsx)';
+
+  @override
+  String get exportFormatCsv => 'CSV (.csv)';
+
+  @override
+  String get exportFailed => 'Couldn\'t create the file. Please try again.';
+
+  @override
+  String get colType => 'Type';
+
+  @override
+  String get colSubcategory => 'Subcategory';
+
+  @override
+  String get colToAccount => 'To account';
+
+  @override
+  String get colAmount => 'Amount';
+
+  @override
+  String get colFee => 'Fee';
+
+  @override
+  String get colBookmarked => 'Bookmarked';
+
+  @override
+  String get exportYes => 'Yes';
+
+  @override
+  String get exportSheetName => 'Transactions';
 }

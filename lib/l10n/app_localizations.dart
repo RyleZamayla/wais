@@ -1167,6 +1167,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer fees'**
   String get transferFees;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data to Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export transactions'**
+  String get exportTitle;
+
+  /// No description provided for @exportAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get exportAllTime;
+
+  /// No description provided for @exportFilterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A filter is on, so only the matching transactions are exported.'**
+  String get exportFilterNote;
+
+  /// No description provided for @exportNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no transactions to export for this choice.'**
+  String get exportNothing;
+
+  /// No description provided for @exportFormatXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel (.xlsx)'**
+  String get exportFormatXlsx;
+
+  /// No description provided for @exportFormatCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV (.csv)'**
+  String get exportFormatCsv;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the file. Please try again.'**
+  String get exportFailed;
+
+  /// No description provided for @colType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get colType;
+
+  /// No description provided for @colSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get colSubcategory;
+
+  /// No description provided for @colToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get colToAccount;
+
+  /// No description provided for @colAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get colAmount;
+
+  /// No description provided for @colFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get colFee;
+
+  /// No description provided for @colBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarked'**
+  String get colBookmarked;
+
+  /// No description provided for @exportYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get exportYes;
+
+  /// No description provided for @exportSheetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get exportSheetName;
 }
 
 class _AppLocalizationsDelegate

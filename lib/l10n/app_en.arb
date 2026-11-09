@@ -312,5 +312,21 @@
       }
     }
   },
-  "transferFees": "Transfer fees"
+  "transferFees": "Transfer fees",
+  "exportExcel": "Export data to Excel",
+  "exportTitle": "Export transactions",
+  "exportAllTime": "All time",
+  "exportFilterNote": "A filter is on, so only the matching transactions are exported.",
+  "exportNothing": "There are no transactions to export for this choice.",
+  "exportFormatXlsx": "Excel (.xlsx)",
+  "exportFormatCsv": "CSV (.csv)",
+  "exportFailed": "Couldn't create the file. Please try again.",
+  "colType": "Type",
+  "colSubcategory": "Subcategory",
+  "colToAccount": "To account",
+  "colAmount": "Amount",
+  "colFee": "Fee",
+  "colBookmarked": "Bookmarked",
+  "exportYes": "Yes",
+  "exportSheetName": "Transactions"
 }

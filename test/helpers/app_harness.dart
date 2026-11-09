@@ -3,6 +3,7 @@ import 'package:cashcompass/core/db/drift_repositories.dart';
 import 'package:cashcompass/core/db/providers.dart';
 import 'package:cashcompass/core/db/repositories.dart';
 import 'package:cashcompass/core/services/attachment_files.dart';
+import 'package:cashcompass/core/services/file_sharer.dart';
 import 'package:cashcompass/main.dart';
 import 'package:drift/drift.dart' show OrderingTerm, driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_attachment_files.dart';
+import 'fake_file_sharer.dart';
 
 /// Lets database streams deliver (real async), then advances animations a bounded amount.
 /// Not pumpAndSettle: loading spinners animate forever.
@@ -36,10 +38,12 @@ void useTallScreen(WidgetTester tester) {
 }
 
 class Harness {
-  Harness(this.db, this.files);
+  Harness(this.db, this.files, this.sharer);
   final AppDatabase db;
   final FakeAttachmentFiles files;
+  final FakeFileSharer sharer;
   AttachmentFiles get attachmentFiles => files;
+  FileSharer get fileSharer => sharer;
 }
 
 /// Boots the whole app on an in-memory database with fake photo storage.
@@ -48,13 +52,18 @@ Future<Harness> bootApp(WidgetTester tester, {bool tall = true}) async {
   if (tall) useTallScreen(tester);
   final db = AppDatabase(NativeDatabase.memory());
   final files = FakeAttachmentFiles();
+  final sharer = FakeFileSharer();
   addTearDown(() => tester.runAsync(db.close));
   await tester.pumpWidget(ProviderScope(
-    overrides: [databaseProvider.overrideWithValue(db), attachmentFilesProvider.overrideWithValue(files)],
+    overrides: [
+      databaseProvider.overrideWithValue(db),
+      attachmentFilesProvider.overrideWithValue(files),
+      fileSharerProvider.overrideWithValue(sharer),
+    ],
     child: const CashCompassApp(),
   ));
   await settle(tester);
-  return Harness(db, files);
+  return Harness(db, files, sharer);
 }
 
 /// Runs real async work (database calls) from inside a widget test.
