@@ -7,52 +7,11 @@ import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/list_utils.dart';
 import '../../l10n/app_localizations.dart';
+import 'group_dialog.dart';
 
 /// More > Accounts Setting: add, rename, reorder and delete account groups.
 class AccountGroupsScreen extends ConsumerWidget {
   const AccountGroupsScreen({super.key});
-
-  Future<void> _edit(BuildContext context, WidgetRef ref, AccountGroupInfo? g) async {
-    final l = AppLocalizations.of(context)!;
-    final ctrl = TextEditingController(text: g?.name ?? '');
-    var kind = g?.kind ?? AccountKind.asset;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: Text(g == null ? l.addGroup : l.renameGroup),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            TextField(controller: ctrl, autofocus: true, textCapitalization: TextCapitalization.words, decoration: InputDecoration(labelText: l.name)),
-            ...[
-              const SizedBox(height: 12),
-              DropdownButtonFormField<AccountKind>(
-                initialValue: kind,
-                decoration: InputDecoration(labelText: l.groupType),
-                items: [
-                  DropdownMenuItem(value: AccountKind.asset, child: Text(l.kindAsset)),
-                  DropdownMenuItem(value: AccountKind.card, child: Text(l.kindCard)),
-                ],
-                onChanged: (v) => setState(() => kind = v ?? kind),
-              ),
-            ],
-          ]),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.save)),
-          ],
-        ),
-      ),
-    );
-    final name = ctrl.text.trim();
-    ctrl.dispose();
-    if (ok != true || name.isEmpty) return;
-    final repo = ref.read(accountRepoProvider);
-    if (g == null) {
-      await repo.addGroup(name, kind);
-    } else {
-      await repo.updateGroup(g.id, name, kind);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,7 +21,7 @@ class AccountGroupsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.accountGroups),
-        actions: [IconButton(tooltip: l.addGroup, icon: const Icon(Icons.add), onPressed: () => _edit(context, ref, null))],
+        actions: [IconButton(tooltip: l.addGroup, icon: const Icon(Icons.add), onPressed: () => showGroupDialog(context, ref))],
       ),
       body: ReorderableListView(
         buildDefaultDragHandles: false,
@@ -73,7 +32,7 @@ class AccountGroupsScreen extends ConsumerWidget {
               key: ValueKey(groups[i].id),
               title: Text(groups[i].name),
               subtitle: Text(groups[i].kind == AccountKind.card ? l.kindCard : l.kindAsset),
-              onTap: () => _edit(context, ref, groups[i]),
+              onTap: () => showGroupDialog(context, ref, existing: groups[i]),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(
                   tooltip: l.delete,
