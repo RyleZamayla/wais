@@ -78,6 +78,10 @@ abstract class TagRepository {
 
 abstract class BudgetRepository {
   Stream<List<BudgetInfo>> watchAll();
+
+  /// Replaces every budget in one step. [overall] is the total monthly budget; [perCategory]
+  /// maps a category id to its monthly budget. Amounts of zero or less mean "no budget".
+  Future<void> replaceAll({int? overall, required Map<int, int> perCategory});
 }
 
 abstract class SettingsRepository {
