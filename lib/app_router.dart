@@ -2,6 +2,9 @@ import 'package:go_router/go_router.dart';
 
 import 'core/db/tables.dart';
 import 'core/widgets/placeholder_screen.dart';
+import 'features/transactions/bookmarks_screen.dart';
+import 'features/transactions/filter_screen.dart';
+import 'features/transactions/search_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_home_screen.dart';
 import 'features/accounts/account_detail_screen.dart';
@@ -34,11 +37,14 @@ GoRouter createAppRouter() => GoRouter(
         ]),
       ],
     ),
-    // '/transactions/new' must precede '/transactions/:id'. Optional ?copy=<id> pre-fills from a transaction.
+    // '/transactions/new', '/search' and '/bookmarks' must precede '/transactions/:id'. Optional ?copy=<id> pre-fills from a transaction.
     GoRoute(
       path: '/transactions/new',
       builder: (c, s) => TransactionFormScreen(copyFromId: int.tryParse(s.uri.queryParameters['copy'] ?? '')),
     ),
+    GoRoute(path: '/transactions/search', builder: (c, s) => const SearchScreen()),
+    GoRoute(path: '/transactions/bookmarks', builder: (c, s) => const BookmarksScreen()),
+    GoRoute(path: '/filter', builder: (c, s) => const FilterScreen()),
     GoRoute(path: '/transactions/:id', builder: (c, s) => TransactionFormScreen(txId: int.parse(s.pathParameters['id']!))),
     // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
     GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),

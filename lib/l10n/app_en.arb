@@ -222,5 +222,95 @@
         "type": "int"
       }
     }
-  }
+  },
+  "searchTitle": "Search",
+  "searchHint": "Search notes, categories, accounts…",
+  "searchPrompt": "Type to search all your transactions",
+  "noMatches": "No matches",
+  "bookmarksTitle": "Bookmarks",
+  "noBookmarks": "No bookmarked transactions yet. Open one and tap the star.",
+  "filterTitle": "Filter",
+  "filterApply": "Apply",
+  "filterReset": "Reset",
+  "filterAll": "All",
+  "filterHint": "Choose what to include in the Trans views",
+  "filterAccount": "Account",
+  "transferInLabel": "Transfer in",
+  "transferOutLabel": "Transfer out",
+  "filterActive": "Filter is on",
+  "noTransactionsPeriod": "No transactions in this period.",
+  "noTransactionsDay": "Nothing recorded on this day.",
+  "summaryByGroup": "Expenses by account group",
+  "summaryNoExpenses": "No expenses in this period.",
+  "budgetTitle": "Budget",
+  "budgetTotal": "Total budget",
+  "budgetSpent": "Spent",
+  "budgetRemaining": "Remaining",
+  "budgetOver": "Over budget",
+  "budgetNone": "No budget set. Budgets will be set in Settings (coming in a later phase).",
+  "budgetToday": "Today",
+  "budgetPace": "Spending is ahead of the calendar",
+  "descriptionSearchHint": "Search descriptions",
+  "noDescriptions": "No transactions with a description in this period.",
+  "goToThisMonth": "Go to this month",
+  "goToThisYear": "Go to this year",
+  "previousPeriod": "Previous",
+  "nextPeriod": "Next",
+  "closeLabel": "Close",
+  "netLabel": "Net",
+  "feeNote": "Fee {amount}",
+  "@feeNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedOfTotal": "{selected} of {total}",
+  "@selectedOfTotal": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionsCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@transactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savingsRate": "Savings rate {percent}%",
+  "@savingsRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "highestSpendingMonth": "Highest spending: {month}",
+  "@highestSpendingMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "topCategoryChip": "Top: {category} {amount}",
+  "@topCategoryChip": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "transferFees": "Transfer fees"
 }

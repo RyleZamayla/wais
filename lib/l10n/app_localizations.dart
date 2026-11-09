@@ -915,6 +915,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
   String photosCount(int count);
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes, categories, accounts…'**
+  String get searchHint;
+
+  /// No description provided for @searchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to search all your transactions'**
+  String get searchPrompt;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noMatches;
+
+  /// No description provided for @bookmarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarksTitle;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarked transactions yet. Open one and tap the star.'**
+  String get noBookmarks;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filterTitle;
+
+  /// No description provided for @filterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get filterApply;
+
+  /// No description provided for @filterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filterReset;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to include in the Trans views'**
+  String get filterHint;
+
+  /// No description provided for @filterAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get filterAccount;
+
+  /// No description provided for @transferInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer in'**
+  String get transferInLabel;
+
+  /// No description provided for @transferOutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer out'**
+  String get transferOutLabel;
+
+  /// No description provided for @filterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter is on'**
+  String get filterActive;
+
+  /// No description provided for @noTransactionsPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions in this period.'**
+  String get noTransactionsPeriod;
+
+  /// No description provided for @noTransactionsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded on this day.'**
+  String get noTransactionsDay;
+
+  /// No description provided for @summaryByGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses by account group'**
+  String get summaryByGroup;
+
+  /// No description provided for @summaryNoExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses in this period.'**
+  String get summaryNoExpenses;
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total budget'**
+  String get budgetTotal;
+
+  /// No description provided for @budgetSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get budgetSpent;
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get budgetRemaining;
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get budgetOver;
+
+  /// No description provided for @budgetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set. Budgets will be set in Settings (coming in a later phase).'**
+  String get budgetNone;
+
+  /// No description provided for @budgetToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get budgetToday;
+
+  /// No description provided for @budgetPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending is ahead of the calendar'**
+  String get budgetPace;
+
+  /// No description provided for @descriptionSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search descriptions'**
+  String get descriptionSearchHint;
+
+  /// No description provided for @noDescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions with a description in this period.'**
+  String get noDescriptions;
+
+  /// No description provided for @goToThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to this month'**
+  String get goToThisMonth;
+
+  /// No description provided for @goToThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to this year'**
+  String get goToThisYear;
+
+  /// No description provided for @previousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousPeriod;
+
+  /// No description provided for @nextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextPeriod;
+
+  /// No description provided for @closeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeLabel;
+
+  /// No description provided for @netLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get netLabel;
+
+  /// No description provided for @feeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee {amount}'**
+  String feeNote(String amount);
+
+  /// No description provided for @selectedOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{selected} of {total}'**
+  String selectedOfTotal(int selected, int total);
+
+  /// No description provided for @transactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String transactionsCount(int count);
+
+  /// No description provided for @savingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate {percent}%'**
+  String savingsRate(int percent);
+
+  /// No description provided for @highestSpendingMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest spending: {month}'**
+  String highestSpendingMonth(String month);
+
+  /// No description provided for @topCategoryChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Top: {category} {amount}'**
+  String topCategoryChip(String category, String amount);
+
+  /// No description provided for @transferFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer fees'**
+  String get transferFees;
 }
 
 class _AppLocalizationsDelegate

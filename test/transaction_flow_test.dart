@@ -40,9 +40,9 @@ void main() {
     expect(txs.length, 1);
     final t = txs.single;
     expect((t.type, t.amount, t.accountId, t.categoryId, t.note), (TxType.expense, 123450, ids.wallet, food, 'Team lunch'));
-    // Back on the list, showing the new entry.
-    expect(find.text('Food'), findsOneWidget);
-    expect(find.textContaining('1,234.50'), findsOneWidget);
+    // Back on the list, showing the new entry (the note is the row title, the amount on the right).
+    expect(find.text('Team lunch'), findsOneWidget);
+    expect(find.text('₱1,234.50'), findsNWidgets(2)); // the day's total and the row itself
     await finish(tester);
   });
 
@@ -122,7 +122,7 @@ void main() {
           type: TxType.expense, date: DateTime.now(), amount: 5000, accountId: ids.wallet, categoryId: food, note: 'Lunch')));
     await settle(tester);
 
-    await tester.tap(find.text('Food'));
+    await tester.tap(find.text('Lunch'));
     await settle(tester);
     expect(find.text('Edit transaction'), findsOneWidget);
     expect(tester.widget<TextFormField>(field('Amount')).controller!.text, '50.00');
@@ -141,12 +141,12 @@ void main() {
     final food = await categoryId(tester, h.db, 'Food');
     final repo = DriftTransactionRepository(h.db, h.files);
     final id = await real(tester, () => repo.add(TxDraft(
-          type: TxType.expense, date: DateTime.now().subtract(const Duration(days: 3)), amount: 5000,
+          type: TxType.expense, date: DateTime(DateTime.now().year, DateTime.now().month, 1), amount: 5000,
           accountId: ids.wallet, categoryId: food, note: 'Lunch')));
     await settle(tester);
 
     // Bookmark
-    await tester.tap(find.text('Food'));
+    await tester.tap(find.text('Lunch'));
     await settle(tester);
     await tester.tap(find.byTooltip('Bookmark'));
     await settle(tester);
@@ -164,10 +164,10 @@ void main() {
     expect(all.length, 2);
     final copy = all.firstWhere((t) => t.id != id);
     expect((copy.amount, copy.note, copy.bookmarked), (5000, 'Lunch', false)); // bookmark is not copied
-    expect(copy.date.isAfter(all.firstWhere((t) => t.id == id).date), isTrue);
+    expect(copy.date.isBefore(all.firstWhere((t) => t.id == id).date), isFalse); // a copy is dated today
 
-    // Delete the original
-    await tester.tap(find.text('Food').first);
+    // Delete one of the two
+    await tester.tap(find.text('Lunch').first);
     await settle(tester);
     await tester.tap(find.byTooltip('Delete'));
     await settle(tester);
