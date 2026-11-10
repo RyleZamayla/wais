@@ -266,7 +266,8 @@ class DriftTransactionRepository implements TransactionRepository {
           type: d.type, amount: d.amount, accountId: d.accountId,
           toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId), note: Value(d.note),
           frequency: r.frequency.name, installmentsTotal: Value(r.installments),
-          nextDate: nextOccurrence(d.date, r.frequency),
+          nextDate: nextOccurrence(d.date, r.frequency, anchorDay: d.date.day),
+          anchorDay: Value(d.date.day), feeMinor: Value(d.feeMinor),
         ));
     await (db.update(db.transactions)..where((t) => t.id.equals(txId))).write(TransactionsCompanion(recurringRuleId: Value(ruleId)));
     return ruleId;
@@ -334,6 +335,72 @@ class DriftTransactionRepository implements TransactionRepository {
   }
 }
 
+class DriftRecurringRepository implements RecurringRepository {
+  DriftRecurringRepository(this.db);
+  final AppDatabase db;
+
+  RecurringInfo _map(RecurringRule r) => RecurringInfo(
+        id: r.id, type: r.type, amount: r.amount, accountId: r.accountId, toAccountId: r.toAccountId,
+        categoryId: r.categoryId, feeMinor: r.feeMinor, note: r.note, frequency: Frequency.fromName(r.frequency),
+        installmentsTotal: r.installmentsTotal, occurrences: r.occurrences, nextDate: r.nextDate, paused: r.paused,
+      );
+
+  @override
+  Stream<List<RecurringInfo>> watchAll() =>
+      (db.select(db.recurringRules)..orderBy([(r) => OrderingTerm(expression: r.nextDate), (r) => OrderingTerm(expression: r.id)]))
+          .watch()
+          .map((rows) => rows.map(_map).toList());
+
+  @override
+  Future<void> setPaused(int id, bool paused) => db.transaction(() async {
+        final r = await (db.select(db.recurringRules)..where((x) => x.id.equals(id))).getSingleOrNull();
+        if (r == null) return;
+        var next = r.nextDate;
+        if (!paused) {
+          // Do not backfill what was missed while paused.
+          final today = DateTime.now();
+          final todayOnly = DateTime(today.year, today.month, today.day);
+          final freq = Frequency.fromName(r.frequency);
+          var guard = 0;
+          while (next.isBefore(todayOnly) && guard++ < 10000) {
+            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day);
+          }
+        }
+        await (db.update(db.recurringRules)..where((x) => x.id.equals(id))).write(RecurringRulesCompanion(paused: Value(paused), nextDate: Value(next)));
+      });
+
+  @override
+  Future<void> delete(int id) => (db.delete(db.recurringRules)..where((r) => r.id.equals(id))).go();
+
+  @override
+  Future<int> generateDue(DateTime today) => db.transaction(() async {
+        final todayOnly = DateTime(today.year, today.month, today.day);
+        final rules = await (db.select(db.recurringRules)..where((r) => r.paused.equals(false))).get();
+        var created = 0;
+        for (final r in rules) {
+          final freq = Frequency.fromName(r.frequency);
+          var next = r.nextDate;
+          var occurrences = r.occurrences;
+          var guard = 0; // a safety net against a runaway series
+          while (!next.isAfter(todayOnly) && guard++ < 1000 && (r.installmentsTotal == null || occurrences < r.installmentsTotal!)) {
+            await db.into(db.transactions).insert(TransactionsCompanion.insert(
+                  type: r.type, date: next, amount: r.amount, accountId: r.accountId,
+                  toAccountId: Value(r.toAccountId), categoryId: Value(r.categoryId),
+                  feeMinor: Value(r.feeMinor), note: Value(r.note), recurringRuleId: Value(r.id),
+                ));
+            created++;
+            occurrences++;
+            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day);
+          }
+          if (occurrences != r.occurrences) {
+            await (db.update(db.recurringRules)..where((x) => x.id.equals(r.id)))
+                .write(RecurringRulesCompanion(occurrences: Value(occurrences), nextDate: Value(next)));
+          }
+        }
+        return created;
+      });
+}
+
 class DriftTagRepository implements TagRepository {
   DriftTagRepository(this.db);
   final AppDatabase db;
@@ -349,6 +416,22 @@ class DriftTagRepository implements TagRepository {
     final existing = await (db.select(db.tags)..where((t) => t.name.lower().equals(clean.toLowerCase()))).getSingleOrNull();
     if (existing != null) return existing.id;
     return db.into(db.tags).insert(TagsCompanion.insert(name: clean));
+  }
+
+  @override
+  Future<void> rename(int id, String name) async {
+    final clean = name.trim();
+    if (clean.isEmpty) return;
+    await (db.update(db.tags)..where((t) => t.id.equals(id))).write(TagsCompanion(name: Value(clean)));
+  }
+
+  @override
+  Future<void> delete(int id) => (db.delete(db.tags)..where((t) => t.id.equals(id))).go(); // links cascade
+
+  @override
+  Future<int> countUsage(int id) async {
+    final c = db.transactionTags.transactionId.count();
+    return (await (db.selectOnly(db.transactionTags)..addColumns([c])..where(db.transactionTags.tagId.equals(id))).map((r) => r.read(c)).getSingle()) ?? 0;
   }
 
   @override

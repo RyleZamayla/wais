@@ -16,4 +16,10 @@ class FakeAttachmentFiles implements AttachmentFiles {
 
   @override
   Future<File> resolve(String relativePath) async => File('/nonexistent/$relativePath');
+
+  Directory? _dir;
+
+  /// A real temporary folder, for the tests of backup and restore.
+  @override
+  Future<Directory> attachmentsDirectory() async => _dir ??= await Directory.systemTemp.createTemp('cashcompass-test-attachments');
 }

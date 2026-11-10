@@ -66,11 +66,31 @@ abstract class TransactionRepository {
   Future<void> delete(int id);
 }
 
+abstract class RecurringRepository {
+  Stream<List<RecurringInfo>> watchAll();
+
+  /// Pausing keeps the rule but makes nothing. Resuming skips whatever was missed while paused:
+  /// the next transaction is the first occurrence on or after today.
+  Future<void> setPaused(int id, bool paused);
+
+  /// Deletes the rule. Transactions it already made stay.
+  Future<void> delete(int id);
+
+  /// Makes every transaction that has come due up to and including [today], and returns how many.
+  Future<int> generateDue(DateTime today);
+}
+
 abstract class TagRepository {
   Stream<List<TagInfo>> watchAll();
 
   /// Returns the existing tag with this name (case-insensitive) or creates it.
   Future<int> add(String name);
+
+  Future<void> rename(int id, String name);
+
+  /// Deletes the tag and takes it off every transaction.
+  Future<void> delete(int id);
+  Future<int> countUsage(int id);
 
   /// Tag names (sorted) for every tagged transaction, keyed by transaction id.
   Future<Map<int, List<String>>> tagNamesByTransaction();
@@ -203,4 +223,22 @@ class BudgetInfo {
   const BudgetInfo({required this.id, required this.amount, this.categoryId});
   final int id, amount;
   final int? categoryId;
+}
+
+class RecurringInfo {
+  const RecurringInfo({
+    required this.id, required this.type, required this.amount, required this.accountId,
+    required this.frequency, required this.occurrences, required this.nextDate, required this.paused,
+    this.toAccountId, this.categoryId, this.feeMinor = 0, this.note, this.installmentsTotal,
+  });
+  final int id, amount, accountId, occurrences, feeMinor;
+  final TxType type;
+  final int? toAccountId, categoryId, installmentsTotal;
+  final String? note;
+  final Frequency frequency;
+  final DateTime nextDate;
+  final bool paused;
+
+  /// An installment plan whose last payment has been made.
+  bool get isFinished => installmentsTotal != null && occurrences >= installmentsTotal!;
 }

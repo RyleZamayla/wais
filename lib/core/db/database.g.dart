@@ -2985,6 +2985,54 @@ class $RecurringRulesTable extends RecurringRules
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _anchorDayMeta = const VerificationMeta(
+    'anchorDay',
+  );
+  @override
+  late final GeneratedColumn<int> anchorDay = GeneratedColumn<int>(
+    'anchor_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pausedMeta = const VerificationMeta('paused');
+  @override
+  late final GeneratedColumn<bool> paused = GeneratedColumn<bool>(
+    'paused',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paused" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _feeMinorMeta = const VerificationMeta(
+    'feeMinor',
+  );
+  @override
+  late final GeneratedColumn<int> feeMinor = GeneratedColumn<int>(
+    'fee_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _occurrencesMeta = const VerificationMeta(
+    'occurrences',
+  );
+  @override
+  late final GeneratedColumn<int> occurrences = GeneratedColumn<int>(
+    'occurrences',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2997,6 +3045,10 @@ class $RecurringRulesTable extends RecurringRules
     frequency,
     installmentsTotal,
     nextDate,
+    anchorDay,
+    paused,
+    feeMinor,
+    occurrences,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3075,6 +3127,33 @@ class $RecurringRulesTable extends RecurringRules
     } else if (isInserting) {
       context.missing(_nextDateMeta);
     }
+    if (data.containsKey('anchor_day')) {
+      context.handle(
+        _anchorDayMeta,
+        anchorDay.isAcceptableOrUnknown(data['anchor_day']!, _anchorDayMeta),
+      );
+    }
+    if (data.containsKey('paused')) {
+      context.handle(
+        _pausedMeta,
+        paused.isAcceptableOrUnknown(data['paused']!, _pausedMeta),
+      );
+    }
+    if (data.containsKey('fee_minor')) {
+      context.handle(
+        _feeMinorMeta,
+        feeMinor.isAcceptableOrUnknown(data['fee_minor']!, _feeMinorMeta),
+      );
+    }
+    if (data.containsKey('occurrences')) {
+      context.handle(
+        _occurrencesMeta,
+        occurrences.isAcceptableOrUnknown(
+          data['occurrences']!,
+          _occurrencesMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3126,6 +3205,22 @@ class $RecurringRulesTable extends RecurringRules
         DriftSqlType.dateTime,
         data['${effectivePrefix}next_date'],
       )!,
+      anchorDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}anchor_day'],
+      ),
+      paused: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paused'],
+      )!,
+      feeMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fee_minor'],
+      )!,
+      occurrences: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}occurrences'],
+      )!,
     );
   }
 
@@ -3149,6 +3244,14 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
   final String frequency;
   final int? installmentsTotal;
   final DateTime nextDate;
+
+  /// Day of the month the repeats stick to (31 stays 31 even after February clamps to the 28th).
+  final int? anchorDay;
+  final bool paused;
+  final int feeMinor;
+
+  /// How many transactions this rule has made so far, the first one included.
+  final int occurrences;
   const RecurringRule({
     required this.id,
     required this.type,
@@ -3160,6 +3263,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     required this.frequency,
     this.installmentsTotal,
     required this.nextDate,
+    this.anchorDay,
+    required this.paused,
+    required this.feeMinor,
+    required this.occurrences,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3186,6 +3293,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       map['installments_total'] = Variable<int>(installmentsTotal);
     }
     map['next_date'] = Variable<DateTime>(nextDate);
+    if (!nullToAbsent || anchorDay != null) {
+      map['anchor_day'] = Variable<int>(anchorDay);
+    }
+    map['paused'] = Variable<bool>(paused);
+    map['fee_minor'] = Variable<int>(feeMinor);
+    map['occurrences'] = Variable<int>(occurrences);
     return map;
   }
 
@@ -3207,6 +3320,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           ? const Value.absent()
           : Value(installmentsTotal),
       nextDate: Value(nextDate),
+      anchorDay: anchorDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(anchorDay),
+      paused: Value(paused),
+      feeMinor: Value(feeMinor),
+      occurrences: Value(occurrences),
     );
   }
 
@@ -3228,6 +3347,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       frequency: serializer.fromJson<String>(json['frequency']),
       installmentsTotal: serializer.fromJson<int?>(json['installmentsTotal']),
       nextDate: serializer.fromJson<DateTime>(json['nextDate']),
+      anchorDay: serializer.fromJson<int?>(json['anchorDay']),
+      paused: serializer.fromJson<bool>(json['paused']),
+      feeMinor: serializer.fromJson<int>(json['feeMinor']),
+      occurrences: serializer.fromJson<int>(json['occurrences']),
     );
   }
   @override
@@ -3246,6 +3369,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       'frequency': serializer.toJson<String>(frequency),
       'installmentsTotal': serializer.toJson<int?>(installmentsTotal),
       'nextDate': serializer.toJson<DateTime>(nextDate),
+      'anchorDay': serializer.toJson<int?>(anchorDay),
+      'paused': serializer.toJson<bool>(paused),
+      'feeMinor': serializer.toJson<int>(feeMinor),
+      'occurrences': serializer.toJson<int>(occurrences),
     };
   }
 
@@ -3260,6 +3387,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     String? frequency,
     Value<int?> installmentsTotal = const Value.absent(),
     DateTime? nextDate,
+    Value<int?> anchorDay = const Value.absent(),
+    bool? paused,
+    int? feeMinor,
+    int? occurrences,
   }) => RecurringRule(
     id: id ?? this.id,
     type: type ?? this.type,
@@ -3273,6 +3404,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
         ? installmentsTotal.value
         : this.installmentsTotal,
     nextDate: nextDate ?? this.nextDate,
+    anchorDay: anchorDay.present ? anchorDay.value : this.anchorDay,
+    paused: paused ?? this.paused,
+    feeMinor: feeMinor ?? this.feeMinor,
+    occurrences: occurrences ?? this.occurrences,
   );
   RecurringRule copyWithCompanion(RecurringRulesCompanion data) {
     return RecurringRule(
@@ -3292,6 +3427,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           ? data.installmentsTotal.value
           : this.installmentsTotal,
       nextDate: data.nextDate.present ? data.nextDate.value : this.nextDate,
+      anchorDay: data.anchorDay.present ? data.anchorDay.value : this.anchorDay,
+      paused: data.paused.present ? data.paused.value : this.paused,
+      feeMinor: data.feeMinor.present ? data.feeMinor.value : this.feeMinor,
+      occurrences: data.occurrences.present
+          ? data.occurrences.value
+          : this.occurrences,
     );
   }
 
@@ -3307,7 +3448,11 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           ..write('note: $note, ')
           ..write('frequency: $frequency, ')
           ..write('installmentsTotal: $installmentsTotal, ')
-          ..write('nextDate: $nextDate')
+          ..write('nextDate: $nextDate, ')
+          ..write('anchorDay: $anchorDay, ')
+          ..write('paused: $paused, ')
+          ..write('feeMinor: $feeMinor, ')
+          ..write('occurrences: $occurrences')
           ..write(')'))
         .toString();
   }
@@ -3324,6 +3469,10 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     frequency,
     installmentsTotal,
     nextDate,
+    anchorDay,
+    paused,
+    feeMinor,
+    occurrences,
   );
   @override
   bool operator ==(Object other) =>
@@ -3338,7 +3487,11 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           other.note == this.note &&
           other.frequency == this.frequency &&
           other.installmentsTotal == this.installmentsTotal &&
-          other.nextDate == this.nextDate);
+          other.nextDate == this.nextDate &&
+          other.anchorDay == this.anchorDay &&
+          other.paused == this.paused &&
+          other.feeMinor == this.feeMinor &&
+          other.occurrences == this.occurrences);
 }
 
 class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
@@ -3352,6 +3505,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
   final Value<String> frequency;
   final Value<int?> installmentsTotal;
   final Value<DateTime> nextDate;
+  final Value<int?> anchorDay;
+  final Value<bool> paused;
+  final Value<int> feeMinor;
+  final Value<int> occurrences;
   const RecurringRulesCompanion({
     this.id = const Value.absent(),
     this.type = const Value.absent(),
@@ -3363,6 +3520,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     this.frequency = const Value.absent(),
     this.installmentsTotal = const Value.absent(),
     this.nextDate = const Value.absent(),
+    this.anchorDay = const Value.absent(),
+    this.paused = const Value.absent(),
+    this.feeMinor = const Value.absent(),
+    this.occurrences = const Value.absent(),
   });
   RecurringRulesCompanion.insert({
     this.id = const Value.absent(),
@@ -3375,6 +3536,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     required String frequency,
     this.installmentsTotal = const Value.absent(),
     required DateTime nextDate,
+    this.anchorDay = const Value.absent(),
+    this.paused = const Value.absent(),
+    this.feeMinor = const Value.absent(),
+    this.occurrences = const Value.absent(),
   }) : type = Value(type),
        amount = Value(amount),
        accountId = Value(accountId),
@@ -3391,6 +3556,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Expression<String>? frequency,
     Expression<int>? installmentsTotal,
     Expression<DateTime>? nextDate,
+    Expression<int>? anchorDay,
+    Expression<bool>? paused,
+    Expression<int>? feeMinor,
+    Expression<int>? occurrences,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3403,6 +3572,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       if (frequency != null) 'frequency': frequency,
       if (installmentsTotal != null) 'installments_total': installmentsTotal,
       if (nextDate != null) 'next_date': nextDate,
+      if (anchorDay != null) 'anchor_day': anchorDay,
+      if (paused != null) 'paused': paused,
+      if (feeMinor != null) 'fee_minor': feeMinor,
+      if (occurrences != null) 'occurrences': occurrences,
     });
   }
 
@@ -3417,6 +3590,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Value<String>? frequency,
     Value<int?>? installmentsTotal,
     Value<DateTime>? nextDate,
+    Value<int?>? anchorDay,
+    Value<bool>? paused,
+    Value<int>? feeMinor,
+    Value<int>? occurrences,
   }) {
     return RecurringRulesCompanion(
       id: id ?? this.id,
@@ -3429,6 +3606,10 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       frequency: frequency ?? this.frequency,
       installmentsTotal: installmentsTotal ?? this.installmentsTotal,
       nextDate: nextDate ?? this.nextDate,
+      anchorDay: anchorDay ?? this.anchorDay,
+      paused: paused ?? this.paused,
+      feeMinor: feeMinor ?? this.feeMinor,
+      occurrences: occurrences ?? this.occurrences,
     );
   }
 
@@ -3467,6 +3648,18 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     if (nextDate.present) {
       map['next_date'] = Variable<DateTime>(nextDate.value);
     }
+    if (anchorDay.present) {
+      map['anchor_day'] = Variable<int>(anchorDay.value);
+    }
+    if (paused.present) {
+      map['paused'] = Variable<bool>(paused.value);
+    }
+    if (feeMinor.present) {
+      map['fee_minor'] = Variable<int>(feeMinor.value);
+    }
+    if (occurrences.present) {
+      map['occurrences'] = Variable<int>(occurrences.value);
+    }
     return map;
   }
 
@@ -3482,7 +3675,11 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
           ..write('note: $note, ')
           ..write('frequency: $frequency, ')
           ..write('installmentsTotal: $installmentsTotal, ')
-          ..write('nextDate: $nextDate')
+          ..write('nextDate: $nextDate, ')
+          ..write('anchorDay: $anchorDay, ')
+          ..write('paused: $paused, ')
+          ..write('feeMinor: $feeMinor, ')
+          ..write('occurrences: $occurrences')
           ..write(')'))
         .toString();
   }
@@ -7115,6 +7312,10 @@ typedef $$RecurringRulesTableCreateCompanionBuilder =
       required String frequency,
       Value<int?> installmentsTotal,
       required DateTime nextDate,
+      Value<int?> anchorDay,
+      Value<bool> paused,
+      Value<int> feeMinor,
+      Value<int> occurrences,
     });
 typedef $$RecurringRulesTableUpdateCompanionBuilder =
     RecurringRulesCompanion Function({
@@ -7128,6 +7329,10 @@ typedef $$RecurringRulesTableUpdateCompanionBuilder =
       Value<String> frequency,
       Value<int?> installmentsTotal,
       Value<DateTime> nextDate,
+      Value<int?> anchorDay,
+      Value<bool> paused,
+      Value<int> feeMinor,
+      Value<int> occurrences,
     });
 
 final class $$RecurringRulesTableReferences
@@ -7238,6 +7443,26 @@ class $$RecurringRulesTableFilterComposer
 
   ColumnFilters<DateTime> get nextDate => $composableBuilder(
     column: $table.nextDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get anchorDay => $composableBuilder(
+    column: $table.anchorDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paused => $composableBuilder(
+    column: $table.paused,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get feeMinor => $composableBuilder(
+    column: $table.feeMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7355,6 +7580,26 @@ class $$RecurringRulesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get anchorDay => $composableBuilder(
+    column: $table.anchorDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paused => $composableBuilder(
+    column: $table.paused,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get feeMinor => $composableBuilder(
+    column: $table.feeMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$AccountsTableOrderingComposer get accountId {
     final $$AccountsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -7456,6 +7701,20 @@ class $$RecurringRulesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get nextDate =>
       $composableBuilder(column: $table.nextDate, builder: (column) => column);
+
+  GeneratedColumn<int> get anchorDay =>
+      $composableBuilder(column: $table.anchorDay, builder: (column) => column);
+
+  GeneratedColumn<bool> get paused =>
+      $composableBuilder(column: $table.paused, builder: (column) => column);
+
+  GeneratedColumn<int> get feeMinor =>
+      $composableBuilder(column: $table.feeMinor, builder: (column) => column);
+
+  GeneratedColumn<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
+    builder: (column) => column,
+  );
 
   $$AccountsTableAnnotationComposer get accountId {
     final $$AccountsTableAnnotationComposer composer = $composerBuilder(
@@ -7571,6 +7830,10 @@ class $$RecurringRulesTableTableManager
                 Value<String> frequency = const Value.absent(),
                 Value<int?> installmentsTotal = const Value.absent(),
                 Value<DateTime> nextDate = const Value.absent(),
+                Value<int?> anchorDay = const Value.absent(),
+                Value<bool> paused = const Value.absent(),
+                Value<int> feeMinor = const Value.absent(),
+                Value<int> occurrences = const Value.absent(),
               }) => RecurringRulesCompanion(
                 id: id,
                 type: type,
@@ -7582,6 +7845,10 @@ class $$RecurringRulesTableTableManager
                 frequency: frequency,
                 installmentsTotal: installmentsTotal,
                 nextDate: nextDate,
+                anchorDay: anchorDay,
+                paused: paused,
+                feeMinor: feeMinor,
+                occurrences: occurrences,
               ),
           createCompanionCallback:
               ({
@@ -7595,6 +7862,10 @@ class $$RecurringRulesTableTableManager
                 required String frequency,
                 Value<int?> installmentsTotal = const Value.absent(),
                 required DateTime nextDate,
+                Value<int?> anchorDay = const Value.absent(),
+                Value<bool> paused = const Value.absent(),
+                Value<int> feeMinor = const Value.absent(),
+                Value<int> occurrences = const Value.absent(),
               }) => RecurringRulesCompanion.insert(
                 id: id,
                 type: type,
@@ -7606,6 +7877,10 @@ class $$RecurringRulesTableTableManager
                 frequency: frequency,
                 installmentsTotal: installmentsTotal,
                 nextDate: nextDate,
+                anchorDay: anchorDay,
+                paused: paused,
+                feeMinor: feeMinor,
+                occurrences: occurrences,
               ),
           withReferenceMapper: (p0) => p0
               .map(

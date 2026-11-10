@@ -53,6 +53,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   void initState() {
     super.initState();
     _amountFocus.addListener(() => _tidyOnBlur(_amountFocus, _amount, allowZero: false));
+    _amount.addListener(() => setState(() {})); // keeps the sub currency line in step with what is typed
     _feeFocus.addListener(() => _tidyOnBlur(_feeFocus, _fee, allowZero: true));
     final loadId = widget.txId ?? widget.copyFromId;
     if (loadId != null) {
@@ -106,12 +107,15 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       _date = isCopy ? dateOnly(DateTime.now()) : dateOnly(r.date); // a copy is dated today
       _accountId = r.accountId;
       _toAccountId = r.toAccountId;
-      _categoryId = r.categoryId;
-      _amount.text = _plain(r.amount);
-      _fee.text = r.feeMinor > 0 ? _plain(r.feeMinor) : '';
-      _note.text = r.note ?? '';
-      _desc.text = r.description ?? '';
-      _tagIds.addAll(d.tagIds);
+      // Copy-Paste Settings decide what a copy brings along; editing always shows everything.
+      final settings = ref.read(settingsMapProvider).value;
+      bool keep(String key) => !isCopy || flagOf(settings, key);
+      _categoryId = keep(SettingKeys.copyCategory) ? r.categoryId : null;
+      _amount.text = keep(SettingKeys.copyAmount) ? _plain(r.amount) : '';
+      _fee.text = r.feeMinor > 0 && keep(SettingKeys.copyAmount) ? _plain(r.feeMinor) : '';
+      _note.text = keep(SettingKeys.copyNote) ? (r.note ?? '') : '';
+      _desc.text = keep(SettingKeys.copyDescription) ? (r.description ?? '') : '';
+      if (keep(SettingKeys.copyTags)) _tagIds.addAll(d.tagIds);
       _bookmarked = !isCopy && r.bookmarked;
       if (!isCopy) {
         _photos = [...d.photoPaths]; // photos are not copied
@@ -303,6 +307,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     final isTransfer = _type == TxType.transfer;
     final tags = ref.watch(tagsProvider).value ?? const <TagInfo>[];
     final hasRule = _existing?.record.recurringRuleId != null;
+    final subCurrency = ref.watchSubCurrency();
+    final typed = parseMinor(_amount.text);
+    final convertedAmount = (subCurrency == null || typed == null || typed <= 0) ? null : ref.watchConverter().convert(typed, ref.watchCurrency(), subCurrency);
     const decimal = TextInputType.numberWithOptions(decimal: true);
     final moneyChars = FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'));
 
@@ -351,6 +358,11 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               },
             ),
           ),
+          if (subCurrency != null && convertedAmount != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Center(child: Text(l.approx(MoneyFormatter(subCurrency).withSymbol(convertedAmount)), style: const TextStyle(color: AppColors.muted, fontSize: 13))),
+            ),
           const SizedBox(height: 12),
           _FieldTile(
             icon: Icons.event_outlined,

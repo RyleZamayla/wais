@@ -59,7 +59,7 @@ class StatsDetailScreen extends ConsumerWidget {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(statsPeriodLabel(context, period.type, period.anchor, startDay: startDay), style: TextStyle(color: mc.muted, fontSize: 12)),
+                Text(statsPeriodLabel(context, period.type, period.anchor, startDay: startDay, firstWeekday: ref.watchFirstWeekday()), style: TextStyle(color: mc.muted, fontSize: 12)),
                 const SizedBox(height: 4),
                 Text(fmt.withSymbol(total), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: accent)),
               ]),

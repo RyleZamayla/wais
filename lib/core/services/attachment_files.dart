@@ -16,6 +16,9 @@ abstract class AttachmentFiles {
 
   /// The file for a stored relative path.
   Future<File> resolve(String relativePath);
+
+  /// The folder photos are stored in (created if needed). Used by backup and restore.
+  Future<Directory> attachmentsDirectory();
 }
 
 class DeviceAttachmentFiles implements AttachmentFiles {
@@ -49,4 +52,11 @@ class DeviceAttachmentFiles implements AttachmentFiles {
 
   @override
   Future<File> resolve(String relativePath) async => File(p.join((await _root()).path, relativePath));
+
+  @override
+  Future<Directory> attachmentsDirectory() async {
+    final dir = Directory(p.join((await _root()).path, 'attachments'));
+    await dir.create(recursive: true);
+    return dir;
+  }
 }

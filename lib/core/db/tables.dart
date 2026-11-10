@@ -84,6 +84,14 @@ class RecurringRules extends Table {
   TextColumn get frequency => text()(); // daily | weekly | monthly | yearly
   IntColumn get installmentsTotal => integer().nullable()();
   DateTimeColumn get nextDate => dateTime()();
+
+  /// Day of the month the repeats stick to (31 stays 31 even after February clamps to the 28th).
+  IntColumn get anchorDay => integer().nullable()();
+  BoolColumn get paused => boolean().withDefault(const Constant(false))();
+  IntColumn get feeMinor => integer().withDefault(const Constant(0))();
+
+  /// How many transactions this rule has made so far, the first one included.
+  IntColumn get occurrences => integer().withDefault(const Constant(1))();
 }
 
 class Attachments extends Table {

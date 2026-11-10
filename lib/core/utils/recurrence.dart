@@ -20,8 +20,9 @@ class RecurrenceDraft {
 }
 
 /// The date after [from] for [frequency]. Months and years clamp to the last day
-/// (31 Jan -> 28 Feb, 29 Feb 2028 -> 28 Feb 2029).
-DateTime nextOccurrence(DateTime from, Frequency frequency) {
+/// (31 Jan -> 28 Feb, 29 Feb 2028 -> 28 Feb 2029). [anchorDay] is the day of the month the series
+/// keeps coming back to, so 31 Jan -> 28 Feb -> 31 Mar rather than drifting to the 28th.
+DateTime nextOccurrence(DateTime from, Frequency frequency, {int? anchorDay}) {
   final d = DateTime(from.year, from.month, from.day);
   switch (frequency) {
     case Frequency.daily:
@@ -29,9 +30,9 @@ DateTime nextOccurrence(DateTime from, Frequency frequency) {
     case Frequency.weekly:
       return DateTime(d.year, d.month, d.day + 7);
     case Frequency.monthly:
-      return _clamped(d.year, d.month + 1, d.day);
+      return _clamped(d.year, d.month + 1, anchorDay ?? d.day);
     case Frequency.yearly:
-      return _clamped(d.year + 1, d.month, d.day);
+      return _clamped(d.year + 1, d.month, anchorDay ?? d.day);
   }
 }
 

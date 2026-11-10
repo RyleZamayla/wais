@@ -12,8 +12,17 @@ import 'features/accounts/account_detail_screen.dart';
 import 'features/accounts/account_form_screen.dart';
 import 'features/accounts/account_groups_screen.dart';
 import 'features/accounts/accounts_screen.dart';
+import 'features/settings/alarm_screen.dart';
+import 'features/settings/backup_screen.dart';
 import 'features/settings/budget_setting_screen.dart';
 import 'features/settings/category_settings_screen.dart';
+import 'features/settings/copy_paste_screen.dart';
+import 'features/settings/currency_screens.dart';
+import 'features/settings/passcode_screens.dart';
+import 'features/settings/repeat_setting_screen.dart';
+import 'features/settings/style_language_screens.dart';
+import 'features/settings/tag_settings_screen.dart';
+import 'features/settings/transaction_settings_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'shell.dart';
 
@@ -65,6 +74,19 @@ GoRouter createAppRouter() => GoRouter(
         noteKey: s.uri.queryParameters['text'] ?? '',
       ),
     ),
+    GoRoute(path: '/more/transaction-settings', builder: (c, s) => const TransactionSettingsScreen()),
+    GoRoute(path: '/more/style', builder: (c, s) => const StyleScreen()),
+    GoRoute(path: '/more/language', builder: (c, s) => const LanguageScreen()),
+    GoRoute(path: '/more/alarm', builder: (c, s) => const AlarmScreen()),
+    GoRoute(path: '/more/backup', builder: (c, s) => const BackupScreen()),
+    GoRoute(path: '/more/passcode', builder: (c, s) => const PasscodeScreen()),
+    GoRoute(path: '/more/passcode/flow', builder: (c, s) => PasscodeFlowScreen(mode: s.uri.queryParameters['mode'] ?? 'set')),
+    GoRoute(path: '/more/repeat', builder: (c, s) => const RepeatSettingScreen()),
+    GoRoute(path: '/more/copy-paste', builder: (c, s) => const CopyPasteScreen()),
+    GoRoute(path: '/more/tags', builder: (c, s) => const TagSettingsScreen()),
+    GoRoute(path: '/more/currency', builder: (c, s) => const MainCurrencyScreen()),
+    GoRoute(path: '/more/sub-currency', builder: (c, s) => const SubCurrencyScreen()),
+    GoRoute(path: '/more/exchange-rates', builder: (c, s) => const ExchangeRatesScreen()),
     GoRoute(path: '/more/budget', builder: (c, s) => const BudgetSettingScreen()),
     GoRoute(path: '/more/account-groups', builder: (c, s) => const AccountGroupsScreen()),
     GoRoute(

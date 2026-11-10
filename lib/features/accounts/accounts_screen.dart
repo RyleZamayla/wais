@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/account_summary.dart';
 import '../../core/utils/card_billing.dart';
 import '../../core/utils/list_utils.dart';
+import '../../core/utils/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'account_widgets.dart';
 
@@ -65,6 +66,9 @@ class TotalsHeader extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
+    // The total in the sub currency, when one is chosen and a rate is known.
+    final sub = ref.watchSubCurrency();
+    final converted = sub == null ? null : ref.watchConverter().convert(totals.total, ref.watchCurrency(), sub);
     Widget tile(String label, int v, Color c) => Expanded(
           child: Column(children: [
             Text(label, style: TextStyle(color: mc.muted, fontSize: 12)),
@@ -76,10 +80,17 @@ class TotalsHeader extends ConsumerWidget {
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
       decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
-      child: Row(children: [
-        tile(l.assets, totals.assets, mc.income),
-        tile(l.liabilities, totals.liabilities, mc.expense),
-        tile(l.total, totals.total, Theme.of(context).colorScheme.onSurface),
+      child: Column(children: [
+        Row(children: [
+          tile(l.assets, totals.assets, mc.income),
+          tile(l.liabilities, totals.liabilities, mc.expense),
+          tile(l.total, totals.total, Theme.of(context).colorScheme.onSurface),
+        ]),
+        if (converted != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(l.approx(MoneyFormatter(sub!).withSymbol(converted)), style: TextStyle(color: mc.muted, fontSize: 12)),
+          ),
       ]),
     );
   }

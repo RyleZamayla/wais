@@ -74,12 +74,25 @@ class CurrencyConverter {
   /// Key: "FROM>TO", e.g. "AUD>PHP" -> 38.5
   final Map<String, double> _rates;
 
-  double? rate(AppCurrency from, AppCurrency to) {
-    if (from == to) return 1;
+  double? _direct(AppCurrency from, AppCurrency to) {
     final direct = _rates['${from.code}>${to.code}'];
     if (direct != null && direct > 0) return direct;
     final inverse = _rates['${to.code}>${from.code}'];
     if (inverse != null && inverse > 0) return 1 / inverse;
+    return null;
+  }
+
+  /// How many [to] one [from] is worth. Uses the pair itself, its inverse, or a path through the
+  /// third currency (e.g. AUD -> PHP from AUD -> USD and USD -> PHP). Null when none is configured.
+  double? rate(AppCurrency from, AppCurrency to) {
+    if (from == to) return 1;
+    final direct = _direct(from, to);
+    if (direct != null) return direct;
+    for (final via in AppCurrency.values) {
+      if (via == from || via == to) continue;
+      final a = _direct(from, via), b = _direct(via, to);
+      if (a != null && b != null) return a * b;
+    }
     return null;
   }
 

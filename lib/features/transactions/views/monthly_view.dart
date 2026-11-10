@@ -33,6 +33,7 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final year = ref.watch(selectedMonthProvider).year;
     final startDay = ref.watchMonthStartDay();
+    final firstWeekday = ref.watchFirstWeekday();
     final txs = ref.watchFilteredTransactions();
     final lookup = ref.watchTxLookup();
     final locale = Localizations.localeOf(context).toString();
@@ -77,7 +78,7 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
       final open = _openMonth == r.month;
       final t = r.totals;
       final both = t.income + t.expense;
-      final weeks = open ? weekRows(r.range, txs).where((w) => w.txs.isNotEmpty).toList() : const <WeekRow>[];
+      final weeks = open ? weekRows(r.range, txs, firstWeekday: firstWeekday).where((w) => w.txs.isNotEmpty).toList() : const <WeekRow>[];
 
       // Top spending category of the month
       final byCategory = amountByCategory(r.txs, TxType.expense);

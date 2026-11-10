@@ -5,43 +5,56 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/db/providers.dart';
 import '../../core/db/seed.dart';
+import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
+/// The More tab.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final settings = ref.watch(settingsMapProvider).value;
+    final main = currencyOf(settings);
+    final sub = subCurrencyOf(settings);
+
+    Widget section(String title) => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+          child: Text(title, style: const TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+        );
+    Widget tile(IconData icon, String title, String route, {String? subtitle}) => ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: subtitle == null ? null : Text(subtitle),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          onTap: () => context.push(route),
+        );
+    String onOff(bool v) => v ? l.on : l.off;
+
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
-      body: ListView(children: [
-        ListTile(
-          leading: const Icon(Icons.add_circle_outline),
-          title: Text(l.incomeCategorySetting),
-          onTap: () => context.push('/more/categories/income'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.remove_circle_outline),
-          title: Text(l.expenseCategorySetting),
-          onTap: () => context.push('/more/categories/expense'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.savings_outlined),
-          title: Text(l.budgetSetting),
-          onTap: () => context.push('/more/budget'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.account_balance_wallet_outlined),
-          title: Text(l.accountsSetting),
-          subtitle: Text(l.accountGroups),
-          onTap: () => context.push('/more/account-groups'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.auto_awesome_outlined),
-          title: Text(l.myFeatures),
-          subtitle: Text(l.comingInPhase),
-        ),
+      body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+        section(l.sectionTrans),
+        tile(Icons.menu_book_outlined, l.transactionSettings, '/more/transaction-settings'),
+        tile(Icons.repeat, l.repeatSetting, '/more/repeat'),
+        tile(Icons.content_copy_outlined, l.copyPasteSettings, '/more/copy-paste'),
+        section(l.sectionCategoryAccounts),
+        tile(Icons.add_circle_outline, l.incomeCategorySetting, '/more/categories/income'),
+        tile(Icons.remove_circle_outline, l.expenseCategorySetting, '/more/categories/expense'),
+        tile(Icons.account_balance_wallet_outlined, l.accountsSetting, '/more/account-groups', subtitle: l.accountGroups),
+        tile(Icons.savings_outlined, l.budgetSetting, '/more/budget'),
+        tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
+        section(l.sectionSettings),
+        tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),
+        tile(Icons.lock_outline, l.passcodeTitle, '/more/passcode', subtitle: onOff(flagOfOptIn(settings, SettingKeys.lockEnabled))),
+        tile(Icons.payments_outlined, l.mainCurrency, '/more/currency', subtitle: l.currencyOption(main.code, main.symbol)),
+        tile(Icons.currency_exchange, l.subCurrency, '/more/sub-currency', subtitle: sub == null ? l.none : l.currencyOption(sub.code, sub.symbol)),
+        tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
+        tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
+        tile(Icons.language, l.languageSetting, '/more/language'),
+        section(l.myFeatures),
+        ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: Text(l.myFeatures), subtitle: Text(l.comingInPhase)),
         if (kDebugMode)
           ListTile(
             leading: const Icon(Icons.bug_report_outlined),

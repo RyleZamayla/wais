@@ -1395,6 +1395,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{spent} of {budget}'**
   String budgetOfBudget(String spent, String budget);
+
+  /// No description provided for @sectionTrans.
+  ///
+  /// In en, this message translates to:
+  /// **'Trans.'**
+  String get sectionTrans;
+
+  /// No description provided for @sectionCategoryAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Category / Accounts'**
+  String get sectionCategoryAccounts;
+
+  /// No description provided for @sectionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get sectionSettings;
+
+  /// No description provided for @transactionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Settings'**
+  String get transactionSettings;
+
+  /// No description provided for @repeatSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat Setting'**
+  String get repeatSetting;
+
+  /// No description provided for @copyPasteSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy-Paste Settings'**
+  String get copyPasteSettings;
+
+  /// No description provided for @tagSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag Settings'**
+  String get tagSettings;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @passcodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passcode'**
+  String get passcodeTitle;
+
+  /// No description provided for @mainCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Main Currency Setting'**
+  String get mainCurrency;
+
+  /// No description provided for @subCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub Currency Setting'**
+  String get subCurrency;
+
+  /// No description provided for @alarmSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm Setting'**
+  String get alarmSetting;
+
+  /// No description provided for @styleSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get styleSetting;
+
+  /// No description provided for @languageSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Language Setting'**
+  String get languageSetting;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @exchangeRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get exchangeRates;
+
+  /// No description provided for @mainCurrencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the symbol changes. Amounts you have already recorded are not converted.'**
+  String get mainCurrencyNote;
+
+  /// No description provided for @subCurrencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.'**
+  String get subCurrencyNote;
+
+  /// No description provided for @subCurrencyNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rate is set for this pair yet.'**
+  String get subCurrencyNoRate;
+
+  /// No description provided for @setRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Set exchange rates'**
+  String get setRates;
+
+  /// No description provided for @ratesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.'**
+  String get ratesHelp;
+
+  /// No description provided for @rateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate above zero'**
+  String get rateInvalid;
+
+  /// No description provided for @ratesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates saved'**
+  String get ratesSaved;
+
+  /// No description provided for @oneEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {from} ='**
+  String oneEquals(String from);
+
+  /// No description provided for @approx.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {amount}'**
+  String approx(String amount);
+
+  /// No description provided for @reverseRate.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {from} = {rate} {to}'**
+  String reverseRate(String from, String rate, String to);
+
+  /// No description provided for @currencyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({symbol})'**
+  String currencyOption(String name, String symbol);
+
+  /// No description provided for @monthStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Month starts on day'**
+  String get monthStartsOn;
+
+  /// No description provided for @monthStartHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, set 25 if your pay cycle runs from the 25th. A month with fewer days ends on its last day.'**
+  String get monthStartHelp;
+
+  /// No description provided for @weekStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Week starts on'**
+  String get weekStartsOn;
+
+  /// No description provided for @sunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get sunday;
+
+  /// No description provided for @monday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get monday;
+
+  /// No description provided for @periodPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'This month runs'**
+  String get periodPreview;
+
+  /// No description provided for @dayNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dayNumber(int day);
+
+  /// No description provided for @repeatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeating transactions yet. Choose Repeat / Installment when you record one.'**
+  String get repeatEmpty;
+
+  /// No description provided for @repeatPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get repeatPaused;
+
+  /// No description provided for @repeatFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get repeatFinished;
+
+  /// No description provided for @deleteRepeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this repeat?'**
+  String get deleteRepeatTitle;
+
+  /// No description provided for @deleteRepeatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No new transactions will be made. The ones it already made stay.'**
+  String get deleteRepeatBody;
+
+  /// No description provided for @copyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what is filled in when you copy a transaction. The date is always today, and photos are never copied.'**
+  String get copyIntro;
+
+  /// No description provided for @copyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get copyAmount;
+
+  /// No description provided for @copyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get copyCategory;
+
+  /// No description provided for @copyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get copyNote;
+
+  /// No description provided for @copyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get copyDescription;
+
+  /// No description provided for @copyTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get copyTags;
+
+  /// No description provided for @addTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get addTagTitle;
+
+  /// No description provided for @renameTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get renameTag;
+
+  /// No description provided for @tagsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet. Add tags when you record a transaction, or tap + here.'**
+  String get tagsEmpty;
+
+  /// No description provided for @deleteTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag?'**
+  String get deleteTagTitle;
+
+  /// No description provided for @repeatNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String repeatNext(String date);
+
+  /// No description provided for @repeatProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} payments'**
+  String repeatProgress(int done, int total);
+
+  /// No description provided for @deleteTagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be deleted and taken off {count, plural, =0{no transactions} =1{1 transaction} other{{count} transactions}}.'**
+  String deleteTagBody(String name, int count);
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get backupExport;
+
+  /// No description provided for @backupExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves your data and photos in one file to keep, or to move to another phone.'**
+  String get backupExportHint;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get backupImport;
+
+  /// No description provided for @backupImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces everything in the app with the contents of a backup file.'**
+  String get backupImportHint;
+
+  /// No description provided for @backupReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset everything'**
+  String get backupReset;
+
+  /// No description provided for @backupResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes all your data and settings and starts fresh.'**
+  String get backupResetHint;
+
+  /// No description provided for @importConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get importConfirmTitle;
+
+  /// No description provided for @resetConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset everything?'**
+  String get resetConfirmTitle;
+
+  /// No description provided for @resetConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts, transactions, photos and settings will be permanently deleted. This cannot be undone. Type RESET to confirm.'**
+  String get resetConfirmBody;
+
+  /// No description provided for @resetWord.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get resetWord;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything was reset'**
+  String get resetDone;
+
+  /// No description provided for @backupShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the backup. Please try again.'**
+  String get backupShareFailed;
+
+  /// No description provided for @backupNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'That file isn\'t a CashCompass backup.'**
+  String get backupNotABackup;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup file is damaged and can\'t be used.'**
+  String get backupDamaged;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup was made by a newer version of the app. Update the app and try again.'**
+  String get backupTooNew;
+
+  /// No description provided for @backupTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large to be a backup.'**
+  String get backupTooLarge;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Nothing was changed.'**
+  String get backupFailed;
+
+  /// No description provided for @replaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceAction;
+
+  /// No description provided for @importConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made on {date} and has {photos, plural, =0{no photos} =1{1 photo} other{{photos} photos}}. Everything currently in the app will be replaced.'**
+  String importConfirmBody(String date, int photos);
+
+  /// No description provided for @enterPasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter passcode'**
+  String get enterPasscode;
+
+  /// No description provided for @newPasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new passcode'**
+  String get newPasscode;
+
+  /// No description provided for @confirmPasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it again to confirm'**
+  String get confirmPasscode;
+
+  /// No description provided for @currentPasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current passcode'**
+  String get currentPasscode;
+
+  /// No description provided for @passcodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong passcode'**
+  String get passcodeWrong;
+
+  /// No description provided for @passcodeMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passcodes didn\'t match. Try again.'**
+  String get passcodeMismatch;
+
+  /// No description provided for @passcodeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on passcode'**
+  String get passcodeOn;
+
+  /// No description provided for @passcodeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off passcode'**
+  String get passcodeOff;
+
+  /// No description provided for @changePasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'Change passcode'**
+  String get changePasscode;
+
+  /// No description provided for @useBiometrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Face ID / Touch ID'**
+  String get useBiometrics;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock CashCompass'**
+  String get biometricReason;
+
+  /// No description provided for @biometricsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this device'**
+  String get biometricsUnavailable;
+
+  /// No description provided for @passcodeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a passcode when you open the app or come back to it. The passcode is 4 digits and is kept only on this device.'**
+  String get passcodeIntro;
+
+  /// No description provided for @passcodeBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get passcodeBackspace;
+
+  /// No description provided for @useBiometricButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Face ID / Touch ID'**
+  String get useBiometricButton;
+
+  /// No description provided for @passcodeSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Passcode turned on'**
+  String get passcodeSetDone;
+
+  /// No description provided for @passcodeOffDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Passcode turned off'**
+  String get passcodeOffDone;
+
+  /// No description provided for @passcodeChangedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Passcode changed'**
+  String get passcodeChangedDone;
+
+  /// No description provided for @passcodeWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds}s.'**
+  String passcodeWait(int seconds);
+
+  /// No description provided for @alarmIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification every day to remind you to record your income and expenses.'**
+  String get alarmIntro;
+
+  /// No description provided for @reminderEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderEnable;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for CashCompass. Turn them on in your phone\'s Settings to get reminders.'**
+  String get reminderDenied;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to log your spending'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add today\'s income and expenses to stay on track.'**
+  String get reminderBody;
+
+  /// No description provided for @styleIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the accent colour used for buttons, highlights and the selected tab.'**
+  String get styleIntro;
+
+  /// No description provided for @systemDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the phone'**
+  String get systemDefault;
+
+  /// No description provided for @languageIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'English is the only language for now. More will be added over time.'**
+  String get languageIntro;
+
+  /// No description provided for @languageName_en.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageName_en;
+
+  /// No description provided for @accentTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get accentTeal;
+
+  /// No description provided for @accentIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get accentIndigo;
+
+  /// No description provided for @accentViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get accentViolet;
+
+  /// No description provided for @accentPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get accentPink;
+
+  /// No description provided for @accentAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get accentAmber;
+
+  /// No description provided for @accentSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get accentSky;
 }
 
 class _AppLocalizationsDelegate

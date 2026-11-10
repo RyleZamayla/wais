@@ -4,6 +4,7 @@ import 'package:cashcompass/core/db/providers.dart';
 import 'package:cashcompass/core/db/repositories.dart';
 import 'package:cashcompass/core/services/attachment_files.dart';
 import 'package:cashcompass/core/services/file_sharer.dart';
+import 'package:cashcompass/core/widgets/app_lifecycle_hooks.dart';
 import 'package:cashcompass/main.dart';
 import 'package:drift/drift.dart' show OrderingTerm, driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -12,7 +13,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_attachment_files.dart';
+import 'fake_backup_picker.dart';
 import 'fake_file_sharer.dart';
+import 'fake_security.dart';
 
 /// Lets database streams deliver (real async), then advances animations a bounded amount.
 /// Not pumpAndSettle: loading spinners animate forever.
@@ -21,6 +24,15 @@ Future<void> settle(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
     await t.pump(const Duration(milliseconds: 400));
   }
+}
+
+/// Keeps settling until [done] is true (real file and database work can take a while), up to
+/// [rounds] times. Fails the test with a clear message if it never becomes true.
+Future<void> settleUntil(WidgetTester t, bool Function() done, {int rounds = 30}) async {
+  for (var i = 0; i < rounds && !done(); i++) {
+    await settle(t);
+  }
+  expect(done(), isTrue, reason: 'the work did not finish in time');
 }
 
 /// Dispose the tree inside the test so Drift's stream clean-up timers are flushed
@@ -38,32 +50,55 @@ void useTallScreen(WidgetTester tester) {
 }
 
 class Harness {
-  Harness(this.db, this.files, this.sharer);
+  Harness(this.db, this.files, this.sharer, this.picker, this.lockStore, this.biometrics, this.clock, this.reminder);
   final AppDatabase db;
   final FakeAttachmentFiles files;
   final FakeFileSharer sharer;
+  final FakeBackupPicker picker;
+  final FakeLockStore lockStore;
+  final FakeBiometricAuth biometrics;
+  final FakeClock clock;
+  final FakeReminderScheduler reminder;
   AttachmentFiles get attachmentFiles => files;
   FileSharer get fileSharer => sharer;
 }
 
 /// Boots the whole app on an in-memory database with fake photo storage.
-Future<Harness> bootApp(WidgetTester tester, {bool tall = true}) async {
+///
+/// [beforeLaunch] runs against the database and the fake keychain before the app starts, for
+/// states such as "a passcode was already set when the app was opened".
+Future<Harness> bootApp(WidgetTester tester,
+    {bool tall = true, bool backgroundTasks = false, Future<void> Function(AppDatabase db, FakeLockStore store)? beforeLaunch}) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   if (tall) useTallScreen(tester);
   final db = AppDatabase(NativeDatabase.memory());
   final files = FakeAttachmentFiles();
   final sharer = FakeFileSharer();
+  final picker = FakeBackupPicker();
+  final lockStore = FakeLockStore();
+  final biometrics = FakeBiometricAuth();
+  final clock = FakeClock();
+  final reminder = FakeReminderScheduler();
   addTearDown(() => tester.runAsync(db.close));
+  if (beforeLaunch != null) await tester.runAsync(() => beforeLaunch(db, lockStore));
   await tester.pumpWidget(ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
       attachmentFilesProvider.overrideWithValue(files),
       fileSharerProvider.overrideWithValue(sharer),
+      backupPickerProvider.overrideWithValue(picker),
+      lockStoreProvider.overrideWithValue(lockStore),
+      biometricAuthProvider.overrideWithValue(biometrics),
+      clockProvider.overrideWithValue(clock.call),
+      reminderSchedulerProvider.overrideWithValue(reminder),
+      // Background database work started in the fake-time zone can stall later real database calls,
+      // so it is off unless a test asks for it (and then makes no real database calls of its own).
+      backgroundTasksEnabledProvider.overrideWithValue(backgroundTasks),
     ],
     child: const CashCompassApp(),
   ));
   await settle(tester);
-  return Harness(db, files, sharer);
+  return Harness(db, files, sharer, picker, lockStore, biometrics, clock, reminder);
 }
 
 /// Runs real async work (database calls) from inside a widget test.

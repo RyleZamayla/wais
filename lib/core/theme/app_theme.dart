@@ -35,13 +35,32 @@ class MoneyColors extends ThemeExtension<MoneyColors> {
   MoneyColors lerp(MoneyColors? other, double t) => this;
 }
 
+/// The accent colours offered in Style settings. The first is the default.
+const List<({String name, Color color})> kAccentChoices = [
+  (name: 'Teal', color: Color(0xFF2EC4B6)),
+  (name: 'Indigo', color: Color(0xFF6C7BFF)),
+  (name: 'Violet', color: Color(0xFFB78CFF)),
+  (name: 'Pink', color: Color(0xFFF783AC)),
+  (name: 'Amber', color: Color(0xFFFFB454)),
+  (name: 'Sky', color: Color(0xFF4FC3F7)),
+];
+
+/// The accent for a saved choice (an index into [kAccentChoices]); the default if it is missing or invalid.
+Color accentFor(String? saved) {
+  final i = int.tryParse(saved ?? '');
+  return (i != null && i >= 0 && i < kAccentChoices.length) ? kAccentChoices[i].color : kAccentChoices.first.color;
+}
+
 class AppTheme {
-  static ThemeData dark() {
+  static ThemeData dark({Color accent = AppColors.accent}) {
+    // Text and icons on the accent: black on light accents (amber, sky), white on dark ones.
+    final onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark ? Colors.white : Colors.black87;
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.accent,
+      seedColor: accent,
       brightness: Brightness.dark,
     ).copyWith(
-      primary: AppColors.accent,
+      primary: accent,
+      onPrimary: onAccent,
       surface: AppColors.bg,
       surfaceContainer: AppColors.surface,
       surfaceContainerHigh: AppColors.surfaceHigh,
@@ -63,14 +82,14 @@ class AppTheme {
         indicatorColor: Colors.transparent,
         labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
             fontSize: 12,
-            color: s.contains(WidgetState.selected) ? AppColors.accent : AppColors.muted)),
+            color: s.contains(WidgetState.selected) ? accent : AppColors.muted)),
         iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-            color: s.contains(WidgetState.selected) ? AppColors.accent : AppColors.muted)),
+            color: s.contains(WidgetState.selected) ? accent : AppColors.muted)),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.accent,
-        foregroundColor: Colors.white,
-        shape: CircleBorder(),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: accent,
+        foregroundColor: onAccent,
+        shape: const CircleBorder(),
       ),
       extensions: const [
         MoneyColors(income: AppColors.incomeBlue, expense: AppColors.expenseRed, muted: AppColors.muted),
@@ -79,9 +98,9 @@ class AppTheme {
   }
 
   /// Placeholder so a light theme can be added later without restructuring.
-  static ThemeData light() => ThemeData(
+  static ThemeData light({Color accent = AppColors.accent}) => ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.accent),
+        colorScheme: ColorScheme.fromSeed(seedColor: accent),
         extensions: const [
           MoneyColors(income: Color(0xFF1E6FD9), expense: Color(0xFFD9382B), muted: Color(0xFF6B6E76)),
         ],

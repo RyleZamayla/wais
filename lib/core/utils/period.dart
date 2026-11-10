@@ -36,12 +36,18 @@ DateRange monthRange(int year, int month, {int startDay = 1}) {
   return (year: n.year, month: n.month);
 }
 
-/// Sunday-first week ranges (inclusive dates) covering [range], each shown in
-/// full even when spanning a boundary (e.g. 11/29 ~ 12/5), newest first.
-List<({DateTime start, DateTime end})> weeksOf(DateRange range) {
+/// The first day of the week containing [d]. [firstWeekday] is [DateTime.sunday] (default) or
+/// [DateTime.monday].
+DateTime startOfWeek(DateTime d, {int firstWeekday = DateTime.sunday}) {
+  final day = dateOnly(d);
+  return DateTime(day.year, day.month, day.day - (day.weekday - firstWeekday + 7) % 7);
+}
+
+/// Week ranges (inclusive dates) covering [range], each shown in full even when spanning a
+/// boundary (e.g. 11/29 ~ 12/5), newest first. Weeks start on [firstWeekday].
+List<({DateTime start, DateTime end})> weeksOf(DateRange range, {int firstWeekday = DateTime.sunday}) {
   final last = range.end.subtract(const Duration(days: 1));
-  var cursor = dateOnly(range.start);
-  cursor = cursor.subtract(Duration(days: cursor.weekday % 7)); // back to Sunday
+  var cursor = startOfWeek(range.start, firstWeekday: firstWeekday);
   final out = <({DateTime start, DateTime end})>[];
   while (!cursor.isAfter(last)) {
     out.add((start: cursor, end: cursor.add(const Duration(days: 6))));

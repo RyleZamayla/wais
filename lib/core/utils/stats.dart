@@ -15,13 +15,13 @@ class StatsPeriod {
   StatsPeriod withType(StatsPeriodType t) => StatsPeriod(t, anchor);
 }
 
-/// The dates a period covers. Weeks run Sunday to Saturday. Months, quarters and years follow
+/// The dates a period covers. Weeks start on [firstWeekday] (Sunday by default). Months, quarters and years follow
 /// the "month starts on day N" setting, so a quarter is three such months.
-DateRange statsRange(StatsPeriod p, {int startDay = 1}) {
+DateRange statsRange(StatsPeriod p, {int startDay = 1, int firstWeekday = DateTime.sunday}) {
   final a = dateOnly(p.anchor);
   switch (p.type) {
     case StatsPeriodType.week:
-      final start = a.subtract(Duration(days: a.weekday % 7));
+      final start = startOfWeek(a, firstWeekday: firstWeekday);
       return DateRange(start, DateTime(start.year, start.month, start.day + 7));
     case StatsPeriodType.month:
       final m = monthOf(a, startDay: startDay);
