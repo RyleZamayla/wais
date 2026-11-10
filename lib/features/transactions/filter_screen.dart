@@ -245,7 +245,7 @@ class _AccountList extends ConsumerWidget {
               },
               controlAffinity: ListTileControlAffinity.leading,
               title: Text(a.name),
-              secondary: _flowColumn(l, fmt, mc, flows[a.id]),
+              subtitle: _flowColumn(l, fmt, mc, flows[a.id]), // under the name, so long amounts wrap instead of squeezing the row
             ),
         ],
     ]);
@@ -254,14 +254,16 @@ class _AccountList extends ConsumerWidget {
   Widget? _flowColumn(AppLocalizations l, MoneyFormatter fmt, MoneyColors mc, AccountFlow? f) {
     if (f == null) return null;
     Widget line(String text, Color c) => Text(text, style: TextStyle(color: c, fontSize: 12));
-    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-      Row(mainAxisSize: MainAxisSize.min, children: [
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Wrap(spacing: 12, children: [
         line(fmt.withSymbol(f.income), mc.income),
-        const SizedBox(width: 10),
         line(fmt.withSymbol(f.expense), mc.expense),
       ]),
       if (f.transferIn > 0 || f.transferOut > 0)
-        line('${l.transferInLabel} ${fmt.withSymbol(f.transferIn)}  ·  ${l.transferOutLabel} ${fmt.withSymbol(f.transferOut)}', mc.muted),
+        Wrap(spacing: 12, children: [
+          line('${l.transferInLabel} ${fmt.withSymbol(f.transferIn)}', mc.muted),
+          line('${l.transferOutLabel} ${fmt.withSymbol(f.transferOut)}', mc.muted),
+        ]),
     ]);
   }
 }

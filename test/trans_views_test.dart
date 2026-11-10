@@ -59,10 +59,9 @@ void main() {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
 
-      // Period totals strip: income, expense, net
-      expect(find.text('35,000.00'), findsOneWidget);
-      expect(find.text('1,565.00'), findsOneWidget); // includes the transfer fee
-      expect(find.text('33,435.00'), findsOneWidget);
+      // No period totals card on this tab: the days carry their own totals
+      expect(find.text('35,000.00'), findsNothing);
+      expect(find.text('33,435.00'), findsNothing);
 
       // Day headers: day number and that day's income / expense
       expect(find.text('2'), findsOneWidget);
@@ -211,7 +210,7 @@ void main() {
       final h = await bootApp(tester);
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
 
       expect(find.text('${now.year}'), findsOneWidget); // the navigator shows the year
       expect(find.text(name(now.month)), findsOneWidget);
@@ -228,7 +227,7 @@ void main() {
       final h = await bootApp(tester);
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
 
       expect(find.text('+₱33,435.00'), findsOneWidget); // current month net: 35,000.00 - 1,565.00
       expect(find.text('-₱777.00'), findsOneWidget); // the other month only has an expense
@@ -243,7 +242,7 @@ void main() {
       final h = await bootApp(tester);
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
 
       expect(find.text('5 transactions'), findsOneWidget); // 4 this month + 1
       expect(find.text('Savings rate 93%'), findsOneWidget); // (35,000.00 - 2,342.00) / 35,000.00
@@ -255,7 +254,7 @@ void main() {
       final h = await bootApp(tester);
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
 
       for (final note in ['Monthly pay', 'Lunch', 'Internet', 'Top up']) {
         expect(find.text(note), findsOneWidget);
@@ -268,7 +267,7 @@ void main() {
     testWidgets('tapping a transaction in a month opens it for editing, and the month stays open', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
 
       await tester.tap(find.text('Lunch'));
       await settle(tester);
@@ -290,7 +289,7 @@ void main() {
       final h = await bootApp(tester);
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
       expect(find.textContaining('~'), findsNWidgets(currentMonthWeeks())); // the current month is open, so only its weeks show ranges
       expect(find.text('Lunch'), findsOneWidget);
 
@@ -314,7 +313,7 @@ void main() {
     testWidgets('a year without transactions says so, and the arrows move by year', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
       await tester.tap(find.byTooltip('Previous'));
       await settle(tester);
       expect(find.text('${now.year - 1}'), findsOneWidget);
@@ -333,7 +332,7 @@ void main() {
     testWidgets('the month card paints its tap ripple on itself, clipped to its rounded corners', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
-      await openTab(tester, 'Monthly');
+      await openTab(tester, 'Months');
       final card = find.ancestor(of: find.text(name(now.month)), matching: find.byType(Material)).first;
       final material = tester.widget<Material>(card);
       expect(material.clipBehavior, Clip.antiAlias);
@@ -346,7 +345,7 @@ void main() {
     testWidgets('expenses by account group, and no budget yet', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
-      await openTab(tester, 'Summary');
+      await openTab(tester, 'Overview');
       expect(find.text('Expenses by account group'), findsOneWidget);
       expect(find.text('Cash'), findsOneWidget);
       expect(find.text('₱350.00'), findsOneWidget);
@@ -360,7 +359,7 @@ void main() {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
       await real(tester, () => h.db.into(h.db.budgets).insert(BudgetsCompanion.insert(amount: 1000000)));
-      await openTab(tester, 'Summary');
+      await openTab(tester, 'Overview');
       expect(find.text('Remaining'), findsOneWidget);
       expect(find.text('₱8,435.00'), findsOneWidget);
       expect(find.text('Spent ₱1,565.00'), findsOneWidget); // the fee counts toward the budget
@@ -377,7 +376,7 @@ void main() {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
       await real(tester, () => h.db.into(h.db.budgets).insert(BudgetsCompanion.insert(amount: 100000)));
-      await openTab(tester, 'Summary');
+      await openTab(tester, 'Overview');
       expect(find.text('Over budget'), findsOneWidget);
       expect(find.text('-₱565.00'), findsOneWidget);
       await finish(tester);
@@ -388,7 +387,7 @@ void main() {
     testWidgets('lists only transactions with a description and searches them', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
-      await openTab(tester, 'Description');
+      await openTab(tester, 'Details');
       expect(find.text('Internet'), findsOneWidget);
       expect(find.text('Fibre plan, paid early'), findsOneWidget);
       expect(find.text('Lunch'), findsNothing);
@@ -423,8 +422,7 @@ void main() {
       expect(find.text('Internet'), findsNothing);
       expect(find.text('Lunch'), findsOneWidget);
       expect(find.byTooltip('Filter is on'), findsOneWidget);
-      expect(find.text('1,565.00'), findsNothing); // the strip now shows 365.00
-      expect(find.text('365.00'), findsOneWidget);
+      expect(find.text('₱1,215.00'), findsNothing); // the Internet day's expense is gone with it
 
       // It stays unchecked when reopened; Reset + Apply brings everything back.
       await tester.tap(find.byTooltip('Filter is on'));
@@ -481,7 +479,8 @@ void main() {
 
       expect(find.text('Top up'), findsNothing); // a transfer that charged a fee
       expect(find.text('Internet'), findsOneWidget);
-      expect(find.text('1,550.00'), findsOneWidget); // the strip: no fee any more
+      expect(find.text('₱1,215.00'), findsNothing); // the day that had the 15.00 fee no longer shows it in its total
+      expect(find.text('₱1,200.00'), findsWidgets);
       await finish(tester);
     });
 
@@ -565,7 +564,7 @@ void main() {
     await real(tester, () => DriftAccountRepository(h.db).updateAccount(
         wallet.id, AccountDraft(groupId: wallet.groupId, name: 'Purse', openingBalance: wallet.openingBalance)));
     await settle(tester);
-    await tester.tap(find.text(DateFormat.Md('en').format(now)));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Journal')));
     await settle(tester);
 
     expect(find.textContaining('Purse'), findsWidgets);
@@ -576,7 +575,7 @@ void main() {
 
   testWidgets('the five tabs are there', (tester) async {
     await bootApp(tester);
-    for (final t in ['Daily', 'Calendar', 'Monthly', 'Summary', 'Description']) {
+    for (final t in ['Days', 'Calendar', 'Months', 'Overview', 'Details']) {
       expect(find.widgetWithText(Tab, t), findsOneWidget);
     }
     expect(find.byType(AppBar), findsOneWidget);

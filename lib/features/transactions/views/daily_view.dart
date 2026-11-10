@@ -15,8 +15,7 @@ class DailyView extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final txs = ref.watchMonthTransactions();
     final days = groupByDay(txs);
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
-      TotalsStrip(totals: totalsOf(txs)),
+    return ListView(padding: const EdgeInsets.only(top: 4, bottom: 96), children: [
       if (days.isEmpty) EmptyNote(l.noTransactionsPeriod),
       for (final d in days) ...[
         DayHeader(date: d.date, totals: d.totals),

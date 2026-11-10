@@ -63,7 +63,7 @@ class SummaryView extends ConsumerWidget {
       ),
       card(
         l.budgetTitle,
-        Icons.savings_outlined,
+        Icons.price_check_outlined,
         budget <= 0
             ? Text(l.budgetNone, style: TextStyle(color: mc.muted))
             : BudgetBar(progress: computeBudget(budget: budget, spent: spent, range: range, today: DateTime.now())),
@@ -134,9 +134,9 @@ class BudgetBar extends ConsumerWidget {
         );
       }),
       const SizedBox(height: 8),
-      Row(children: [
+      // Wraps onto two lines when the text is large or the amounts are long, instead of overflowing.
+      Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, runSpacing: 2, children: [
         Text('${l.budgetSpent} ${fmt.withSymbol(p.spent)}', style: TextStyle(color: mc.expense, fontSize: 13)),
-        const Spacer(),
         Text('${l.budgetTotal} ${fmt.withSymbol(p.budget)}', style: TextStyle(color: mc.muted, fontSize: 13)),
       ]),
       if (p.aheadOfPace && !p.isOver)
