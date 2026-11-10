@@ -77,10 +77,11 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     final health = expense('Health'), fun = expense('Entertainment'), home = expense('Home');
 
     final rows = <_Row>[];
-    var cardOwed = 0;
+    final cardCharges = <(DateTime, int)>[]; // what went on the card, to work out each month's statement
+    var cardPaid = 0;
     void spend(DateTime d, int amount, int acct, int cat, String note, {String? desc, bool starred = false, List<String> tags = const [], String? rule}) {
       rows.add(_Row(d, TxType.expense, amount, acct, cat: cat, note: note, desc: desc, starred: starred, tags: tags, rule: rule));
-      if (acct == card) cardOwed += amount;
+      if (acct == card) cardCharges.add((d, amount));
     }
 
     for (var d = start; !d.isAfter(end); d = DateTime(d.year, d.month, d.day + 1)) {
@@ -92,10 +93,16 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       if (d.day == 5) rows.add(_Row(d, TxType.income, 6000000, bank, cat: income('Salary'), note: 'Monthly pay', tags: const ['Work']));
       if (d.day == 6) rows.add(_Row(d, TxType.transfer, 500000, bank, to: savings, note: 'Savings'));
       if (d.day == 8) spend(d, 129900, bank, bills, 'Internet', desc: firstSept ? 'Fibre plan, 300 Mbps' : null);
-      if (d.day == 10 && cardOwed > 0) {
-        final pay = cardOwed ~/ 100 * 100;
-        rows.add(_Row(d, TxType.transfer, pay, bank, to: card, note: 'Card payment'));
-        cardOwed -= pay;
+      if (d.day == 10) {
+        // Pay the last statement (charges up to the 20th of last month), not what has been spent since,
+        // so the card always carries a live balance and "due" and "used" have something to show.
+        final cutoff = DateTime(d.year, d.month - 1, 20);
+        final billed = cardCharges.where((c) => !c.$1.isAfter(cutoff)).fold<int>(0, (a, c) => a + c.$2);
+        final pay = (billed - cardPaid) ~/ 100 * 100;
+        if (pay > 0) {
+          rows.add(_Row(d, TxType.transfer, pay, bank, to: card, note: 'Card payment'));
+          cardPaid += pay;
+        }
       }
       if (d.day == 12) spend(d, 250000, card, shopping, 'Phone plan', desc: 'Phone on a 12-month plan', rule: 'phone');
       if (d.day == 15) spend(d, pesos(2400, 3200), bank, bills, 'Electricity');

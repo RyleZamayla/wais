@@ -128,7 +128,7 @@ void main() {
     List<DateTime> datesOf(String note) => txs.where((t) => t.note == note).map((t) => t.date).toList();
     expect(datesOf('Monthly pay'), [DateTime(2026, 9, 5), DateTime(2026, 10, 5), DateTime(2026, 11, 5)]);
     expect(datesOf('Rent'), [DateTime(2026, 9, 1), DateTime(2026, 10, 1), DateTime(2026, 11, 1)]);
-    expect(datesOf('Card payment'), [DateTime(2026, 9, 10), DateTime(2026, 10, 10), DateTime(2026, 11, 10)]);
+    expect(datesOf('Card payment'), [DateTime(2026, 10, 10), DateTime(2026, 11, 10)]);
     expect(datesOf('Phone plan'), [DateTime(2026, 9, 12), DateTime(2026, 10, 12)]); // the 12th of November is still ahead
   });
 
