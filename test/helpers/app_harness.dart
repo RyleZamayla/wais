@@ -1,11 +1,11 @@
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/providers.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/services/attachment_files.dart';
-import 'package:cashcompass/core/services/file_sharer.dart';
-import 'package:cashcompass/core/widgets/app_lifecycle_hooks.dart';
-import 'package:cashcompass/main.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/providers.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/services/attachment_files.dart';
+import 'package:wais/core/services/file_sharer.dart';
+import 'package:wais/core/widgets/app_lifecycle_hooks.dart';
+import 'package:wais/main.dart';
 import 'package:drift/drift.dart' show OrderingTerm, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -95,7 +95,7 @@ Future<Harness> bootApp(WidgetTester tester,
       // so it is off unless a test asks for it (and then makes no real database calls of its own).
       backgroundTasksEnabledProvider.overrideWithValue(backgroundTasks),
     ],
-    child: const CashCompassApp(),
+    child: const WaisApp(),
   ));
   await settle(tester);
   return Harness(db, files, sharer, picker, lockStore, biometrics, clock, reminder);

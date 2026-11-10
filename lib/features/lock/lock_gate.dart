@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/db/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 import 'passcode_pad.dart';
 
@@ -150,7 +151,7 @@ class _LockScreen extends StatelessWidget {
         child: Center(
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.lock_outline, size: 40, color: Theme.of(context).colorScheme.primary),
+              const WaisMark(size: 72),
               const SizedBox(height: 16),
               Text(l.enterPasscode, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 24),

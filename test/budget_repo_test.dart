@@ -1,5 +1,5 @@
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/drift_repositories.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/drift_repositories.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 

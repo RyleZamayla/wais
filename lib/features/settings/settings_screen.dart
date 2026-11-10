@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/seed.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The More tab.
@@ -35,6 +36,13 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+        ListTile(
+          contentPadding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          leading: const WaisMark(size: 44),
+          title: Text(l.appName, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text(l.aboutTagline),
+          onTap: () => context.push('/more/about'),
+        ),
         section(l.sectionTrans),
         tile(Icons.menu_book_outlined, l.transactionSettings, '/more/transaction-settings'),
         tile(Icons.repeat, l.repeatSetting, '/more/repeat'),
@@ -43,7 +51,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.add_circle_outline, l.incomeCategorySetting, '/more/categories/income'),
         tile(Icons.remove_circle_outline, l.expenseCategorySetting, '/more/categories/expense'),
         tile(Icons.account_balance_wallet_outlined, l.accountsSetting, '/more/account-groups', subtitle: l.accountGroups),
-        tile(Icons.savings_outlined, l.budgetSetting, '/more/budget'),
+        tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
         section(l.sectionSettings),
         tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),
@@ -53,6 +61,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
         tile(Icons.language, l.languageSetting, '/more/language'),
+        tile(Icons.info_outline, l.aboutSetting, '/more/about'),
         section(l.myFeatures),
         ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: Text(l.myFeatures), subtitle: Text(l.comingInPhase)),
         if (kDebugMode)

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Cashcompass</string>
+	<string>WAIS</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>cashcompass</string>
+	<string>wais</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -46,10 +46,10 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
-	<string>CashCompass uses Face ID to unlock the app.</string>
+	<string>WAIS uses Face ID to unlock the app.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>CashCompass uses the camera so you can attach a photo of a receipt to a transaction.</string>
+	<string>WAIS uses the camera so you can attach a photo of a receipt to a transaction.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>CashCompass uses your photo library so you can attach a receipt photo to a transaction.</string>
+	<string>WAIS uses your photo library so you can attach a receipt photo to a transaction.</string>
 </dict>
 </plist>

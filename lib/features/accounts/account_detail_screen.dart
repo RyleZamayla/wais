@@ -77,6 +77,7 @@ class AccountDetailScreen extends ConsumerWidget {
         ),
         for (var i = txs.length - 1; i >= 0; i--)
           ListTile(
+            onTap: () => context.push('/transactions/${txs[i].id}'), // open the transaction to edit it
             title: Text(title(txs[i])),
             subtitle: Text([df.format(txs[i].date), if ((txs[i].note ?? '').isNotEmpty) txs[i].note!].join(' · ')),
             trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [

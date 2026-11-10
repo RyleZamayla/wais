@@ -6,6 +6,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/utils/money.dart';
+import '../../core/widgets/money_input_formatter.dart';
 import '../../l10n/app_localizations.dart';
 import 'group_dialog.dart';
 
@@ -51,12 +52,12 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
     _name.text = a.name;
     // Cards store money owed as a negative opening balance but show it as a positive amount.
     final shown = isCard ? -a.openingBalance : a.openingBalance;
-    _amount.text = shown == 0 ? '' : MoneyFormatter(AppCurrency.php).plain(shown).replaceAll(',', '');
+    _amount.text = shown == 0 ? '' : MoneyFormatter(AppCurrency.php).plain(shown);
     _desc.text = a.description ?? '';
     _statementDay = a.statementDay;
     _dueDay = a.paymentDueDay;
     _includeInTotals = a.includeInTotals;
-    if (a.creditLimit != null) _limit.text = MoneyFormatter(AppCurrency.php).plain(a.creditLimit!).replaceAll(',', '');
+    if (a.creditLimit != null) _limit.text = MoneyFormatter(AppCurrency.php).plain(a.creditLimit!);
   }
 
   Future<void> _save(bool isCard) async {
@@ -155,6 +156,7 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
           TextFormField(
             controller: _amount,
             keyboardType: decimal,
+            inputFormatters: const [MoneyInputFormatter(allowNegative: true)],
             decoration: InputDecoration(labelText: isCard ? l.amountOwed : l.openingBalance),
             validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
           ),
@@ -179,6 +181,7 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
             TextFormField(
               controller: _limit,
               keyboardType: decimal,
+              inputFormatters: const [MoneyInputFormatter()],
               decoration: InputDecoration(labelText: l.creditLimit),
               validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
             ),

@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
-import 'package:cashcompass/core/backup/backup_service.dart';
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/utils/recurrence.dart';
+import 'package:wais/core/backup/backup_service.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/utils/recurrence.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -55,7 +55,7 @@ class World {
 Archive unzip(List<int> bytes) => ZipDecoder().decodeBytes(bytes);
 List<int> zip(Archive a) => ZipEncoder().encode(a)!;
 ArchiveFile entry(String name, List<int> bytes) => ArchiveFile(name, bytes.length, bytes);
-List<int> manifest({String app = 'CashCompass', int format = 1, int version = 3, String created = '2026-11-10T01:00:00Z'}) =>
+List<int> manifest({String app = 'WAIS', int format = 1, int version = 3, String created = '2026-11-10T01:00:00Z'}) =>
     utf8.encode(jsonEncode({'app': app, 'format': format, 'schemaVersion': version, 'createdAt': created}));
 
 void main() {
@@ -75,7 +75,7 @@ void main() {
       final z = unzip(bytes);
       expect(z.files.map((f) => f.name).toSet(), {'manifest.json', 'database.sqlite', 'attachments/a.jpg'});
       final m = jsonDecode(utf8.decode(z.findFile('manifest.json')!.content as List<int>)) as Map;
-      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('CashCompass', 1, 3, 1));
+      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('WAIS', 1, 3, 1));
       expect(utf8.decode(z.findFile('attachments/a.jpg')!.content as List<int>), 'photo of Wallet');
       expect(z.findFile('database.sqlite')!.size, greaterThan(1000));
     });
@@ -149,6 +149,15 @@ void main() {
       final r = (await DriftRecurringRepository(b.db).watchAll().first).single;
       expect((r.paused, r.occurrences, r.feeMinor), (false, 1, 0)); // the new columns take their defaults
       expect((await DriftTransactionRepository(b.db, b.files).watchAll().first).length, 1);
+    });
+
+    test('a backup made before the rename (manifest says CashCompass) still restores', () async {
+      final z = unzip(await a.service.createBackup(now: DateTime.utc(2026, 11, 10, 1)));
+      final old = zip(Archive()
+        ..addFile(entry('manifest.json', manifest(app: 'CashCompass')))
+        ..addFile(entry('database.sqlite', z.findFile('database.sqlite')!.content as List<int>)));
+      await b.service.restore(old);
+      expect((await DriftAccountRepository(b.db).watchAccounts().first).single.name, isNot('Other'));
     });
   });
 

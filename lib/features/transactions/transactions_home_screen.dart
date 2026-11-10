@@ -75,6 +75,7 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
           controller: _tab,
           isScrollable: true,
           tabAlignment: TabAlignment.start,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 10), // all five tab names fit on a phone without clipping
           tabs: [Tab(text: l.tabDaily), Tab(text: l.tabCalendar), Tab(text: l.tabMonthly), Tab(text: l.tabSummary), Tab(text: l.tabDescription)],
         ),
         Expanded(

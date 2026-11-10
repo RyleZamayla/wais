@@ -40,6 +40,9 @@ const List<String> _tableOrder = [
 /// Backups are a zip: `manifest.json`, `database.sqlite` (a consistent snapshot) and the photos
 /// in `attachments/`. Restoring copies the snapshot's rows into the open database inside one
 /// transaction, so it either completes or changes nothing.
+/// Backups made before the app was renamed carry this name in their manifest.
+const _legacyAppName = 'CashCompass';
+
 class BackupService {
   BackupService({required this.db, required this.files, Directory? tempDir}) : _tempDir = tempDir;
 
@@ -110,7 +113,7 @@ class BackupService {
     } catch (_) {
       throw const BackupException(BackupProblem.notABackup);
     }
-    if (m['app'] != kAppName || m['format'] != _format) throw const BackupException(BackupProblem.notABackup);
+    if ((m['app'] != kAppName && m['app'] != _legacyAppName) || m['format'] != _format) throw const BackupException(BackupProblem.notABackup);
     final version = m['schemaVersion'];
     if (version is! int) throw const BackupException(BackupProblem.notABackup);
     if (version > db.schemaVersion) throw const BackupException(BackupProblem.tooNew);

@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:cashcompass/core/services/file_sharer.dart';
+import 'package:wais/core/services/file_sharer.dart';
 
 class SharedFile {
   SharedFile(this.name, this.bytes, this.mimeType);

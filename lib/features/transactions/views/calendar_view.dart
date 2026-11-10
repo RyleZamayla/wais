@@ -85,12 +85,23 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${day.day}', style: TextStyle(fontSize: 12, fontWeight: isToday ? FontWeight.w700 : FontWeight.w500, color: numberColor)),
-              const Spacer(),
-              if (inRange && t != null) ...[
-                if (t.income > 0) line(fmt.compact(t.income), mc.income),
-                if (t.expense > 0) line(fmt.compact(t.expense), mc.expense),
-                if (both) line(fmt.compact(t.net), Theme.of(context).colorScheme.onSurface),
-              ],
+              // The amounts shrink to fit the cell instead of overflowing at large text sizes.
+              Expanded(
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: (inRange && t != null)
+                      ? FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.bottomLeft,
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                            if (t.income > 0) line(fmt.compact(t.income), mc.income),
+                            if (t.expense > 0) line(fmt.compact(t.expense), mc.expense),
+                            if (both) line(fmt.compact(t.net), Theme.of(context).colorScheme.onSurface),
+                          ]),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ),
             ]),
           ),
         ),
@@ -102,7 +113,6 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
     final weekdayNames = [for (final d in headerDays) DateFormat.E(locale).format(d)];
 
     return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
-      TotalsStrip(totals: totalsOf(txs)),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(children: [

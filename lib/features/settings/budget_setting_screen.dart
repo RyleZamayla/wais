@@ -8,6 +8,7 @@ import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/category_icons.dart';
 import '../../core/utils/money.dart';
+import '../../core/widgets/money_input_formatter.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The monthly budget: one overall amount and, optionally, an amount per expense category.
@@ -34,7 +35,7 @@ class _BudgetSettingScreenState extends ConsumerState<BudgetSettingScreen> {
     super.dispose();
   }
 
-  String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor).replaceAll(',', '');
+  String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor);
 
   TextEditingController _controllerFor(int categoryId) => _byCategory.putIfAbsent(categoryId, () => TextEditingController());
 
@@ -95,7 +96,8 @@ class _BudgetSettingScreenState extends ConsumerState<BudgetSettingScreen> {
           TextFormField(
             controller: _overall,
             keyboardType: decimal,
-            decoration: InputDecoration(labelText: l.overallBudget, prefixText: '$symbol ', prefixIcon: const Icon(Icons.savings_outlined)),
+            inputFormatters: const [MoneyInputFormatter()],
+            decoration: InputDecoration(labelText: l.overallBudget, prefixText: '$symbol ', prefixIcon: const Icon(Icons.price_check_outlined)),
             validator: (v) => _validate(v, l),
           ),
           const SizedBox(height: 8),
@@ -109,6 +111,7 @@ class _BudgetSettingScreenState extends ConsumerState<BudgetSettingScreen> {
               child: TextFormField(
                 controller: _controllerFor(c.id),
                 keyboardType: decimal,
+                inputFormatters: const [MoneyInputFormatter()],
                 decoration: InputDecoration(
                   labelText: c.name,
                   prefixText: '$symbol ',

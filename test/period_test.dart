@@ -1,4 +1,4 @@
-import 'package:cashcompass/core/utils/period.dart';
+import 'package:wais/core/utils/period.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

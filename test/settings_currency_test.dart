@@ -1,5 +1,5 @@
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/utils/money.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/utils/money.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,7 +36,7 @@ void main() {
   testWidgets('the main currency changes the symbol shown, and More shows the choice', (tester) async {
     final h = await bootApp(tester);
     await seedAccounts(tester, h.db);
-    await openMore(tester, 'Main Currency Setting');
+    await openMore(tester, 'Main currency');
     expect(find.textContaining('Amounts you have already recorded are not converted'), findsOneWidget);
     await tester.tap(find.text('AUD (A\$)'));
     await settle(tester);
@@ -53,7 +53,7 @@ void main() {
   testWidgets('a sub currency with a rate shows converted amounts', (tester) async {
     final h = await bootApp(tester);
     await seedAccounts(tester, h.db); // Wallet starts with 1,000.00
-    await openMore(tester, 'Sub Currency Setting');
+    await openMore(tester, 'Second currency');
     await tester.tap(find.text('AUD (A\$)'));
     await settle(tester);
     expect(find.text('No exchange rate is set for this pair yet.'), findsOneWidget);
@@ -95,7 +95,7 @@ void main() {
   testWidgets('rates must be above zero, and a sub currency equal to the main one is cleared', (tester) async {
     final h = await bootApp(tester);
     await seedAccounts(tester, h.db);
-    await openMore(tester, 'Sub Currency Setting');
+    await openMore(tester, 'Second currency');
     await tester.tap(find.text('Exchange rates'));
     await settle(tester);
     await tester.enterText(find.widgetWithText(TextFormField, '1 AUD ='), '0');
@@ -109,7 +109,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byTooltip('Back'));
     await settle(tester);
-    await tester.tap(find.text('Main Currency Setting'));
+    await tester.tap(find.text('Main currency'));
     await settle(tester);
     await tester.tap(find.text('USD (\$)')); // main becomes the sub currency
     await settle(tester);

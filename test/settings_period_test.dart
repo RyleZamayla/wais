@@ -1,11 +1,10 @@
-import 'package:cashcompass/core/utils/period.dart';
-import 'package:cashcompass/core/utils/stats.dart';
-import 'package:cashcompass/core/utils/tx_aggregates.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
+import 'package:wais/core/utils/period.dart';
+import 'package:wais/core/utils/stats.dart';
+import 'package:wais/core/utils/tx_aggregates.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart';
 
 import 'helpers/app_harness.dart';
 
@@ -46,7 +45,7 @@ void main() {
     Future<void> open(WidgetTester tester) async {
       await tester.tap(find.text('More'));
       await settle(tester);
-      await tester.tap(find.text('Transaction Settings'));
+      await tester.tap(find.text('Periods and weeks'));
       await settle(tester);
     }
 
@@ -77,13 +76,13 @@ void main() {
 
       await tester.tap(find.text('More'));
       await settle(tester);
-      await tester.tap(find.text('Transaction Settings'));
+      await tester.tap(find.text('Periods and weeks'));
       await settle(tester);
       await tester.tap(find.text('Monday'));
       await settle(tester);
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
-      await tester.tap(find.text(DateFormat.Md('en').format(DateTime.now()))); // back to the Trans tab
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Journal'))); // back to the Trans tab
       await settle(tester);
 
       expect(x('Mon'), lessThan(x('Tue')));

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +7,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/money_input_formatter.dart';
 import '../../core/utils/money.dart';
 import '../../core/utils/period.dart';
 import '../../core/utils/recurrence.dart';
@@ -125,7 +125,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     });
   }
 
-  String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor).replaceAll(',', '');
+  String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor); // with thousands separators, as the field shows them
 
   int? _resolvedAccount(List<AccountInfo> accounts) {
     if (_accountId != null) return _accountId;
@@ -311,7 +311,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     final typed = parseMinor(_amount.text);
     final convertedAmount = (subCurrency == null || typed == null || typed <= 0) ? null : ref.watchConverter().convert(typed, ref.watchCurrency(), subCurrency);
     const decimal = TextInputType.numberWithOptions(decimal: true);
-    final moneyChars = FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'));
+    const moneyChars = MoneyInputFormatter();
 
     return Scaffold(
       appBar: appBar,
@@ -346,6 +346,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               style: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor),
               decoration: InputDecoration(
                 labelText: l.amount,
+                hintText: '0.00',
+                hintStyle: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: AppColors.muted.withValues(alpha: 0.4)),
+                floatingLabelBehavior: FloatingLabelBehavior.always, // the currency symbol and 0.00 show before anything is typed
                 prefixText: '${ref.watchCurrency().symbol} ',
                 prefixStyle: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor),
                 border: InputBorder.none,

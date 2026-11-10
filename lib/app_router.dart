@@ -12,6 +12,7 @@ import 'features/accounts/account_detail_screen.dart';
 import 'features/accounts/account_form_screen.dart';
 import 'features/accounts/account_groups_screen.dart';
 import 'features/accounts/accounts_screen.dart';
+import 'features/settings/about_screen.dart';
 import 'features/settings/alarm_screen.dart';
 import 'features/settings/backup_screen.dart';
 import 'features/settings/budget_setting_screen.dart';
@@ -76,6 +77,7 @@ GoRouter createAppRouter() => GoRouter(
     ),
     GoRoute(path: '/more/transaction-settings', builder: (c, s) => const TransactionSettingsScreen()),
     GoRoute(path: '/more/style', builder: (c, s) => const StyleScreen()),
+    GoRoute(path: '/more/about', builder: (c, s) => const AboutScreen()),
     GoRoute(path: '/more/language', builder: (c, s) => const LanguageScreen()),
     GoRoute(path: '/more/alarm', builder: (c, s) => const AlarmScreen()),
     GoRoute(path: '/more/backup', builder: (c, s) => const BackupScreen()),

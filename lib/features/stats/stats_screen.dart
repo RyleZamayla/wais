@@ -50,9 +50,9 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               child: SegmentedButton<_Segment>(
                 showSelectedIcon: false,
                 segments: [
-                  ButtonSegment(value: _Segment.stats, label: Text(l.tabStats)),
-                  ButtonSegment(value: _Segment.budget, label: Text(l.budgetTitle)),
-                  ButtonSegment(value: _Segment.note, label: Text(l.note)),
+                  ButtonSegment(value: _Segment.stats, label: Text(l.statsBreakdown, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
+                  ButtonSegment(value: _Segment.budget, label: Text(l.budgetTitle, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
+                  ButtonSegment(value: _Segment.note, label: Text(l.statsNotes, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
                 ],
                 selected: {_segment},
                 onSelectionChanged: (s) => setState(() => _segment = s.first),

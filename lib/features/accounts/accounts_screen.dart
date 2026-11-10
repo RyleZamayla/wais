@@ -69,28 +69,44 @@ class TotalsHeader extends ConsumerWidget {
     // The total in the sub currency, when one is chosen and a rate is known.
     final sub = ref.watchSubCurrency();
     final converted = sub == null ? null : ref.watchConverter().convert(totals.total, ref.watchCurrency(), sub);
-    Widget tile(String label, int v, Color c) => Expanded(
-          child: Column(children: [
-            Text(label, style: TextStyle(color: mc.muted, fontSize: 12)),
-            const SizedBox(height: 4),
-            FittedBox(child: Text(fmt.plain(v), style: TextStyle(color: c, fontSize: 18, fontWeight: FontWeight.w600))),
-          ]),
-        );
+    final scheme = Theme.of(context).colorScheme;
+    final flow = totals.assets + totals.liabilities;
+    final assetShare = flow <= 0 ? 1.0 : totals.assets / flow;
+    Widget part(String label, int v, Color c) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+          const SizedBox(width: 6),
+          Text('$label ', style: TextStyle(color: mc.muted, fontSize: 12)),
+          Text(fmt.plain(v), style: TextStyle(color: v == 0 ? mc.muted : c, fontSize: 14, fontWeight: FontWeight.w600)),
+        ]);
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
-      child: Column(children: [
-        Row(children: [
-          tile(l.assets, totals.assets, mc.income),
-          tile(l.liabilities, totals.liabilities, mc.expense),
-          tile(l.total, totals.total, Theme.of(context).colorScheme.onSurface),
-        ]),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [scheme.primary.withValues(alpha: 0.22), scheme.surfaceContainer]),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.netWorth, style: TextStyle(color: mc.muted, fontSize: 12, letterSpacing: 0.4)),
+        const SizedBox(height: 2),
+        FittedBox(fit: BoxFit.scaleDown, child: Text(fmt.withSymbol(totals.total), style: TextStyle(color: scheme.onSurface, fontSize: 30, fontWeight: FontWeight.w800))),
         if (converted != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(l.approx(MoneyFormatter(sub!).withSymbol(converted)), style: TextStyle(color: mc.muted, fontSize: 12)),
+          Text(l.approx(MoneyFormatter(sub!).withSymbol(converted)), style: TextStyle(color: mc.muted, fontSize: 12)),
+        const SizedBox(height: 12),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 6,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(flex: (assetShare * 1000).round().clamp(1, 1000), child: ColoredBox(color: mc.income)),
+              if (assetShare < 1) ...[const SizedBox(width: 2), Expanded(flex: ((1 - assetShare) * 1000).round().clamp(1, 999), child: ColoredBox(color: mc.expense))],
+            ]),
           ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(spacing: 18, runSpacing: 4, children: [
+          part(l.assets, totals.assets, mc.income),
+          part(l.liabilities, -totals.liabilities, mc.expense), // shown as the amount owed, without a minus sign
+        ]),
       ]),
     );
   }

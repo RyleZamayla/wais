@@ -97,13 +97,13 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'CashCompass'**
+  /// **'WAIS'**
   String get appName;
 
   /// No description provided for @tabStats.
   ///
   /// In en, this message translates to:
-  /// **'Stats'**
+  /// **'Insights'**
   String get tabStats;
 
   /// No description provided for @tabAccounts.
@@ -121,7 +121,7 @@ abstract class AppLocalizations {
   /// No description provided for @transTitle.
   ///
   /// In en, this message translates to:
-  /// **'Trans.'**
+  /// **'Journal'**
   String get transTitle;
 
   /// No description provided for @income.
@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabDaily.
   ///
   /// In en, this message translates to:
-  /// **'Daily'**
+  /// **'Days'**
   String get tabDaily;
 
   /// No description provided for @tabCalendar.
@@ -157,19 +157,19 @@ abstract class AppLocalizations {
   /// No description provided for @tabMonthly.
   ///
   /// In en, this message translates to:
-  /// **'Monthly'**
+  /// **'Months'**
   String get tabMonthly;
 
   /// No description provided for @tabSummary.
   ///
   /// In en, this message translates to:
-  /// **'Summary'**
+  /// **'Overview'**
   String get tabSummary;
 
   /// No description provided for @tabDescription.
   ///
   /// In en, this message translates to:
-  /// **'Description'**
+  /// **'Details'**
   String get tabDescription;
 
   /// No description provided for @comingInPhase.
@@ -217,13 +217,13 @@ abstract class AppLocalizations {
   /// No description provided for @balancePayable.
   ///
   /// In en, this message translates to:
-  /// **'Balance payable'**
+  /// **'Statement balance'**
   String get balancePayable;
 
   /// No description provided for @outstandingBalance.
   ///
   /// In en, this message translates to:
-  /// **'Outstanding'**
+  /// **'Total owed'**
   String get outstandingBalance;
 
   /// No description provided for @owed.
@@ -373,7 +373,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountsSetting.
   ///
   /// In en, this message translates to:
-  /// **'Accounts Setting'**
+  /// **'Manage accounts'**
   String get accountsSetting;
 
   /// No description provided for @accountGroups.
@@ -421,13 +421,13 @@ abstract class AppLocalizations {
   /// No description provided for @incomeCategorySetting.
   ///
   /// In en, this message translates to:
-  /// **'Income Category Setting'**
+  /// **'Income categories'**
   String get incomeCategorySetting;
 
   /// No description provided for @expenseCategorySetting.
   ///
   /// In en, this message translates to:
-  /// **'Expenses Category Setting'**
+  /// **'Expense categories'**
   String get expenseCategorySetting;
 
   /// No description provided for @addCategory.
@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetNone.
   ///
   /// In en, this message translates to:
-  /// **'No budget set yet. Tap Budget Setting to add one.'**
+  /// **'No budget set yet. Open Budgets to add one.'**
   String get budgetNone;
 
   /// No description provided for @budgetToday.
@@ -1171,7 +1171,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportExcel.
   ///
   /// In en, this message translates to:
-  /// **'Export data to Excel'**
+  /// **'Export to a spreadsheet'**
   String get exportExcel;
 
   /// No description provided for @exportTitle.
@@ -1291,7 +1291,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetSetting.
   ///
   /// In en, this message translates to:
-  /// **'Budget Setting'**
+  /// **'Budgets'**
   String get budgetSetting;
 
   /// No description provided for @budgetRemainingMonthly.
@@ -1399,43 +1399,43 @@ abstract class AppLocalizations {
   /// No description provided for @sectionTrans.
   ///
   /// In en, this message translates to:
-  /// **'Trans.'**
+  /// **'Journal'**
   String get sectionTrans;
 
   /// No description provided for @sectionCategoryAccounts.
   ///
   /// In en, this message translates to:
-  /// **'Category / Accounts'**
+  /// **'Categories and accounts'**
   String get sectionCategoryAccounts;
 
   /// No description provided for @sectionSettings.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'App'**
   String get sectionSettings;
 
   /// No description provided for @transactionSettings.
   ///
   /// In en, this message translates to:
-  /// **'Transaction Settings'**
+  /// **'Periods and weeks'**
   String get transactionSettings;
 
   /// No description provided for @repeatSetting.
   ///
   /// In en, this message translates to:
-  /// **'Repeat Setting'**
+  /// **'Recurring'**
   String get repeatSetting;
 
   /// No description provided for @copyPasteSettings.
   ///
   /// In en, this message translates to:
-  /// **'Copy-Paste Settings'**
+  /// **'Duplicating'**
   String get copyPasteSettings;
 
   /// No description provided for @tagSettings.
   ///
   /// In en, this message translates to:
-  /// **'Tag Settings'**
+  /// **'Tags'**
   String get tagSettings;
 
   /// No description provided for @backupTitle.
@@ -1453,19 +1453,19 @@ abstract class AppLocalizations {
   /// No description provided for @mainCurrency.
   ///
   /// In en, this message translates to:
-  /// **'Main Currency Setting'**
+  /// **'Main currency'**
   String get mainCurrency;
 
   /// No description provided for @subCurrency.
   ///
   /// In en, this message translates to:
-  /// **'Sub Currency Setting'**
+  /// **'Second currency'**
   String get subCurrency;
 
   /// No description provided for @alarmSetting.
   ///
   /// In en, this message translates to:
-  /// **'Alarm Setting'**
+  /// **'Reminder'**
   String get alarmSetting;
 
   /// No description provided for @styleSetting.
@@ -1477,7 +1477,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageSetting.
   ///
   /// In en, this message translates to:
-  /// **'Language Setting'**
+  /// **'Language'**
   String get languageSetting;
 
   /// No description provided for @on.
@@ -1801,7 +1801,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupNotABackup.
   ///
   /// In en, this message translates to:
-  /// **'That file isn\'t a CashCompass backup.'**
+  /// **'That file isn\'t a WAIS backup.'**
   String get backupNotABackup;
 
   /// No description provided for @backupDamaged.
@@ -1903,7 +1903,7 @@ abstract class AppLocalizations {
   /// No description provided for @biometricReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock CashCompass'**
+  /// **'Unlock WAIS'**
   String get biometricReason;
 
   /// No description provided for @biometricsUnavailable.
@@ -1975,7 +1975,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are turned off for CashCompass. Turn them on in your phone\'s Settings to get reminders.'**
+  /// **'Notifications are turned off for WAIS. Turn them on in your phone\'s Settings to get reminders.'**
   String get reminderDenied;
 
   /// No description provided for @reminderTitle.
@@ -2049,6 +2049,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sky'**
   String get accentSky;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About WAIS'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it down. Be wais.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Wais is Filipino for savvy with money. This app helps by keeping your records straight.'**
+  String get aboutIntro;
+
+  /// No description provided for @partWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get partWallet;
+
+  /// No description provided for @partWalletBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cash in your pocket. Add a Cash account and its balance is always in hand.'**
+  String get partWalletBody;
+
+  /// No description provided for @partAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get partAccounts;
+
+  /// No description provided for @partAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks, e-wallets, savings and cards, each with its own balance.'**
+  String get partAccountsBody;
+
+  /// No description provided for @partIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get partIncome;
+
+  /// No description provided for @partIncomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money coming in: pay, gifts, dividends.'**
+  String get partIncomeBody;
+
+  /// No description provided for @partSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get partSpending;
+
+  /// No description provided for @partSpendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money going out, transfer fees included, measured against your budgets.'**
+  String get partSpendingBody;
+
+  /// No description provided for @aboutPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this phone. Nothing is sent anywhere.'**
+  String get aboutPrivate;
+
+  /// No description provided for @aboutSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'About WAIS'**
+  String get aboutSetting;
+
+  /// No description provided for @backupNotEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup files are not encrypted. Anyone who has the file can read your records, so keep it somewhere safe.'**
+  String get backupNotEncrypted;
+
+  /// No description provided for @statsBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get statsBreakdown;
+
+  /// No description provided for @statsNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get statsNotes;
+
+  /// No description provided for @netWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get netWorth;
 }
 
 class _AppLocalizationsDelegate

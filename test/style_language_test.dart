@@ -1,6 +1,6 @@
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/providers.dart';
-import 'package:cashcompass/core/theme/app_theme.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/providers.dart';
+import 'package:wais/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -72,7 +72,7 @@ void main() {
 
     testWidgets('lists the languages the app has, and the phone default', (tester) async {
       final h = await bootApp(tester);
-      await openSetting(tester, 'Language Setting');
+      await openSetting(tester, 'Language');
       expect(find.text('Same as the phone'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
       expect(find.textContaining('English is the only language for now'), findsOneWidget);

@@ -112,7 +112,9 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(monthName(r.month), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                        Text('${md.format(r.range.start)} ~ ${md.format(r.range.end.subtract(const Duration(days: 1)))}', style: TextStyle(color: mc.muted, fontSize: 12)),
+                        // The month name says it all for a calendar month; show dates only when the month starts on another day.
+                        if (r.range.start.day != 1)
+                          Text('${md.format(r.range.start)} ~ ${md.format(r.range.end.subtract(const Duration(days: 1)))}', style: TextStyle(color: mc.muted, fontSize: 12)),
                       ]),
                     ),
                     Container(
@@ -131,7 +133,7 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
                       borderRadius: BorderRadius.circular(4),
                       child: SizedBox(
                         height: 6,
-                        child: Row(children: [
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           if (t.income > 0) Expanded(flex: (t.income * 1000 / both).round().clamp(1, 1000), child: ColoredBox(color: mc.income)),
                           if (t.income > 0 && t.expense > 0) const SizedBox(width: 2),
                           if (t.expense > 0) Expanded(flex: (t.expense * 1000 / both).round().clamp(1, 1000), child: ColoredBox(color: mc.expense)),
@@ -182,8 +184,7 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
       );
     }
 
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
-      TotalsStrip(totals: yearTotals),
+    return ListView(padding: const EdgeInsets.only(top: 4, bottom: 96), children: [
       if (rows.isNotEmpty)
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),

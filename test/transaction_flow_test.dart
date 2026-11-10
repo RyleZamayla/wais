@@ -1,7 +1,7 @@
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/utils/recurrence.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/utils/recurrence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

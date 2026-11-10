@@ -1,5 +1,5 @@
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/providers.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -8,7 +8,7 @@ import 'helpers/app_harness.dart';
 Future<void> openAlarm(WidgetTester tester) async {
   await tester.tap(find.text('More'));
   await settle(tester);
-  await tester.tap(find.text('Alarm Setting'));
+  await tester.tap(find.text('Reminder'));
   await settle(tester);
 }
 

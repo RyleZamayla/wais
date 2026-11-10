@@ -1,10 +1,10 @@
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/utils/account_summary.dart';
-import 'package:cashcompass/core/utils/balance.dart';
-import 'package:cashcompass/core/utils/card_billing.dart';
-import 'package:cashcompass/core/utils/list_utils.dart';
-import 'package:cashcompass/core/utils/period.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/utils/account_summary.dart';
+import 'package:wais/core/utils/balance.dart';
+import 'package:wais/core/utils/card_billing.dart';
+import 'package:wais/core/utils/list_utils.dart';
+import 'package:wais/core/utils/period.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 AccountInfo acct(int id, int balance, {bool hidden = false, bool inTotals = true, int opening = 0, int? stmt, int? due, int? limit}) =>
