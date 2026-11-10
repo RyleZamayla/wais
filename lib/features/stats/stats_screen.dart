@@ -58,19 +58,29 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 onSelectionChanged: (s) => setState(() => _segment = s.first),
               ),
             ),
-            if (_segment != _Segment.budget) ...[
-              const SizedBox(width: 8),
-              DropdownButtonHideUnderline(
-                child: DropdownButton<StatsPeriodType>(
-                  value: period.type,
-                  borderRadius: BorderRadius.circular(12),
-                  items: [for (final t in StatsPeriodType.values) DropdownMenuItem(value: t, child: Text(periodTypeName(l, t)))],
-                  onChanged: (t) {
-                    if (t != null) notifier.setType(t);
-                  },
+          ]),
+        ),
+        // The period choice has its own row under the three tabs, so the tabs look the same on every view.
+        // Budgets are monthly: on that view the row stays, with only Month available.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Row(children: [
+            for (final t in StatsPeriodType.values)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: ChoiceChip(
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    labelPadding: EdgeInsets.zero,
+                    // Scales down a little rather than cutting a word, e.g. "Quarter" on a narrow phone or large text.
+                    label: SizedBox(width: double.infinity, child: FittedBox(fit: BoxFit.scaleDown, child: Text(periodTypeName(l, t), maxLines: 1, softWrap: false))),
+                    selected: effectiveType == t,
+                    onSelected: _segment == _Segment.budget ? null : (_) => notifier.setType(t),
+                  ),
                 ),
               ),
-            ],
           ]),
         ),
         PeriodNavigator(
