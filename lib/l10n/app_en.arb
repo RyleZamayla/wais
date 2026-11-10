@@ -594,5 +594,10 @@
   "backupNotEncrypted": "Backup files are not encrypted. Anyone who has the file can read your records, so keep it somewhere safe.",
   "statsBreakdown": "Chart",
   "statsNotes": "Notes",
-  "netWorth": "Net worth"
+  "netWorth": "Net worth",
+  "sortBy": "Sort by",
+  "sortHighFirst": "Highest first",
+  "sortLowFirst": "Lowest first",
+  "sortAToZ": "A–Z",
+  "sortZToA": "Z–A"
 }

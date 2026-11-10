@@ -2151,6 +2151,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net worth'**
   String get netWorth;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @sortHighFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest first'**
+  String get sortHighFirst;
+
+  /// No description provided for @sortLowFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest first'**
+  String get sortLowFirst;
+
+  /// No description provided for @sortAToZ.
+  ///
+  /// In en, this message translates to:
+  /// **'A–Z'**
+  String get sortAToZ;
+
+  /// No description provided for @sortZToA.
+  ///
+  /// In en, this message translates to:
+  /// **'Z–A'**
+  String get sortZToA;
 }
 
 class _AppLocalizationsDelegate

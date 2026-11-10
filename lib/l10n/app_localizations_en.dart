@@ -1184,4 +1184,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get netWorth => 'Net worth';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortHighFirst => 'Highest first';
+
+  @override
+  String get sortLowFirst => 'Lowest first';
+
+  @override
+  String get sortAToZ => 'A–Z';
+
+  @override
+  String get sortZToA => 'Z–A';
 }

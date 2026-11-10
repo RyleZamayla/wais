@@ -1,7 +1,6 @@
 import 'package:wais/core/db/drift_repositories.dart';
 import 'package:wais/core/db/repositories.dart';
 import 'package:wais/core/db/tables.dart';
-import 'package:wais/core/utils/stats.dart';
 import 'package:wais/features/transactions/transaction_widgets.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -45,10 +44,10 @@ Future<Harness> seedStats(WidgetTester tester, {bool budgets = false}) async {
 
 Finder segment(String label) => find.descendant(of: find.byWidgetPredicate((w) => w is SegmentedButton), matching: find.text(label));
 
+Rect tabsRect(WidgetTester tester) => tester.getRect(find.byWidgetPredicate((w) => w is SegmentedButton).first);
+
 Future<void> pickPeriod(WidgetTester tester, String name) async {
-  await tester.tap(find.byType(DropdownButton<StatsPeriodType>));
-  await settle(tester);
-  await tester.tap(find.text(name).last);
+  await tester.tap(find.widgetWithText(ChoiceChip, name));
   await settle(tester);
 }
 
@@ -220,8 +219,11 @@ void main() {
       expect(find.text('Over budget ₱50.00'), findsOneWidget);
       expect(find.text('Not budgeted'), findsOneWidget);
       expect(find.text('₱65.00'), findsOneWidget); // uncategorised 50.00 + transfer fee 15.00
-      // Budgeting is monthly: no period picker and no Income/Expense tabs here.
-      expect(find.byType(DropdownButton<StatsPeriodType>), findsNothing);
+      // Budgeting is monthly: the period row stays so the tabs do not move, but only Month can be chosen.
+      expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Month')).selected, isTrue);
+      for (final other in ['Week', 'Quarter', 'Year']) {
+        expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, other)).onSelected, isNull, reason: other);
+      }
       await finish(tester);
     });
 
@@ -272,8 +274,11 @@ void main() {
       await tester.tap(find.text('Notes'));
       await settle(tester);
 
-      await tester.tap(find.byTooltip('Reverse order')); // smallest amount first
+      expect(find.text('Sort by'), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_downward), findsOneWidget); // amount starts with the biggest first
+      await tester.tap(find.text('Amount')); // tapping the chosen one flips it: smallest first
       await settle(tester);
+      expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
       expect(top(tester, '(no note)'), lessThan(top(tester, 'Internet')));
       expect(top(tester, 'Internet'), lessThan(top(tester, 'Lunch')));
 
@@ -282,12 +287,15 @@ void main() {
       expect(top(tester, '(no note)'), lessThan(top(tester, 'Internet')));
       expect(top(tester, 'Internet'), lessThan(top(tester, 'Lunch')));
 
-      await tester.tap(find.byTooltip('Reverse order')); // descending by name
+      expect(find.text('A–Z'), findsOneWidget); // names start A to Z, and say so
+      await tester.tap(find.text('Name')); // flip: Z to A
       await settle(tester);
+      expect(find.text('Z–A'), findsOneWidget);
       expect(top(tester, 'Lunch'), lessThan(top(tester, 'Internet')));
 
       await tester.tap(find.text('Count'));
       await settle(tester);
+      expect(find.byIcon(Icons.arrow_downward), findsOneWidget); // switching to a number goes back to biggest first
       expect(top(tester, 'Lunch'), lessThan(top(tester, 'Internet'))); // 2 beats 1
       await finish(tester);
     });
@@ -415,5 +423,19 @@ void main() {
       expect(stored.map((b) => (b.categoryId, b.amount)), [(food, 30000)]);
       await finish(tester);
     });
+  });
+
+  testWidgets('the Chart / Budget / Notes tabs stay exactly where they are on every view', (tester) async {
+    await seedStats(tester, budgets: true);
+    final chart = tabsRect(tester);
+    await tester.tap(find.text('Budget'));
+    await settle(tester);
+    expect(tabsRect(tester), chart);
+    await tester.tap(find.text('Notes'));
+    await settle(tester);
+    expect(tabsRect(tester), chart);
+    await pickPeriod(tester, 'Year');
+    expect(tabsRect(tester), chart);
+    await finish(tester);
   });
 }
