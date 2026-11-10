@@ -31,7 +31,7 @@ extension StatsWatchers on WidgetRef {
   /// The range of the current period, or of the month containing it when [asType] is given.
   DateRange watchStatsRange({StatsPeriodType? asType}) {
     final p = watch(statsPeriodProvider);
-    return statsRange(StatsPeriod(asType ?? p.type, p.anchor), startDay: watchMonthStartDay());
+    return statsRange(StatsPeriod(asType ?? p.type, p.anchor), startDay: watchMonthStartDay(), firstWeekday: watchFirstWeekday());
   }
 
   /// Every transaction in [range]. The Trans filter does not apply to Stats.

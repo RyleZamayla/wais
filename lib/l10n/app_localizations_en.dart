@@ -746,4 +746,385 @@ class AppLocalizationsEn extends AppLocalizations {
   String budgetOfBudget(String spent, String budget) {
     return '$spent of $budget';
   }
+
+  @override
+  String get sectionTrans => 'Trans.';
+
+  @override
+  String get sectionCategoryAccounts => 'Category / Accounts';
+
+  @override
+  String get sectionSettings => 'Settings';
+
+  @override
+  String get transactionSettings => 'Transaction Settings';
+
+  @override
+  String get repeatSetting => 'Repeat Setting';
+
+  @override
+  String get copyPasteSettings => 'Copy-Paste Settings';
+
+  @override
+  String get tagSettings => 'Tag Settings';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get passcodeTitle => 'Passcode';
+
+  @override
+  String get mainCurrency => 'Main Currency Setting';
+
+  @override
+  String get subCurrency => 'Sub Currency Setting';
+
+  @override
+  String get alarmSetting => 'Alarm Setting';
+
+  @override
+  String get styleSetting => 'Style';
+
+  @override
+  String get languageSetting => 'Language Setting';
+
+  @override
+  String get on => 'On';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get exchangeRates => 'Exchange rates';
+
+  @override
+  String get mainCurrencyNote =>
+      'Only the symbol changes. Amounts you have already recorded are not converted.';
+
+  @override
+  String get subCurrencyNote =>
+      'Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.';
+
+  @override
+  String get subCurrencyNoRate => 'No exchange rate is set for this pair yet.';
+
+  @override
+  String get setRates => 'Set exchange rates';
+
+  @override
+  String get ratesHelp =>
+      'How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.';
+
+  @override
+  String get rateInvalid => 'Enter a rate above zero';
+
+  @override
+  String get ratesSaved => 'Exchange rates saved';
+
+  @override
+  String oneEquals(String from) {
+    return '1 $from =';
+  }
+
+  @override
+  String approx(String amount) {
+    return '≈ $amount';
+  }
+
+  @override
+  String reverseRate(String from, String rate, String to) {
+    return '1 $from = $rate $to';
+  }
+
+  @override
+  String currencyOption(String name, String symbol) {
+    return '$name ($symbol)';
+  }
+
+  @override
+  String get monthStartsOn => 'Month starts on day';
+
+  @override
+  String get monthStartHelp =>
+      'For example, set 25 if your pay cycle runs from the 25th. A month with fewer days ends on its last day.';
+
+  @override
+  String get weekStartsOn => 'Week starts on';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get periodPreview => 'This month runs';
+
+  @override
+  String dayNumber(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get repeatEmpty =>
+      'No repeating transactions yet. Choose Repeat / Installment when you record one.';
+
+  @override
+  String get repeatPaused => 'Paused';
+
+  @override
+  String get repeatFinished => 'Completed';
+
+  @override
+  String get deleteRepeatTitle => 'Delete this repeat?';
+
+  @override
+  String get deleteRepeatBody =>
+      'No new transactions will be made. The ones it already made stay.';
+
+  @override
+  String get copyIntro =>
+      'Choose what is filled in when you copy a transaction. The date is always today, and photos are never copied.';
+
+  @override
+  String get copyAmount => 'Amount';
+
+  @override
+  String get copyCategory => 'Category';
+
+  @override
+  String get copyNote => 'Note';
+
+  @override
+  String get copyDescription => 'Description';
+
+  @override
+  String get copyTags => 'Tags';
+
+  @override
+  String get addTagTitle => 'Add tag';
+
+  @override
+  String get renameTag => 'Rename tag';
+
+  @override
+  String get tagsEmpty =>
+      'No tags yet. Add tags when you record a transaction, or tap + here.';
+
+  @override
+  String get deleteTagTitle => 'Delete tag?';
+
+  @override
+  String repeatNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String repeatProgress(int done, int total) {
+    return '$done of $total payments';
+  }
+
+  @override
+  String deleteTagBody(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'no transactions',
+    );
+    return '“$name” will be deleted and taken off $_temp0.';
+  }
+
+  @override
+  String get backupExport => 'Export backup';
+
+  @override
+  String get backupExportHint =>
+      'Saves your data and photos in one file to keep, or to move to another phone.';
+
+  @override
+  String get backupImport => 'Import backup';
+
+  @override
+  String get backupImportHint =>
+      'Replaces everything in the app with the contents of a backup file.';
+
+  @override
+  String get backupReset => 'Reset everything';
+
+  @override
+  String get backupResetHint =>
+      'Deletes all your data and settings and starts fresh.';
+
+  @override
+  String get importConfirmTitle => 'Replace all data?';
+
+  @override
+  String get resetConfirmTitle => 'Reset everything?';
+
+  @override
+  String get resetConfirmBody =>
+      'All accounts, transactions, photos and settings will be permanently deleted. This cannot be undone. Type RESET to confirm.';
+
+  @override
+  String get resetWord => 'RESET';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get resetDone => 'Everything was reset';
+
+  @override
+  String get backupShareFailed =>
+      'Couldn\'t create the backup. Please try again.';
+
+  @override
+  String get backupNotABackup => 'That file isn\'t a CashCompass backup.';
+
+  @override
+  String get backupDamaged => 'That backup file is damaged and can\'t be used.';
+
+  @override
+  String get backupTooNew =>
+      'That backup was made by a newer version of the app. Update the app and try again.';
+
+  @override
+  String get backupTooLarge => 'That file is too large to be a backup.';
+
+  @override
+  String get backupFailed => 'Something went wrong. Nothing was changed.';
+
+  @override
+  String get replaceAction => 'Replace';
+
+  @override
+  String importConfirmBody(String date, int photos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+      zero: 'no photos',
+    );
+    return 'This backup was made on $date and has $_temp0. Everything currently in the app will be replaced.';
+  }
+
+  @override
+  String get enterPasscode => 'Enter passcode';
+
+  @override
+  String get newPasscode => 'Enter a new passcode';
+
+  @override
+  String get confirmPasscode => 'Enter it again to confirm';
+
+  @override
+  String get currentPasscode => 'Enter your current passcode';
+
+  @override
+  String get passcodeWrong => 'Wrong passcode';
+
+  @override
+  String get passcodeMismatch => 'The passcodes didn\'t match. Try again.';
+
+  @override
+  String get passcodeOn => 'Turn on passcode';
+
+  @override
+  String get passcodeOff => 'Turn off passcode';
+
+  @override
+  String get changePasscode => 'Change passcode';
+
+  @override
+  String get useBiometrics => 'Unlock with Face ID / Touch ID';
+
+  @override
+  String get biometricReason => 'Unlock CashCompass';
+
+  @override
+  String get biometricsUnavailable => 'Not available on this device';
+
+  @override
+  String get passcodeIntro =>
+      'Ask for a passcode when you open the app or come back to it. The passcode is 4 digits and is kept only on this device.';
+
+  @override
+  String get passcodeBackspace => 'Delete';
+
+  @override
+  String get useBiometricButton => 'Use Face ID / Touch ID';
+
+  @override
+  String get passcodeSetDone => 'Passcode turned on';
+
+  @override
+  String get passcodeOffDone => 'Passcode turned off';
+
+  @override
+  String get passcodeChangedDone => 'Passcode changed';
+
+  @override
+  String passcodeWait(int seconds) {
+    return 'Too many attempts. Try again in ${seconds}s.';
+  }
+
+  @override
+  String get alarmIntro =>
+      'Get a notification every day to remind you to record your income and expenses.';
+
+  @override
+  String get reminderEnable => 'Daily reminder';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get reminderDenied =>
+      'Notifications are turned off for CashCompass. Turn them on in your phone\'s Settings to get reminders.';
+
+  @override
+  String get reminderTitle => 'Time to log your spending';
+
+  @override
+  String get reminderBody =>
+      'Add today\'s income and expenses to stay on track.';
+
+  @override
+  String get styleIntro =>
+      'Choose the accent colour used for buttons, highlights and the selected tab.';
+
+  @override
+  String get systemDefault => 'Same as the phone';
+
+  @override
+  String get languageIntro =>
+      'English is the only language for now. More will be added over time.';
+
+  @override
+  String get languageName_en => 'English';
+
+  @override
+  String get accentTeal => 'Teal';
+
+  @override
+  String get accentIndigo => 'Indigo';
+
+  @override
+  String get accentViolet => 'Violet';
+
+  @override
+  String get accentPink => 'Pink';
+
+  @override
+  String get accentAmber => 'Amber';
+
+  @override
+  String get accentSky => 'Sky';
 }

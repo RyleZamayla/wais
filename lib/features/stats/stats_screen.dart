@@ -74,7 +74,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           ]),
         ),
         PeriodNavigator(
-          label: statsPeriodLabel(context, effectiveType, period.anchor, startDay: startDay),
+          label: statsPeriodLabel(context, effectiveType, period.anchor, startDay: startDay, firstWeekday: ref.watchFirstWeekday()),
           todayTooltip: l.goToThisMonth,
           onPrevious: () => notifier.shift(-1, as: effectiveType),
           onNext: () => notifier.shift(1, as: effectiveType),

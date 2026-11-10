@@ -75,10 +75,10 @@ class WeekRow {
 }
 
 /// Weeks of [range], newest first, with totals and transactions limited to days inside [range].
-List<WeekRow> weekRows(DateRange range, Iterable<TxRecord> txs) {
+List<WeekRow> weekRows(DateRange range, Iterable<TxRecord> txs, {int firstWeekday = DateTime.sunday}) {
   final inRange = txs.where((t) => range.contains(dateOnly(t.date))).toList();
   return [
-    for (final w in weeksOf(range))
+    for (final w in weeksOf(range, firstWeekday: firstWeekday))
       () {
         final inWeek = inRange.where((t) {
           final d = dateOnly(t.date);

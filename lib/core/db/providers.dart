@@ -1,7 +1,14 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
+
+import '../backup/backup_service.dart';
+import '../security/lock_service.dart';
 import '../services/attachment_files.dart';
+import '../services/backup_picker.dart';
 import '../services/file_sharer.dart';
+import '../services/reminder_scheduler.dart';
 import '../utils/money.dart';
 import 'tables.dart';
 import 'database.dart';
@@ -17,10 +24,32 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 final accountRepoProvider = Provider<AccountRepository>((ref) => DriftAccountRepository(ref.watch(databaseProvider)));
 final categoryRepoProvider = Provider<CategoryRepository>((ref) => DriftCategoryRepository(ref.watch(databaseProvider)));
 final attachmentFilesProvider = Provider<AttachmentFiles>((ref) => DeviceAttachmentFiles());
+final backupPickerProvider = Provider<BackupFilePicker>((ref) => DeviceBackupFilePicker());
+final backupServiceProvider = Provider<BackupService>((ref) => BackupService(db: ref.watch(databaseProvider), files: ref.watch(attachmentFilesProvider)));
+final lockStoreProvider = Provider<LockStore>((ref) => SecureLockStore());
+final lockServiceProvider = Provider<LockService>((ref) => LockService(ref.watch(lockStoreProvider)));
+final biometricAuthProvider = Provider<BiometricAuth>((ref) => DeviceBiometricAuth());
+
+/// The current time. Tests replace it to move the clock.
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// True once the passcode has been entered (or Face ID passed) since the app last went to the
+/// background. Only meaningful while a passcode is set.
+class UnlockedNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void unlock() => state = true;
+  void lock() => state = false;
+}
+
+final unlockedProvider = NotifierProvider<UnlockedNotifier, bool>(UnlockedNotifier.new);
+
+final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => DeviceReminderScheduler());
 final fileSharerProvider = Provider<FileSharer>((ref) => DeviceFileSharer());
 final transactionRepoProvider = Provider<TransactionRepository>(
     (ref) => DriftTransactionRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final budgetRepoProvider = Provider<BudgetRepository>((ref) => DriftBudgetRepository(ref.watch(databaseProvider)));
+final recurringRepoProvider = Provider<RecurringRepository>((ref) => DriftRecurringRepository(ref.watch(databaseProvider)));
 final tagRepoProvider = Provider<TagRepository>((ref) => DriftTagRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
 
@@ -32,6 +61,20 @@ class SettingKeys {
   static const monthStartDay = 'month_start_day';
   static const locale = 'locale';
   static const lastAccountId = 'last_account_id';
+  static const subCurrency = 'sub_currency';
+  static const firstWeekday = 'first_weekday'; // DateTime.sunday (7) or DateTime.monday (1)
+  static const copyAmount = 'copy_amount';
+  static const copyCategory = 'copy_category';
+  static const copyNote = 'copy_note';
+  static const copyDescription = 'copy_description';
+  static const copyTags = 'copy_tags';
+  static const reminderEnabled = 'reminder_enabled';
+  static const reminderHour = 'reminder_hour';
+  static const reminderMinute = 'reminder_minute';
+  static const accent = 'accent';
+  static const lockEnabled = 'lock_enabled'; // mirrors "a passcode is set" for the UI; the code itself is in secure storage
+  static const lockBiometrics = 'lock_biometrics';
+  static const lastRecurringRun = 'last_recurring_run';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }
 
@@ -46,6 +89,40 @@ class SettingKeys {
 AppCurrency currencyOf(Map<String, String>? settings) => AppCurrency.fromCode(settings?[SettingKeys.currency]);
 
 MoneyFormatter moneyOf(Map<String, String>? settings) => MoneyFormatter(currencyOf(settings));
+
+/// The second currency amounts can also be shown in, or null for none.
+AppCurrency? subCurrencyOf(Map<String, String>? settings) {
+  final code = settings?[SettingKeys.subCurrency];
+  if (code == null || code.isEmpty) return null;
+  final c = AppCurrency.fromCode(code);
+  return c == currencyOf(settings) ? null : c; // the same as the main currency means none
+}
+
+/// First day of the week: [DateTime.sunday] (default) or [DateTime.monday].
+int firstWeekdayOf(Map<String, String>? settings) => settings?[SettingKeys.firstWeekday] == '${DateTime.monday}' ? DateTime.monday : DateTime.sunday;
+
+/// The time of the daily reminder as (hour, minute); 20:00 until chosen.
+({int hour, int minute}) reminderTimeOf(Map<String, String>? settings) => (
+      hour: (int.tryParse(settings?[SettingKeys.reminderHour] ?? '') ?? 20).clamp(0, 23),
+      minute: (int.tryParse(settings?[SettingKeys.reminderMinute] ?? '') ?? 0).clamp(0, 59),
+    );
+
+/// The language the user picked, or null to follow the phone. Only languages the app has
+/// translations for are accepted.
+Locale? localeOf(Map<String, String>? settings) {
+  final code = settings?[SettingKeys.locale];
+  if (code == null || code.isEmpty) return null;
+  for (final supported in AppLocalizations.supportedLocales) {
+    if (supported.languageCode == code) return supported;
+  }
+  return null;
+}
+
+/// A yes/no setting that is off unless it was switched on ('1').
+bool flagOfOptIn(Map<String, String>? settings, String key) => settings?[key] == '1';
+
+/// A yes/no setting that is on unless it was switched off.
+bool flagOf(Map<String, String>? settings, String key) => settings?[key] != '0';
 
 /// Day of the month a "month" starts on (1 = calendar month).
 int monthStartDayOf(Map<String, String>? settings) => int.tryParse(settings?[SettingKeys.monthStartDay] ?? '') ?? 1;
@@ -70,6 +147,12 @@ List<CategoryInfo> categoriesOfType(List<CategoryInfo>? all, TxType type) =>
 extension AppWatchers on WidgetRef {
   AppCurrency watchCurrency() => currencyOf(watch(settingsMapProvider).value);
   MoneyFormatter watchMoney() => moneyOf(watch(settingsMapProvider).value);
+  AppCurrency? watchSubCurrency() => subCurrencyOf(watch(settingsMapProvider).value);
+  int watchFirstWeekday() => firstWeekdayOf(watch(settingsMapProvider).value);
+  bool watchFlag(String key) => flagOf(watch(settingsMapProvider).value, key);
+
+  /// Saves one setting.
+  Future<void> putSetting(String key, String value) => read(settingsRepoProvider).set(key, value);
   int watchMonthStartDay() => monthStartDayOf(watch(settingsMapProvider).value);
   CurrencyConverter watchConverter() => converterOf(watch(settingsMapProvider).value);
   List<CategoryInfo> watchCategories(TxType type) => categoriesOfType(watch(allCategoriesProvider).value, type);
@@ -87,3 +170,4 @@ final allCategoriesProvider = StreamProvider<List<CategoryInfo>>((ref) => ref.wa
 
 final tagsProvider = StreamProvider<List<TagInfo>>((ref) => ref.watch(tagRepoProvider).watchAll());
 final budgetsProvider = StreamProvider<List<BudgetInfo>>((ref) => ref.watch(budgetRepoProvider).watchAll());
+final recurringProvider = StreamProvider<List<RecurringInfo>>((ref) => ref.watch(recurringRepoProvider).watchAll());

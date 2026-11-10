@@ -30,7 +30,7 @@ IconData shareIcon(int id, Map<int, CategoryInfo> categories) {
 }
 
 /// "Nov 2026", "Q4 2026", "2026" or "Nov 8 – Nov 14, 2026".
-String statsPeriodLabel(BuildContext context, StatsPeriodType type, DateTime anchor, {required int startDay}) {
+String statsPeriodLabel(BuildContext context, StatsPeriodType type, DateTime anchor, {required int startDay, int firstWeekday = DateTime.sunday}) {
   final l = AppLocalizations.of(context)!;
   final locale = Localizations.localeOf(context).toString();
   final labelled = monthOf(anchor, startDay: startDay);
@@ -43,7 +43,7 @@ String statsPeriodLabel(BuildContext context, StatsPeriodType type, DateTime anc
     case StatsPeriodType.year:
       return '${labelled.year}';
     case StatsPeriodType.week:
-      final range = statsRange(StatsPeriod(type, anchor), startDay: startDay);
+      final range = statsRange(StatsPeriod(type, anchor), startDay: startDay, firstWeekday: firstWeekday);
       final last = range.end.subtract(const Duration(days: 1));
       final md = DateFormat.MMMd(locale);
       return '${l.periodRange(md.format(range.start), md.format(last))}, ${last.year}';

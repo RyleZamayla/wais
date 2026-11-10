@@ -380,5 +380,202 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sectionTrans": "Trans.",
+  "sectionCategoryAccounts": "Category / Accounts",
+  "sectionSettings": "Settings",
+  "transactionSettings": "Transaction Settings",
+  "repeatSetting": "Repeat Setting",
+  "copyPasteSettings": "Copy-Paste Settings",
+  "tagSettings": "Tag Settings",
+  "backupTitle": "Backup",
+  "passcodeTitle": "Passcode",
+  "mainCurrency": "Main Currency Setting",
+  "subCurrency": "Sub Currency Setting",
+  "alarmSetting": "Alarm Setting",
+  "styleSetting": "Style",
+  "languageSetting": "Language Setting",
+  "on": "On",
+  "off": "Off",
+  "none": "None",
+  "exchangeRates": "Exchange rates",
+  "mainCurrencyNote": "Only the symbol changes. Amounts you have already recorded are not converted.",
+  "subCurrencyNote": "Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.",
+  "subCurrencyNoRate": "No exchange rate is set for this pair yet.",
+  "setRates": "Set exchange rates",
+  "ratesHelp": "How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.",
+  "rateInvalid": "Enter a rate above zero",
+  "ratesSaved": "Exchange rates saved",
+  "oneEquals": "1 {from} =",
+  "approx": "≈ {amount}",
+  "@oneEquals": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "@approx": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reverseRate": "1 {from} = {rate} {to}",
+  "@reverseRate": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyOption": "{name} ({symbol})",
+  "@currencyOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "monthStartsOn": "Month starts on day",
+  "monthStartHelp": "For example, set 25 if your pay cycle runs from the 25th. A month with fewer days ends on its last day.",
+  "weekStartsOn": "Week starts on",
+  "sunday": "Sunday",
+  "monday": "Monday",
+  "periodPreview": "This month runs",
+  "dayNumber": "Day {day}",
+  "@dayNumber": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEmpty": "No repeating transactions yet. Choose Repeat / Installment when you record one.",
+  "repeatPaused": "Paused",
+  "repeatFinished": "Completed",
+  "deleteRepeatTitle": "Delete this repeat?",
+  "deleteRepeatBody": "No new transactions will be made. The ones it already made stay.",
+  "copyIntro": "Choose what is filled in when you copy a transaction. The date is always today, and photos are never copied.",
+  "copyAmount": "Amount",
+  "copyCategory": "Category",
+  "copyNote": "Note",
+  "copyDescription": "Description",
+  "copyTags": "Tags",
+  "addTagTitle": "Add tag",
+  "renameTag": "Rename tag",
+  "tagsEmpty": "No tags yet. Add tags when you record a transaction, or tap + here.",
+  "deleteTagTitle": "Delete tag?",
+  "repeatNext": "Next: {date}",
+  "@repeatNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatProgress": "{done} of {total} payments",
+  "@repeatProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTagBody": "“{name}” will be deleted and taken off {count, plural, =0{no transactions} =1{1 transaction} other{{count} transactions}}.",
+  "@deleteTagBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupExport": "Export backup",
+  "backupExportHint": "Saves your data and photos in one file to keep, or to move to another phone.",
+  "backupImport": "Import backup",
+  "backupImportHint": "Replaces everything in the app with the contents of a backup file.",
+  "backupReset": "Reset everything",
+  "backupResetHint": "Deletes all your data and settings and starts fresh.",
+  "importConfirmTitle": "Replace all data?",
+  "resetConfirmTitle": "Reset everything?",
+  "resetConfirmBody": "All accounts, transactions, photos and settings will be permanently deleted. This cannot be undone. Type RESET to confirm.",
+  "resetWord": "RESET",
+  "backupRestored": "Backup restored",
+  "resetDone": "Everything was reset",
+  "backupShareFailed": "Couldn't create the backup. Please try again.",
+  "backupNotABackup": "That file isn't a CashCompass backup.",
+  "backupDamaged": "That backup file is damaged and can't be used.",
+  "backupTooNew": "That backup was made by a newer version of the app. Update the app and try again.",
+  "backupTooLarge": "That file is too large to be a backup.",
+  "backupFailed": "Something went wrong. Nothing was changed.",
+  "replaceAction": "Replace",
+  "importConfirmBody": "This backup was made on {date} and has {photos, plural, =0{no photos} =1{1 photo} other{{photos} photos}}. Everything currently in the app will be replaced.",
+  "@importConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "photos": {
+        "type": "int"
+      }
+    }
+  },
+  "enterPasscode": "Enter passcode",
+  "newPasscode": "Enter a new passcode",
+  "confirmPasscode": "Enter it again to confirm",
+  "currentPasscode": "Enter your current passcode",
+  "passcodeWrong": "Wrong passcode",
+  "passcodeMismatch": "The passcodes didn't match. Try again.",
+  "passcodeOn": "Turn on passcode",
+  "passcodeOff": "Turn off passcode",
+  "changePasscode": "Change passcode",
+  "useBiometrics": "Unlock with Face ID / Touch ID",
+  "biometricReason": "Unlock CashCompass",
+  "biometricsUnavailable": "Not available on this device",
+  "passcodeIntro": "Ask for a passcode when you open the app or come back to it. The passcode is 4 digits and is kept only on this device.",
+  "passcodeBackspace": "Delete",
+  "useBiometricButton": "Use Face ID / Touch ID",
+  "passcodeSetDone": "Passcode turned on",
+  "passcodeOffDone": "Passcode turned off",
+  "passcodeChangedDone": "Passcode changed",
+  "passcodeWait": "Too many attempts. Try again in {seconds}s.",
+  "@passcodeWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "alarmIntro": "Get a notification every day to remind you to record your income and expenses.",
+  "reminderEnable": "Daily reminder",
+  "reminderTime": "Reminder time",
+  "reminderDenied": "Notifications are turned off for CashCompass. Turn them on in your phone's Settings to get reminders.",
+  "reminderTitle": "Time to log your spending",
+  "reminderBody": "Add today's income and expenses to stay on track.",
+  "styleIntro": "Choose the accent colour used for buttons, highlights and the selected tab.",
+  "systemDefault": "Same as the phone",
+  "languageIntro": "English is the only language for now. More will be added over time.",
+  "languageName_en": "English",
+  "accentTeal": "Teal",
+  "accentIndigo": "Indigo",
+  "accentViolet": "Violet",
+  "accentPink": "Pink",
+  "accentAmber": "Amber",
+  "accentSky": "Sky"
 }

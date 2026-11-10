@@ -41,8 +41,9 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
     final selected = _selected!;
 
     final last = range.end.subtract(const Duration(days: 1));
-    final gridStart = range.start.subtract(Duration(days: range.start.weekday % 7));
-    final gridEnd = last.add(Duration(days: 6 - last.weekday % 7));
+    final firstWeekday = ref.watchFirstWeekday();
+    final gridStart = startOfWeek(range.start, firstWeekday: firstWeekday);
+    final gridEnd = startOfWeek(last, firstWeekday: firstWeekday).add(const Duration(days: 6));
     final dayCount = daysBetween(gridStart, gridEnd) + 1;
     final weeks = dayCount ~/ 7;
 
@@ -96,8 +97,9 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
       );
     }
 
-    // 2023-01-01 was a Sunday: used to get localised, Sunday-first weekday names.
-    final weekdayNames = [for (var i = 0; i < 7; i++) DateFormat.E(locale).format(DateTime(2023, 1, 1 + i))];
+    // 2023-01-01 was a Sunday: used to get localised weekday names starting from the first weekday.
+    final headerDays = [for (var i = 0; i < 7; i++) gridStart.add(Duration(days: i))];
+    final weekdayNames = [for (final d in headerDays) DateFormat.E(locale).format(d)];
 
     return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
       TotalsStrip(totals: totalsOf(txs)),
@@ -109,7 +111,7 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
               child: Text(
                 weekdayNames[i],
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: i == 0 ? AppColors.sunday : (i == 6 ? AppColors.saturday : mc.muted)),
+                style: TextStyle(fontSize: 12, color: headerDays[i].weekday == DateTime.sunday ? AppColors.sunday : (headerDays[i].weekday == DateTime.saturday ? AppColors.saturday : mc.muted)),
               ),
             ),
         ]),

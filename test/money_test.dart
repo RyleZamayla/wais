@@ -32,8 +32,13 @@ void main() {
       expect(c.convert(380000, AppCurrency.php, AppCurrency.aud), 10000);
       expect(c.convert(500, AppCurrency.usd, AppCurrency.usd), 500);
     });
-    test('returns null when no rate configured', () {
-      expect(c.convert(100, AppCurrency.usd, AppCurrency.php), isNull);
+    test('a missing pair is worked out through the third currency', () {
+      expect(c.convert(100, AppCurrency.usd, AppCurrency.php), 5700); // USD -> AUD -> PHP: 1.5 * 38 = 57
+    });
+    test('returns null when no rate can be worked out', () {
+      final onlyOne = CurrencyConverter({'AUD>PHP': 38.0});
+      expect(onlyOne.convert(100, AppCurrency.usd, AppCurrency.php), isNull);
+      expect(onlyOne.convert(100, AppCurrency.usd, AppCurrency.aud), isNull);
     });
   });
 }
