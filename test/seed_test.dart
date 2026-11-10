@@ -4,6 +4,7 @@ import 'package:wais/core/db/repositories.dart';
 import 'package:wais/core/db/seed.dart';
 import 'package:wais/core/db/tables.dart';
 import 'package:wais/core/utils/balance.dart';
+import 'package:wais/core/utils/account_summary.dart';
 import 'package:wais/core/utils/card_billing.dart';
 import 'package:wais/core/utils/tx_aggregates.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
@@ -60,26 +61,32 @@ void main() {
     final first = (await allTx(db)).length;
     await seedSampleData(db, today: today);
     expect((await allTx(db)).length, first);
-    expect((await db.select(db.accounts).get()).length, 5);
+    expect((await db.select(db.accounts).get()).length, 6);
     expect((await db.select(db.budgets).get()).length, 6);
     expect((await db.select(db.recurringRules).get()).length, 2);
     expect((await db.select(db.tags).get()).length, 3);
   });
 
-  test('five accounts across the groups, none overdrawn except for the card owing money', () async {
+  test('six accounts across the groups; the card and the loan are the liabilities, nothing else is overdrawn', () async {
     final db = await seeded();
     final accounts = await DriftAccountRepository(db).watchAccounts().first;
     final groups = {for (final g in await DriftAccountRepository(db).watchGroups().first) g.id: g};
-    // Listed in group order: Cash, Accounts, Card, then Savings.
-    expect(accounts.map((a) => a.name), ['Wallet', 'Sample Bank', 'E-Wallet', 'Sample Card', 'Sample Savings']);
+    // Listed in group order: Cash, Accounts, Card, Savings, then Loan and Insurance.
+    expect(accounts.map((a) => a.name), ['Wallet', 'Sample Bank', 'E-Wallet', 'Sample Card', 'Sample Savings', 'Personal loan']);
     for (final a in accounts) {
       if (groups[a.groupId]!.kind == AccountKind.card) {
         expect(a.balance, lessThanOrEqualTo(0), reason: 'the card is a debt');
         expect(-a.balance, lessThan(a.creditLimit!), reason: 'within its limit');
+      } else if (groups[a.groupId]!.name == 'Loan and Insurance') {
+        expect(a.balance, lessThan(0), reason: 'the loan is still owed');
+        expect(a.balance, greaterThan(a.openingBalance), reason: 'but repayments have brought it down');
       } else {
         expect(a.balance, greaterThan(0), reason: '${a.name} is not overdrawn');
       }
     }
+    final totals = summarise(accounts);
+    expect(totals.liabilities, lessThan(0), reason: 'the Accounts tab has liabilities to show');
+    expect(totals.liabilities, accounts.where((a) => a.balance < 0).fold<int>(0, (sum, a) => sum + a.balance), reason: 'the card and the loan');
     final card = accounts.firstWhere((a) => a.name == 'Sample Card');
     expect((card.statementDay, card.paymentDueDay, card.creditLimit), (20, 10, 6000000));
     final billing = computeCardBilling(account: card, txs: await DriftTransactionRepository(db, FakeAttachmentFiles()).watchAll().first, today: today);
@@ -97,11 +104,16 @@ void main() {
     ];
     for (final a in accounts) {
       final isCard = groups[a.groupId]!.kind == AccountKind.card;
+      final isLoan = groups[a.groupId]!.name == 'Loan and Insurance';
       var lowest = a.openingBalance;
+      var highest = a.openingBalance;
       for (final b in runningBalances(a.openingBalance, txs.where((t) => t.accountId == a.id || t.toAccountId == a.id).toList(), a.id)) {
         if (b < lowest) lowest = b;
+        if (b > highest) highest = b;
       }
-      if (isCard) {
+      if (isLoan) {
+        expect(highest, lessThanOrEqualTo(0), reason: 'repayments never overpay the loan');
+      } else if (isCard) {
         expect(-lowest, lessThan(a.creditLimit!), reason: '${a.name} stays within its limit');
       } else {
         expect(lowest, greaterThanOrEqualTo(0), reason: '${a.name} is never overdrawn (lowest ${lowest / 100})');

@@ -57,6 +57,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     final ewallet = await account('Accounts', 'E-Wallet', 6000);
     final savings = await account('Savings', 'Sample Savings', 100000);
     final card = await account('Card', 'Sample Card', 0, stmt: 20, due: 10, limitPesos: 60000);
+    final loan = await account('Loan and Insurance', 'Personal loan', -30000); // owed: a second liability next to the card
 
     // Categories: the starting set, plus a few subcategories to show them off.
     var cats = await db.select(db.categories).get();
@@ -92,6 +93,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       if (d.day == 1) spend(d, 1200000, bank, home, 'Rent', rule: 'rent');
       if (d.day == 5) rows.add(_Row(d, TxType.income, 6000000, bank, cat: income('Salary'), note: 'Monthly pay', tags: const ['Work']));
       if (d.day == 6) rows.add(_Row(d, TxType.transfer, 500000, bank, to: savings, note: 'Savings'));
+      if (d.day == 15) rows.add(_Row(d, TxType.transfer, 250000, bank, to: loan, note: 'Loan repayment'));
       if (d.day == 8) spend(d, 129900, bank, bills, 'Internet', desc: firstSept ? 'Fibre plan, 300 Mbps' : null);
       if (d.day == 10) {
         // Pay the last statement (charges up to the 20th of last month), not what has been spent since,
