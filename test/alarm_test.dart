@@ -8,7 +8,7 @@ import 'helpers/app_harness.dart';
 Future<void> openAlarm(WidgetTester tester) async {
   await tester.tap(find.text('More'));
   await settle(tester);
-  await tester.tap(find.text('Alarm Setting'));
+  await tester.tap(find.text('Reminder'));
   await settle(tester);
 }
 

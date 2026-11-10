@@ -8,21 +8,21 @@ import 'helpers/app_harness.dart';
 void main() {
   // The entry on the More tab and the title of the screen it opens.
   const entries = <(String, String)>[
-    ('Transaction Settings', 'Transaction Settings'),
-    ('Repeat Setting', 'Repeat Setting'),
-    ('Copy-Paste Settings', 'Copy-Paste Settings'),
-    ('Income Category Setting', 'Income Category Setting'),
-    ('Expenses Category Setting', 'Expenses Category Setting'),
-    ('Accounts Setting', 'Account groups'),
-    ('Budget Setting', 'Budget Setting'),
-    ('Tag Settings', 'Tag Settings'),
+    ('Periods and weeks', 'Periods and weeks'),
+    ('Recurring', 'Recurring'),
+    ('Duplicating', 'Duplicating'),
+    ('Income categories', 'Income categories'),
+    ('Expense categories', 'Expense categories'),
+    ('Manage accounts', 'Account groups'),
+    ('Budgets', 'Budgets'),
+    ('Tags', 'Tags'),
     ('Backup', 'Backup'),
     ('Passcode', 'Passcode'),
-    ('Main Currency Setting', 'Main Currency Setting'),
-    ('Sub Currency Setting', 'Sub Currency Setting'),
-    ('Alarm Setting', 'Alarm Setting'),
+    ('Main currency', 'Main currency'),
+    ('Second currency', 'Second currency'),
+    ('Reminder', 'Reminder'),
     ('Style', 'Style'),
-    ('Language Setting', 'Language Setting'),
+    ('Language', 'Language'),
     ('About WAIS', 'About WAIS'),
   ];
 

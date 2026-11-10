@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'WAIS';
 
   @override
-  String get tabStats => 'Stats';
+  String get tabStats => 'Insights';
 
   @override
   String get tabAccounts => 'Accounts';
@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMore => 'More';
 
   @override
-  String get transTitle => 'Trans.';
+  String get transTitle => 'Journal';
 
   @override
   String get income => 'Income';
@@ -33,19 +33,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get total => 'Total';
 
   @override
-  String get tabDaily => 'Daily';
+  String get tabDaily => 'Days';
 
   @override
   String get tabCalendar => 'Calendar';
 
   @override
-  String get tabMonthly => 'Monthly';
+  String get tabMonthly => 'Months';
 
   @override
-  String get tabSummary => 'Summary';
+  String get tabSummary => 'Overview';
 
   @override
-  String get tabDescription => 'Description';
+  String get tabDescription => 'Details';
 
   @override
   String get comingInPhase => 'Coming in a later phase';
@@ -69,10 +69,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liabilities => 'Liabilities';
 
   @override
-  String get balancePayable => 'Balance payable';
+  String get balancePayable => 'Statement balance';
 
   @override
-  String get outstandingBalance => 'Outstanding';
+  String get outstandingBalance => 'Total owed';
 
   @override
   String get owed => 'Owed';
@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editAccount => 'Edit account';
 
   @override
-  String get accountsSetting => 'Accounts Setting';
+  String get accountsSetting => 'Manage accounts';
 
   @override
   String get accountGroups => 'Account groups';
@@ -172,10 +172,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move or delete the accounts in this group first.';
 
   @override
-  String get incomeCategorySetting => 'Income Category Setting';
+  String get incomeCategorySetting => 'Income categories';
 
   @override
-  String get expenseCategorySetting => 'Expenses Category Setting';
+  String get expenseCategorySetting => 'Expense categories';
 
   @override
   String get addCategory => 'Add category';
@@ -551,7 +551,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetOver => 'Over budget';
 
   @override
-  String get budgetNone => 'No budget set yet. Tap Budget Setting to add one.';
+  String get budgetNone => 'No budget set yet. Open Budgets to add one.';
 
   @override
   String get budgetToday => 'Today';
@@ -624,7 +624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferFees => 'Transfer fees';
 
   @override
-  String get exportExcel => 'Export data to Excel';
+  String get exportExcel => 'Export to a spreadsheet';
 
   @override
   String get exportTitle => 'Export transactions';
@@ -686,7 +686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodYear => 'Year';
 
   @override
-  String get budgetSetting => 'Budget Setting';
+  String get budgetSetting => 'Budgets';
 
   @override
   String get budgetRemainingMonthly => 'Remaining (monthly)';
@@ -748,25 +748,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sectionTrans => 'Trans.';
+  String get sectionTrans => 'Journal';
 
   @override
-  String get sectionCategoryAccounts => 'Category / Accounts';
+  String get sectionCategoryAccounts => 'Categories and accounts';
 
   @override
-  String get sectionSettings => 'Settings';
+  String get sectionSettings => 'App';
 
   @override
-  String get transactionSettings => 'Transaction Settings';
+  String get transactionSettings => 'Periods and weeks';
 
   @override
-  String get repeatSetting => 'Repeat Setting';
+  String get repeatSetting => 'Recurring';
 
   @override
-  String get copyPasteSettings => 'Copy-Paste Settings';
+  String get copyPasteSettings => 'Duplicating';
 
   @override
-  String get tagSettings => 'Tag Settings';
+  String get tagSettings => 'Tags';
 
   @override
   String get backupTitle => 'Backup';
@@ -775,19 +775,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passcodeTitle => 'Passcode';
 
   @override
-  String get mainCurrency => 'Main Currency Setting';
+  String get mainCurrency => 'Main currency';
 
   @override
-  String get subCurrency => 'Sub Currency Setting';
+  String get subCurrency => 'Second currency';
 
   @override
-  String get alarmSetting => 'Alarm Setting';
+  String get alarmSetting => 'Reminder';
 
   @override
   String get styleSetting => 'Style';
 
   @override
-  String get languageSetting => 'Language Setting';
+  String get languageSetting => 'Language';
 
   @override
   String get on => 'On';
@@ -1171,4 +1171,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutSetting => 'About WAIS';
+
+  @override
+  String get backupNotEncrypted =>
+      'Backup files are not encrypted. Anyone who has the file can read your records, so keep it somewhere safe.';
+
+  @override
+  String get statsBreakdown => 'Chart';
+
+  @override
+  String get statsNotes => 'Notes';
+
+  @override
+  String get netWorth => 'Net worth';
 }

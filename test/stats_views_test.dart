@@ -38,7 +38,7 @@ Future<Harness> seedStats(WidgetTester tester, {bool budgets = false}) async {
     await real(tester, () => DriftBudgetRepository(h.db).replaceAll(overall: 1000000, perCategory: {food: 100000, bills: 10000}));
   }
   await settle(tester);
-  await tester.tap(find.text('Stats'));
+  await tester.tap(find.text('Insights'));
   await settle(tester);
   return h;
 }
@@ -131,7 +131,7 @@ void main() {
 
     testWidgets('Stats ignore the Trans filter', (tester) async {
       await seedStats(tester);
-      await tester.tap(find.text(DateFormat.Md('en').format(now))); // the Trans tab, labelled with today's date
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Journal'))); // the Journal tab
       await settle(tester);
       await tester.tap(find.byTooltip('Filter'));
       await settle(tester);
@@ -141,7 +141,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('Apply'));
       await settle(tester);
-      await tester.tap(find.text('Stats'));
+      await tester.tap(find.text('Insights'));
       await settle(tester);
       expect(find.text('Bills'), findsOneWidget); // still counted
       expect(find.text('₱1,015.00'), findsWidgets);
@@ -197,7 +197,7 @@ void main() {
       await tester.tap(find.text('Budget'));
       await settle(tester);
       expect(find.text('No budget set'), findsOneWidget);
-      await tester.tap(find.text('Budget Setting'));
+      await tester.tap(find.text('Budgets'));
       await settle(tester);
       expect(find.text('Overall monthly budget'), findsOneWidget);
       await finish(tester);
@@ -253,7 +253,7 @@ void main() {
   group('Note', () {
     testWidgets('transactions grouped by note with count and total, biggest first', (tester) async {
       await seedStats(tester);
-      await tester.tap(find.text('Note'));
+      await tester.tap(find.text('Notes'));
       await settle(tester);
 
       expect(find.text('Lunch'), findsOneWidget);
@@ -269,7 +269,7 @@ void main() {
 
     testWidgets('sorting by amount, count and name, and reversing', (tester) async {
       await seedStats(tester);
-      await tester.tap(find.text('Note'));
+      await tester.tap(find.text('Notes'));
       await settle(tester);
 
       await tester.tap(find.byTooltip('Reverse order')); // smallest amount first
@@ -294,7 +294,7 @@ void main() {
 
     testWidgets('tapping a note lists its transactions', (tester) async {
       await seedStats(tester);
-      await tester.tap(find.text('Note'));
+      await tester.tap(find.text('Notes'));
       await settle(tester);
       await tester.tap(find.text('Lunch'));
       await settle(tester);
@@ -308,7 +308,7 @@ void main() {
 
     testWidgets('the Income tab groups income notes', (tester) async {
       await seedStats(tester);
-      await tester.tap(find.text('Note'));
+      await tester.tap(find.text('Notes'));
       await settle(tester);
       await tester.tap(find.text('₱35,000.00').first);
       await settle(tester);
@@ -323,34 +323,48 @@ void main() {
       await settle(tester);
       final label = DateFormat.yMMM('en').format(DateTime(now.year, now.month - 1));
       expect(find.text(label), findsOneWidget);
-      await tester.tap(find.text('Note'));
+      await tester.tap(find.text('Notes'));
       await settle(tester);
       expect(find.text(label), findsOneWidget);
-      await tester.tap(segment('Stats'));
+      await tester.tap(segment('Chart'));
       await settle(tester);
       expect(find.text(label), findsOneWidget);
       await finish(tester);
     });
   });
 
-  group('Budget Setting', () {
+  group('Budgets', () {
     Future<void> open(WidgetTester tester) async {
       await tester.tap(find.text('Budget'));
       await settle(tester);
-      await tester.tap(find.text('Budget Setting'));
+      await tester.tap(find.text('Budgets'));
       await settle(tester);
     }
 
     testWidgets('shows the current budgets and lists the top-level expense categories', (tester) async {
       await seedStats(tester, budgets: true);
       await open(tester);
-      expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Overall monthly budget')).controller!.text, '10000.00');
-      expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Food')).controller!.text, '1000.00');
+      expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Overall monthly budget')).controller!.text, '10,000.00');
+      expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Food')).controller!.text, '1,000.00');
       expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Bills')).controller!.text, '100.00');
       expect(find.widgetWithText(TextFormField, 'Transport'), findsOneWidget);
       expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Transport')).controller!.text, '');
       expect(find.widgetWithText(TextFormField, 'Dining out'), findsNothing); // a subcategory: covered by Food
       expect(find.widgetWithText(TextFormField, 'Salary'), findsNothing); // an income category
+      await finish(tester);
+    });
+
+    testWidgets('amounts get thousands separators as they are typed, and save as the plain number', (tester) async {
+      final h = await seedStats(tester, budgets: true);
+      await open(tester);
+      final overall = find.widgetWithText(TextFormField, 'Overall monthly budget');
+      await tester.enterText(overall, '45000');
+      expect(tester.widget<TextFormField>(overall).controller!.text, '45,000');
+      await tester.scrollUntilVisible(find.text('Save'), 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Save'));
+      await settle(tester);
+      final saved = await real(tester, () => DriftBudgetRepository(h.db).watchAll().first);
+      expect(saved.any((b) => b.categoryId == null && b.amount == 4500000), isTrue);
       await finish(tester);
     });
 
@@ -373,10 +387,10 @@ void main() {
       await finish(tester);
     });
 
-    testWidgets('an invalid amount is rejected and nothing is saved', (tester) async {
+    testWidgets('a lone decimal point is rejected and nothing is saved', (tester) async {
       final h = await seedStats(tester, budgets: true);
       await open(tester);
-      await tester.enterText(find.widgetWithText(TextFormField, 'Overall monthly budget'), 'abc');
+      await tester.enterText(find.widgetWithText(TextFormField, 'Overall monthly budget'), '.');
       await tester.scrollUntilVisible(find.text('Save'), 200, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Save'));
       await settle(tester);
@@ -391,7 +405,7 @@ void main() {
       final food = await categoryId(tester, h.db, 'Food');
       await tester.tap(find.text('More'));
       await settle(tester);
-      await tester.tap(find.text('Budget Setting'));
+      await tester.tap(find.text('Budgets'));
       await settle(tester);
       await tester.enterText(find.widgetWithText(TextFormField, 'Food'), '300');
       await tester.scrollUntilVisible(find.text('Save'), 200, scrollable: find.byType(Scrollable).first);

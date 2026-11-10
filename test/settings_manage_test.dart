@@ -42,7 +42,7 @@ void main() {
     testWidgets('lists repeats and installment plans, and says so when there are none', (tester) async {
       final h = await bootApp(tester);
       final ids = await seedAccounts(tester, h.db);
-      await openMore(tester, 'Repeat Setting');
+      await openMore(tester, 'Recurring');
       expect(find.textContaining('No repeating transactions yet'), findsOneWidget);
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
@@ -55,7 +55,7 @@ void main() {
           type: TxType.expense, date: DateTime(2026, 1, 20), amount: 50000, accountId: ids.wallet, note: 'Phone plan',
           recurrence: const RecurrenceDraft(frequency: Frequency.monthly, installments: 12))));
       await settle(tester);
-      await tester.tap(find.text('Repeat Setting'));
+      await tester.tap(find.text('Recurring'));
       await settle(tester);
       expect(find.text('Rent'), findsOneWidget);
       expect(find.textContaining('₱1,200.00 · Monthly'), findsOneWidget);
@@ -73,7 +73,7 @@ void main() {
           type: TxType.expense, date: DateTime(2026, 1, 15), amount: 100, accountId: ids.bank, note: 'Rent',
           recurrence: const RecurrenceDraft(frequency: Frequency.monthly))));
       await settle(tester);
-      await openMore(tester, 'Repeat Setting');
+      await openMore(tester, 'Recurring');
       final rules = DriftRecurringRepository(h.db);
 
       await tester.tap(find.byType(Switch));
@@ -109,7 +109,7 @@ void main() {
           recurrence: const RecurrenceDraft(frequency: Frequency.weekly, installments: 2))));
       await real(tester, () => DriftRecurringRepository(h.db).generateDue(DateTime(2026, 2, 1)));
       await settle(tester);
-      await openMore(tester, 'Repeat Setting');
+      await openMore(tester, 'Recurring');
       expect(find.textContaining('Completed'), findsOneWidget);
       expect(tester.widget<Switch>(find.byType(Switch)).onChanged, isNull);
       await finish(tester);
@@ -128,7 +128,7 @@ void main() {
           categoryId: food, note: 'Lunch', description: 'With the team', tagIds: [tagId])));
       await settle(tester);
 
-      await openMore(tester, 'Copy-Paste Settings');
+      await openMore(tester, 'Duplicating');
       for (final s in tester.widgetList<SwitchListTile>(find.byType(SwitchListTile))) {
         expect(s.value, isTrue);
       }
@@ -139,7 +139,7 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
 
-      await tester.tap(find.text(dateLabelMd()));
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Journal')));
       await settle(tester);
       await tester.tap(find.text('Lunch'));
       await settle(tester);
@@ -165,7 +165,7 @@ void main() {
     testWidgets('add, rename and delete a tag', (tester) async {
       final h = await bootApp(tester);
       final ids = await seedAccounts(tester, h.db);
-      await openMore(tester, 'Tag Settings');
+      await openMore(tester, 'Tags');
       expect(find.textContaining('No tags yet'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Add tag'));
@@ -238,4 +238,3 @@ void main() {
   });
 }
 
-String dateLabelMd() => '${DateTime.now().month}/${DateTime.now().day}';

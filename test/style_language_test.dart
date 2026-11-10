@@ -72,7 +72,7 @@ void main() {
 
     testWidgets('lists the languages the app has, and the phone default', (tester) async {
       final h = await bootApp(tester);
-      await openSetting(tester, 'Language Setting');
+      await openSetting(tester, 'Language');
       expect(find.text('Same as the phone'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
       expect(find.textContaining('English is the only language for now'), findsOneWidget);

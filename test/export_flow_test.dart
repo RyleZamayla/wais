@@ -34,9 +34,9 @@ Future<({int wallet, int bank, int bills})> seedMonth(WidgetTester tester, Harne
 }
 
 Future<void> openExport(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(Tab, 'Summary'));
+  await tester.tap(find.widgetWithText(Tab, 'Overview'));
   await settle(tester);
-  await tester.tap(find.text('Export data to Excel'));
+  await tester.tap(find.text('Export to a spreadsheet'));
   await settle(tester);
 }
 
@@ -121,7 +121,7 @@ void main() {
     expect(csvText(h.sharer.shared.last), contains('Old bill'));
     expect(csvText(h.sharer.shared.last), isNot(contains('Last year')));
 
-    await tester.tap(find.text('Export data to Excel'));
+    await tester.tap(find.text('Export to a spreadsheet'));
     await settle(tester);
     await tester.tap(find.text('All time'));
     await settle(tester);
