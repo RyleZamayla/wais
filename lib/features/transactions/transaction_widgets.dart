@@ -12,7 +12,8 @@ import '../../core/utils/tx_aggregates.dart';
 import '../../l10n/app_localizations.dart';
 import 'transaction_providers.dart';
 
-/// Income, expense and total for whatever period the tab is showing.
+/// Net result for whatever period the tab is showing, with income and expense split out and a bar
+/// showing how the money in compares with the money out.
 class TotalsStrip extends ConsumerWidget {
   const TotalsStrip({super.key, required this.totals});
   final Totals totals;
@@ -22,21 +23,50 @@ class TotalsStrip extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
-    Widget cell(String label, int v, Color c) => Expanded(
-          child: Column(children: [
-            Text(label, style: TextStyle(color: mc.muted, fontSize: 12)),
-            const SizedBox(height: 2),
-            FittedBox(child: Text(fmt.plain(v), style: TextStyle(color: c, fontSize: 17, fontWeight: FontWeight.w600))),
-          ]),
-        );
+    final scheme = Theme.of(context).colorScheme;
+    final flow = totals.income + totals.expense;
+    final inShare = flow == 0 ? 0.5 : totals.income / flow;
+
+    Widget side(String label, int v, Color c, IconData icon) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 14, color: c),
+          const SizedBox(width: 4),
+          Text('$label ', style: TextStyle(color: mc.muted, fontSize: 12)),
+          Text(fmt.plain(v), style: TextStyle(color: c, fontSize: 14, fontWeight: FontWeight.w600)),
+        ]);
+
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(14)),
-      child: Row(children: [
-        cell(l.typeIncome, totals.income, mc.income),
-        cell(l.typeExpense, totals.expense, mc.expense),
-        cell(l.total, totals.net, Theme.of(context).colorScheme.onSurface),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(20)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+          Text(l.total, style: TextStyle(color: mc.muted, fontSize: 12)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FittedBox(
+              alignment: Alignment.centerLeft,
+              fit: BoxFit.scaleDown,
+              child: Text(fmt.plain(totals.net), style: TextStyle(color: scheme.onSurface, fontSize: 24, fontWeight: FontWeight.w700)),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 6,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(flex: (inShare * 1000).round().clamp(1, 999), child: ColoredBox(color: flow == 0 ? scheme.outlineVariant : mc.income)),
+              const SizedBox(width: 2),
+              Expanded(flex: ((1 - inShare) * 1000).round().clamp(1, 999), child: ColoredBox(color: flow == 0 ? scheme.outlineVariant : mc.expense)),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(spacing: 18, runSpacing: 4, children: [
+          side(l.typeIncome, totals.income, mc.income, Icons.south_west),
+          side(l.typeExpense, totals.expense, mc.expense, Icons.north_east),
+        ]),
       ]),
     );
   }
@@ -158,9 +188,9 @@ class TransactionTile extends ConsumerWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(note.isNotEmpty ? note : categoryName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16)),
+              Text(note.isNotEmpty ? note : categoryName, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16)),
               const SizedBox(height: 2),
-              Text(subtitleParts.join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: mc.muted)),
+              Text(subtitleParts.join(' · '), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: mc.muted)),
               if (showDescription && desc.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
