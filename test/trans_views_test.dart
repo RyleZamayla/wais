@@ -219,8 +219,8 @@ void main() {
       for (var m = 1; m <= 12; m++) {
         if (m != now.month && m != otherMonth) expect(find.text(name(m)), findsNothing); // no empty months
       }
-      // Two month ranges, plus the week headers of the open (current) month.
-      expect(find.textContaining('~'), findsNWidgets(2 + currentMonthWeeks()));
+      // Only the week headers of the open (current) month show a range; a calendar month needs none, its name says it.
+      expect(find.textContaining('~'), findsNWidgets(currentMonthWeeks()));
       await finish(tester);
     });
 
@@ -291,23 +291,23 @@ void main() {
       final ids = await seedMonth(tester, h);
       await seedOtherMonth(tester, h, ids.wallet);
       await openTab(tester, 'Monthly');
-      expect(find.textContaining('~'), findsNWidgets(2 + currentMonthWeeks())); // the current month is open
+      expect(find.textContaining('~'), findsNWidgets(currentMonthWeeks())); // the current month is open, so only its weeks show ranges
       expect(find.text('Lunch'), findsOneWidget);
 
       await tester.tap(find.text(name(otherMonth))); // opening another closes the current one
       await settle(tester);
-      expect(find.textContaining('~'), findsNWidgets(2 + otherMonthWeeks()));
+      expect(find.textContaining('~'), findsNWidgets(otherMonthWeeks()));
       expect(find.text('Lunch'), findsNothing);
       expect(find.text('Old bill'), findsOneWidget);
 
       await tester.tap(find.text(name(otherMonth))); // tapping the open one closes it
       await settle(tester);
-      expect(find.textContaining('~'), findsNWidgets(2));
+      expect(find.textContaining('~'), findsNothing); // all closed: no weeks, and calendar months show no range
       expect(find.text('Old bill'), findsNothing);
 
       await tester.tap(find.text(name(now.month))); // and the current month opens again
       await settle(tester);
-      expect(find.textContaining('~'), findsNWidgets(2 + currentMonthWeeks()));
+      expect(find.textContaining('~'), findsNWidgets(currentMonthWeeks()));
       await finish(tester);
     });
 
@@ -326,7 +326,7 @@ void main() {
       await settle(tester);
       expect(find.text('${now.year}'), findsOneWidget);
       expect(find.text(name(now.month)), findsOneWidget);
-      expect(find.textContaining('~'), findsNWidgets(1 + currentMonthWeeks())); // the current month opens again
+      expect(find.textContaining('~'), findsNWidgets(currentMonthWeeks())); // the current month opens again
       await finish(tester);
     });
 

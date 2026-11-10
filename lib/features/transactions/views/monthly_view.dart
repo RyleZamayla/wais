@@ -112,7 +112,9 @@ class _MonthlyViewState extends ConsumerState<MonthlyView> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(monthName(r.month), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                        Text('${md.format(r.range.start)} ~ ${md.format(r.range.end.subtract(const Duration(days: 1)))}', style: TextStyle(color: mc.muted, fontSize: 12)),
+                        // The month name says it all for a calendar month; show dates only when the month starts on another day.
+                        if (r.range.start.day != 1)
+                          Text('${md.format(r.range.start)} ~ ${md.format(r.range.end.subtract(const Duration(days: 1)))}', style: TextStyle(color: mc.muted, fontSize: 12)),
                       ]),
                     ),
                     Container(

@@ -83,7 +83,7 @@ class TotalsHeader extends ConsumerWidget {
       child: Column(children: [
         Row(children: [
           tile(l.assets, totals.assets, mc.income),
-          tile(l.liabilities, totals.liabilities, mc.expense),
+          tile(l.liabilities, totals.liabilities, totals.liabilities == 0 ? mc.muted : mc.expense),
           tile(l.total, totals.total, Theme.of(context).colorScheme.onSurface),
         ]),
         if (converted != null)
