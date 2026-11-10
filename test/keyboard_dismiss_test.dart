@@ -57,7 +57,7 @@ void main() {
     }
 
     expect(await typeAndLeave('75'), '75.00');
-    expect(await typeAndLeave('1,234.5'), '1234.50');
+    expect(await typeAndLeave('1,234.5'), '1,234.50'); // separators stay in the shown amount
     expect(await typeAndLeave('19.999'), '19.99'); // extra decimals are cut, not rounded, when saved
     expect(await typeAndLeave('0'), '0'); // left as typed so the validation message can explain it
     await finish(tester);
