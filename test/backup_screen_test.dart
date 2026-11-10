@@ -32,6 +32,13 @@ Future<List<int>> otherBackup(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('the screen warns that backup files are not encrypted', (tester) async {
+    await bootApp(tester);
+    await openBackup(tester);
+    expect(find.textContaining('not encrypted'), findsOneWidget);
+    await finish(tester);
+  });
+
   testWidgets('export: shares a zip named for today with the data in it', (tester) async {
     final h = await bootApp(tester);
     await seedAccounts(tester, h.db);

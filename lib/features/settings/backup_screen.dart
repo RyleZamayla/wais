@@ -125,6 +125,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         if (_busy) const LinearProgressIndicator(),
         Builder(builder: (btn) => action(Icons.ios_share, l.backupExport, l.backupExportHint, () => _export(btn))),
         action(Icons.file_open_outlined, l.backupImport, l.backupImportHint, _import),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Icon(Icons.info_outline, size: 18, color: AppColors.muted),
+            const SizedBox(width: 8),
+            Expanded(child: Text(l.backupNotEncrypted, style: const TextStyle(color: AppColors.muted, fontSize: 13))),
+          ]),
+        ),
         const Divider(),
         action(Icons.delete_forever_outlined, l.backupReset, l.backupResetHint, _reset, color: AppColors.expenseRed),
         if (_message != null)
