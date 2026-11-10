@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/seed.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The More tab.
@@ -35,6 +36,13 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+        ListTile(
+          contentPadding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          leading: const WaisMark(size: 44),
+          title: Text(l.appName, style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text(l.aboutTagline),
+          onTap: () => context.push('/more/about'),
+        ),
         section(l.sectionTrans),
         tile(Icons.menu_book_outlined, l.transactionSettings, '/more/transaction-settings'),
         tile(Icons.repeat, l.repeatSetting, '/more/repeat'),
