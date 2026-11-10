@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/features/transactions/export_sheet.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/features/transactions/export_sheet.dart';
 import 'package:excel/excel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,7 +68,7 @@ void main() {
 
     expect(h.sharer.shared.length, 1);
     final f = h.sharer.shared.single;
-    expect(f.name, 'cashcompass-$monthStem.csv');
+    expect(f.name, 'wais-$monthStem.csv');
     expect(f.mimeType, 'text/csv');
     final lines = csvText(f).trim().split('\r\n');
     expect(lines.length, 5); // header + 4 transactions
@@ -87,7 +87,7 @@ void main() {
     await settle(tester);
 
     final f = h.sharer.shared.single;
-    expect(f.name, 'cashcompass-$monthStem.xlsx');
+    expect(f.name, 'wais-$monthStem.xlsx');
     expect(f.mimeType, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     final sheet = Excel.decodeBytes(f.bytes)['Transactions'];
     expect(sheet.rows.length, 5);
@@ -117,7 +117,7 @@ void main() {
     expect(find.text('5 transactions'), findsOneWidget); // this year, not last year's
     await tester.tap(find.text('CSV (.csv)'));
     await settle(tester);
-    expect(h.sharer.shared.last.name, 'cashcompass-${now.year}.csv');
+    expect(h.sharer.shared.last.name, 'wais-${now.year}.csv');
     expect(csvText(h.sharer.shared.last), contains('Old bill'));
     expect(csvText(h.sharer.shared.last), isNot(contains('Last year')));
 
@@ -128,7 +128,7 @@ void main() {
     expect(find.text('6 transactions'), findsOneWidget);
     await tester.tap(find.text('CSV (.csv)'));
     await settle(tester);
-    expect(h.sharer.shared.last.name, 'cashcompass-all.csv');
+    expect(h.sharer.shared.last.name, 'wais-all.csv');
     expect(csvText(h.sharer.shared.last), contains('Last year'));
     await finish(tester);
   });

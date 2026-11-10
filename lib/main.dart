@@ -12,17 +12,17 @@ import 'core/widgets/tap_to_dismiss_keyboard.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
-  runApp(const ProviderScope(child: CashCompassApp()));
+  runApp(const ProviderScope(child: WaisApp()));
 }
 
-class CashCompassApp extends ConsumerStatefulWidget {
-  const CashCompassApp({super.key});
+class WaisApp extends ConsumerStatefulWidget {
+  const WaisApp({super.key});
 
   @override
-  ConsumerState<CashCompassApp> createState() => _CashCompassAppState();
+  ConsumerState<WaisApp> createState() => _WaisAppState();
 }
 
-class _CashCompassAppState extends ConsumerState<CashCompassApp> {
+class _WaisAppState extends ConsumerState<WaisApp> {
   final _router = createAppRouter();
 
   @override

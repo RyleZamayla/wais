@@ -1,4 +1,4 @@
-import 'package:cashcompass/core/utils/recurrence.dart';
+import 'package:wais/core/utils/recurrence.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

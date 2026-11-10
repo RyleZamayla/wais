@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:cashcompass/core/security/lock_service.dart';
+import 'package:wais/core/security/lock_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/fake_security.dart';

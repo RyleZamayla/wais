@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cashcompass/core/services/attachment_files.dart';
+import 'package:wais/core/services/attachment_files.dart';
 
 /// In-memory stand-in for photo storage: no camera, no disk.
 class FakeAttachmentFiles implements AttachmentFiles {

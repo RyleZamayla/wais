@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/export/transaction_export.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/export/transaction_export.dart';
 import 'package:drift/native.dart';
 import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';

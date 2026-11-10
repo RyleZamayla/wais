@@ -1,5 +1,5 @@
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/utils/balance.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/utils/balance.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

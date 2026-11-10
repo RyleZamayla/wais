@@ -1,8 +1,8 @@
-import 'package:cashcompass/core/utils/period.dart';
-import 'package:cashcompass/core/utils/stats.dart';
-import 'package:cashcompass/core/utils/tx_aggregates.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
+import 'package:wais/core/utils/period.dart';
+import 'package:wais/core/utils/stats.dart';
+import 'package:wais/core/utils/tx_aggregates.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';

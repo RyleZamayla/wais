@@ -1,10 +1,10 @@
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/providers.dart';
-import 'package:cashcompass/core/db/repositories.dart';
-import 'package:cashcompass/core/db/tables.dart';
-import 'package:cashcompass/core/utils/recurrence.dart';
-import 'package:cashcompass/core/widgets/app_lifecycle_hooks.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/providers.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
+import 'package:wais/core/utils/recurrence.dart';
+import 'package:wais/core/widgets/app_lifecycle_hooks.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

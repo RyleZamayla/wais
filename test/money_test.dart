@@ -1,4 +1,4 @@
-import 'package:cashcompass/core/utils/money.dart';
+import 'package:wais/core/utils/money.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

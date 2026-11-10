@@ -1,6 +1,6 @@
-import 'package:cashcompass/core/db/drift_repositories.dart';
-import 'package:cashcompass/core/db/providers.dart';
-import 'package:cashcompass/core/theme/app_theme.dart';
+import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/providers.dart';
+import 'package:wais/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,4 +1,4 @@
-import 'package:cashcompass/core/services/backup_picker.dart';
+import 'package:wais/core/services/backup_picker.dart';
 
 class FakeBackupPicker implements BackupFilePicker {
   /// What the next call returns (null = the user cancelled).

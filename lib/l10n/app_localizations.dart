@@ -97,7 +97,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'CashCompass'**
+  /// **'WAIS'**
   String get appName;
 
   /// No description provided for @tabStats.
@@ -1801,7 +1801,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupNotABackup.
   ///
   /// In en, this message translates to:
-  /// **'That file isn\'t a CashCompass backup.'**
+  /// **'That file isn\'t a WAIS backup.'**
   String get backupNotABackup;
 
   /// No description provided for @backupDamaged.
@@ -1903,7 +1903,7 @@ abstract class AppLocalizations {
   /// No description provided for @biometricReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock CashCompass'**
+  /// **'Unlock WAIS'**
   String get biometricReason;
 
   /// No description provided for @biometricsUnavailable.
@@ -1975,7 +1975,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are turned off for CashCompass. Turn them on in your phone\'s Settings to get reminders.'**
+  /// **'Notifications are turned off for WAIS. Turn them on in your phone\'s Settings to get reminders.'**
   String get reminderDenied;
 
   /// No description provided for @reminderTitle.
@@ -2049,6 +2049,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sky'**
   String get accentSky;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About WAIS'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it down. Be wais.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Wais is Filipino for savvy with money. This app helps by keeping your records straight.'**
+  String get aboutIntro;
+
+  /// No description provided for @partWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get partWallet;
+
+  /// No description provided for @partWalletBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cash in your pocket. Add a Cash account and its balance is always in hand.'**
+  String get partWalletBody;
+
+  /// No description provided for @partAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get partAccounts;
+
+  /// No description provided for @partAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks, e-wallets, savings and cards, each with its own balance.'**
+  String get partAccountsBody;
+
+  /// No description provided for @partIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get partIncome;
+
+  /// No description provided for @partIncomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money coming in: pay, gifts, dividends.'**
+  String get partIncomeBody;
+
+  /// No description provided for @partSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get partSpending;
+
+  /// No description provided for @partSpendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Money going out, transfer fees included, measured against your budgets.'**
+  String get partSpendingBody;
+
+  /// No description provided for @aboutPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this phone. Nothing is sent anywhere.'**
+  String get aboutPrivate;
+
+  /// No description provided for @aboutSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'About WAIS'**
+  String get aboutSetting;
 }
 
 class _AppLocalizationsDelegate

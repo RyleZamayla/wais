@@ -1,5 +1,5 @@
-import 'package:cashcompass/core/services/reminder_scheduler.dart';
-import 'package:cashcompass/core/security/lock_service.dart';
+import 'package:wais/core/services/reminder_scheduler.dart';
+import 'package:wais/core/security/lock_service.dart';
 
 class FakeLockStore implements LockStore {
   String? value;

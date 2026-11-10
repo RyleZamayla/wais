@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'CashCompass';
+  String get appName => 'WAIS';
 
   @override
   String get tabStats => 'Stats';
@@ -985,7 +985,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t create the backup. Please try again.';
 
   @override
-  String get backupNotABackup => 'That file isn\'t a CashCompass backup.';
+  String get backupNotABackup => 'That file isn\'t a WAIS backup.';
 
   @override
   String get backupDamaged => 'That backup file is damaged and can\'t be used.';
@@ -1046,7 +1046,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useBiometrics => 'Unlock with Face ID / Touch ID';
 
   @override
-  String get biometricReason => 'Unlock CashCompass';
+  String get biometricReason => 'Unlock WAIS';
 
   @override
   String get biometricsUnavailable => 'Not available on this device';
@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderDenied =>
-      'Notifications are turned off for CashCompass. Turn them on in your phone\'s Settings to get reminders.';
+      'Notifications are turned off for WAIS. Turn them on in your phone\'s Settings to get reminders.';
 
   @override
   String get reminderTitle => 'Time to log your spending';
@@ -1127,4 +1127,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accentSky => 'Sky';
+
+  @override
+  String get aboutTitle => 'About WAIS';
+
+  @override
+  String get aboutTagline => 'Write it down. Be wais.';
+
+  @override
+  String get aboutIntro =>
+      'Wais is Filipino for savvy with money. This app helps by keeping your records straight.';
+
+  @override
+  String get partWallet => 'Wallet';
+
+  @override
+  String get partWalletBody =>
+      'The cash in your pocket. Add a Cash account and its balance is always in hand.';
+
+  @override
+  String get partAccounts => 'Accounts';
+
+  @override
+  String get partAccountsBody =>
+      'Banks, e-wallets, savings and cards, each with its own balance.';
+
+  @override
+  String get partIncome => 'Income';
+
+  @override
+  String get partIncomeBody => 'Money coming in: pay, gifts, dividends.';
+
+  @override
+  String get partSpending => 'Spending';
+
+  @override
+  String get partSpendingBody =>
+      'Money going out, transfer fees included, measured against your budgets.';
+
+  @override
+  String get aboutPrivate =>
+      'Everything stays on this phone. Nothing is sent anywhere.';
+
+  @override
+  String get aboutSetting => 'About WAIS';
 }

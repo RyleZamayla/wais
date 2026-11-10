@@ -53,6 +53,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
         tile(Icons.language, l.languageSetting, '/more/language'),
+        tile(Icons.info_outline, l.aboutSetting, '/more/about'),
         section(l.myFeatures),
         ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: Text(l.myFeatures), subtitle: Text(l.comingInPhase)),
         if (kDebugMode)

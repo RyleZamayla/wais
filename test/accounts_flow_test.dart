@@ -1,6 +1,6 @@
-import 'package:cashcompass/core/db/database.dart';
-import 'package:cashcompass/core/db/providers.dart';
-import 'package:cashcompass/main.dart';
+import 'package:wais/core/db/database.dart';
+import 'package:wais/core/db/providers.dart';
+import 'package:wais/main.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ import 'helpers/app_harness.dart';
 Future<AppDatabase> boot(WidgetTester tester) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(() => tester.runAsync(db.close));
-  await tester.pumpWidget(ProviderScope(overrides: [databaseProvider.overrideWithValue(db)], child: const CashCompassApp()));
+  await tester.pumpWidget(ProviderScope(overrides: [databaseProvider.overrideWithValue(db)], child: const WaisApp()));
   await settle(tester);
   await tester.tap(find.text('Accounts'));
   await settle(tester);

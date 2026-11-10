@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Original CashCompass palette: deep navy + teal. Do not mimic other apps' schemes.
+  // Original WAIS palette: deep navy + teal. Do not mimic other apps' schemes.
   static const accent = Color(0xFF2EC4B6); // teal
+  // The four colours of the WAIS mark: Wallet (cash, amber), Accounts (teal), Income (mint), Spending (rose).
+  static const wallet = Color(0xFFFFB454);
   static const incomeBlue = Color(0xFF3DDC97); // name kept for compatibility; income = mint green
   static const expenseRed = Color(0xFFF0647E); // rose
   static const bg = Color(0xFF0F1A24);
