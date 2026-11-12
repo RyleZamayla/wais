@@ -47,7 +47,7 @@ Finder segment(String label) => find.descendant(of: find.byWidgetPredicate((w) =
 Rect tabsRect(WidgetTester tester) => tester.getRect(find.byWidgetPredicate((w) => w is SegmentedButton).first);
 
 Future<void> pickPeriod(WidgetTester tester, String name) async {
-  await tester.tap(find.widgetWithText(ChoiceChip, name));
+  await tester.tap(find.widgetWithText(Tab, name));
   await settle(tester);
 }
 
@@ -75,6 +75,30 @@ void main() {
       }
       expect(find.text('₱800.00'), findsOneWidget); // Food = 600.00 + the 200.00 in its subcategory
       expect(find.text('Dining out'), findsNothing); // rolled up into Food
+      await finish(tester);
+    });
+
+    testWidgets('swiping the chart moves between Expense and Income', (tester) async {
+      await seedStats(tester);
+      expect(find.text('Food'), findsOneWidget);
+      await tester.fling(find.text('Food'), const Offset(500, 0), 1500); // swipe right: Income is on the left
+      await settle(tester);
+      expect(find.text('Salary'), findsOneWidget);
+      expect(find.text('Food'), findsNothing);
+      await tester.fling(find.text('Salary'), const Offset(-500, 0), 1500);
+      await settle(tester);
+      expect(find.text('Food'), findsOneWidget);
+      await finish(tester);
+    });
+
+    testWidgets('tapping a slice of the donut opens that category', (tester) async {
+      await seedStats(tester);
+      final pie = tester.getRect(find.byType(PieChart));
+      // The first slice (Food, 79%) starts at 3 o'clock and runs clockwise, so the bottom of the ring is inside it.
+      await tester.tapAt(Offset(pie.center.dx, pie.center.dy + 97));
+      await settle(tester);
+      expect(find.text('2 transactions'), findsOneWidget);
+      expect(find.text('₱800.00'), findsOneWidget);
       await finish(tester);
     });
 
@@ -219,11 +243,10 @@ void main() {
       expect(find.text('Over budget ₱50.00'), findsOneWidget);
       expect(find.text('Not budgeted'), findsOneWidget);
       expect(find.text('₱65.00'), findsOneWidget); // uncategorised 50.00 + transfer fee 15.00
-      // Budgeting is monthly: the period row stays so the tabs do not move, but only Month can be chosen.
-      expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Month')).selected, isTrue);
-      for (final other in ['Week', 'Quarter', 'Year']) {
-        expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, other)).onSelected, isNull, reason: other);
-      }
+      // Budgeting is monthly, so the period chips give way to the two kinds of budget.
+      expect(find.widgetWithText(Tab, 'Week'), findsNothing);
+      expect(find.widgetWithText(Tab, 'Monthly'), findsOneWidget);
+      expect(find.widgetWithText(Tab, 'Events'), findsOneWidget);
       await finish(tester);
     });
 
@@ -297,6 +320,31 @@ void main() {
       await settle(tester);
       expect(find.byIcon(Icons.arrow_downward), findsOneWidget); // switching to a number goes back to biggest first
       expect(top(tester, 'Lunch'), lessThan(top(tester, 'Internet'))); // 2 beats 1
+      await finish(tester);
+    });
+
+    testWidgets('swiping the notes moves between Expense and Income, and the sort choice stays', (tester) async {
+      await seedStats(tester);
+      await tester.tap(find.text('Notes'));
+      await settle(tester);
+      await tester.tap(find.text('Count'));
+      await settle(tester);
+      await tester.fling(find.text('Lunch'), const Offset(500, 0), 1500);
+      await settle(tester);
+      expect(find.text('Monthly pay'), findsOneWidget);
+      expect(find.text('Lunch'), findsNothing);
+      expect(find.byIcon(Icons.arrow_downward), findsOneWidget); // still sorting by Count
+      await finish(tester);
+    });
+
+    testWidgets('the sort bar stays on screen while the notes scroll', (tester) async {
+      await seedStats(tester);
+      await tester.tap(find.text('Notes'));
+      await settle(tester);
+      final before = tester.getTopLeft(find.text('Sort by'));
+      await tester.drag(find.text('Lunch'), const Offset(0, -300));
+      await settle(tester);
+      expect(tester.getTopLeft(find.text('Sort by')), before);
       await finish(tester);
     });
 

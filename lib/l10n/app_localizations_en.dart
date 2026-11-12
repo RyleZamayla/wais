@@ -467,6 +467,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get repeatOnDate => 'Same date';
+
+  @override
+  String get repeatOnWeekday => 'Same weekday';
+
+  @override
+  String get repeatOnSameWeekday => 'Same weekday';
+
+  @override
+  String get repeatOnOtherWeekday => 'Pick a weekday';
+
+  @override
+  String get repeatOnDateHint => 'Follows the date of this transaction.';
+
+  @override
+  String get repeatOnWeekdayHint =>
+      'Handy when a payee does not take payments on weekends.';
+
+  @override
+  String get ordinalFirst => 'First';
+
+  @override
+  String get ordinalSecond => 'Second';
+
+  @override
+  String get ordinalThird => 'Third';
+
+  @override
+  String get ordinalFourth => 'Fourth';
+
+  @override
+  String get ordinalLast => 'Last';
+
+  @override
+  String get weekdayWhich => 'Which one';
+
+  @override
+  String get weekdayDay => 'Day';
+
+  @override
+  String repeatWhenWeekly(String weekday) {
+    return 'Repeats every $weekday';
+  }
+
+  @override
+  String repeatWhenMonthly(String ordinal, String weekday) {
+    return 'Repeats on the $ordinal $weekday of each month';
+  }
+
+  @override
+  String repeatWhenYearly(String ordinal, String weekday) {
+    return 'Repeats on the $ordinal $weekday of the month each year';
+  }
+
+  @override
+  String repeatSummaryInstallmentWhen(int count, String when) {
+    return '$count payments. $when';
+  }
+
+  @override
   String photosCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -817,7 +877,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratesHelp =>
-      'How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.';
+      'How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.';
 
   @override
   String get rateInvalid => 'Enter a rate above zero';
@@ -1199,4 +1259,327 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sortZToA => 'Z–A';
+
+  @override
+  String get eventsTitle => 'Event budgets';
+
+  @override
+  String get eventsHelp =>
+      'Plan a one-off event, like a birthday, wedding or trip, and set aside a budget for it. This is separate from your monthly budget.';
+
+  @override
+  String get eventsEmpty => 'No events yet';
+
+  @override
+  String get eventsUpcoming => 'Upcoming and ongoing';
+
+  @override
+  String get eventsPast => 'Past';
+
+  @override
+  String get newEvent => 'New event';
+
+  @override
+  String get editEvent => 'Edit event';
+
+  @override
+  String get eventName => 'Event name';
+
+  @override
+  String get eventNameRequired => 'Give the event a name';
+
+  @override
+  String get eventDates => 'Dates';
+
+  @override
+  String eventDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String eventOnDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventColor => 'Colour';
+
+  @override
+  String get eventExcludeMonthly => 'Leave out of monthly budget';
+
+  @override
+  String get eventExcludeMonthlyHelp =>
+      'Spending linked to this event will not count against your monthly budget in Insights. It still shows in the Journal and your accounts.';
+
+  @override
+  String get eventBudget => 'Budget';
+
+  @override
+  String get eventSpent => 'Spent';
+
+  @override
+  String eventSpentOfBudget(String spent, String budget) {
+    return '$spent of $budget';
+  }
+
+  @override
+  String get eventBudgetItems => 'What to budget for';
+
+  @override
+  String get eventAddItem => 'Add budget item';
+
+  @override
+  String get eventEditItem => 'Edit budget item';
+
+  @override
+  String get eventItemAmount => 'Budget';
+
+  @override
+  String get eventNoItems =>
+      'No budget items yet. Add what you plan to spend on, like venue, food or gifts.';
+
+  @override
+  String get eventNoTransactions => 'Nothing spent on this event yet';
+
+  @override
+  String get eventAddExpense => 'Add expense';
+
+  @override
+  String get eventExcludedBadge => 'Not in monthly budget';
+
+  @override
+  String get eventDeleteItemTitle => 'Delete this budget item?';
+
+  @override
+  String get eventDeleteItemBody =>
+      'Spending already linked to it stays on the event, without an item.';
+
+  @override
+  String get eventDeleteTitle => 'Delete event';
+
+  @override
+  String eventDeleteChoose(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'spending',
+    );
+    return 'What should happen to the $_temp0 linked to this event?';
+  }
+
+  @override
+  String get eventDeleteKeep => 'Delete event only';
+
+  @override
+  String get eventDeleteKeepHelp =>
+      'The transactions stay in your Journal, no longer linked to an event.';
+
+  @override
+  String get eventDeleteAll => 'Delete event and its transactions';
+
+  @override
+  String get eventDeleteAllHelp =>
+      'Removes the event and every transaction linked to it. This cannot be undone.';
+
+  @override
+  String get eventDeleteTxsOnly => 'Delete its transactions only';
+
+  @override
+  String get eventDeleteTxsOnlyHelp =>
+      'Keeps the event and its budget items, and removes the transactions.';
+
+  @override
+  String get eventConfirmDeleteAllTitle => 'Delete event and its transactions?';
+
+  @override
+  String get eventConfirmDeleteTxsTitle => 'Delete its transactions?';
+
+  @override
+  String eventConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions will be deleted for good.',
+      one: '1 transaction will be deleted for good.',
+      zero: 'No transactions are linked, so only the event is affected.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventDeleted => 'Event deleted';
+
+  @override
+  String eventTransactionsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions deleted',
+      one: '1 transaction deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventField => 'Event';
+
+  @override
+  String get eventFieldNone => 'Not part of an event';
+
+  @override
+  String get eventPickTitle => 'Choose an event';
+
+  @override
+  String get eventPickNone => 'No event';
+
+  @override
+  String get eventPickEmpty =>
+      'No events yet. Create one from More or the Calendar.';
+
+  @override
+  String get eventsOnCalendar => 'Events this month';
+
+  @override
+  String get eventsOnCalendarNone => 'No events this month';
+
+  @override
+  String get eventsOnDay => 'Events';
+
+  @override
+  String get eventItemCategory => 'Category';
+
+  @override
+  String get eventItemCategoryHelp =>
+      'Spending in this category on the event counts here automatically.';
+
+  @override
+  String get eventItemCategoryRequired => 'Choose a category';
+
+  @override
+  String get eventItemCategoryTaken =>
+      'This category already has a budget item';
+
+  @override
+  String get eventItemCategoryPick => 'Choose a category';
+
+  @override
+  String get categoryPickHint =>
+      'Pick a main category, or one of the subcategories under it.';
+
+  @override
+  String categorySubCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subcategories',
+      one: '1 subcategory',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCountedBadge => 'Counts in monthly budget';
+
+  @override
+  String budgetEventsLeftOut(String amount) {
+    return '$amount on events is left out of this month';
+  }
+
+  @override
+  String get budgetTypeMonthly => 'Monthly';
+
+  @override
+  String get budgetTypeEvents => 'Events';
+
+  @override
+  String get budgetEventsSummary => 'Planned events this month';
+
+  @override
+  String get budgetEventsEmpty =>
+      'No events this month. Plan a birthday, wedding or trip and give it its own budget.';
+
+  @override
+  String budgetEventsTotal(String spent, String budget) {
+    return '$spent spent of $budget planned';
+  }
+
+  @override
+  String get budgetEventsHint =>
+      'Each event has its own budget. It either counts in your monthly budget or is left out. Change that from the event.';
+
+  @override
+  String get eventBudgetAndSpending => 'Budget and spending';
+
+  @override
+  String get eventUncategorized => 'Uncategorized';
+
+  @override
+  String get eventNoBudgetSet => 'No budget set';
+
+  @override
+  String get fxCurrencyTitle => 'Currency of this transaction';
+
+  @override
+  String fxMainSuffix(String code) {
+    return '$code (main)';
+  }
+
+  @override
+  String fxRateOnDate(String date) {
+    return 'Rate for $date';
+  }
+
+  @override
+  String fxRateNearest(String date) {
+    return 'Rate from $date, the closest day with a published rate';
+  }
+
+  @override
+  String get fxLookingUp => 'Looking up the rate…';
+
+  @override
+  String get fxLookupFailed => 'Couldn\'t look up the rate. Enter it yourself.';
+
+  @override
+  String fxRemembered(String currency, String date) {
+    return 'Your last rate for $currency, from $date';
+  }
+
+  @override
+  String get fxEnteredByYou => 'Rate entered by you';
+
+  @override
+  String get fxRefreshRate => 'Look up the rate for this date';
+
+  @override
+  String fxCountsAs(String amount) {
+    return 'Counts as $amount';
+  }
+
+  @override
+  String get fxRateRequired => 'Enter the exchange rate';
+
+  @override
+  String fxTileNote(String amount, String rate) {
+    return '$amount at $rate';
+  }
+
+  @override
+  String get fxSaveHint =>
+      'Budgets and totals use the converted amount, fixed at this rate.';
+
+  @override
+  String get fxFillOnline => 'Fill in from today\'s online rates';
+
+  @override
+  String get fxFillFailed =>
+      'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.';
 }

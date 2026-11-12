@@ -8,6 +8,9 @@ import 'features/transactions/filter_screen.dart';
 import 'features/transactions/search_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_home_screen.dart';
+import 'features/events/event_detail_screen.dart';
+import 'features/events/event_form_screen.dart';
+import 'features/events/events_screen.dart';
 import 'features/accounts/account_detail_screen.dart';
 import 'features/accounts/account_form_screen.dart';
 import 'features/accounts/account_groups_screen.dart';
@@ -51,12 +54,19 @@ GoRouter createAppRouter() => GoRouter(
     // '/transactions/new', '/search' and '/bookmarks' must precede '/transactions/:id'. Optional ?copy=<id> pre-fills from a transaction.
     GoRoute(
       path: '/transactions/new',
-      builder: (c, s) => TransactionFormScreen(copyFromId: int.tryParse(s.uri.queryParameters['copy'] ?? '')),
+      builder: (c, s) => TransactionFormScreen(
+        copyFromId: int.tryParse(s.uri.queryParameters['copy'] ?? ''),
+        initialEventId: int.tryParse(s.uri.queryParameters['event'] ?? ''),
+      ),
     ),
     GoRoute(path: '/transactions/search', builder: (c, s) => const SearchScreen()),
     GoRoute(path: '/transactions/bookmarks', builder: (c, s) => const BookmarksScreen()),
     GoRoute(path: '/filter', builder: (c, s) => const FilterScreen()),
     GoRoute(path: '/transactions/:id', builder: (c, s) => TransactionFormScreen(txId: int.parse(s.pathParameters['id']!))),
+    // Planned events. '/events/new' must precede '/events/:id'.
+    GoRoute(path: '/events/new', builder: (c, s) => const EventFormScreen()),
+    GoRoute(path: '/events/:id', builder: (c, s) => EventDetailScreen(eventId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/events/:id/edit', builder: (c, s) => EventFormScreen(eventId: int.parse(s.pathParameters['id']!))),
     // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
     GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),
     GoRoute(path: '/accounts/:id', builder: (c, s) => AccountDetailScreen(accountId: int.parse(s.pathParameters['id']!))),
@@ -89,6 +99,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/more/currency', builder: (c, s) => const MainCurrencyScreen()),
     GoRoute(path: '/more/sub-currency', builder: (c, s) => const SubCurrencyScreen()),
     GoRoute(path: '/more/exchange-rates', builder: (c, s) => const ExchangeRatesScreen()),
+    GoRoute(path: '/more/events', builder: (c, s) => const EventsScreen()),
     GoRoute(path: '/more/budget', builder: (c, s) => const BudgetSettingScreen()),
     GoRoute(path: '/more/account-groups', builder: (c, s) => const AccountGroupsScreen()),
     GoRoute(

@@ -65,8 +65,10 @@ class SubCurrencyScreen extends ConsumerWidget {
   }
 }
 
-/// Rates between PHP, AUD and USD, set by the user. Three pairs cover everything: the reverse
-/// of each is worked out, and a pair can also be worked out through the third currency.
+/// One rate per currency against the main one, set by the user (or filled in from today's online
+/// rates). The reverse of each is worked out, and a pair can also go through another currency. These
+/// only serve the second currency shown beside totals: a transaction in another currency has its
+/// own rate, looked up for its date.
 class ExchangeRatesScreen extends ConsumerStatefulWidget {
   const ExchangeRatesScreen({super.key});
 
@@ -75,10 +77,10 @@ class ExchangeRatesScreen extends ConsumerStatefulWidget {
 }
 
 class _ExchangeRatesScreenState extends ConsumerState<ExchangeRatesScreen> {
-  static const _pairs = [(AppCurrency.aud, AppCurrency.php), (AppCurrency.usd, AppCurrency.php), (AppCurrency.usd, AppCurrency.aud)];
   final _formKey = GlobalKey<FormState>();
-  final Map<String, TextEditingController> _controllers = {for (final p in _pairs) '${p.$1.code}${p.$2.code}': TextEditingController()};
+  final Map<AppCurrency, TextEditingController> _controllers = {for (final c in AppCurrency.values) c: TextEditingController()};
   bool _loaded = false;
+  bool _filling = false;
 
   @override
   void dispose() {
@@ -88,16 +90,40 @@ class _ExchangeRatesScreenState extends ConsumerState<ExchangeRatesScreen> {
     super.dispose();
   }
 
-  TextEditingController _c((AppCurrency, AppCurrency) p) => _controllers['${p.$1.code}${p.$2.code}']!;
+  /// Every currency but the main one, each against the main one.
+  List<(AppCurrency, AppCurrency)> _pairs(AppCurrency main) => [for (final c in AppCurrency.values) if (c != main) (c, main)];
+
+  TextEditingController _c((AppCurrency, AppCurrency) p) => _controllers[p.$1]!;
+
+  Future<void> _fillOnline(AppCurrency main) async {
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _filling = true);
+    final service = ref.read(fxServiceProvider);
+    var failed = false;
+    for (final p in _pairs(main)) {
+      final quote = await service.rateOn(p.$1, p.$2, DateTime.now());
+      if (!mounted) return;
+      if (quote == null) {
+        failed = true;
+      } else {
+        _c(p).text = formatRate(quote.rate);
+      }
+    }
+    setState(() => _filling = false);
+    if (failed) messenger.showSnackBar(SnackBar(content: Text(l.fxFillFailed)));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsMapProvider);
     if (!settings.hasValue) return Scaffold(appBar: AppBar(title: Text(l.exchangeRates)), body: const Center(child: CircularProgressIndicator()));
+    final main = ref.watchCurrency();
+    final pairs = _pairs(main);
     if (!_loaded) {
       _loaded = true;
-      for (final p in _pairs) {
+      for (final p in pairs) {
         _c(p).text = settings.value![SettingKeys.fxRate(p.$1, p.$2)] ?? '';
       }
     }
@@ -114,7 +140,16 @@ class _ExchangeRatesScreenState extends ConsumerState<ExchangeRatesScreen> {
         child: ListView(keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, padding: const EdgeInsets.all(16), children: [
           Text(l.ratesHelp, style: const TextStyle(color: AppColors.muted)),
           const SizedBox(height: 16),
-          for (final p in _pairs) ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: _filling ? null : () => _fillOnline(main),
+              icon: _filling ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.cloud_download_outlined),
+              label: Text(l.fxFillOnline),
+            ),
+          ),
+          const SizedBox(height: 16),
+          for (final p in pairs) ...[
             TextFormField(
               controller: _c(p),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -134,7 +169,7 @@ class _ExchangeRatesScreenState extends ConsumerState<ExchangeRatesScreen> {
             onPressed: () async {
               if (!_formKey.currentState!.validate()) return;
               final messenger = ScaffoldMessenger.of(context);
-              for (final p in _pairs) {
+              for (final p in pairs) {
                 await ref.putSetting(SettingKeys.fxRate(p.$1, p.$2), _c(p).text.trim());
               }
               messenger.showSnackBar(SnackBar(content: Text(l.ratesSaved)));

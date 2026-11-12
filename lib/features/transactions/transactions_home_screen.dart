@@ -21,6 +21,7 @@ class TransactionsHomeScreen extends ConsumerStatefulWidget {
 }
 
 class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen> with SingleTickerProviderStateMixin {
+  static const _calendarTab = 1;
   static const _monthlyTab = 2;
   late final TabController _tab = TabController(length: 5, vsync: this);
 
@@ -51,10 +52,17 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l.newTransaction,
-        onPressed: () => context.push('/transactions/new'),
-        child: const Icon(Icons.add),
+      // On the Calendar tab the button adds an event; everywhere else it adds a transaction.
+      floatingActionButton: ListenableBuilder(
+        listenable: _tab,
+        builder: (context, _) {
+          final onCalendar = _tab.index == _calendarTab;
+          return FloatingActionButton(
+            tooltip: onCalendar ? l.newEvent : l.newTransaction,
+            onPressed: () => context.push(onCalendar ? '/events/new' : '/transactions/new'),
+            child: Icon(onCalendar ? Icons.celebration_outlined : Icons.add),
+          );
+        },
       ),
       body: Column(children: [
         // The Monthly tab is a year view, so its arrows move by year.

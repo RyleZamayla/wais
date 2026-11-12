@@ -191,6 +191,7 @@ class DriftCategoryRepository implements CategoryRepository {
         final ids = await _withChildren(id);
         await (db.update(db.transactions)..where((t) => t.categoryId.isIn(ids))).write(const TransactionsCompanion(categoryId: Value(null)));
         await (db.update(db.recurringRules)..where((r) => r.categoryId.isIn(ids))).write(const RecurringRulesCompanion(categoryId: Value(null)));
+        await (db.update(db.eventItems)..where((i) => i.categoryId.isIn(ids))).write(const EventItemsCompanion(categoryId: Value(null)));
         await (db.delete(db.budgets)..where((b) => b.categoryId.isIn(ids))).go();
         await (db.delete(db.categories)..where((c) => c.parentId.equals(id))).go();
         await (db.delete(db.categories)..where((c) => c.id.equals(id))).go();
@@ -206,7 +207,8 @@ class DriftTransactionRepository implements TransactionRepository {
         id: t.id, type: t.type, date: t.date, amount: t.amount, accountId: t.accountId,
         toAccountId: t.toAccountId, categoryId: t.categoryId, feeMinor: t.feeMinor,
         note: t.note, description: t.description, bookmarked: t.bookmarked,
-        recurringRuleId: t.recurringRuleId,
+        recurringRuleId: t.recurringRuleId, eventId: t.eventId, eventItemId: t.eventItemId,
+        foreignAmount: t.foreignAmount, foreignCurrency: t.foreignCurrency, fxRate: t.fxRate,
       );
 
   @override
@@ -249,6 +251,7 @@ class DriftTransactionRepository implements TransactionRepository {
       tagIds: [for (final x in tags) x.tagId],
       photoPaths: [for (final x in photos) x.localPath],
       frequency: rule == null ? null : Frequency.fromName(rule.frequency),
+      weekdayPattern: rule == null ? null : WeekdayPattern.fromParts(rule.weekdayNth, rule.weekdayDay),
       installmentsTotal: rule?.installmentsTotal,
     );
   }
@@ -262,12 +265,14 @@ class DriftTransactionRepository implements TransactionRepository {
 
   Future<int> _createRule(int txId, TxDraft d) async {
     final r = d.recurrence!;
+    final wp = r.frequency == Frequency.daily ? null : r.weekdayPattern;
     final ruleId = await db.into(db.recurringRules).insert(RecurringRulesCompanion.insert(
           type: d.type, amount: d.amount, accountId: d.accountId,
           toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId), note: Value(d.note),
           frequency: r.frequency.name, installmentsTotal: Value(r.installments),
-          nextDate: nextOccurrence(d.date, r.frequency, anchorDay: d.date.day),
+          nextDate: nextOccurrence(d.date, r.frequency, anchorDay: d.date.day, weekdayPattern: wp),
           anchorDay: Value(d.date.day), feeMinor: Value(d.feeMinor),
+          weekdayNth: Value(wp?.nth), weekdayDay: Value(wp?.weekday),
         ));
     await (db.update(db.transactions)..where((t) => t.id.equals(txId))).write(TransactionsCompanion(recurringRuleId: Value(ruleId)));
     return ruleId;
@@ -279,6 +284,8 @@ class DriftTransactionRepository implements TransactionRepository {
               type: d.type, date: d.date, amount: d.amount, accountId: d.accountId,
               toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId),
               feeMinor: Value(d.feeMinor), note: Value(d.note), description: Value(d.description),
+              eventId: Value(d.eventId), eventItemId: Value(d.eventItemId),
+              foreignAmount: Value(d.foreignAmount), foreignCurrency: Value(d.foreignCurrency), fxRate: Value(d.fxRate),
             ));
         await _replaceTags(id, d.tagIds);
         for (final path in d.photoPaths) {
@@ -297,6 +304,8 @@ class DriftTransactionRepository implements TransactionRepository {
         type: Value(d.type), date: Value(d.date), amount: Value(d.amount), accountId: Value(d.accountId),
         toAccountId: Value(d.toAccountId), categoryId: Value(d.categoryId), feeMinor: Value(d.feeMinor),
         note: Value(d.note), description: Value(d.description),
+        eventId: Value(d.eventId), eventItemId: Value(d.eventItemId),
+        foreignAmount: Value(d.foreignAmount), foreignCurrency: Value(d.foreignCurrency), fxRate: Value(d.fxRate),
       ));
       await _replaceTags(id, d.tagIds);
 
@@ -343,6 +352,7 @@ class DriftRecurringRepository implements RecurringRepository {
         id: r.id, type: r.type, amount: r.amount, accountId: r.accountId, toAccountId: r.toAccountId,
         categoryId: r.categoryId, feeMinor: r.feeMinor, note: r.note, frequency: Frequency.fromName(r.frequency),
         installmentsTotal: r.installmentsTotal, occurrences: r.occurrences, nextDate: r.nextDate, paused: r.paused,
+        weekdayPattern: WeekdayPattern.fromParts(r.weekdayNth, r.weekdayDay),
       );
 
   @override
@@ -361,9 +371,10 @@ class DriftRecurringRepository implements RecurringRepository {
           final today = DateTime.now();
           final todayOnly = DateTime(today.year, today.month, today.day);
           final freq = Frequency.fromName(r.frequency);
+          final wp = WeekdayPattern.fromParts(r.weekdayNth, r.weekdayDay);
           var guard = 0;
           while (next.isBefore(todayOnly) && guard++ < 10000) {
-            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day);
+            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day, weekdayPattern: wp);
           }
         }
         await (db.update(db.recurringRules)..where((x) => x.id.equals(id))).write(RecurringRulesCompanion(paused: Value(paused), nextDate: Value(next)));
@@ -379,6 +390,7 @@ class DriftRecurringRepository implements RecurringRepository {
         var created = 0;
         for (final r in rules) {
           final freq = Frequency.fromName(r.frequency);
+          final wp = WeekdayPattern.fromParts(r.weekdayNth, r.weekdayDay);
           var next = r.nextDate;
           var occurrences = r.occurrences;
           var guard = 0; // a safety net against a runaway series
@@ -390,7 +402,7 @@ class DriftRecurringRepository implements RecurringRepository {
                 ));
             created++;
             occurrences++;
-            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day);
+            next = nextOccurrence(next, freq, anchorDay: r.anchorDay ?? next.day, weekdayPattern: wp);
           }
           if (occurrences != r.occurrences) {
             await (db.update(db.recurringRules)..where((x) => x.id.equals(r.id)))
@@ -487,4 +499,111 @@ class DriftSettingsRepository implements SettingsRepository {
   @override
   Stream<Map<String, String>> watchAll() =>
       db.select(db.appSettings).watch().map((rows) => {for (final r in rows) r.key: r.value});
+}
+
+class DriftEventRepository implements EventRepository {
+  DriftEventRepository(this.db, this.files);
+  final AppDatabase db;
+  final AttachmentFiles files;
+
+  @override
+  Stream<List<EventInfo>> watchAll() =>
+      (db.select(db.events)..orderBy([(e) => OrderingTerm(expression: e.startDate), (e) => OrderingTerm(expression: e.id)]))
+          .watch()
+          .map((rows) => [
+                for (final e in rows)
+                  EventInfo(
+                    id: e.id, name: e.name, startDate: e.startDate, endDate: e.endDate,
+                    iconIndex: e.iconIndex, colorValue: e.colorValue, excludeFromMonthly: e.excludeFromMonthly,
+                  )
+              ]);
+
+  @override
+  Stream<List<EventItemInfo>> watchAllItems() =>
+      (db.select(db.eventItems)..orderBy([(i) => OrderingTerm(expression: i.sortOrder), (i) => OrderingTerm(expression: i.id)]))
+          .watch()
+          .map((rows) => [for (final i in rows) EventItemInfo(id: i.id, eventId: i.eventId, name: i.name, amount: i.amount, sortOrder: i.sortOrder, categoryId: i.categoryId)]);
+
+  /// An event ends on or after the day it starts.
+  EventsCompanion _companion(EventDraft d) {
+    final start = DateTime(d.startDate.year, d.startDate.month, d.startDate.day);
+    var end = DateTime(d.endDate.year, d.endDate.month, d.endDate.day);
+    if (end.isBefore(start)) end = start;
+    return EventsCompanion(
+      name: Value(d.name), startDate: Value(start), endDate: Value(end), iconIndex: Value(d.iconIndex),
+      colorValue: Value(d.colorValue), excludeFromMonthly: Value(d.excludeFromMonthly),
+    );
+  }
+
+  @override
+  Future<int> add(EventDraft d) => db.into(db.events).insert(_companion(d));
+
+  @override
+  Future<void> update(int id, EventDraft d) => (db.update(db.events)..where((e) => e.id.equals(id))).write(_companion(d));
+
+  @override
+  Future<int> saveItem(int eventId, {int? itemId, required String name, required int amount, int? categoryId}) async {
+    if (itemId != null) {
+      await (db.update(db.eventItems)..where((i) => i.id.equals(itemId))).write(EventItemsCompanion(name: Value(name), amount: Value(amount), categoryId: Value(categoryId)));
+      return itemId;
+    }
+    final last = await (db.select(db.eventItems)
+          ..where((i) => i.eventId.equals(eventId))
+          ..orderBy([(i) => OrderingTerm.desc(i.sortOrder)])
+          ..limit(1))
+        .getSingleOrNull();
+    return db.into(db.eventItems).insert(EventItemsCompanion.insert(eventId: eventId, name: name, amount: amount, categoryId: Value(categoryId), sortOrder: Value((last?.sortOrder ?? -1) + 1)));
+  }
+
+  @override
+  Future<void> deleteItem(int itemId) => db.transaction(() async {
+        await (db.update(db.transactions)..where((t) => t.eventItemId.equals(itemId))).write(const TransactionsCompanion(eventItemId: Value(null)));
+        await (db.delete(db.eventItems)..where((i) => i.id.equals(itemId))).go();
+      });
+
+  @override
+  Future<void> delete(int id, {required EventDeleteMode mode}) async {
+    var photos = <String>[];
+    await db.transaction(() async {
+      if (mode == EventDeleteMode.withTransactions) {
+        photos = await _removeTransactions(id);
+      } else {
+        await (db.update(db.transactions)..where((t) => t.eventId.equals(id)))
+            .write(const TransactionsCompanion(eventId: Value(null), eventItemId: Value(null)));
+      }
+      await (db.delete(db.eventItems)..where((i) => i.eventId.equals(id))).go();
+      await (db.delete(db.events)..where((e) => e.id.equals(id))).go();
+    });
+    for (final p in photos) {
+      await files.delete(p); // only after the database change succeeded
+    }
+  }
+
+  @override
+  Future<int> deleteTransactions(int eventId) async {
+    var photos = <String>[];
+    var count = 0;
+    await db.transaction(() async {
+      count = await (db.selectOnly(db.transactions)
+            ..addColumns([db.transactions.id])
+            ..where(db.transactions.eventId.equals(eventId)))
+          .get()
+          .then((r) => r.length);
+      photos = await _removeTransactions(eventId);
+    });
+    for (final p in photos) {
+      await files.delete(p);
+    }
+    return count;
+  }
+
+  /// Deletes the event's transactions (tags and attachment rows cascade) and returns the photo
+  /// paths so the files can be removed once the database change is safe.
+  Future<List<String>> _removeTransactions(int eventId) async {
+    final ids = [for (final t in await (db.select(db.transactions)..where((t) => t.eventId.equals(eventId))).get()) t.id];
+    if (ids.isEmpty) return const [];
+    final photos = await (db.select(db.attachments)..where((a) => a.transactionId.isIn(ids))).get();
+    await (db.delete(db.transactions)..where((t) => t.id.isIn(ids))).go();
+    return [for (final a in photos) a.localPath];
+  }
 }

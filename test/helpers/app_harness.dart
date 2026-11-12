@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fake_attachment_files.dart';
 import 'fake_backup_picker.dart';
 import 'fake_file_sharer.dart';
+import 'fake_fx_service.dart';
 import 'fake_security.dart';
 
 /// Lets database streams deliver (real async), then advances animations a bounded amount.
@@ -50,7 +51,7 @@ void useTallScreen(WidgetTester tester) {
 }
 
 class Harness {
-  Harness(this.db, this.files, this.sharer, this.picker, this.lockStore, this.biometrics, this.clock, this.reminder);
+  Harness(this.db, this.files, this.sharer, this.picker, this.lockStore, this.biometrics, this.clock, this.reminder, this.fx);
   final AppDatabase db;
   final FakeAttachmentFiles files;
   final FakeFileSharer sharer;
@@ -59,6 +60,7 @@ class Harness {
   final FakeBiometricAuth biometrics;
   final FakeClock clock;
   final FakeReminderScheduler reminder;
+  final FakeFxService fx;
   AttachmentFiles get attachmentFiles => files;
   FileSharer get fileSharer => sharer;
 }
@@ -79,6 +81,7 @@ Future<Harness> bootApp(WidgetTester tester,
   final biometrics = FakeBiometricAuth();
   final clock = FakeClock();
   final reminder = FakeReminderScheduler();
+  final fx = FakeFxService();
   addTearDown(() => tester.runAsync(db.close));
   if (beforeLaunch != null) await tester.runAsync(() => beforeLaunch(db, lockStore));
   await tester.pumpWidget(ProviderScope(
@@ -91,6 +94,7 @@ Future<Harness> bootApp(WidgetTester tester,
       biometricAuthProvider.overrideWithValue(biometrics),
       clockProvider.overrideWithValue(clock.call),
       reminderSchedulerProvider.overrideWithValue(reminder),
+      fxServiceProvider.overrideWithValue(fx),
       // Background database work started in the fake-time zone can stall later real database calls,
       // so it is off unless a test asks for it (and then makes no real database calls of its own).
       backgroundTasksEnabledProvider.overrideWithValue(backgroundTasks),
@@ -98,7 +102,14 @@ Future<Harness> bootApp(WidgetTester tester,
     child: const WaisApp(),
   ));
   await settle(tester);
-  return Harness(db, files, sharer, picker, lockStore, biometrics, clock, reminder);
+  // Registered after the database teardown above, so it runs first. Without it, a test that fails
+  // before its own finish() leaves the app's database timers running and hangs until the 10-minute
+  // test timeout instead of failing at once.
+  addTearDown(() async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+  return Harness(db, files, sharer, picker, lockStore, biometrics, clock, reminder, fx);
 }
 
 /// Runs real async work (database calls) from inside a widget test.

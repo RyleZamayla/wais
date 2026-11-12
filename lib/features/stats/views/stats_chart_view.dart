@@ -39,7 +39,13 @@ class StatsChartView extends ConsumerWidget {
           PieChart(PieChartData(
             sectionsSpace: 2,
             centerSpaceRadius: 74,
-            pieTouchData: PieTouchData(enabled: false),
+            // Tapping a slice opens that category, the same as tapping its row below.
+            pieTouchData: PieTouchData(touchCallback: (event, response) {
+              final index = response?.touchedSection?.touchedSectionIndex ?? -1;
+              if (event is FlTapUpEvent && index >= 0 && index < shares.length) {
+                context.push('/stats/category?type=${kind.name}&id=${shares[index].id}');
+              }
+            }),
             sections: [
               for (final s in shares)
                 () {

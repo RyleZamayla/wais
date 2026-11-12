@@ -57,6 +57,19 @@ class Transactions extends Table {
   TextColumn get description => text().nullable()();
   BoolColumn get bookmarked => boolean().withDefault(const Constant(false))();
   IntColumn get recurringRuleId => integer().nullable()();
+
+  /// The planned event this expense counts towards, and optionally one of its budget items.
+  /// Plain ids (not foreign keys): the event repository unlinks them when an event or item goes.
+  IntColumn get eventId => integer().nullable()();
+  IntColumn get eventItemId => integer().nullable()();
+
+  /// Set when the transaction was made in another currency. [amount] is always in the main
+  /// currency (so budgets, balances and charts need no conversion); these keep what was actually
+  /// paid: the amount in minor units of [foreignCurrency] (a code such as "USD") and the rate that
+  /// turned it into [amount] (main currency per 1 foreign unit, as on the transaction's date).
+  IntColumn get foreignAmount => integer().nullable()();
+  TextColumn get foreignCurrency => text().nullable()();
+  RealColumn get fxRate => real().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -73,6 +86,33 @@ class Budgets extends Table {
   IntColumn get amount => integer()(); // monthly, minor units
 }
 
+/// A one-off planned event (birthday, wedding, trip) with its own budget. Not repeating, and
+/// separate from the monthly [Budgets].
+class Events extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  DateTimeColumn get startDate => dateTime()(); // date only
+  DateTimeColumn get endDate => dateTime()(); // date only, inclusive; same as startDate for one day
+  IntColumn get iconIndex => integer().withDefault(const Constant(0))();
+  IntColumn get colorValue => integer().withDefault(const Constant(0xFF2EC4B6))();
+
+  /// When true, spending linked to this event is left out of the monthly budget figures.
+  BoolColumn get excludeFromMonthly => boolean().withDefault(const Constant(false))();
+}
+
+/// One thing to budget for inside an event (venue, food, flights...).
+class EventItems extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get eventId => integer().references(Events, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get amount => integer()(); // minor units
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  /// Set when the item is an expense category: spending in that category (or its subcategories)
+  /// on the event counts towards it automatically. Null for a custom item.
+  IntColumn get categoryId => integer().nullable()();
+}
+
 class RecurringRules extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get type => intEnum<TxType>()();
@@ -87,6 +127,11 @@ class RecurringRules extends Table {
 
   /// Day of the month the repeats stick to (31 stays 31 even after February clamps to the 28th).
   IntColumn get anchorDay => integer().nullable()();
+
+  /// Monthly "first Monday"-style repeats: which one (1-4, 5 = last) and which weekday (1 = Monday).
+  /// Both null for a repeat on a fixed date.
+  IntColumn get weekdayNth => integer().nullable()();
+  IntColumn get weekdayDay => integer().nullable()();
   BoolColumn get paused => boolean().withDefault(const Constant(false))();
   IntColumn get feeMinor => integer().withDefault(const Constant(0))();
 

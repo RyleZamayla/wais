@@ -34,6 +34,32 @@ void main() {
 
   Future<List<TxRecord>> all() => txs.watchAll().first;
 
+  group('first-Monday style repeats', () {
+    test('rule stores the pattern and generates on that weekday', () async {
+      const firstMon = WeekdayPattern(nth: 1, weekday: DateTime.monday);
+      await txs.add(TxDraft(
+        type: TxType.expense, date: DateTime(2026, 11, 2), amount: 5000, accountId: wallet,
+        recurrence: const RecurrenceDraft(frequency: Frequency.monthly, weekdayPattern: firstMon),
+      ));
+      final rule = (await rules.watchAll().first).single;
+      expect(rule.weekdayPattern, firstMon);
+      expect(rule.nextDate, DateTime(2026, 12, 7));
+
+      await rules.generateDue(DateTime(2027, 2, 10));
+      final dates = (await all()).map((t) => t.date).toList()..sort();
+      expect(dates, [DateTime(2026, 11, 2), DateTime(2026, 12, 7), DateTime(2027, 1, 4), DateTime(2027, 2, 1)]);
+      expect(dates.every((d) => d.weekday == DateTime.monday), isTrue);
+    });
+
+    test('a daily repeat does not store a pattern', () async {
+      await txs.add(TxDraft(
+        type: TxType.expense, date: DateTime(2026, 11, 2), amount: 5000, accountId: wallet,
+        recurrence: const RecurrenceDraft(frequency: Frequency.daily, weekdayPattern: WeekdayPattern(nth: 1, weekday: 1)),
+      ));
+      expect((await rules.watchAll().first).single.weekdayPattern, isNull);
+    });
+  });
+
   group('nextOccurrence with an anchor day', () {
     test('keeps coming back to the anchor day after a short month', () {
       var d = DateTime(2026, 1, 31);

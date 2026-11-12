@@ -215,6 +215,60 @@
       }
     }
   },
+  "repeatOnDate": "Same date",
+  "repeatOnWeekday": "Same weekday",
+  "repeatOnSameWeekday": "Same weekday",
+  "repeatOnOtherWeekday": "Pick a weekday",
+  "repeatOnDateHint": "Follows the date of this transaction.",
+  "repeatOnWeekdayHint": "Handy when a payee does not take payments on weekends.",
+  "ordinalFirst": "First",
+  "ordinalSecond": "Second",
+  "ordinalThird": "Third",
+  "ordinalFourth": "Fourth",
+  "ordinalLast": "Last",
+  "weekdayWhich": "Which one",
+  "weekdayDay": "Day",
+  "repeatWhenWeekly": "Repeats every {weekday}",
+  "@repeatWhenWeekly": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatWhenMonthly": "Repeats on the {ordinal} {weekday} of each month",
+  "@repeatWhenMonthly": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatWhenYearly": "Repeats on the {ordinal} {weekday} of the month each year",
+  "@repeatWhenYearly": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatSummaryInstallmentWhen": "{count} payments. {when}",
+  "@repeatSummaryInstallmentWhen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
   "@photosCount": {
     "placeholders": {
@@ -403,7 +457,7 @@
   "subCurrencyNote": "Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.",
   "subCurrencyNoRate": "No exchange rate is set for this pair yet.",
   "setRates": "Set exchange rates",
-  "ratesHelp": "How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.",
+  "ratesHelp": "How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.",
   "rateInvalid": "Enter a rate above zero",
   "ratesSaved": "Exchange rates saved",
   "oneEquals": "1 {from} =",
@@ -599,5 +653,207 @@
   "sortHighFirst": "Highest first",
   "sortLowFirst": "Lowest first",
   "sortAToZ": "A–Z",
-  "sortZToA": "Z–A"
+  "sortZToA": "Z–A",
+  "eventsTitle": "Event budgets",
+  "eventsHelp": "Plan a one-off event, like a birthday, wedding or trip, and set aside a budget for it. This is separate from your monthly budget.",
+  "eventsEmpty": "No events yet",
+  "eventsUpcoming": "Upcoming and ongoing",
+  "eventsPast": "Past",
+  "newEvent": "New event",
+  "editEvent": "Edit event",
+  "eventName": "Event name",
+  "eventNameRequired": "Give the event a name",
+  "eventDates": "Dates",
+  "eventDateRange": "{start} – {end}",
+  "@eventDateRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "eventOnDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@eventOnDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventColor": "Colour",
+  "eventExcludeMonthly": "Leave out of monthly budget",
+  "eventExcludeMonthlyHelp": "Spending linked to this event will not count against your monthly budget in Insights. It still shows in the Journal and your accounts.",
+  "eventBudget": "Budget",
+  "eventSpent": "Spent",
+  "eventSpentOfBudget": "{spent} of {budget}",
+  "@eventSpentOfBudget": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "eventBudgetItems": "What to budget for",
+  "eventAddItem": "Add budget item",
+  "eventEditItem": "Edit budget item",
+  "eventItemAmount": "Budget",
+  "eventNoItems": "No budget items yet. Add what you plan to spend on, like venue, food or gifts.",
+  "eventNoTransactions": "Nothing spent on this event yet",
+  "eventAddExpense": "Add expense",
+  "eventExcludedBadge": "Not in monthly budget",
+  "eventDeleteItemTitle": "Delete this budget item?",
+  "eventDeleteItemBody": "Spending already linked to it stays on the event, without an item.",
+  "eventDeleteTitle": "Delete event",
+  "eventDeleteChoose": "What should happen to the {count, plural, =0{spending} =1{1 transaction} other{{count} transactions}} linked to this event?",
+  "@eventDeleteChoose": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventDeleteKeep": "Delete event only",
+  "eventDeleteKeepHelp": "The transactions stay in your Journal, no longer linked to an event.",
+  "eventDeleteAll": "Delete event and its transactions",
+  "eventDeleteAllHelp": "Removes the event and every transaction linked to it. This cannot be undone.",
+  "eventDeleteTxsOnly": "Delete its transactions only",
+  "eventDeleteTxsOnlyHelp": "Keeps the event and its budget items, and removes the transactions.",
+  "eventConfirmDeleteAllTitle": "Delete event and its transactions?",
+  "eventConfirmDeleteTxsTitle": "Delete its transactions?",
+  "eventConfirmBody": "{count, plural, =0{No transactions are linked, so only the event is affected.} =1{1 transaction will be deleted for good.} other{{count} transactions will be deleted for good.}}",
+  "@eventConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventDeleted": "Event deleted",
+  "eventTransactionsDeleted": "{count, plural, =1{1 transaction deleted} other{{count} transactions deleted}}",
+  "@eventTransactionsDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventField": "Event",
+  "eventFieldNone": "Not part of an event",
+  "eventPickTitle": "Choose an event",
+  "eventPickNone": "No event",
+  "eventPickEmpty": "No events yet. Create one from More or the Calendar.",
+  "eventsOnCalendar": "Events this month",
+  "eventsOnCalendarNone": "No events this month",
+  "eventsOnDay": "Events",
+  "eventItemCategory": "Category",
+  "eventItemCategoryHelp": "Spending in this category on the event counts here automatically.",
+  "eventItemCategoryRequired": "Choose a category",
+  "eventItemCategoryTaken": "This category already has a budget item",
+  "eventItemCategoryPick": "Choose a category",
+  "categoryPickHint": "Pick a main category, or one of the subcategories under it.",
+  "categorySubCount": "{count, plural, =1{1 subcategory} other{{count} subcategories}}",
+  "@categorySubCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventCountedBadge": "Counts in monthly budget",
+  "budgetEventsLeftOut": "{amount} on events is left out of this month",
+  "@budgetEventsLeftOut": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetTypeMonthly": "Monthly",
+  "budgetTypeEvents": "Events",
+  "budgetEventsSummary": "Planned events this month",
+  "budgetEventsEmpty": "No events this month. Plan a birthday, wedding or trip and give it its own budget.",
+  "budgetEventsTotal": "{spent} spent of {budget} planned",
+  "@budgetEventsTotal": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetEventsHint": "Each event has its own budget. It either counts in your monthly budget or is left out. Change that from the event.",
+  "eventBudgetAndSpending": "Budget and spending",
+  "eventUncategorized": "Uncategorized",
+  "eventNoBudgetSet": "No budget set",
+  "fxCurrencyTitle": "Currency of this transaction",
+  "fxMainSuffix": "{code} (main)",
+  "@fxMainSuffix": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fxRateOnDate": "Rate for {date}",
+  "@fxRateOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fxRateNearest": "Rate from {date}, the closest day with a published rate",
+  "@fxRateNearest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fxLookingUp": "Looking up the rate…",
+  "fxLookupFailed": "Couldn't look up the rate. Enter it yourself.",
+  "fxRemembered": "Your last rate for {currency}, from {date}",
+  "@fxRemembered": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fxEnteredByYou": "Rate entered by you",
+  "fxRefreshRate": "Look up the rate for this date",
+  "fxCountsAs": "Counts as {amount}",
+  "@fxCountsAs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fxRateRequired": "Enter the exchange rate",
+  "fxTileNote": "{amount} at {rate}",
+  "@fxTileNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fxSaveHint": "Budgets and totals use the converted amount, fixed at this rate.",
+  "fxFillOnline": "Fill in from today's online rates",
+  "fxFillFailed": "Couldn't reach the rate service. Check your connection, or enter the rates yourself."
 }

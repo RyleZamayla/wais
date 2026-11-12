@@ -11,60 +11,27 @@ import '../../transactions/transaction_widgets.dart';
 import '../stats_providers.dart';
 
 /// Transactions grouped by what the note says, with how many and how much. Tap a note to see
-/// those transactions.
-class NoteView extends ConsumerStatefulWidget {
-  const NoteView({super.key, required this.kind});
+/// those transactions. The sort choice comes from [NoteSortBar], which the Stats tab keeps pinned above.
+class NoteView extends ConsumerWidget {
+  const NoteView({super.key, required this.kind, required this.sort, required this.descending});
   final TxType kind;
+  final NoteSort sort;
+  final bool descending;
 
   @override
-  ConsumerState<NoteView> createState() => _NoteViewState();
-}
-
-class _NoteViewState extends ConsumerState<NoteView> {
-  NoteSort _sort = NoteSort.amount;
-  bool _descending = true;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final range = ref.watchStatsRange();
-    final groups = sortNoteGroups(noteGroups(ref.watchTransactionsIn(range), widget.kind), _sort, descending: _descending);
-    final color = widget.kind == TxType.income ? mc.income : mc.expense;
+    final groups = sortNoteGroups(noteGroups(ref.watchTransactionsIn(range), kind), sort, descending: descending);
+    final color = kind == TxType.income ? mc.income : mc.expense;
 
     return ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-        child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text(l.sortBy, style: TextStyle(color: mc.muted, fontSize: 13)),
-          for (final option in NoteSort.values)
-            _SortOption(
-              label: switch (option) {
-                NoteSort.amount => l.sortAmount,
-                NoteSort.count => l.sortCount,
-                NoteSort.name => l.sortName,
-              },
-              active: _sort == option,
-              // Numbers show an arrow (down: biggest first); names show the alphabet order instead.
-              direction: option == NoteSort.name ? (_descending ? l.sortZToA : l.sortAToZ) : null,
-              icon: option == NoteSort.name ? null : (_descending ? Icons.arrow_downward : Icons.arrow_upward),
-              tooltip: option == NoteSort.name ? null : (_descending ? l.sortHighFirst : l.sortLowFirst),
-              onTap: () => setState(() {
-                if (_sort == option) {
-                  _descending = !_descending; // tapping the chosen one flips its direction
-                } else {
-                  _sort = option;
-                  _descending = option != NoteSort.name; // amounts and counts start biggest first, names A to Z
-                }
-              }),
-            ),
-        ]),
-      ),
       if (groups.isEmpty) EmptyNote(l.noTransactionsPeriod),
       for (final g in groups)
         InkWell(
-          onTap: () => context.push('/stats/note?type=${widget.kind.name}&text=${Uri.encodeQueryComponent(g.key)}'),
+          onTap: () => context.push('/stats/note?type=${kind.name}&text=${Uri.encodeQueryComponent(g.key)}'),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(children: [
@@ -93,35 +60,61 @@ class _NoteViewState extends ConsumerState<NoteView> {
   }
 }
 
-/// One way of sorting. The chosen one is highlighted and shows its direction; tapping it again flips it.
-class _SortOption extends StatelessWidget {
-  const _SortOption({required this.label, required this.active, required this.onTap, this.icon, this.direction, this.tooltip});
-  final String label;
-  final bool active;
-  final VoidCallback onTap;
-  final IconData? icon;
-  final String? direction, tooltip;
+/// "Sort by" and the three ways of sorting, as one tinted strip that matches the toggle above it.
+/// The chosen one is filled and shows its direction; tapping it again flips it.
+class NoteSortBar extends StatelessWidget {
+  const NoteSortBar({super.key, required this.sort, required this.descending, required this.onChanged});
+  final NoteSort sort;
+  final bool descending;
+  final void Function(NoteSort sort, bool descending) onChanged;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
-    final color = active ? scheme.primary : Theme.of(context).extension<MoneyColors>()!.muted;
-    final pill = Material(
-      color: active ? scheme.primary.withValues(alpha: 0.16) : Colors.transparent,
-      shape: StadiumBorder(side: BorderSide(color: active ? scheme.primary : scheme.outlineVariant)),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(label, style: TextStyle(color: color, fontWeight: active ? FontWeight.w600 : FontWeight.w500, fontSize: 14)),
-            if (active && icon != null) ...[const SizedBox(width: 4), Icon(icon, size: 16, color: color)],
-            if (active && direction != null) ...[const SizedBox(width: 6), Text(direction!, style: TextStyle(color: color, fontSize: 12))],
-          ]),
+    final mc = Theme.of(context).extension<MoneyColors>()!;
+
+    Widget option(NoteSort value, String label) {
+      final active = sort == value;
+      final isName = value == NoteSort.name;
+      final color = active ? scheme.onPrimaryContainer : mc.muted;
+      final tooltip = isName ? null : (descending ? l.sortHighFirst : l.sortLowFirst);
+      final segment = Material(
+        color: active ? scheme.primaryContainer : Colors.transparent,
+        borderRadius: BorderRadius.circular(9),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(9),
+          // Amounts and counts start biggest first, names A to Z.
+          onTap: () => active ? onChanged(value, !descending) : onChanged(value, !isName),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+              Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: color, fontWeight: active ? FontWeight.w700 : FontWeight.w500, fontSize: 13))),
+              // Numbers show an arrow (down: biggest first); names show the alphabet order instead.
+              if (active && !isName) ...[const SizedBox(width: 3), Icon(descending ? Icons.arrow_downward : Icons.arrow_upward, size: 15, color: color)],
+              if (active && isName) ...[const SizedBox(width: 4), Text(descending ? l.sortZToA : l.sortAToZ, style: TextStyle(color: color, fontSize: 11))],
+            ]),
+          ),
         ),
+      );
+      return Expanded(child: Semantics(button: true, selected: active, child: active && tooltip != null ? Tooltip(message: tooltip, child: segment) : segment));
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+      child: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 10, right: 8),
+            child: Text(l.sortBy, style: TextStyle(color: mc.muted, fontSize: 12)),
+          ),
+          option(NoteSort.amount, l.sortAmount),
+          option(NoteSort.count, l.sortCount),
+          option(NoteSort.name, l.sortName),
+        ]),
       ),
     );
-    return Semantics(button: true, selected: active, child: active && tooltip != null ? Tooltip(message: tooltip!, child: pill) : pill);
   }
 }

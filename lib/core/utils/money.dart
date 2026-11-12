@@ -3,8 +3,16 @@ import 'package:intl/intl.dart';
 /// Supported currencies. Money is always stored as integer minor units.
 enum AppCurrency {
   php('PHP', '₱'),
+  usd('USD', r'$'),
   aud('AUD', r'A$'),
-  usd('USD', r'$');
+  eur('EUR', '€'),
+  gbp('GBP', '£'),
+  jpy('JPY', '¥'),
+  sgd('SGD', r'S$'),
+  cad('CAD', r'C$'),
+  nzd('NZD', r'NZ$'),
+  hkd('HKD', r'HK$'),
+  cny('CNY', 'CN¥');
 
   const AppCurrency(this.code, this.symbol);
   final String code;
@@ -12,6 +20,9 @@ enum AppCurrency {
 
   static AppCurrency fromCode(String? code) => AppCurrency.values
       .firstWhere((c) => c.code == code, orElse: () => AppCurrency.php);
+
+  /// The currency with this code, or null when the app does not support it.
+  static AppCurrency? tryFromCode(String? code) => AppCurrency.values.where((c) => c.code == code).firstOrNull;
 }
 
 /// The one formatter used everywhere. Amounts are minor units (centavos/cents).
@@ -101,4 +112,10 @@ class CurrencyConverter {
     final r = rate(from, to);
     return r == null ? null : (minor * r).round();
   }
+}
+
+/// A rate as people write it: at most 6 significant digits, no trailing zeros ("58", "63.017", "0.0158").
+String formatRate(double rate) {
+  final text = double.parse(rate.toStringAsPrecision(6)).toString();
+  return text.endsWith('.0') ? text.substring(0, text.length - 2) : text;
 }

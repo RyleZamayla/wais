@@ -52,6 +52,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.remove_circle_outline, l.expenseCategorySetting, '/more/categories/expense'),
         tile(Icons.account_balance_wallet_outlined, l.accountsSetting, '/more/account-groups', subtitle: l.accountGroups),
         tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
+        tile(Icons.celebration_outlined, l.eventsTitle, '/more/events'),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
         section(l.sectionSettings),
         tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),

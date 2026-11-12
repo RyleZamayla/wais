@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
+import '../../core/utils/recurrence.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../transactions/transaction_pickers.dart';
@@ -38,7 +39,7 @@ class RepeatSettingScreen extends ConsumerWidget {
                     (r.note ?? '').trim().isNotEmpty ? r.note!.trim() : (r.type == TxType.transfer ? l.transferLabel : (lookup.categories[r.categoryId]?.name ?? l.uncategorised)),
                   ),
                   subtitle: Text([
-                    '${fmt.withSymbol(r.amount)} · ${frequencyLabel(l, r.frequency)}',
+                    '${fmt.withSymbol(r.amount)} · ${_cadence(context, l, r)}',
                     if (r.installmentsTotal != null) l.repeatProgress(r.occurrences, r.installmentsTotal!),
                     r.isFinished ? l.repeatFinished : (r.paused ? l.repeatPaused : l.repeatNext(df.format(r.nextDate))),
                   ].join('\n')),
@@ -68,4 +69,13 @@ class RepeatSettingScreen extends ConsumerWidget {
             ]),
     );
   }
+}
+
+/// "Monthly", or for a weekday rule "First Monday monthly" / "Fridays weekly".
+String _cadence(BuildContext context, AppLocalizations l, RecurringInfo r) {
+  final p = r.weekdayPattern;
+  final freq = frequencyLabel(l, r.frequency);
+  if (p == null || r.frequency == Frequency.daily) return freq;
+  final day = weekdayName(context, p.weekday);
+  return r.frequency == Frequency.weekly ? '$day · $freq' : '${ordinalLabel(l, p.nth)} $day · $freq';
 }

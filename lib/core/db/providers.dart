@@ -8,6 +8,7 @@ import '../security/lock_service.dart';
 import '../services/attachment_files.dart';
 import '../services/backup_picker.dart';
 import '../services/file_sharer.dart';
+import '../services/fx_service.dart';
 import '../services/reminder_scheduler.dart';
 import '../utils/money.dart';
 import 'tables.dart';
@@ -45,10 +46,13 @@ class UnlockedNotifier extends Notifier<bool> {
 final unlockedProvider = NotifierProvider<UnlockedNotifier, bool>(UnlockedNotifier.new);
 
 final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => DeviceReminderScheduler());
+/// Looks up exchange rates for a date. Replaced by a fake in tests, so they never touch the network.
+final fxServiceProvider = Provider<FxRateService>((ref) => FrankfurterFxService());
 final fileSharerProvider = Provider<FileSharer>((ref) => DeviceFileSharer());
 final transactionRepoProvider = Provider<TransactionRepository>(
     (ref) => DriftTransactionRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final budgetRepoProvider = Provider<BudgetRepository>((ref) => DriftBudgetRepository(ref.watch(databaseProvider)));
+final eventRepoProvider = Provider<EventRepository>((ref) => DriftEventRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final recurringRepoProvider = Provider<RecurringRepository>((ref) => DriftRecurringRepository(ref.watch(databaseProvider)));
 final tagRepoProvider = Provider<TagRepository>((ref) => DriftTagRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
@@ -171,3 +175,5 @@ final allCategoriesProvider = StreamProvider<List<CategoryInfo>>((ref) => ref.wa
 final tagsProvider = StreamProvider<List<TagInfo>>((ref) => ref.watch(tagRepoProvider).watchAll());
 final budgetsProvider = StreamProvider<List<BudgetInfo>>((ref) => ref.watch(budgetRepoProvider).watchAll());
 final recurringProvider = StreamProvider<List<RecurringInfo>>((ref) => ref.watch(recurringRepoProvider).watchAll());
+final eventsProvider = StreamProvider<List<EventInfo>>((ref) => ref.watch(eventRepoProvider).watchAll());
+final eventItemsProvider = StreamProvider<List<EventItemInfo>>((ref) => ref.watch(eventRepoProvider).watchAllItems());

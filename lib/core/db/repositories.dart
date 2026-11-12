@@ -104,6 +104,38 @@ abstract class BudgetRepository {
   Future<void> replaceAll({int? overall, required Map<int, int> perCategory});
 }
 
+/// What to do with an event's transactions when the event is deleted.
+enum EventDeleteMode {
+  /// The event goes; its transactions stay as ordinary, unlinked transactions.
+  keepTransactions,
+
+  /// The event and every transaction linked to it (and their photos) go.
+  withTransactions,
+}
+
+abstract class EventRepository {
+  /// Soonest start date first.
+  Stream<List<EventInfo>> watchAll();
+  Stream<List<EventItemInfo>> watchAllItems();
+
+  /// Creates the event and returns its id. Budget items are added afterwards with [saveItem].
+  Future<int> add(EventDraft draft);
+  Future<void> update(int id, EventDraft draft);
+
+  /// Adds an item ([itemId] null) or changes one.
+  Future<int> saveItem(int eventId, {int? itemId, required String name, required int amount, int? categoryId});
+
+  /// Removes the item. Transactions that used it stay linked to the event, without an item.
+  Future<void> deleteItem(int itemId);
+
+  /// Deletes the event, see [EventDeleteMode].
+  Future<void> delete(int id, {required EventDeleteMode mode});
+
+  /// Deletes every transaction linked to the event (and their photos) but keeps the event
+  /// and its budget items. Returns how many were deleted.
+  Future<int> deleteTransactions(int eventId);
+}
+
 abstract class SettingsRepository {
   Future<String?> get(String key);
   Future<void> set(String key, String value);
@@ -169,9 +201,17 @@ class TxDraft {
     required this.accountId, this.toAccountId, this.categoryId,
     this.feeMinor = 0, this.note, this.description,
     this.tagIds = const [], this.photoPaths = const [], this.recurrence,
+    this.eventId, this.eventItemId,
+    this.foreignAmount, this.foreignCurrency, this.fxRate,
   });
   final TxType type;
   final DateTime date;
+
+  /// [amount] is in the main currency. When the transaction was made in another currency, that is
+  /// [foreignAmount] of [foreignCurrency] (minor units, a code such as "USD") at [fxRate].
+  final int? foreignAmount;
+  final String? foreignCurrency;
+  final double? fxRate;
   final int amount, accountId;
   final int? toAccountId, categoryId;
   final int feeMinor;
@@ -181,6 +221,9 @@ class TxDraft {
   /// Relative paths of stored photos (see AttachmentFiles).
   final List<String> photoPaths;
   final RecurrenceDraft? recurrence;
+
+  /// The planned event (and budget item) this expense counts towards.
+  final int? eventId, eventItemId;
 }
 
 class TxRecord {
@@ -188,12 +231,18 @@ class TxRecord {
     required this.id, required this.type, required this.date, required this.amount,
     required this.accountId, this.toAccountId, this.categoryId,
     this.feeMinor = 0, this.note, this.description,
-    this.bookmarked = false, this.recurringRuleId,
+    this.bookmarked = false, this.recurringRuleId, this.eventId, this.eventItemId,
+    this.foreignAmount, this.foreignCurrency, this.fxRate,
   });
   final int id, amount, accountId, feeMinor;
+
+  /// Set when it was made in another currency; see [TxDraft.foreignAmount].
+  final int? foreignAmount;
+  final String? foreignCurrency;
+  final double? fxRate;
   final TxType type;
   final DateTime date;
-  final int? toAccountId, categoryId, recurringRuleId;
+  final int? toAccountId, categoryId, recurringRuleId, eventId, eventItemId;
   final String? note, description;
   final bool bookmarked;
 }
@@ -201,7 +250,7 @@ class TxRecord {
 class TxDetail {
   const TxDetail({
     required this.record, this.tagIds = const [], this.photoPaths = const [],
-    this.frequency, this.installmentsTotal,
+    this.frequency, this.installmentsTotal, this.weekdayPattern,
   });
   final TxRecord record;
   final List<int> tagIds;
@@ -210,6 +259,7 @@ class TxDetail {
   /// Set when the transaction belongs to a repeat rule.
   final Frequency? frequency;
   final int? installmentsTotal;
+  final WeekdayPattern? weekdayPattern;
 }
 
 class TagInfo {
@@ -225,17 +275,50 @@ class BudgetInfo {
   final int? categoryId;
 }
 
+class EventDraft {
+  EventDraft({required this.name, required this.startDate, required this.endDate, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6, this.excludeFromMonthly = false});
+  final String name;
+  final DateTime startDate, endDate;
+  final int iconIndex, colorValue;
+  final bool excludeFromMonthly;
+}
+
+class EventInfo {
+  const EventInfo({
+    required this.id, required this.name, required this.startDate, required this.endDate,
+    required this.iconIndex, required this.colorValue, required this.excludeFromMonthly,
+  });
+  final int id, iconIndex, colorValue;
+  final String name;
+  final DateTime startDate, endDate;
+  final bool excludeFromMonthly;
+
+  /// True when [day] (date only) falls inside the event, both ends included.
+  bool covers(DateTime day) => !day.isBefore(startDate) && !day.isAfter(endDate);
+}
+
+class EventItemInfo {
+  const EventItemInfo({required this.id, required this.eventId, required this.name, required this.amount, required this.sortOrder, this.categoryId});
+  final int id, eventId, amount, sortOrder;
+  final String name;
+
+  /// The expense category this item stands for, or null for a custom item.
+  final int? categoryId;
+}
+
 class RecurringInfo {
   const RecurringInfo({
     required this.id, required this.type, required this.amount, required this.accountId,
     required this.frequency, required this.occurrences, required this.nextDate, required this.paused,
     this.toAccountId, this.categoryId, this.feeMinor = 0, this.note, this.installmentsTotal,
+    this.weekdayPattern,
   });
   final int id, amount, accountId, occurrences, feeMinor;
   final TxType type;
   final int? toAccountId, categoryId, installmentsTotal;
   final String? note;
   final Frequency frequency;
+  final WeekdayPattern? weekdayPattern;
   final DateTime nextDate;
   final bool paused;
 

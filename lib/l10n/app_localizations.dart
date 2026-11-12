@@ -910,6 +910,108 @@ abstract class AppLocalizations {
   /// **'{count} payments, {frequency}'**
   String repeatSummaryInstallment(int count, String frequency);
 
+  /// No description provided for @repeatOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Same date'**
+  String get repeatOnDate;
+
+  /// No description provided for @repeatOnWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Same weekday'**
+  String get repeatOnWeekday;
+
+  /// No description provided for @repeatOnSameWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Same weekday'**
+  String get repeatOnSameWeekday;
+
+  /// No description provided for @repeatOnOtherWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a weekday'**
+  String get repeatOnOtherWeekday;
+
+  /// No description provided for @repeatOnDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the date of this transaction.'**
+  String get repeatOnDateHint;
+
+  /// No description provided for @repeatOnWeekdayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Handy when a payee does not take payments on weekends.'**
+  String get repeatOnWeekdayHint;
+
+  /// No description provided for @ordinalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get ordinalFirst;
+
+  /// No description provided for @ordinalSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second'**
+  String get ordinalSecond;
+
+  /// No description provided for @ordinalThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Third'**
+  String get ordinalThird;
+
+  /// No description provided for @ordinalFourth.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourth'**
+  String get ordinalFourth;
+
+  /// No description provided for @ordinalLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last'**
+  String get ordinalLast;
+
+  /// No description provided for @weekdayWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one'**
+  String get weekdayWhich;
+
+  /// No description provided for @weekdayDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get weekdayDay;
+
+  /// No description provided for @repeatWhenWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every {weekday}'**
+  String repeatWhenWeekly(String weekday);
+
+  /// No description provided for @repeatWhenMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats on the {ordinal} {weekday} of each month'**
+  String repeatWhenMonthly(String ordinal, String weekday);
+
+  /// No description provided for @repeatWhenYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats on the {ordinal} {weekday} of the month each year'**
+  String repeatWhenYearly(String ordinal, String weekday);
+
+  /// No description provided for @repeatSummaryInstallmentWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} payments. {when}'**
+  String repeatSummaryInstallmentWhen(int count, String when);
+
   /// No description provided for @photosCount.
   ///
   /// In en, this message translates to:
@@ -1531,7 +1633,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratesHelp.
   ///
   /// In en, this message translates to:
-  /// **'How much of one currency one unit of another is worth. You only need to fill in what you use; the reverse is worked out for you.'**
+  /// **'How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.'**
   String get ratesHelp;
 
   /// No description provided for @rateInvalid.
@@ -2181,6 +2283,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Z–A'**
   String get sortZToA;
+
+  /// No description provided for @eventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event budgets'**
+  String get eventsTitle;
+
+  /// No description provided for @eventsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a one-off event, like a birthday, wedding or trip, and set aside a budget for it. This is separate from your monthly budget.'**
+  String get eventsHelp;
+
+  /// No description provided for @eventsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get eventsEmpty;
+
+  /// No description provided for @eventsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming and ongoing'**
+  String get eventsUpcoming;
+
+  /// No description provided for @eventsPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get eventsPast;
+
+  /// No description provided for @newEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get newEvent;
+
+  /// No description provided for @editEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get editEvent;
+
+  /// No description provided for @eventName.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name'**
+  String get eventName;
+
+  /// No description provided for @eventNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the event a name'**
+  String get eventNameRequired;
+
+  /// No description provided for @eventDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get eventDates;
+
+  /// No description provided for @eventDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String eventDateRange(String start, String end);
+
+  /// No description provided for @eventOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String eventOnDays(int count);
+
+  /// No description provided for @eventColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get eventColor;
+
+  /// No description provided for @eventExcludeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out of monthly budget'**
+  String get eventExcludeMonthly;
+
+  /// No description provided for @eventExcludeMonthlyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending linked to this event will not count against your monthly budget in Insights. It still shows in the Journal and your accounts.'**
+  String get eventExcludeMonthlyHelp;
+
+  /// No description provided for @eventBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get eventBudget;
+
+  /// No description provided for @eventSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get eventSpent;
+
+  /// No description provided for @eventSpentOfBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String eventSpentOfBudget(String spent, String budget);
+
+  /// No description provided for @eventBudgetItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What to budget for'**
+  String get eventBudgetItems;
+
+  /// No description provided for @eventAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget item'**
+  String get eventAddItem;
+
+  /// No description provided for @eventEditItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget item'**
+  String get eventEditItem;
+
+  /// No description provided for @eventItemAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get eventItemAmount;
+
+  /// No description provided for @eventNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget items yet. Add what you plan to spend on, like venue, food or gifts.'**
+  String get eventNoItems;
+
+  /// No description provided for @eventNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing spent on this event yet'**
+  String get eventNoTransactions;
+
+  /// No description provided for @eventAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get eventAddExpense;
+
+  /// No description provided for @eventExcludedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in monthly budget'**
+  String get eventExcludedBadge;
+
+  /// No description provided for @eventDeleteItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget item?'**
+  String get eventDeleteItemTitle;
+
+  /// No description provided for @eventDeleteItemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending already linked to it stays on the event, without an item.'**
+  String get eventDeleteItemBody;
+
+  /// No description provided for @eventDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event'**
+  String get eventDeleteTitle;
+
+  /// No description provided for @eventDeleteChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'What should happen to the {count, plural, =0{spending} =1{1 transaction} other{{count} transactions}} linked to this event?'**
+  String eventDeleteChoose(int count);
+
+  /// No description provided for @eventDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event only'**
+  String get eventDeleteKeep;
+
+  /// No description provided for @eventDeleteKeepHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The transactions stay in your Journal, no longer linked to an event.'**
+  String get eventDeleteKeepHelp;
+
+  /// No description provided for @eventDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event and its transactions'**
+  String get eventDeleteAll;
+
+  /// No description provided for @eventDeleteAllHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the event and every transaction linked to it. This cannot be undone.'**
+  String get eventDeleteAllHelp;
+
+  /// No description provided for @eventDeleteTxsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete its transactions only'**
+  String get eventDeleteTxsOnly;
+
+  /// No description provided for @eventDeleteTxsOnlyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the event and its budget items, and removes the transactions.'**
+  String get eventDeleteTxsOnlyHelp;
+
+  /// No description provided for @eventConfirmDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event and its transactions?'**
+  String get eventConfirmDeleteAllTitle;
+
+  /// No description provided for @eventConfirmDeleteTxsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete its transactions?'**
+  String get eventConfirmDeleteTxsTitle;
+
+  /// No description provided for @eventConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No transactions are linked, so only the event is affected.} =1{1 transaction will be deleted for good.} other{{count} transactions will be deleted for good.}}'**
+  String eventConfirmBody(int count);
+
+  /// No description provided for @eventDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Event deleted'**
+  String get eventDeleted;
+
+  /// No description provided for @eventTransactionsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction deleted} other{{count} transactions deleted}}'**
+  String eventTransactionsDeleted(int count);
+
+  /// No description provided for @eventField.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get eventField;
+
+  /// No description provided for @eventFieldNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not part of an event'**
+  String get eventFieldNone;
+
+  /// No description provided for @eventPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an event'**
+  String get eventPickTitle;
+
+  /// No description provided for @eventPickNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No event'**
+  String get eventPickNone;
+
+  /// No description provided for @eventPickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet. Create one from More or the Calendar.'**
+  String get eventPickEmpty;
+
+  /// No description provided for @eventsOnCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Events this month'**
+  String get eventsOnCalendar;
+
+  /// No description provided for @eventsOnCalendarNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No events this month'**
+  String get eventsOnCalendarNone;
+
+  /// No description provided for @eventsOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get eventsOnDay;
+
+  /// No description provided for @eventItemCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get eventItemCategory;
+
+  /// No description provided for @eventItemCategoryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in this category on the event counts here automatically.'**
+  String get eventItemCategoryHelp;
+
+  /// No description provided for @eventItemCategoryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get eventItemCategoryRequired;
+
+  /// No description provided for @eventItemCategoryTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget item'**
+  String get eventItemCategoryTaken;
+
+  /// No description provided for @eventItemCategoryPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get eventItemCategoryPick;
+
+  /// No description provided for @categoryPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a main category, or one of the subcategories under it.'**
+  String get categoryPickHint;
+
+  /// No description provided for @categorySubCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subcategory} other{{count} subcategories}}'**
+  String categorySubCount(int count);
+
+  /// No description provided for @eventCountedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts in monthly budget'**
+  String get eventCountedBadge;
+
+  /// No description provided for @budgetEventsLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} on events is left out of this month'**
+  String budgetEventsLeftOut(String amount);
+
+  /// No description provided for @budgetTypeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get budgetTypeMonthly;
+
+  /// No description provided for @budgetTypeEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get budgetTypeEvents;
+
+  /// No description provided for @budgetEventsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned events this month'**
+  String get budgetEventsSummary;
+
+  /// No description provided for @budgetEventsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No events this month. Plan a birthday, wedding or trip and give it its own budget.'**
+  String get budgetEventsEmpty;
+
+  /// No description provided for @budgetEventsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent of {budget} planned'**
+  String budgetEventsTotal(String spent, String budget);
+
+  /// No description provided for @budgetEventsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each event has its own budget. It either counts in your monthly budget or is left out. Change that from the event.'**
+  String get budgetEventsHint;
+
+  /// No description provided for @eventBudgetAndSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget and spending'**
+  String get eventBudgetAndSpending;
+
+  /// No description provided for @eventUncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get eventUncategorized;
+
+  /// No description provided for @eventNoBudgetSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set'**
+  String get eventNoBudgetSet;
+
+  /// No description provided for @fxCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency of this transaction'**
+  String get fxCurrencyTitle;
+
+  /// No description provided for @fxMainSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} (main)'**
+  String fxMainSuffix(String code);
+
+  /// No description provided for @fxRateOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate for {date}'**
+  String fxRateOnDate(String date);
+
+  /// No description provided for @fxRateNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate from {date}, the closest day with a published rate'**
+  String fxRateNearest(String date);
+
+  /// No description provided for @fxLookingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up the rate…'**
+  String get fxLookingUp;
+
+  /// No description provided for @fxLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t look up the rate. Enter it yourself.'**
+  String get fxLookupFailed;
+
+  /// No description provided for @fxRemembered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last rate for {currency}, from {date}'**
+  String fxRemembered(String currency, String date);
+
+  /// No description provided for @fxEnteredByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate entered by you'**
+  String get fxEnteredByYou;
+
+  /// No description provided for @fxRefreshRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up the rate for this date'**
+  String get fxRefreshRate;
+
+  /// No description provided for @fxCountsAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as {amount}'**
+  String fxCountsAs(String amount);
+
+  /// No description provided for @fxRateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the exchange rate'**
+  String get fxRateRequired;
+
+  /// No description provided for @fxTileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {rate}'**
+  String fxTileNote(String amount, String rate);
+
+  /// No description provided for @fxSaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets and totals use the converted amount, fixed at this rate.'**
+  String get fxSaveHint;
+
+  /// No description provided for @fxFillOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in from today\'s online rates'**
+  String get fxFillOnline;
+
+  /// No description provided for @fxFillFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.'**
+  String get fxFillFailed;
 }
 
 class _AppLocalizationsDelegate

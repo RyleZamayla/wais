@@ -7,6 +7,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/money.dart';
 import '../../core/utils/category_icons.dart';
 import '../../core/utils/tx_aggregates.dart';
 import '../../l10n/app_localizations.dart';
@@ -173,6 +174,9 @@ class TransactionTile extends ConsumerWidget {
       if (note.isNotEmpty) categoryName,
       account,
       if (isTransfer && tx.feeMinor > 0) l.feeNote(fmt.withSymbol(tx.feeMinor)),
+      // Made in another currency: what was actually paid, and the rate it was converted at.
+      if (tx.foreignAmount != null && tx.fxRate != null && AppCurrency.tryFromCode(tx.foreignCurrency) != null)
+        l.fxTileNote(MoneyFormatter(AppCurrency.tryFromCode(tx.foreignCurrency)!).withSymbol(tx.foreignAmount!), formatRate(tx.fxRate!)),
     ];
 
     return InkWell(

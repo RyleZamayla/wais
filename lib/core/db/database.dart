@@ -9,7 +9,7 @@ part 'database.g.dart';
 
 @DriftDatabase(tables: [
   AccountGroups, Accounts, Categories, Tags, Transactions,
-  TransactionTags, Budgets, RecurringRules, Attachments, AppSettings,
+  TransactionTags, Budgets, Events, EventItems, RecurringRules, Attachments, AppSettings,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -33,6 +33,26 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(recurringRules, recurringRules.feeMinor);
             await m.addColumn(recurringRules, recurringRules.occurrences);
             await backfillRecurringAnchors(this);
+          }
+          // v4: planned events with budget items, and transactions that can link to them.
+          if (from < 4) {
+            await m.createTable(events);
+            await m.createTable(eventItems);
+            await m.addColumn(transactions, transactions.eventId);
+            await m.addColumn(transactions, transactions.eventItemId);
+          }
+          // v5: an event budget item can be an expense category.
+          if (from < 5) await m.addColumn(eventItems, eventItems.categoryId);
+          // v6: a monthly repeat can follow a weekday ("first Monday") instead of a date.
+          if (from < 6) {
+            await m.addColumn(recurringRules, recurringRules.weekdayNth);
+            await m.addColumn(recurringRules, recurringRules.weekdayDay);
+          }
+          // v7: a transaction can be made in another currency, with the rate of its date.
+          if (from < 7) {
+            await m.addColumn(transactions, transactions.foreignAmount);
+            await m.addColumn(transactions, transactions.foreignCurrency);
+            await m.addColumn(transactions, transactions.fxRate);
           }
         },
         beforeOpen: (details) async {

@@ -1760,6 +1760,59 @@ class $TransactionsTable extends Transactions
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<int> eventId = GeneratedColumn<int>(
+    'event_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _eventItemIdMeta = const VerificationMeta(
+    'eventItemId',
+  );
+  @override
+  late final GeneratedColumn<int> eventItemId = GeneratedColumn<int>(
+    'event_item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _foreignAmountMeta = const VerificationMeta(
+    'foreignAmount',
+  );
+  @override
+  late final GeneratedColumn<int> foreignAmount = GeneratedColumn<int>(
+    'foreign_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _foreignCurrencyMeta = const VerificationMeta(
+    'foreignCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> foreignCurrency = GeneratedColumn<String>(
+    'foreign_currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fxRateMeta = const VerificationMeta('fxRate');
+  @override
+  late final GeneratedColumn<double> fxRate = GeneratedColumn<double>(
+    'fx_rate',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -1786,6 +1839,11 @@ class $TransactionsTable extends Transactions
     description,
     bookmarked,
     recurringRuleId,
+    eventId,
+    eventItemId,
+    foreignAmount,
+    foreignCurrency,
+    fxRate,
     createdAt,
   ];
   @override
@@ -1878,6 +1936,45 @@ class $TransactionsTable extends Transactions
         ),
       );
     }
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    }
+    if (data.containsKey('event_item_id')) {
+      context.handle(
+        _eventItemIdMeta,
+        eventItemId.isAcceptableOrUnknown(
+          data['event_item_id']!,
+          _eventItemIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('foreign_amount')) {
+      context.handle(
+        _foreignAmountMeta,
+        foreignAmount.isAcceptableOrUnknown(
+          data['foreign_amount']!,
+          _foreignAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('foreign_currency')) {
+      context.handle(
+        _foreignCurrencyMeta,
+        foreignCurrency.isAcceptableOrUnknown(
+          data['foreign_currency']!,
+          _foreignCurrencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fx_rate')) {
+      context.handle(
+        _fxRateMeta,
+        fxRate.isAcceptableOrUnknown(data['fx_rate']!, _fxRateMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -1943,6 +2040,26 @@ class $TransactionsTable extends Transactions
         DriftSqlType.int,
         data['${effectivePrefix}recurring_rule_id'],
       ),
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}event_id'],
+      ),
+      eventItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}event_item_id'],
+      ),
+      foreignAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}foreign_amount'],
+      ),
+      foreignCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}foreign_currency'],
+      ),
+      fxRate: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}fx_rate'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -1972,6 +2089,19 @@ class Transaction extends DataClass implements Insertable<Transaction> {
   final String? description;
   final bool bookmarked;
   final int? recurringRuleId;
+
+  /// The planned event this expense counts towards, and optionally one of its budget items.
+  /// Plain ids (not foreign keys): the event repository unlinks them when an event or item goes.
+  final int? eventId;
+  final int? eventItemId;
+
+  /// Set when the transaction was made in another currency. [amount] is always in the main
+  /// currency (so budgets, balances and charts need no conversion); these keep what was actually
+  /// paid: the amount in minor units of [foreignCurrency] (a code such as "USD") and the rate that
+  /// turned it into [amount] (main currency per 1 foreign unit, as on the transaction's date).
+  final int? foreignAmount;
+  final String? foreignCurrency;
+  final double? fxRate;
   final DateTime createdAt;
   const Transaction({
     required this.id,
@@ -1986,6 +2116,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     this.description,
     required this.bookmarked,
     this.recurringRuleId,
+    this.eventId,
+    this.eventItemId,
+    this.foreignAmount,
+    this.foreignCurrency,
+    this.fxRate,
     required this.createdAt,
   });
   @override
@@ -2017,6 +2152,21 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     if (!nullToAbsent || recurringRuleId != null) {
       map['recurring_rule_id'] = Variable<int>(recurringRuleId);
     }
+    if (!nullToAbsent || eventId != null) {
+      map['event_id'] = Variable<int>(eventId);
+    }
+    if (!nullToAbsent || eventItemId != null) {
+      map['event_item_id'] = Variable<int>(eventItemId);
+    }
+    if (!nullToAbsent || foreignAmount != null) {
+      map['foreign_amount'] = Variable<int>(foreignAmount);
+    }
+    if (!nullToAbsent || foreignCurrency != null) {
+      map['foreign_currency'] = Variable<String>(foreignCurrency);
+    }
+    if (!nullToAbsent || fxRate != null) {
+      map['fx_rate'] = Variable<double>(fxRate);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
   }
@@ -2043,6 +2193,21 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       recurringRuleId: recurringRuleId == null && nullToAbsent
           ? const Value.absent()
           : Value(recurringRuleId),
+      eventId: eventId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(eventId),
+      eventItemId: eventItemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(eventItemId),
+      foreignAmount: foreignAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(foreignAmount),
+      foreignCurrency: foreignCurrency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(foreignCurrency),
+      fxRate: fxRate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fxRate),
       createdAt: Value(createdAt),
     );
   }
@@ -2067,6 +2232,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       description: serializer.fromJson<String?>(json['description']),
       bookmarked: serializer.fromJson<bool>(json['bookmarked']),
       recurringRuleId: serializer.fromJson<int?>(json['recurringRuleId']),
+      eventId: serializer.fromJson<int?>(json['eventId']),
+      eventItemId: serializer.fromJson<int?>(json['eventItemId']),
+      foreignAmount: serializer.fromJson<int?>(json['foreignAmount']),
+      foreignCurrency: serializer.fromJson<String?>(json['foreignCurrency']),
+      fxRate: serializer.fromJson<double?>(json['fxRate']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -2088,6 +2258,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       'description': serializer.toJson<String?>(description),
       'bookmarked': serializer.toJson<bool>(bookmarked),
       'recurringRuleId': serializer.toJson<int?>(recurringRuleId),
+      'eventId': serializer.toJson<int?>(eventId),
+      'eventItemId': serializer.toJson<int?>(eventItemId),
+      'foreignAmount': serializer.toJson<int?>(foreignAmount),
+      'foreignCurrency': serializer.toJson<String?>(foreignCurrency),
+      'fxRate': serializer.toJson<double?>(fxRate),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -2105,6 +2280,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     Value<String?> description = const Value.absent(),
     bool? bookmarked,
     Value<int?> recurringRuleId = const Value.absent(),
+    Value<int?> eventId = const Value.absent(),
+    Value<int?> eventItemId = const Value.absent(),
+    Value<int?> foreignAmount = const Value.absent(),
+    Value<String?> foreignCurrency = const Value.absent(),
+    Value<double?> fxRate = const Value.absent(),
     DateTime? createdAt,
   }) => Transaction(
     id: id ?? this.id,
@@ -2121,6 +2301,15 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     recurringRuleId: recurringRuleId.present
         ? recurringRuleId.value
         : this.recurringRuleId,
+    eventId: eventId.present ? eventId.value : this.eventId,
+    eventItemId: eventItemId.present ? eventItemId.value : this.eventItemId,
+    foreignAmount: foreignAmount.present
+        ? foreignAmount.value
+        : this.foreignAmount,
+    foreignCurrency: foreignCurrency.present
+        ? foreignCurrency.value
+        : this.foreignCurrency,
+    fxRate: fxRate.present ? fxRate.value : this.fxRate,
     createdAt: createdAt ?? this.createdAt,
   );
   Transaction copyWithCompanion(TransactionsCompanion data) {
@@ -2147,6 +2336,17 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       recurringRuleId: data.recurringRuleId.present
           ? data.recurringRuleId.value
           : this.recurringRuleId,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      eventItemId: data.eventItemId.present
+          ? data.eventItemId.value
+          : this.eventItemId,
+      foreignAmount: data.foreignAmount.present
+          ? data.foreignAmount.value
+          : this.foreignAmount,
+      foreignCurrency: data.foreignCurrency.present
+          ? data.foreignCurrency.value
+          : this.foreignCurrency,
+      fxRate: data.fxRate.present ? data.fxRate.value : this.fxRate,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -2166,6 +2366,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           ..write('description: $description, ')
           ..write('bookmarked: $bookmarked, ')
           ..write('recurringRuleId: $recurringRuleId, ')
+          ..write('eventId: $eventId, ')
+          ..write('eventItemId: $eventItemId, ')
+          ..write('foreignAmount: $foreignAmount, ')
+          ..write('foreignCurrency: $foreignCurrency, ')
+          ..write('fxRate: $fxRate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -2185,6 +2390,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     description,
     bookmarked,
     recurringRuleId,
+    eventId,
+    eventItemId,
+    foreignAmount,
+    foreignCurrency,
+    fxRate,
     createdAt,
   );
   @override
@@ -2203,6 +2413,11 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           other.description == this.description &&
           other.bookmarked == this.bookmarked &&
           other.recurringRuleId == this.recurringRuleId &&
+          other.eventId == this.eventId &&
+          other.eventItemId == this.eventItemId &&
+          other.foreignAmount == this.foreignAmount &&
+          other.foreignCurrency == this.foreignCurrency &&
+          other.fxRate == this.fxRate &&
           other.createdAt == this.createdAt);
 }
 
@@ -2219,6 +2434,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
   final Value<String?> description;
   final Value<bool> bookmarked;
   final Value<int?> recurringRuleId;
+  final Value<int?> eventId;
+  final Value<int?> eventItemId;
+  final Value<int?> foreignAmount;
+  final Value<String?> foreignCurrency;
+  final Value<double?> fxRate;
   final Value<DateTime> createdAt;
   const TransactionsCompanion({
     this.id = const Value.absent(),
@@ -2233,6 +2453,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.description = const Value.absent(),
     this.bookmarked = const Value.absent(),
     this.recurringRuleId = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.eventItemId = const Value.absent(),
+    this.foreignAmount = const Value.absent(),
+    this.foreignCurrency = const Value.absent(),
+    this.fxRate = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
   TransactionsCompanion.insert({
@@ -2248,6 +2473,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.description = const Value.absent(),
     this.bookmarked = const Value.absent(),
     this.recurringRuleId = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.eventItemId = const Value.absent(),
+    this.foreignAmount = const Value.absent(),
+    this.foreignCurrency = const Value.absent(),
+    this.fxRate = const Value.absent(),
     this.createdAt = const Value.absent(),
   }) : type = Value(type),
        date = Value(date),
@@ -2266,6 +2496,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Expression<String>? description,
     Expression<bool>? bookmarked,
     Expression<int>? recurringRuleId,
+    Expression<int>? eventId,
+    Expression<int>? eventItemId,
+    Expression<int>? foreignAmount,
+    Expression<String>? foreignCurrency,
+    Expression<double>? fxRate,
     Expression<DateTime>? createdAt,
   }) {
     return RawValuesInsertable({
@@ -2281,6 +2516,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       if (description != null) 'description': description,
       if (bookmarked != null) 'bookmarked': bookmarked,
       if (recurringRuleId != null) 'recurring_rule_id': recurringRuleId,
+      if (eventId != null) 'event_id': eventId,
+      if (eventItemId != null) 'event_item_id': eventItemId,
+      if (foreignAmount != null) 'foreign_amount': foreignAmount,
+      if (foreignCurrency != null) 'foreign_currency': foreignCurrency,
+      if (fxRate != null) 'fx_rate': fxRate,
       if (createdAt != null) 'created_at': createdAt,
     });
   }
@@ -2298,6 +2538,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Value<String?>? description,
     Value<bool>? bookmarked,
     Value<int?>? recurringRuleId,
+    Value<int?>? eventId,
+    Value<int?>? eventItemId,
+    Value<int?>? foreignAmount,
+    Value<String?>? foreignCurrency,
+    Value<double?>? fxRate,
     Value<DateTime>? createdAt,
   }) {
     return TransactionsCompanion(
@@ -2313,6 +2558,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       description: description ?? this.description,
       bookmarked: bookmarked ?? this.bookmarked,
       recurringRuleId: recurringRuleId ?? this.recurringRuleId,
+      eventId: eventId ?? this.eventId,
+      eventItemId: eventItemId ?? this.eventItemId,
+      foreignAmount: foreignAmount ?? this.foreignAmount,
+      foreignCurrency: foreignCurrency ?? this.foreignCurrency,
+      fxRate: fxRate ?? this.fxRate,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -2358,6 +2608,21 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     if (recurringRuleId.present) {
       map['recurring_rule_id'] = Variable<int>(recurringRuleId.value);
     }
+    if (eventId.present) {
+      map['event_id'] = Variable<int>(eventId.value);
+    }
+    if (eventItemId.present) {
+      map['event_item_id'] = Variable<int>(eventItemId.value);
+    }
+    if (foreignAmount.present) {
+      map['foreign_amount'] = Variable<int>(foreignAmount.value);
+    }
+    if (foreignCurrency.present) {
+      map['foreign_currency'] = Variable<String>(foreignCurrency.value);
+    }
+    if (fxRate.present) {
+      map['fx_rate'] = Variable<double>(fxRate.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -2379,6 +2644,11 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
           ..write('description: $description, ')
           ..write('bookmarked: $bookmarked, ')
           ..write('recurringRuleId: $recurringRuleId, ')
+          ..write('eventId: $eventId, ')
+          ..write('eventItemId: $eventItemId, ')
+          ..write('foreignAmount: $foreignAmount, ')
+          ..write('foreignCurrency: $foreignCurrency, ')
+          ..write('fxRate: $fxRate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -2864,6 +3134,866 @@ class BudgetsCompanion extends UpdateCompanion<Budget> {
   }
 }
 
+class $EventsTable extends Events with TableInfo<$EventsTable, Event> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
+    'end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _iconIndexMeta = const VerificationMeta(
+    'iconIndex',
+  );
+  @override
+  late final GeneratedColumn<int> iconIndex = GeneratedColumn<int>(
+    'icon_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _colorValueMeta = const VerificationMeta(
+    'colorValue',
+  );
+  @override
+  late final GeneratedColumn<int> colorValue = GeneratedColumn<int>(
+    'color_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0xFF2EC4B6),
+  );
+  static const VerificationMeta _excludeFromMonthlyMeta =
+      const VerificationMeta('excludeFromMonthly');
+  @override
+  late final GeneratedColumn<bool> excludeFromMonthly = GeneratedColumn<bool>(
+    'exclude_from_monthly',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("exclude_from_monthly" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    startDate,
+    endDate,
+    iconIndex,
+    colorValue,
+    excludeFromMonthly,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Event> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDateMeta);
+    }
+    if (data.containsKey('icon_index')) {
+      context.handle(
+        _iconIndexMeta,
+        iconIndex.isAcceptableOrUnknown(data['icon_index']!, _iconIndexMeta),
+      );
+    }
+    if (data.containsKey('color_value')) {
+      context.handle(
+        _colorValueMeta,
+        colorValue.isAcceptableOrUnknown(data['color_value']!, _colorValueMeta),
+      );
+    }
+    if (data.containsKey('exclude_from_monthly')) {
+      context.handle(
+        _excludeFromMonthlyMeta,
+        excludeFromMonthly.isAcceptableOrUnknown(
+          data['exclude_from_monthly']!,
+          _excludeFromMonthlyMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Event map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Event(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_date'],
+      )!,
+      iconIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}icon_index'],
+      )!,
+      colorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_value'],
+      )!,
+      excludeFromMonthly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}exclude_from_monthly'],
+      )!,
+    );
+  }
+
+  @override
+  $EventsTable createAlias(String alias) {
+    return $EventsTable(attachedDatabase, alias);
+  }
+}
+
+class Event extends DataClass implements Insertable<Event> {
+  final int id;
+  final String name;
+  final DateTime startDate;
+  final DateTime endDate;
+  final int iconIndex;
+  final int colorValue;
+
+  /// When true, spending linked to this event is left out of the monthly budget figures.
+  final bool excludeFromMonthly;
+  const Event({
+    required this.id,
+    required this.name,
+    required this.startDate,
+    required this.endDate,
+    required this.iconIndex,
+    required this.colorValue,
+    required this.excludeFromMonthly,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['end_date'] = Variable<DateTime>(endDate);
+    map['icon_index'] = Variable<int>(iconIndex);
+    map['color_value'] = Variable<int>(colorValue);
+    map['exclude_from_monthly'] = Variable<bool>(excludeFromMonthly);
+    return map;
+  }
+
+  EventsCompanion toCompanion(bool nullToAbsent) {
+    return EventsCompanion(
+      id: Value(id),
+      name: Value(name),
+      startDate: Value(startDate),
+      endDate: Value(endDate),
+      iconIndex: Value(iconIndex),
+      colorValue: Value(colorValue),
+      excludeFromMonthly: Value(excludeFromMonthly),
+    );
+  }
+
+  factory Event.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Event(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      endDate: serializer.fromJson<DateTime>(json['endDate']),
+      iconIndex: serializer.fromJson<int>(json['iconIndex']),
+      colorValue: serializer.fromJson<int>(json['colorValue']),
+      excludeFromMonthly: serializer.fromJson<bool>(json['excludeFromMonthly']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'endDate': serializer.toJson<DateTime>(endDate),
+      'iconIndex': serializer.toJson<int>(iconIndex),
+      'colorValue': serializer.toJson<int>(colorValue),
+      'excludeFromMonthly': serializer.toJson<bool>(excludeFromMonthly),
+    };
+  }
+
+  Event copyWith({
+    int? id,
+    String? name,
+    DateTime? startDate,
+    DateTime? endDate,
+    int? iconIndex,
+    int? colorValue,
+    bool? excludeFromMonthly,
+  }) => Event(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    iconIndex: iconIndex ?? this.iconIndex,
+    colorValue: colorValue ?? this.colorValue,
+    excludeFromMonthly: excludeFromMonthly ?? this.excludeFromMonthly,
+  );
+  Event copyWithCompanion(EventsCompanion data) {
+    return Event(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      iconIndex: data.iconIndex.present ? data.iconIndex.value : this.iconIndex,
+      colorValue: data.colorValue.present
+          ? data.colorValue.value
+          : this.colorValue,
+      excludeFromMonthly: data.excludeFromMonthly.present
+          ? data.excludeFromMonthly.value
+          : this.excludeFromMonthly,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Event(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('iconIndex: $iconIndex, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('excludeFromMonthly: $excludeFromMonthly')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    startDate,
+    endDate,
+    iconIndex,
+    colorValue,
+    excludeFromMonthly,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Event &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.iconIndex == this.iconIndex &&
+          other.colorValue == this.colorValue &&
+          other.excludeFromMonthly == this.excludeFromMonthly);
+}
+
+class EventsCompanion extends UpdateCompanion<Event> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<DateTime> startDate;
+  final Value<DateTime> endDate;
+  final Value<int> iconIndex;
+  final Value<int> colorValue;
+  final Value<bool> excludeFromMonthly;
+  const EventsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.iconIndex = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.excludeFromMonthly = const Value.absent(),
+  });
+  EventsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required DateTime startDate,
+    required DateTime endDate,
+    this.iconIndex = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.excludeFromMonthly = const Value.absent(),
+  }) : name = Value(name),
+       startDate = Value(startDate),
+       endDate = Value(endDate);
+  static Insertable<Event> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? endDate,
+    Expression<int>? iconIndex,
+    Expression<int>? colorValue,
+    Expression<bool>? excludeFromMonthly,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (iconIndex != null) 'icon_index': iconIndex,
+      if (colorValue != null) 'color_value': colorValue,
+      if (excludeFromMonthly != null)
+        'exclude_from_monthly': excludeFromMonthly,
+    });
+  }
+
+  EventsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<DateTime>? startDate,
+    Value<DateTime>? endDate,
+    Value<int>? iconIndex,
+    Value<int>? colorValue,
+    Value<bool>? excludeFromMonthly,
+  }) {
+    return EventsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      iconIndex: iconIndex ?? this.iconIndex,
+      colorValue: colorValue ?? this.colorValue,
+      excludeFromMonthly: excludeFromMonthly ?? this.excludeFromMonthly,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<DateTime>(endDate.value);
+    }
+    if (iconIndex.present) {
+      map['icon_index'] = Variable<int>(iconIndex.value);
+    }
+    if (colorValue.present) {
+      map['color_value'] = Variable<int>(colorValue.value);
+    }
+    if (excludeFromMonthly.present) {
+      map['exclude_from_monthly'] = Variable<bool>(excludeFromMonthly.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EventsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('iconIndex: $iconIndex, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('excludeFromMonthly: $excludeFromMonthly')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EventItemsTable extends EventItems
+    with TableInfo<$EventItemsTable, EventItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EventItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<int> eventId = GeneratedColumn<int>(
+    'event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES events (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<int> amount = GeneratedColumn<int>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    eventId,
+    name,
+    amount,
+    sortOrder,
+    categoryId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'event_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EventItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EventItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EventItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}event_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}category_id'],
+      ),
+    );
+  }
+
+  @override
+  $EventItemsTable createAlias(String alias) {
+    return $EventItemsTable(attachedDatabase, alias);
+  }
+}
+
+class EventItem extends DataClass implements Insertable<EventItem> {
+  final int id;
+  final int eventId;
+  final String name;
+  final int amount;
+  final int sortOrder;
+
+  /// Set when the item is an expense category: spending in that category (or its subcategories)
+  /// on the event counts towards it automatically. Null for a custom item.
+  final int? categoryId;
+  const EventItem({
+    required this.id,
+    required this.eventId,
+    required this.name,
+    required this.amount,
+    required this.sortOrder,
+    this.categoryId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['event_id'] = Variable<int>(eventId);
+    map['name'] = Variable<String>(name);
+    map['amount'] = Variable<int>(amount);
+    map['sort_order'] = Variable<int>(sortOrder);
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<int>(categoryId);
+    }
+    return map;
+  }
+
+  EventItemsCompanion toCompanion(bool nullToAbsent) {
+    return EventItemsCompanion(
+      id: Value(id),
+      eventId: Value(eventId),
+      name: Value(name),
+      amount: Value(amount),
+      sortOrder: Value(sortOrder),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+    );
+  }
+
+  factory EventItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EventItem(
+      id: serializer.fromJson<int>(json['id']),
+      eventId: serializer.fromJson<int>(json['eventId']),
+      name: serializer.fromJson<String>(json['name']),
+      amount: serializer.fromJson<int>(json['amount']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      categoryId: serializer.fromJson<int?>(json['categoryId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'eventId': serializer.toJson<int>(eventId),
+      'name': serializer.toJson<String>(name),
+      'amount': serializer.toJson<int>(amount),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'categoryId': serializer.toJson<int?>(categoryId),
+    };
+  }
+
+  EventItem copyWith({
+    int? id,
+    int? eventId,
+    String? name,
+    int? amount,
+    int? sortOrder,
+    Value<int?> categoryId = const Value.absent(),
+  }) => EventItem(
+    id: id ?? this.id,
+    eventId: eventId ?? this.eventId,
+    name: name ?? this.name,
+    amount: amount ?? this.amount,
+    sortOrder: sortOrder ?? this.sortOrder,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
+  );
+  EventItem copyWithCompanion(EventItemsCompanion data) {
+    return EventItem(
+      id: data.id.present ? data.id.value : this.id,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      name: data.name.present ? data.name.value : this.name,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EventItem(')
+          ..write('id: $id, ')
+          ..write('eventId: $eventId, ')
+          ..write('name: $name, ')
+          ..write('amount: $amount, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('categoryId: $categoryId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, eventId, name, amount, sortOrder, categoryId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EventItem &&
+          other.id == this.id &&
+          other.eventId == this.eventId &&
+          other.name == this.name &&
+          other.amount == this.amount &&
+          other.sortOrder == this.sortOrder &&
+          other.categoryId == this.categoryId);
+}
+
+class EventItemsCompanion extends UpdateCompanion<EventItem> {
+  final Value<int> id;
+  final Value<int> eventId;
+  final Value<String> name;
+  final Value<int> amount;
+  final Value<int> sortOrder;
+  final Value<int?> categoryId;
+  const EventItemsCompanion({
+    this.id = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.categoryId = const Value.absent(),
+  });
+  EventItemsCompanion.insert({
+    this.id = const Value.absent(),
+    required int eventId,
+    required String name,
+    required int amount,
+    this.sortOrder = const Value.absent(),
+    this.categoryId = const Value.absent(),
+  }) : eventId = Value(eventId),
+       name = Value(name),
+       amount = Value(amount);
+  static Insertable<EventItem> custom({
+    Expression<int>? id,
+    Expression<int>? eventId,
+    Expression<String>? name,
+    Expression<int>? amount,
+    Expression<int>? sortOrder,
+    Expression<int>? categoryId,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (eventId != null) 'event_id': eventId,
+      if (name != null) 'name': name,
+      if (amount != null) 'amount': amount,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (categoryId != null) 'category_id': categoryId,
+    });
+  }
+
+  EventItemsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? eventId,
+    Value<String>? name,
+    Value<int>? amount,
+    Value<int>? sortOrder,
+    Value<int?>? categoryId,
+  }) {
+    return EventItemsCompanion(
+      id: id ?? this.id,
+      eventId: eventId ?? this.eventId,
+      name: name ?? this.name,
+      amount: amount ?? this.amount,
+      sortOrder: sortOrder ?? this.sortOrder,
+      categoryId: categoryId ?? this.categoryId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (eventId.present) {
+      map['event_id'] = Variable<int>(eventId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<int>(categoryId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EventItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('eventId: $eventId, ')
+          ..write('name: $name, ')
+          ..write('amount: $amount, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('categoryId: $categoryId')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $RecurringRulesTable extends RecurringRules
     with TableInfo<$RecurringRulesTable, RecurringRule> {
   @override
@@ -2996,6 +4126,28 @@ class $RecurringRulesTable extends RecurringRules
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _weekdayNthMeta = const VerificationMeta(
+    'weekdayNth',
+  );
+  @override
+  late final GeneratedColumn<int> weekdayNth = GeneratedColumn<int>(
+    'weekday_nth',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weekdayDayMeta = const VerificationMeta(
+    'weekdayDay',
+  );
+  @override
+  late final GeneratedColumn<int> weekdayDay = GeneratedColumn<int>(
+    'weekday_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _pausedMeta = const VerificationMeta('paused');
   @override
   late final GeneratedColumn<bool> paused = GeneratedColumn<bool>(
@@ -3046,6 +4198,8 @@ class $RecurringRulesTable extends RecurringRules
     installmentsTotal,
     nextDate,
     anchorDay,
+    weekdayNth,
+    weekdayDay,
     paused,
     feeMinor,
     occurrences,
@@ -3133,6 +4287,18 @@ class $RecurringRulesTable extends RecurringRules
         anchorDay.isAcceptableOrUnknown(data['anchor_day']!, _anchorDayMeta),
       );
     }
+    if (data.containsKey('weekday_nth')) {
+      context.handle(
+        _weekdayNthMeta,
+        weekdayNth.isAcceptableOrUnknown(data['weekday_nth']!, _weekdayNthMeta),
+      );
+    }
+    if (data.containsKey('weekday_day')) {
+      context.handle(
+        _weekdayDayMeta,
+        weekdayDay.isAcceptableOrUnknown(data['weekday_day']!, _weekdayDayMeta),
+      );
+    }
     if (data.containsKey('paused')) {
       context.handle(
         _pausedMeta,
@@ -3209,6 +4375,14 @@ class $RecurringRulesTable extends RecurringRules
         DriftSqlType.int,
         data['${effectivePrefix}anchor_day'],
       ),
+      weekdayNth: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday_nth'],
+      ),
+      weekdayDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday_day'],
+      ),
       paused: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}paused'],
@@ -3247,6 +4421,11 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
 
   /// Day of the month the repeats stick to (31 stays 31 even after February clamps to the 28th).
   final int? anchorDay;
+
+  /// Monthly "first Monday"-style repeats: which one (1-4, 5 = last) and which weekday (1 = Monday).
+  /// Both null for a repeat on a fixed date.
+  final int? weekdayNth;
+  final int? weekdayDay;
   final bool paused;
   final int feeMinor;
 
@@ -3264,6 +4443,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     this.installmentsTotal,
     required this.nextDate,
     this.anchorDay,
+    this.weekdayNth,
+    this.weekdayDay,
     required this.paused,
     required this.feeMinor,
     required this.occurrences,
@@ -3296,6 +4477,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     if (!nullToAbsent || anchorDay != null) {
       map['anchor_day'] = Variable<int>(anchorDay);
     }
+    if (!nullToAbsent || weekdayNth != null) {
+      map['weekday_nth'] = Variable<int>(weekdayNth);
+    }
+    if (!nullToAbsent || weekdayDay != null) {
+      map['weekday_day'] = Variable<int>(weekdayDay);
+    }
     map['paused'] = Variable<bool>(paused);
     map['fee_minor'] = Variable<int>(feeMinor);
     map['occurrences'] = Variable<int>(occurrences);
@@ -3323,6 +4510,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       anchorDay: anchorDay == null && nullToAbsent
           ? const Value.absent()
           : Value(anchorDay),
+      weekdayNth: weekdayNth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weekdayNth),
+      weekdayDay: weekdayDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weekdayDay),
       paused: Value(paused),
       feeMinor: Value(feeMinor),
       occurrences: Value(occurrences),
@@ -3348,6 +4541,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       installmentsTotal: serializer.fromJson<int?>(json['installmentsTotal']),
       nextDate: serializer.fromJson<DateTime>(json['nextDate']),
       anchorDay: serializer.fromJson<int?>(json['anchorDay']),
+      weekdayNth: serializer.fromJson<int?>(json['weekdayNth']),
+      weekdayDay: serializer.fromJson<int?>(json['weekdayDay']),
       paused: serializer.fromJson<bool>(json['paused']),
       feeMinor: serializer.fromJson<int>(json['feeMinor']),
       occurrences: serializer.fromJson<int>(json['occurrences']),
@@ -3370,6 +4565,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       'installmentsTotal': serializer.toJson<int?>(installmentsTotal),
       'nextDate': serializer.toJson<DateTime>(nextDate),
       'anchorDay': serializer.toJson<int?>(anchorDay),
+      'weekdayNth': serializer.toJson<int?>(weekdayNth),
+      'weekdayDay': serializer.toJson<int?>(weekdayDay),
       'paused': serializer.toJson<bool>(paused),
       'feeMinor': serializer.toJson<int>(feeMinor),
       'occurrences': serializer.toJson<int>(occurrences),
@@ -3388,6 +4585,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     Value<int?> installmentsTotal = const Value.absent(),
     DateTime? nextDate,
     Value<int?> anchorDay = const Value.absent(),
+    Value<int?> weekdayNth = const Value.absent(),
+    Value<int?> weekdayDay = const Value.absent(),
     bool? paused,
     int? feeMinor,
     int? occurrences,
@@ -3405,6 +4604,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
         : this.installmentsTotal,
     nextDate: nextDate ?? this.nextDate,
     anchorDay: anchorDay.present ? anchorDay.value : this.anchorDay,
+    weekdayNth: weekdayNth.present ? weekdayNth.value : this.weekdayNth,
+    weekdayDay: weekdayDay.present ? weekdayDay.value : this.weekdayDay,
     paused: paused ?? this.paused,
     feeMinor: feeMinor ?? this.feeMinor,
     occurrences: occurrences ?? this.occurrences,
@@ -3428,6 +4629,12 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           : this.installmentsTotal,
       nextDate: data.nextDate.present ? data.nextDate.value : this.nextDate,
       anchorDay: data.anchorDay.present ? data.anchorDay.value : this.anchorDay,
+      weekdayNth: data.weekdayNth.present
+          ? data.weekdayNth.value
+          : this.weekdayNth,
+      weekdayDay: data.weekdayDay.present
+          ? data.weekdayDay.value
+          : this.weekdayDay,
       paused: data.paused.present ? data.paused.value : this.paused,
       feeMinor: data.feeMinor.present ? data.feeMinor.value : this.feeMinor,
       occurrences: data.occurrences.present
@@ -3450,6 +4657,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           ..write('installmentsTotal: $installmentsTotal, ')
           ..write('nextDate: $nextDate, ')
           ..write('anchorDay: $anchorDay, ')
+          ..write('weekdayNth: $weekdayNth, ')
+          ..write('weekdayDay: $weekdayDay, ')
           ..write('paused: $paused, ')
           ..write('feeMinor: $feeMinor, ')
           ..write('occurrences: $occurrences')
@@ -3470,6 +4679,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     installmentsTotal,
     nextDate,
     anchorDay,
+    weekdayNth,
+    weekdayDay,
     paused,
     feeMinor,
     occurrences,
@@ -3489,6 +4700,8 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           other.installmentsTotal == this.installmentsTotal &&
           other.nextDate == this.nextDate &&
           other.anchorDay == this.anchorDay &&
+          other.weekdayNth == this.weekdayNth &&
+          other.weekdayDay == this.weekdayDay &&
           other.paused == this.paused &&
           other.feeMinor == this.feeMinor &&
           other.occurrences == this.occurrences);
@@ -3506,6 +4719,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
   final Value<int?> installmentsTotal;
   final Value<DateTime> nextDate;
   final Value<int?> anchorDay;
+  final Value<int?> weekdayNth;
+  final Value<int?> weekdayDay;
   final Value<bool> paused;
   final Value<int> feeMinor;
   final Value<int> occurrences;
@@ -3521,6 +4736,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     this.installmentsTotal = const Value.absent(),
     this.nextDate = const Value.absent(),
     this.anchorDay = const Value.absent(),
+    this.weekdayNth = const Value.absent(),
+    this.weekdayDay = const Value.absent(),
     this.paused = const Value.absent(),
     this.feeMinor = const Value.absent(),
     this.occurrences = const Value.absent(),
@@ -3537,6 +4754,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     this.installmentsTotal = const Value.absent(),
     required DateTime nextDate,
     this.anchorDay = const Value.absent(),
+    this.weekdayNth = const Value.absent(),
+    this.weekdayDay = const Value.absent(),
     this.paused = const Value.absent(),
     this.feeMinor = const Value.absent(),
     this.occurrences = const Value.absent(),
@@ -3557,6 +4776,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Expression<int>? installmentsTotal,
     Expression<DateTime>? nextDate,
     Expression<int>? anchorDay,
+    Expression<int>? weekdayNth,
+    Expression<int>? weekdayDay,
     Expression<bool>? paused,
     Expression<int>? feeMinor,
     Expression<int>? occurrences,
@@ -3573,6 +4794,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       if (installmentsTotal != null) 'installments_total': installmentsTotal,
       if (nextDate != null) 'next_date': nextDate,
       if (anchorDay != null) 'anchor_day': anchorDay,
+      if (weekdayNth != null) 'weekday_nth': weekdayNth,
+      if (weekdayDay != null) 'weekday_day': weekdayDay,
       if (paused != null) 'paused': paused,
       if (feeMinor != null) 'fee_minor': feeMinor,
       if (occurrences != null) 'occurrences': occurrences,
@@ -3591,6 +4814,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Value<int?>? installmentsTotal,
     Value<DateTime>? nextDate,
     Value<int?>? anchorDay,
+    Value<int?>? weekdayNth,
+    Value<int?>? weekdayDay,
     Value<bool>? paused,
     Value<int>? feeMinor,
     Value<int>? occurrences,
@@ -3607,6 +4832,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       installmentsTotal: installmentsTotal ?? this.installmentsTotal,
       nextDate: nextDate ?? this.nextDate,
       anchorDay: anchorDay ?? this.anchorDay,
+      weekdayNth: weekdayNth ?? this.weekdayNth,
+      weekdayDay: weekdayDay ?? this.weekdayDay,
       paused: paused ?? this.paused,
       feeMinor: feeMinor ?? this.feeMinor,
       occurrences: occurrences ?? this.occurrences,
@@ -3651,6 +4878,12 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     if (anchorDay.present) {
       map['anchor_day'] = Variable<int>(anchorDay.value);
     }
+    if (weekdayNth.present) {
+      map['weekday_nth'] = Variable<int>(weekdayNth.value);
+    }
+    if (weekdayDay.present) {
+      map['weekday_day'] = Variable<int>(weekdayDay.value);
+    }
     if (paused.present) {
       map['paused'] = Variable<bool>(paused.value);
     }
@@ -3677,6 +4910,8 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
           ..write('installmentsTotal: $installmentsTotal, ')
           ..write('nextDate: $nextDate, ')
           ..write('anchorDay: $anchorDay, ')
+          ..write('weekdayNth: $weekdayNth, ')
+          ..write('weekdayDay: $weekdayDay, ')
           ..write('paused: $paused, ')
           ..write('feeMinor: $feeMinor, ')
           ..write('occurrences: $occurrences')
@@ -4164,6 +5399,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $BudgetsTable budgets = $BudgetsTable(this);
+  late final $EventsTable events = $EventsTable(this);
+  late final $EventItemsTable eventItems = $EventItemsTable(this);
   late final $RecurringRulesTable recurringRules = $RecurringRulesTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
@@ -4179,6 +5416,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactions,
     transactionTags,
     budgets,
+    events,
+    eventItems,
     recurringRules,
     attachments,
     appSettings,
@@ -4198,6 +5437,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('transaction_tags', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'events',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('event_items', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -5813,6 +7059,11 @@ typedef $$TransactionsTableCreateCompanionBuilder =
       Value<String?> description,
       Value<bool> bookmarked,
       Value<int?> recurringRuleId,
+      Value<int?> eventId,
+      Value<int?> eventItemId,
+      Value<int?> foreignAmount,
+      Value<String?> foreignCurrency,
+      Value<double?> fxRate,
       Value<DateTime> createdAt,
     });
 typedef $$TransactionsTableUpdateCompanionBuilder =
@@ -5829,6 +7080,11 @@ typedef $$TransactionsTableUpdateCompanionBuilder =
       Value<String?> description,
       Value<bool> bookmarked,
       Value<int?> recurringRuleId,
+      Value<int?> eventId,
+      Value<int?> eventItemId,
+      Value<int?> foreignAmount,
+      Value<String?> foreignCurrency,
+      Value<double?> fxRate,
       Value<DateTime> createdAt,
     });
 
@@ -5990,6 +7246,31 @@ class $$TransactionsTableFilterComposer
 
   ColumnFilters<int> get recurringRuleId => $composableBuilder(
     column: $table.recurringRuleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get eventItemId => $composableBuilder(
+    column: $table.eventItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get foreignAmount => $composableBuilder(
+    column: $table.foreignAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get foreignCurrency => $composableBuilder(
+    column: $table.foreignCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get fxRate => $composableBuilder(
+    column: $table.fxRate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6172,6 +7453,31 @@ class $$TransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get eventItemId => $composableBuilder(
+    column: $table.eventItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get foreignAmount => $composableBuilder(
+    column: $table.foreignAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get foreignCurrency => $composableBuilder(
+    column: $table.foreignCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get fxRate => $composableBuilder(
+    column: $table.fxRate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -6288,6 +7594,27 @@ class $$TransactionsTableAnnotationComposer
     column: $table.recurringRuleId,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => column);
+
+  GeneratedColumn<int> get eventItemId => $composableBuilder(
+    column: $table.eventItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get foreignAmount => $composableBuilder(
+    column: $table.foreignAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get foreignCurrency => $composableBuilder(
+    column: $table.foreignCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get fxRate =>
+      $composableBuilder(column: $table.fxRate, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -6458,6 +7785,11 @@ class $$TransactionsTableTableManager
                 Value<String?> description = const Value.absent(),
                 Value<bool> bookmarked = const Value.absent(),
                 Value<int?> recurringRuleId = const Value.absent(),
+                Value<int?> eventId = const Value.absent(),
+                Value<int?> eventItemId = const Value.absent(),
+                Value<int?> foreignAmount = const Value.absent(),
+                Value<String?> foreignCurrency = const Value.absent(),
+                Value<double?> fxRate = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => TransactionsCompanion(
                 id: id,
@@ -6472,6 +7804,11 @@ class $$TransactionsTableTableManager
                 description: description,
                 bookmarked: bookmarked,
                 recurringRuleId: recurringRuleId,
+                eventId: eventId,
+                eventItemId: eventItemId,
+                foreignAmount: foreignAmount,
+                foreignCurrency: foreignCurrency,
+                fxRate: fxRate,
                 createdAt: createdAt,
               ),
           createCompanionCallback:
@@ -6488,6 +7825,11 @@ class $$TransactionsTableTableManager
                 Value<String?> description = const Value.absent(),
                 Value<bool> bookmarked = const Value.absent(),
                 Value<int?> recurringRuleId = const Value.absent(),
+                Value<int?> eventId = const Value.absent(),
+                Value<int?> eventItemId = const Value.absent(),
+                Value<int?> foreignAmount = const Value.absent(),
+                Value<String?> foreignCurrency = const Value.absent(),
+                Value<double?> fxRate = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => TransactionsCompanion.insert(
                 id: id,
@@ -6502,6 +7844,11 @@ class $$TransactionsTableTableManager
                 description: description,
                 bookmarked: bookmarked,
                 recurringRuleId: recurringRuleId,
+                eventId: eventId,
+                eventItemId: eventItemId,
+                foreignAmount: foreignAmount,
+                foreignCurrency: foreignCurrency,
+                fxRate: fxRate,
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
@@ -7300,6 +8647,666 @@ typedef $$BudgetsTableProcessedTableManager =
       Budget,
       PrefetchHooks Function({bool categoryId})
     >;
+typedef $$EventsTableCreateCompanionBuilder =
+    EventsCompanion Function({
+      Value<int> id,
+      required String name,
+      required DateTime startDate,
+      required DateTime endDate,
+      Value<int> iconIndex,
+      Value<int> colorValue,
+      Value<bool> excludeFromMonthly,
+    });
+typedef $$EventsTableUpdateCompanionBuilder =
+    EventsCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<DateTime> startDate,
+      Value<DateTime> endDate,
+      Value<int> iconIndex,
+      Value<int> colorValue,
+      Value<bool> excludeFromMonthly,
+    });
+
+final class $$EventsTableReferences
+    extends BaseReferences<_$AppDatabase, $EventsTable, Event> {
+  $$EventsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$EventItemsTable, List<EventItem>>
+  _eventItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.eventItems,
+    aliasName: $_aliasNameGenerator(db.events.id, db.eventItems.eventId),
+  );
+
+  $$EventItemsTableProcessedTableManager get eventItemsRefs {
+    final manager = $$EventItemsTableTableManager(
+      $_db,
+      $_db.eventItems,
+    ).filter((f) => f.eventId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_eventItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$EventsTableFilterComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
+  $$EventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get iconIndex => $composableBuilder(
+    column: $table.iconIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get excludeFromMonthly => $composableBuilder(
+    column: $table.excludeFromMonthly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> eventItemsRefs(
+    Expression<bool> Function($$EventItemsTableFilterComposer f) f,
+  ) {
+    final $$EventItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.eventItems,
+      getReferencedColumn: (t) => t.eventId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EventItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.eventItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
+  $$EventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get iconIndex => $composableBuilder(
+    column: $table.iconIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get excludeFromMonthly => $composableBuilder(
+    column: $table.excludeFromMonthly,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
+  $$EventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<int> get iconIndex =>
+      $composableBuilder(column: $table.iconIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get excludeFromMonthly => $composableBuilder(
+    column: $table.excludeFromMonthly,
+    builder: (column) => column,
+  );
+
+  Expression<T> eventItemsRefs<T extends Object>(
+    Expression<T> Function($$EventItemsTableAnnotationComposer a) f,
+  ) {
+    final $$EventItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.eventItems,
+      getReferencedColumn: (t) => t.eventId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EventItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.eventItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EventsTable,
+          Event,
+          $$EventsTableFilterComposer,
+          $$EventsTableOrderingComposer,
+          $$EventsTableAnnotationComposer,
+          $$EventsTableCreateCompanionBuilder,
+          $$EventsTableUpdateCompanionBuilder,
+          (Event, $$EventsTableReferences),
+          Event,
+          PrefetchHooks Function({bool eventItemsRefs})
+        > {
+  $$EventsTableTableManager(_$AppDatabase db, $EventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<DateTime> endDate = const Value.absent(),
+                Value<int> iconIndex = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<bool> excludeFromMonthly = const Value.absent(),
+              }) => EventsCompanion(
+                id: id,
+                name: name,
+                startDate: startDate,
+                endDate: endDate,
+                iconIndex: iconIndex,
+                colorValue: colorValue,
+                excludeFromMonthly: excludeFromMonthly,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required DateTime startDate,
+                required DateTime endDate,
+                Value<int> iconIndex = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<bool> excludeFromMonthly = const Value.absent(),
+              }) => EventsCompanion.insert(
+                id: id,
+                name: name,
+                startDate: startDate,
+                endDate: endDate,
+                iconIndex: iconIndex,
+                colorValue: colorValue,
+                excludeFromMonthly: excludeFromMonthly,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) =>
+                    (e.readTable(table), $$EventsTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback: ({eventItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (eventItemsRefs) db.eventItems],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (eventItemsRefs)
+                    await $_getPrefetchedData<Event, $EventsTable, EventItem>(
+                      currentTable: table,
+                      referencedTable: $$EventsTableReferences
+                          ._eventItemsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$EventsTableReferences(db, table, p0).eventItemsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.eventId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EventsTable,
+      Event,
+      $$EventsTableFilterComposer,
+      $$EventsTableOrderingComposer,
+      $$EventsTableAnnotationComposer,
+      $$EventsTableCreateCompanionBuilder,
+      $$EventsTableUpdateCompanionBuilder,
+      (Event, $$EventsTableReferences),
+      Event,
+      PrefetchHooks Function({bool eventItemsRefs})
+    >;
+typedef $$EventItemsTableCreateCompanionBuilder =
+    EventItemsCompanion Function({
+      Value<int> id,
+      required int eventId,
+      required String name,
+      required int amount,
+      Value<int> sortOrder,
+      Value<int?> categoryId,
+    });
+typedef $$EventItemsTableUpdateCompanionBuilder =
+    EventItemsCompanion Function({
+      Value<int> id,
+      Value<int> eventId,
+      Value<String> name,
+      Value<int> amount,
+      Value<int> sortOrder,
+      Value<int?> categoryId,
+    });
+
+final class $$EventItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $EventItemsTable, EventItem> {
+  $$EventItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $EventsTable _eventIdTable(_$AppDatabase db) => db.events.createAlias(
+    $_aliasNameGenerator(db.eventItems.eventId, db.events.id),
+  );
+
+  $$EventsTableProcessedTableManager get eventId {
+    final $_column = $_itemColumn<int>('event_id')!;
+
+    final manager = $$EventsTableTableManager(
+      $_db,
+      $_db.events,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_eventIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EventItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $EventItemsTable> {
+  $$EventItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EventsTableFilterComposer get eventId {
+    final $$EventsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.eventId,
+      referencedTable: $db.events,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EventsTableFilterComposer(
+            $db: $db,
+            $table: $db.events,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EventItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EventItemsTable> {
+  $$EventItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EventsTableOrderingComposer get eventId {
+    final $$EventsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.eventId,
+      referencedTable: $db.events,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EventsTableOrderingComposer(
+            $db: $db,
+            $table: $db.events,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EventItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EventItemsTable> {
+  $$EventItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  $$EventsTableAnnotationComposer get eventId {
+    final $$EventsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.eventId,
+      referencedTable: $db.events,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EventsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.events,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EventItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EventItemsTable,
+          EventItem,
+          $$EventItemsTableFilterComposer,
+          $$EventItemsTableOrderingComposer,
+          $$EventItemsTableAnnotationComposer,
+          $$EventItemsTableCreateCompanionBuilder,
+          $$EventItemsTableUpdateCompanionBuilder,
+          (EventItem, $$EventItemsTableReferences),
+          EventItem,
+          PrefetchHooks Function({bool eventId})
+        > {
+  $$EventItemsTableTableManager(_$AppDatabase db, $EventItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EventItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EventItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EventItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> eventId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> amount = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int?> categoryId = const Value.absent(),
+              }) => EventItemsCompanion(
+                id: id,
+                eventId: eventId,
+                name: name,
+                amount: amount,
+                sortOrder: sortOrder,
+                categoryId: categoryId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int eventId,
+                required String name,
+                required int amount,
+                Value<int> sortOrder = const Value.absent(),
+                Value<int?> categoryId = const Value.absent(),
+              }) => EventItemsCompanion.insert(
+                id: id,
+                eventId: eventId,
+                name: name,
+                amount: amount,
+                sortOrder: sortOrder,
+                categoryId: categoryId,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$EventItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({eventId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (eventId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.eventId,
+                                referencedTable: $$EventItemsTableReferences
+                                    ._eventIdTable(db),
+                                referencedColumn: $$EventItemsTableReferences
+                                    ._eventIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EventItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EventItemsTable,
+      EventItem,
+      $$EventItemsTableFilterComposer,
+      $$EventItemsTableOrderingComposer,
+      $$EventItemsTableAnnotationComposer,
+      $$EventItemsTableCreateCompanionBuilder,
+      $$EventItemsTableUpdateCompanionBuilder,
+      (EventItem, $$EventItemsTableReferences),
+      EventItem,
+      PrefetchHooks Function({bool eventId})
+    >;
 typedef $$RecurringRulesTableCreateCompanionBuilder =
     RecurringRulesCompanion Function({
       Value<int> id,
@@ -7313,6 +9320,8 @@ typedef $$RecurringRulesTableCreateCompanionBuilder =
       Value<int?> installmentsTotal,
       required DateTime nextDate,
       Value<int?> anchorDay,
+      Value<int?> weekdayNth,
+      Value<int?> weekdayDay,
       Value<bool> paused,
       Value<int> feeMinor,
       Value<int> occurrences,
@@ -7330,6 +9339,8 @@ typedef $$RecurringRulesTableUpdateCompanionBuilder =
       Value<int?> installmentsTotal,
       Value<DateTime> nextDate,
       Value<int?> anchorDay,
+      Value<int?> weekdayNth,
+      Value<int?> weekdayDay,
       Value<bool> paused,
       Value<int> feeMinor,
       Value<int> occurrences,
@@ -7448,6 +9459,16 @@ class $$RecurringRulesTableFilterComposer
 
   ColumnFilters<int> get anchorDay => $composableBuilder(
     column: $table.anchorDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekdayNth => $composableBuilder(
+    column: $table.weekdayNth,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekdayDay => $composableBuilder(
+    column: $table.weekdayDay,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7585,6 +9606,16 @@ class $$RecurringRulesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get weekdayNth => $composableBuilder(
+    column: $table.weekdayNth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekdayDay => $composableBuilder(
+    column: $table.weekdayDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get paused => $composableBuilder(
     column: $table.paused,
     builder: (column) => ColumnOrderings(column),
@@ -7704,6 +9735,16 @@ class $$RecurringRulesTableAnnotationComposer
 
   GeneratedColumn<int> get anchorDay =>
       $composableBuilder(column: $table.anchorDay, builder: (column) => column);
+
+  GeneratedColumn<int> get weekdayNth => $composableBuilder(
+    column: $table.weekdayNth,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weekdayDay => $composableBuilder(
+    column: $table.weekdayDay,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get paused =>
       $composableBuilder(column: $table.paused, builder: (column) => column);
@@ -7831,6 +9872,8 @@ class $$RecurringRulesTableTableManager
                 Value<int?> installmentsTotal = const Value.absent(),
                 Value<DateTime> nextDate = const Value.absent(),
                 Value<int?> anchorDay = const Value.absent(),
+                Value<int?> weekdayNth = const Value.absent(),
+                Value<int?> weekdayDay = const Value.absent(),
                 Value<bool> paused = const Value.absent(),
                 Value<int> feeMinor = const Value.absent(),
                 Value<int> occurrences = const Value.absent(),
@@ -7846,6 +9889,8 @@ class $$RecurringRulesTableTableManager
                 installmentsTotal: installmentsTotal,
                 nextDate: nextDate,
                 anchorDay: anchorDay,
+                weekdayNth: weekdayNth,
+                weekdayDay: weekdayDay,
                 paused: paused,
                 feeMinor: feeMinor,
                 occurrences: occurrences,
@@ -7863,6 +9908,8 @@ class $$RecurringRulesTableTableManager
                 Value<int?> installmentsTotal = const Value.absent(),
                 required DateTime nextDate,
                 Value<int?> anchorDay = const Value.absent(),
+                Value<int?> weekdayNth = const Value.absent(),
+                Value<int?> weekdayDay = const Value.absent(),
                 Value<bool> paused = const Value.absent(),
                 Value<int> feeMinor = const Value.absent(),
                 Value<int> occurrences = const Value.absent(),
@@ -7878,6 +9925,8 @@ class $$RecurringRulesTableTableManager
                 installmentsTotal: installmentsTotal,
                 nextDate: nextDate,
                 anchorDay: anchorDay,
+                weekdayNth: weekdayNth,
+                weekdayDay: weekdayDay,
                 paused: paused,
                 feeMinor: feeMinor,
                 occurrences: occurrences,
@@ -8417,6 +10466,10 @@ class $AppDatabaseManager {
       $$TransactionTagsTableTableManager(_db, _db.transactionTags);
   $$BudgetsTableTableManager get budgets =>
       $$BudgetsTableTableManager(_db, _db.budgets);
+  $$EventsTableTableManager get events =>
+      $$EventsTableTableManager(_db, _db.events);
+  $$EventItemsTableTableManager get eventItems =>
+      $$EventItemsTableTableManager(_db, _db.eventItems);
   $$RecurringRulesTableTableManager get recurringRules =>
       $$RecurringRulesTableTableManager(_db, _db.recurringRules);
   $$AttachmentsTableTableManager get attachments =>

@@ -33,7 +33,7 @@ const Set<String> kDeviceSettingKeys = {'lock_enabled', 'lock_biometrics'};
 
 /// Tables in the order they can be filled without breaking references (parents first).
 const List<String> _tableOrder = [
-  'account_groups', 'accounts', 'categories', 'tags', 'recurring_rules', 'transactions',
+  'account_groups', 'accounts', 'categories', 'tags', 'events', 'event_items', 'recurring_rules', 'transactions',
   'transaction_tags', 'budgets', 'attachments', 'app_settings',
 ];
 

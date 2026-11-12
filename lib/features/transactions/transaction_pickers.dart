@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -70,28 +71,47 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.7),
         child: ListView(shrinkWrap: true, children: [
-          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text(l.selectCategory, style: Theme.of(ctx).textTheme.titleMedium)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.selectCategory, style: Theme.of(ctx).textTheme.titleMedium),
+              const SizedBox(height: 2),
+              Text(l.categoryPickHint, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+            ]),
+          ),
           ListTile(
             leading: const Icon(Icons.block, color: AppColors.muted),
             title: Text(l.noCategory),
+            trailing: selectedId == null ? const Icon(Icons.check_circle, key: Key('category-selected')) : null,
             selected: selectedId == null,
             onTap: () => Navigator.pop(ctx, (id: null)),
           ),
           for (final c in top) ...[
-            ListTile(
-              leading: _icon(c),
-              title: Text(c.name),
-              selected: c.id == selectedId,
-              onTap: () => Navigator.pop(ctx, (id: c.id)),
-            ),
+            Builder(builder: (_) {
+              final subs = all.where((x) => x.parentId == c.id).toList();
+              final selected = c.id == selectedId;
+              // A main category: its icon, a stronger name and how many subcategories it has.
+              return ListTile(
+                leading: _icon(c),
+                title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: subs.isEmpty ? null : Text(l.categorySubCount(subs.length), style: const TextStyle(fontSize: 12)),
+                trailing: selected ? const Icon(Icons.check_circle, key: Key('category-selected')) : null,
+                selected: selected,
+                onTap: () => Navigator.pop(ctx, (id: c.id)),
+              );
+            }),
             for (final s in all.where((x) => x.parentId == c.id))
+              // A subcategory: indented under its parent with an arrow in the parent's colour.
               ListTile(
-                contentPadding: const EdgeInsets.only(left: 64, right: 16),
+                contentPadding: const EdgeInsets.only(left: 28, right: 16),
                 dense: true,
+                leading: Icon(Icons.subdirectory_arrow_right, color: Color(c.colorValue).withValues(alpha: 0.8)),
                 title: Text(s.name),
+                trailing: s.id == selectedId ? const Icon(Icons.check_circle, key: Key('category-selected')) : null,
                 selected: s.id == selectedId,
                 onTap: () => Navigator.pop(ctx, (id: s.id)),
               ),
+            const SizedBox(height: 4),
           ],
         ]),
       ),
@@ -182,19 +202,33 @@ class RecurrenceChoice {
   final RecurrenceDraft? draft;
 }
 
-Future<RecurrenceChoice?> showRecurrenceSheet(BuildContext context, {RecurrenceDraft? current}) =>
+Future<RecurrenceChoice?> showRecurrenceSheet(BuildContext context, {RecurrenceDraft? current, DateTime? from}) =>
     showModalBottomSheet<RecurrenceChoice>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _RecurrenceSheet(current: current),
+      builder: (_) => _RecurrenceSheet(current: current, from: from),
     );
+
+/// "First", "Second"... "Last" for a [WeekdayPattern.nth].
+String ordinalLabel(AppLocalizations l, int nth) => switch (nth) {
+      1 => l.ordinalFirst,
+      2 => l.ordinalSecond,
+      3 => l.ordinalThird,
+      4 => l.ordinalFourth,
+      _ => l.ordinalLast,
+    };
+
+/// Localised weekday name, [weekday] 1 = Monday.
+String weekdayName(BuildContext context, int weekday) =>
+    DateFormat.EEEE(Localizations.localeOf(context).toString()).format(DateTime(2024, 1, weekday)); // 1 Jan 2024 is a Monday
 
 enum _Mode { none, repeat, installment }
 
 class _RecurrenceSheet extends StatefulWidget {
-  const _RecurrenceSheet({this.current});
+  const _RecurrenceSheet({this.current, this.from});
   final RecurrenceDraft? current;
+  final DateTime? from;
 
   @override
   State<_RecurrenceSheet> createState() => _RecurrenceSheetState();
@@ -203,6 +237,9 @@ class _RecurrenceSheet extends StatefulWidget {
 class _RecurrenceSheetState extends State<_RecurrenceSheet> {
   late _Mode _mode = widget.current == null ? _Mode.none : (widget.current!.isInstallment ? _Mode.installment : _Mode.repeat);
   late Frequency _freq = widget.current?.frequency ?? Frequency.monthly;
+  late bool _byWeekday = widget.current?.weekdayPattern != null;
+  late int _nth = widget.current?.weekdayPattern?.nth ?? ((widget.from?.day ?? 1) - 1) ~/ 7 + 1;
+  late int _weekday = widget.current?.weekdayPattern?.weekday ?? widget.from?.weekday ?? DateTime.monday;
   late final _count = TextEditingController(text: '${widget.current?.installments ?? 3}');
   String? _error;
 
@@ -212,20 +249,22 @@ class _RecurrenceSheetState extends State<_RecurrenceSheet> {
     super.dispose();
   }
 
+  WeekdayPattern? get _pattern => _freq != Frequency.daily && _byWeekday ? WeekdayPattern(nth: _nth, weekday: _weekday) : null;
+
   void _done() {
     final l = AppLocalizations.of(context)!;
     switch (_mode) {
       case _Mode.none:
         Navigator.pop(context, RecurrenceChoice.none);
       case _Mode.repeat:
-        Navigator.pop(context, RecurrenceChoice(RecurrenceDraft(frequency: _freq)));
+        Navigator.pop(context, RecurrenceChoice(RecurrenceDraft(frequency: _freq, weekdayPattern: _pattern)));
       case _Mode.installment:
         final n = int.tryParse(_count.text.trim());
         if (n == null || n < 2 || n > 600) {
           setState(() => _error = l.invalidAmount);
           return;
         }
-        Navigator.pop(context, RecurrenceChoice(RecurrenceDraft(frequency: _freq, installments: n)));
+        Navigator.pop(context, RecurrenceChoice(RecurrenceDraft(frequency: _freq, installments: n, weekdayPattern: _pattern)));
     }
   }
 
@@ -256,12 +295,61 @@ class _RecurrenceSheetState extends State<_RecurrenceSheet> {
             onChanged: (v) => setState(() => _freq = v ?? _freq),
           ),
         ],
+        if (_mode != _Mode.none && _freq != Frequency.daily) ...[
+          const SizedBox(height: 12),
+          SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: false, label: Text(_freq == Frequency.weekly ? l.repeatOnSameWeekday : l.repeatOnDate, overflow: TextOverflow.ellipsis)),
+              ButtonSegment(value: true, label: Text(_freq == Frequency.weekly ? l.repeatOnOtherWeekday : l.repeatOnWeekday, overflow: TextOverflow.ellipsis)),
+            ],
+            selected: {_byWeekday},
+            onSelectionChanged: (s) => setState(() => _byWeekday = s.first),
+          ),
+          if (_byWeekday) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              if (_freq != Frequency.weekly) ...[
+                Expanded(
+                  child: DropdownButtonFormField<int>(
+                    initialValue: _nth,
+                    decoration: InputDecoration(labelText: l.weekdayWhich),
+                    items: [for (var n = 1; n <= WeekdayPattern.last; n++) DropdownMenuItem(value: n, child: Text(ordinalLabel(l, n)))],
+                    onChanged: (v) => setState(() => _nth = v ?? _nth),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: DropdownButtonFormField<int>(
+                  initialValue: _weekday,
+                  decoration: InputDecoration(labelText: l.weekdayDay),
+                  items: [for (var d = 1; d <= 7; d++) DropdownMenuItem(value: d, child: Text(weekdayName(context, d)))],
+                  onChanged: (v) => setState(() => _weekday = v ?? _weekday),
+                ),
+              ),
+            ]),
+          ],
+          const SizedBox(height: 8),
+          Text(
+            _byWeekday ? l.repeatOnWeekdayHint : l.repeatOnDateHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
         if (_mode == _Mode.installment) ...[
           const SizedBox(height: 12),
           TextField(
             controller: _count,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(labelText: l.installmentsCount, errorText: _error),
+          ),
+        ],
+        if (_mode != _Mode.none && widget.from != null) ...[
+          const SizedBox(height: 16),
+          Text(
+            l.repeatNext(DateFormat.yMMMEd(Localizations.localeOf(context).toString()).format(
+                nextOccurrence(widget.from!, _freq, anchorDay: widget.from!.day, weekdayPattern: _pattern))),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
         ],
         const SizedBox(height: 16),
