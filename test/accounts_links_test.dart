@@ -45,8 +45,8 @@ void main() {
     await tester.tap(find.text('Accounts').last);
     await settle(tester);
 
-    final text = (owed ~/ 100).toString();
-    final formatted = '${text.substring(0, text.length - 3)},${text.substring(text.length - 3)}.00';
+    final whole = (owed ~/ 100).toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
+    final formatted = '$whole.${(owed % 100).toString().padLeft(2, '0')}'; // the card has centavos from foreign-currency charges
     expect(find.textContaining('Liabilities'), findsOneWidget);
     expect(find.text(formatted), findsOneWidget); // plain, without a minus sign
     expect(find.text('Personal loan'), findsOneWidget);

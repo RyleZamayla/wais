@@ -1,7 +1,7 @@
 # WAIS
 
 Personal money manager (Flutter, iOS + Android). *Wais* is Filipino for savvy with money. All data is stored locally (Drift/SQLite); no backend.
-Project brief: `docs/ideas.md`. Reference screenshots: `docs/reference/`.
+Project brief: `docs/ideas.md`. Debug sample data: `docs/sample-data.md`. Reference screenshots: `docs/reference/`.
 
 ## Setup
 ```
@@ -16,7 +16,7 @@ flutter gen-l10n                                           # regenerate localiza
 flutter devices
 flutter run -d <device-id>        # e.g. the connected iPhone (unlock it, enable Developer Mode, trust this Mac)
 ```
-In debug builds, More > "Load sample data (debug)" replaces the app's data with about three months of made-up history (1 September to today).
+In debug builds, More > "Load sample data (debug)" replaces the app's data with a full year of made-up history, from 1 January to today (about 1,500 entries, several on most days, as if everything were tracked diligently). It covers every feature: subcategories, tags, planned events, foreign-currency payments, repeats and instalments, card billing and budgets. See `docs/sample-data.md`.
 
 Android: `flutter build apk --debug` (needs a JDK 17 and the Android SDK). iOS: open `ios/Runner.xcworkspace` once to pick your signing team; the minimum iOS version is 14.0.
 
@@ -27,7 +27,7 @@ flutter test
 ```
 
 ## Layout
-`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,settings,my_features}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language).
+`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,events,settings,my_features}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language).
 Money is integer minor units. The app name lives in `lib/core/constants.dart`.
 
 ## The name and mark
@@ -36,12 +36,15 @@ The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the da
 
 ## Features
 - Trans tab: Daily, Calendar, Monthly, Summary and Description views, search, bookmarks, filter, Excel/CSV export.
-- Stats tab: category chart, budget progress and notes.
+- Stats tab: category chart, budget progress, notes and event budgets.
+- Events: one-off planned events (a trip, a birthday) with their own budget items; spending is linked to an event and can be left out of the monthly figures.
 - Accounts: groups, credit-card billing cycle, balances derived from transactions.
-- More: currencies and exchange rates, transaction/period settings, repeats and installments, backup/restore/reset, passcode and Face ID, daily reminder, accent colour, language.
+- Foreign currency: a transaction can be entered in another currency. It is stored in the main currency, with the amount paid, the currency and the rate kept alongside; the rate is looked up for the transaction's date and can be edited.
+- More: currencies and exchange rates, transaction/period settings, repeats and installments (including "first Monday"-style monthly repeats), backup/restore/reset, passcode and Face ID, daily reminder, accent colour, language.
 
 ## Things to know
-- Everything stays on the device. Backups are plain zip files and are **not encrypted**; keep them somewhere safe.
+- Almost everything stays on the device. The one exception: looking up an exchange rate for a foreign-currency transaction asks the free Frankfurter service (`api.frankfurter.dev`), sending only the two currency codes and the date. If it cannot be reached, you type the rate yourself.
+- Backups are plain zip files and are **not encrypted**; keep them somewhere safe.
 - Changing the main currency only changes the label; stored amounts are not converted.
 - Not built yet: light theme, "carry-over" setting, extra languages (add `lib/l10n/app_<locale>.arb`), and the custom features in `docs/ideas.md` section 8.
 - Face ID, notifications and the Keychain only work on a real device or simulator, not in the unit tests.
