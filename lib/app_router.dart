@@ -8,6 +8,7 @@ import 'features/transactions/filter_screen.dart';
 import 'features/transactions/search_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_home_screen.dart';
+import 'features/milestones/milestones_screen.dart';
 import 'features/goals/goal_detail_screen.dart';
 import 'features/goals/goal_form_screen.dart';
 import 'features/goals/goals_screen.dart';
@@ -70,6 +71,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/events/new', builder: (c, s) => const EventFormScreen()),
     GoRoute(path: '/events/:id', builder: (c, s) => EventDetailScreen(eventId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/events/:id/edit', builder: (c, s) => EventFormScreen(eventId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/milestones', builder: (c, s) => const MilestonesScreen()),
     // Savings goals. '/goals/new' must precede '/goals/:id'.
     GoRoute(path: '/goals', builder: (c, s) => const GoalsScreen()),
     GoRoute(path: '/goals/new', builder: (c, s) => const GoalFormScreen()),

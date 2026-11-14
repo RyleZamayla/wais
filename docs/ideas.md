@@ -191,8 +191,20 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Edge cases / rules:** Income and transfers are left out. The budget figure matches the Overview tab (every expense in the month).
 - **Done when:** the card shows last week's figures and stays closed once dismissed.
 
+### Milestones
+- **Status:** Done
+- **Priority:** P2
+- **Problem / why I want it:** Small, quiet wins that show progress without nagging.
+- **What it should do:**
+  - Nine milestones: first entry, 100 and 500 entries, 7/30/100-day streaks, every day of a whole month logged, a whole month within budget, and a savings goal reached.
+  - Locked ones show their progress. New ones carry a "New" tag, and More shows a badge until they have been viewed.
+  - Everything is worked out from existing records; nothing extra is stored except which ones were seen.
+- **Where it lives in the app:** More > Milestones (`lib/features/milestones/`, logic in `lib/core/utils/milestones.dart`).
+- **Data needed:** none new. The seen ids are a setting (`milestones_seen`).
+- **Edge cases / rules:** Entries count hand-made transactions only (not repeats that ran by themselves, not future-dated ones). Streak milestones use the longest run ever. A month in progress never counts. "Within budget" uses the budget as it is now.
+- **Done when:** milestones appear as the records earn them and the badge clears once viewed.
+
 ### Backlog (one-liners, to flesh out later)
-- Quiet milestones (first full month logged, under budget, 30-day streak)
 - Evening nudge that only fires if nothing was logged today
 - Setup checklist for new users (add account, set budget, turn on backup)
 - 

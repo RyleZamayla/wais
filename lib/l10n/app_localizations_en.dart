@@ -1767,4 +1767,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recapDismiss => 'Dismiss';
+
+  @override
+  String get milestonesTitle => 'Milestones';
+
+  @override
+  String get milestonesHelp =>
+      'Small wins that come from using the app. They are worked out from your records, so there is nothing to switch on.';
+
+  @override
+  String milestonesCount(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String milestonesNew(int n) {
+    return '$n new';
+  }
+
+  @override
+  String get milestoneNewTag => 'New';
+
+  @override
+  String milestoneProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get milestone_firstEntry_title => 'First entry';
+
+  @override
+  String get milestone_firstEntry_body => 'Log your first transaction.';
+
+  @override
+  String get milestone_entries100_title => '100 entries';
+
+  @override
+  String get milestone_entries100_body => 'Log 100 transactions.';
+
+  @override
+  String get milestone_entries500_title => '500 entries';
+
+  @override
+  String get milestone_entries500_body => 'Log 500 transactions.';
+
+  @override
+  String get milestone_streak7_title => 'A week in a row';
+
+  @override
+  String get milestone_streak7_body => 'Keep a 7-day streak.';
+
+  @override
+  String get milestone_streak30_title => 'A month in a row';
+
+  @override
+  String get milestone_streak30_body => 'Keep a 30-day streak.';
+
+  @override
+  String get milestone_streak100_title => '100 days in a row';
+
+  @override
+  String get milestone_streak100_body => 'Keep a 100-day streak.';
+
+  @override
+  String get milestone_fullMonth_title => 'Every day of a month';
+
+  @override
+  String get milestone_fullMonth_body =>
+      'Log something, or mark a quiet day, on every day of a whole month.';
+
+  @override
+  String get milestone_withinBudget_title => 'Within budget';
+
+  @override
+  String get milestone_withinBudget_body =>
+      'Finish a whole month at or under your budget.';
+
+  @override
+  String get milestone_goalReached_title => 'Goal reached';
+
+  @override
+  String get milestone_goalReached_body => 'Reach one of your savings goals.';
 }

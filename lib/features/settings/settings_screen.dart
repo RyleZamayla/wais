@@ -8,6 +8,7 @@ import '../../core/db/seed.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
+import '../milestones/milestones_screen.dart';
 
 /// The More tab.
 class SettingsScreen extends ConsumerWidget {
@@ -31,6 +32,8 @@ class SettingsScreen extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
           onTap: () => context.push(route),
         );
+    final milestones = milestonesOf(ref);
+    final unseen = unseenMilestones(milestones, settings);
     String onOff(bool v) => v ? l.on : l.off;
 
     return Scaffold(
@@ -54,6 +57,15 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
         tile(Icons.celebration_outlined, l.eventsTitle, '/more/events'),
         tile(Icons.savings_outlined, l.goalsTitle, '/goals', subtitle: l.goalsCount(ref.watch(goalsProvider).value?.length ?? 0)),
+        ListTile(
+          leading: Badge(isLabelVisible: unseen > 0, smallSize: 9, child: const Icon(Icons.emoji_events_outlined)),
+          title: Text(l.milestonesTitle),
+          subtitle: milestones == null
+              ? null
+              : Text(unseen > 0 ? l.milestonesNew(unseen) : l.milestonesCount(milestones.where((m) => m.earned).length, milestones.length)),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          onTap: () => context.push('/milestones'),
+        ),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
         section(l.sectionSettings),
         tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),

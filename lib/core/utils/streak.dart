@@ -37,14 +37,21 @@ String encodeRestDays(Iterable<DateTime> days) {
   return recent.map(_key).join(',');
 }
 
-Streak computeStreak({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) {
+/// The days that count towards the streak: days with a transaction made by hand, and rest days.
+/// Repeat rules that run by themselves, and days after [today], do not count.
+Set<DateTime> countedDays({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) {
   final end = dateOnly(today);
-  final counted = <DateTime>{
+  return {
     for (final t in transactions)
       if (t.recurringRuleId == null && !dateOnly(t.date).isAfter(end)) dateOnly(t.date),
     for (final d in restDays)
       if (!d.isAfter(end)) dateOnly(d),
   };
+}
+
+Streak computeStreak({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) {
+  final end = dateOnly(today);
+  final counted = countedDays(transactions: transactions, restDays: restDays, today: today);
   if (counted.isEmpty) return Streak.none;
 
   // Longest run anywhere in the history.

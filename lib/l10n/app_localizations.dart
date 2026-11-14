@@ -3039,6 +3039,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get recapDismiss;
+
+  /// No description provided for @milestonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestonesTitle;
+
+  /// No description provided for @milestonesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Small wins that come from using the app. They are worked out from your records, so there is nothing to switch on.'**
+  String get milestonesHelp;
+
+  /// No description provided for @milestonesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String milestonesCount(int earned, int total);
+
+  /// No description provided for @milestonesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new'**
+  String milestonesNew(int n);
+
+  /// No description provided for @milestoneNewTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get milestoneNewTag;
+
+  /// No description provided for @milestoneProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {target}'**
+  String milestoneProgress(int current, int target);
+
+  /// No description provided for @milestone_firstEntry_title.
+  ///
+  /// In en, this message translates to:
+  /// **'First entry'**
+  String get milestone_firstEntry_title;
+
+  /// No description provided for @milestone_firstEntry_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first transaction.'**
+  String get milestone_firstEntry_body;
+
+  /// No description provided for @milestone_entries100_title.
+  ///
+  /// In en, this message translates to:
+  /// **'100 entries'**
+  String get milestone_entries100_title;
+
+  /// No description provided for @milestone_entries100_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 100 transactions.'**
+  String get milestone_entries100_body;
+
+  /// No description provided for @milestone_entries500_title.
+  ///
+  /// In en, this message translates to:
+  /// **'500 entries'**
+  String get milestone_entries500_title;
+
+  /// No description provided for @milestone_entries500_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 500 transactions.'**
+  String get milestone_entries500_body;
+
+  /// No description provided for @milestone_streak7_title.
+  ///
+  /// In en, this message translates to:
+  /// **'A week in a row'**
+  String get milestone_streak7_title;
+
+  /// No description provided for @milestone_streak7_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a 7-day streak.'**
+  String get milestone_streak7_body;
+
+  /// No description provided for @milestone_streak30_title.
+  ///
+  /// In en, this message translates to:
+  /// **'A month in a row'**
+  String get milestone_streak30_title;
+
+  /// No description provided for @milestone_streak30_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a 30-day streak.'**
+  String get milestone_streak30_body;
+
+  /// No description provided for @milestone_streak100_title.
+  ///
+  /// In en, this message translates to:
+  /// **'100 days in a row'**
+  String get milestone_streak100_title;
+
+  /// No description provided for @milestone_streak100_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a 100-day streak.'**
+  String get milestone_streak100_body;
+
+  /// No description provided for @milestone_fullMonth_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day of a month'**
+  String get milestone_fullMonth_title;
+
+  /// No description provided for @milestone_fullMonth_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log something, or mark a quiet day, on every day of a whole month.'**
+  String get milestone_fullMonth_body;
+
+  /// No description provided for @milestone_withinBudget_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Within budget'**
+  String get milestone_withinBudget_title;
+
+  /// No description provided for @milestone_withinBudget_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a whole month at or under your budget.'**
+  String get milestone_withinBudget_body;
+
+  /// No description provided for @milestone_goalReached_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get milestone_goalReached_title;
+
+  /// No description provided for @milestone_goalReached_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach one of your savings goals.'**
+  String get milestone_goalReached_body;
 }
 
 class _AppLocalizationsDelegate

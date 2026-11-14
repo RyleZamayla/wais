@@ -1020,5 +1020,56 @@
       }
     }
   },
-  "recapDismiss": "Dismiss"
+  "recapDismiss": "Dismiss",
+  "milestonesTitle": "Milestones",
+  "milestonesHelp": "Small wins that come from using the app. They are worked out from your records, so there is nothing to switch on.",
+  "milestonesCount": "{earned} of {total} earned",
+  "@milestonesCount": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "milestonesNew": "{n} new",
+  "@milestonesNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneNewTag": "New",
+  "milestoneProgress": "{current} / {target}",
+  "@milestoneProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "milestone_firstEntry_title": "First entry",
+  "milestone_firstEntry_body": "Log your first transaction.",
+  "milestone_entries100_title": "100 entries",
+  "milestone_entries100_body": "Log 100 transactions.",
+  "milestone_entries500_title": "500 entries",
+  "milestone_entries500_body": "Log 500 transactions.",
+  "milestone_streak7_title": "A week in a row",
+  "milestone_streak7_body": "Keep a 7-day streak.",
+  "milestone_streak30_title": "A month in a row",
+  "milestone_streak30_body": "Keep a 30-day streak.",
+  "milestone_streak100_title": "100 days in a row",
+  "milestone_streak100_body": "Keep a 100-day streak.",
+  "milestone_fullMonth_title": "Every day of a month",
+  "milestone_fullMonth_body": "Log something, or mark a quiet day, on every day of a whole month.",
+  "milestone_withinBudget_title": "Within budget",
+  "milestone_withinBudget_body": "Finish a whole month at or under your budget.",
+  "milestone_goalReached_title": "Goal reached",
+  "milestone_goalReached_body": "Reach one of your savings goals."
 }
