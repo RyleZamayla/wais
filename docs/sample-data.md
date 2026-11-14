@@ -1,6 +1,6 @@
 # Sample data (debug)
 
-More > "Load sample data (debug)" (debug builds only) calls `seedSampleData` in `lib/core/db/seed.dart`. It **replaces** accounts, categories, transactions, tags, repeats, events and budgets with made-up figures. Never real ones.
+More > "Load sample data (debug)" (debug builds only) calls `seedSampleData` in `lib/core/db/seed.dart`. It **replaces** accounts, categories, transactions, tags, repeats, events, budgets and savings goals with made-up figures. Never real ones.
 
 The aim is to show how the app looks after a year of tracking everything diligently, so every screen and every feature has something to show.
 
@@ -38,6 +38,7 @@ Balances are checked along the way: cash, bank, e-wallet and savings are never o
   - Baguio weekend, 17-19 October.
   - Christmas, 24-25 December: still ahead, a few gifts and decorations bought early.
   - On the days away there is no commute or office lunch.
+- **Savings goals:** "Emergency fund" (150,000, 10,000 put aside on the 5th of each month from February, due next 31 March) and "New laptop" (60,000, 6,000 a month from January, due 31 December).
 - **Foreign currency:** the Singapore trip in SGD, the cloud plan and an online course in USD, an online order in AUD. Each keeps the amount paid, the currency and a rate that drifts through the year. The pesos amount is the rate times the amount paid.
 - **Repeats:** Rent, Phone plan (a 12-month instalment, 3 left), Netflix, and Gym (first Monday of the month). Each is due again after today, so the repeat engine carries on without duplicates.
 - **Card billing:** a statement cycle with a live balance, due amount and utilisation.

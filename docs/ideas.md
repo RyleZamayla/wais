@@ -101,7 +101,7 @@ Build as real screens unless marked "later".
 - [ ] Accounts setting: account groups, include-in-totals toggle, etc.
 - [ ] Budget setting: per-category monthly budgets
 - [ ] Tag settings
-- [ ] "My Features" section (placeholder) for the custom ideas in section 8
+- [x] ~~"My Features" placeholder~~ removed from More: custom features now sit where they are used (see section 8)
 
 ## 6. Data model (starting point, refine as needed)
 Transaction, Account, AccountGroup, Category (parent for subcategories, income/expense type), Tag,
@@ -150,21 +150,37 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Done when:** <how I will know it works>
 - **Notes / links:** <screenshots, other apps I like>
 
-### Example: Savings goals (delete or replace me)
-- **Status:** Idea
-- **Priority:** P2
+### Logging streak
+- **Status:** Done
+- **Priority:** P1
+- **Problem / why I want it:** A reason to open the app every day, so the records stay complete.
+- **What it should do:**
+  - Count the days in a row with at least one transaction made by hand (repeats that run by themselves do not count; future-dated ones do not count).
+  - "Nothing to log today" marks a quiet day so it still counts. Undo is offered.
+  - Today still open? The streak stays alive from yesterday until the day ends.
+  - Show the best streak once today is logged.
+- **Where it lives in the app:** a slim card at the top of the Trans tab (`lib/features/streak/today_card.dart`, logic in `lib/core/utils/streak.dart`).
+- **Data needed:** none new. Quiet days are a setting (`streak_rest_days`, latest 400 kept), so backups carry them.
+- **Done when:** the streak grows with each logged day, survives a quiet day, and resets after a missed day.
+
+### Savings goals
+- **Status:** Done
+- **Priority:** P1
 - **Problem / why I want it:** I want to set aside money for a goal and see my progress.
 - **What it should do:**
-  - Create a goal with a name, target amount, and optional target date.
-  - Link a goal to an account, or add contributions manually.
-  - Show a progress bar and an estimated finish date.
-- **Where it lives in the app:** More > My Features > Goals
-- **Data needed:** New `goals` and `goal_contributions` tables.
-- **Edge cases / rules:** Goal amounts should not affect account balances.
+  - Create a goal with a name, target amount, optional target date, icon and colour.
+  - Add money to a goal, or take some out (never more than is saved). Each entry keeps a date and an optional note, and can be swiped away.
+  - Show a progress ring, what is left, and what to put aside each month to make the date.
+  - Forecast the finish date from the pace so far, once there is a week of history.
+  - Reached goals say so and sort below the open ones.
+- **Where it lives in the app:** More > Savings goals, and a shortcut on the Trans tab card (`lib/features/goals/`, logic in `lib/core/utils/goals.dart`).
+- **Data needed:** `goals` and `goal_contributions` tables (schema v8), included in backups.
+- **Edge cases / rules:** Goal amounts do not affect account balances. Deleting a goal deletes its history after a confirmation.
 - **Done when:** I can create a goal, add contributions, and see progress.
-- **Notes / links:** none
 
 ### Backlog (one-liners, to flesh out later)
-- 
-- 
+- Weekly recap card (Sunday: spent vs last week, top category, budget left)
+- Quiet milestones (first full month logged, under budget, 30-day streak)
+- Evening nudge that only fires if nothing was logged today
+- Setup checklist for new users (add account, set budget, turn on backup)
 - 

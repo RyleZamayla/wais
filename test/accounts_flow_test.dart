@@ -25,7 +25,7 @@ void main() {
   testWidgets('add a card account from the Accounts tab', (tester) async {
     await boot(tester);
     expect(find.textContaining('Assets'), findsOneWidget);
-    expect(find.textContaining('Liabilities'), findsOneWidget);
+    expect(find.textContaining('Owed'), findsOneWidget);
     expect(find.text('Net worth'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Add account'));

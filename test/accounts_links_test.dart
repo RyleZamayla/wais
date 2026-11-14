@@ -47,7 +47,7 @@ void main() {
 
     final whole = (owed ~/ 100).toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
     final formatted = '$whole.${(owed % 100).toString().padLeft(2, '0')}'; // the card has centavos from foreign-currency charges
-    expect(find.textContaining('Liabilities'), findsOneWidget);
+    expect(find.textContaining('Owed'), findsOneWidget);
     expect(find.text(formatted), findsOneWidget); // plain, without a minus sign
     expect(find.text('Personal loan'), findsOneWidget);
     expect(find.text('Sample Card'), findsOneWidget);

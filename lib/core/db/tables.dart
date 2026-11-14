@@ -113,6 +113,27 @@ class EventItems extends Table {
   IntColumn get categoryId => integer().nullable()();
 }
 
+/// Something the user is saving up for. The saved amount is the sum of its [GoalContributions]; a
+/// goal never touches account balances.
+class Goals extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get target => integer()(); // minor units
+  DateTimeColumn get targetDate => dateTime().nullable()(); // date only; null = no deadline
+  IntColumn get iconIndex => integer().withDefault(const Constant(0))();
+  IntColumn get colorValue => integer().withDefault(const Constant(0xFF2EC4B6))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Money put towards a goal (positive) or taken back out of it (negative), minor units.
+class GoalContributions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get goalId => integer().references(Goals, #id, onDelete: KeyAction.cascade)();
+  IntColumn get amount => integer()();
+  DateTimeColumn get date => dateTime()(); // date only
+  TextColumn get note => text().nullable()();
+}
+
 class RecurringRules extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get type => intEnum<TxType>()();

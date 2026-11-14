@@ -325,3 +325,49 @@ class RecurringInfo {
   /// An installment plan whose last payment has been made.
   bool get isFinished => installmentsTotal != null && occurrences >= installmentsTotal!;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Savings goals
+// ---------------------------------------------------------------------------------------------
+
+abstract class GoalRepository {
+  /// Oldest first.
+  Stream<List<GoalInfo>> watchAll();
+  Stream<List<GoalContributionInfo>> watchContributions();
+
+  Future<int> add(GoalDraft draft);
+  Future<void> update(int id, GoalDraft draft);
+
+  /// Deletes the goal and everything put towards it.
+  Future<void> delete(int id);
+
+  /// Puts money towards a goal ([amount] > 0) or takes some back out ([amount] < 0).
+  Future<int> contribute(int goalId, {required int amount, required DateTime date, String? note});
+  Future<void> deleteContribution(int id);
+}
+
+class GoalDraft {
+  GoalDraft({required this.name, required this.target, this.targetDate, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6});
+  final String name;
+  final int target;
+  final DateTime? targetDate;
+  final int iconIndex, colorValue;
+}
+
+class GoalInfo {
+  const GoalInfo({
+    required this.id, required this.name, required this.target, required this.iconIndex,
+    required this.colorValue, required this.createdAt, this.targetDate,
+  });
+  final int id, target, iconIndex, colorValue;
+  final String name;
+  final DateTime? targetDate;
+  final DateTime createdAt;
+}
+
+class GoalContributionInfo {
+  const GoalContributionInfo({required this.id, required this.goalId, required this.amount, required this.date, this.note});
+  final int id, goalId, amount;
+  final DateTime date;
+  final String? note;
+}

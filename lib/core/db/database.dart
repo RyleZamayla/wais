@@ -9,7 +9,7 @@ part 'database.g.dart';
 
 @DriftDatabase(tables: [
   AccountGroups, Accounts, Categories, Tags, Transactions,
-  TransactionTags, Budgets, Events, EventItems, RecurringRules, Attachments, AppSettings,
+  TransactionTags, Budgets, Events, EventItems, Goals, GoalContributions, RecurringRules, Attachments, AppSettings,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -53,6 +53,11 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(transactions, transactions.foreignAmount);
             await m.addColumn(transactions, transactions.foreignCurrency);
             await m.addColumn(transactions, transactions.fxRate);
+          }
+          // v8: savings goals and what has been put towards them.
+          if (from < 8) {
+            await m.createTable(goals);
+            await m.createTable(goalContributions);
           }
         },
         beforeOpen: (details) async {

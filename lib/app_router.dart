@@ -8,6 +8,9 @@ import 'features/transactions/filter_screen.dart';
 import 'features/transactions/search_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_home_screen.dart';
+import 'features/goals/goal_detail_screen.dart';
+import 'features/goals/goal_form_screen.dart';
+import 'features/goals/goals_screen.dart';
 import 'features/events/event_detail_screen.dart';
 import 'features/events/event_form_screen.dart';
 import 'features/events/events_screen.dart';
@@ -67,6 +70,11 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/events/new', builder: (c, s) => const EventFormScreen()),
     GoRoute(path: '/events/:id', builder: (c, s) => EventDetailScreen(eventId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/events/:id/edit', builder: (c, s) => EventFormScreen(eventId: int.parse(s.pathParameters['id']!))),
+    // Savings goals. '/goals/new' must precede '/goals/:id'.
+    GoRoute(path: '/goals', builder: (c, s) => const GoalsScreen()),
+    GoRoute(path: '/goals/new', builder: (c, s) => const GoalFormScreen()),
+    GoRoute(path: '/goals/:id', builder: (c, s) => GoalDetailScreen(goalId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/goals/:id/edit', builder: (c, s) => GoalFormScreen(goalId: int.parse(s.pathParameters['id']!))),
     // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
     GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),
     GoRoute(path: '/accounts/:id', builder: (c, s) => AccountDetailScreen(accountId: int.parse(s.pathParameters['id']!))),

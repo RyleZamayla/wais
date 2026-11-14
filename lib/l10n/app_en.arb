@@ -13,13 +13,11 @@
   "tabMonthly": "Months",
   "tabSummary": "Overview",
   "tabDescription": "Details",
-  "comingInPhase": "Coming in a later phase",
   "settingsTitle": "Settings",
-  "myFeatures": "My Features",
   "seedData": "Load sample data (debug)",
   "seedDone": "Sample data loaded",
   "assets": "Assets",
-  "liabilities": "Liabilities",
+  "liabilities": "Owed",
   "balancePayable": "Statement balance",
   "outstandingBalance": "Total owed",
   "owed": "Owed",
@@ -855,5 +853,107 @@
   },
   "fxSaveHint": "Budgets and totals use the converted amount, fixed at this rate.",
   "fxFillOnline": "Fill in from today's online rates",
-  "fxFillFailed": "Couldn't reach the rate service. Check your connection, or enter the rates yourself."
+  "fxFillFailed": "Couldn't reach the rate service. Check your connection, or enter the rates yourself.",
+  "goalsTitle": "Savings goals",
+  "goalsHelp": "Set money aside for something you want. Goals don't change your account balances.",
+  "goalsEmpty": "No goals yet. Tap + to start one.",
+  "goalsCount": "{n, plural, =0{None yet} =1{1 goal} other{{n} goals}}",
+  "@goalsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newGoal": "New goal",
+  "editGoal": "Edit goal",
+  "goalName": "Goal name",
+  "goalNameRequired": "Please name your goal",
+  "goalTarget": "Target amount",
+  "goalTargetRequired": "Enter an amount above zero",
+  "goalTargetDate": "Target date (optional)",
+  "goalNoDate": "No date",
+  "goalRemoveDate": "Remove date",
+  "goalSavedOf": "{saved} of {target}",
+  "@goalSavedOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "goalRemaining": "{amount} to go",
+  "@goalRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalEstimate": "At this pace: {date}",
+  "@goalEstimate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNeededPerMonth": "{amount} a month gets you there on time",
+  "@goalNeededPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDaysLeft": "{n, plural, =0{Due today} =1{1 day left} other{{n} days left}}",
+  "@goalDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goalPastDue": "Past its date",
+  "goalAddMoney": "Add money",
+  "goalTakeOut": "Take out",
+  "goalTakeOutTooMuch": "You can't take out more than is saved",
+  "goalHistory": "History",
+  "goalHistoryEmpty": "Nothing added yet",
+  "goalNote": "Note (optional)",
+  "deleteGoal": "Delete goal",
+  "deleteGoalBody": "“{name}” and its history will be deleted. This can't be undone.",
+  "@deleteGoalBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "streakDays": "{n, plural, =1{1-day streak} other{{n}-day streak}}",
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "streakStart": "Start a streak",
+  "streakStartHelp": "Log today's spending, or mark a quiet day.",
+  "streakKeepHelp": "Log something today to keep it going.",
+  "streakDoneHelp": "Today is logged. Best: {best}",
+  "@streakDoneHelp": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "streakNothingToLog": "Nothing to log today",
+  "streakRestMarked": "Marked as a day with nothing to log",
+  "undo": "Undo"
 }

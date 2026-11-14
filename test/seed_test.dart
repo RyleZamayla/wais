@@ -81,6 +81,7 @@ void main() {
     expect((await db.select(db.tags).get()).length, 6);
     expect((await db.select(db.events).get()).length, 4);
     expect((await db.select(db.eventItems).get()).length, 7 + 5 + 5 + 4);
+    expect((await db.select(db.goals).get()).length, 2);
   });
 
   test('six accounts across the groups; the card and the loan are the liabilities, nothing else is overdrawn', () async {

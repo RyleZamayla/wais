@@ -48,13 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabDescription => 'Details';
 
   @override
-  String get comingInPhase => 'Coming in a later phase';
-
-  @override
   String get settingsTitle => 'Settings';
-
-  @override
-  String get myFeatures => 'My Features';
 
   @override
   String get seedData => 'Load sample data (debug)';
@@ -66,7 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assets => 'Assets';
 
   @override
-  String get liabilities => 'Liabilities';
+  String get liabilities => 'Owed';
 
   @override
   String get balancePayable => 'Statement balance';
@@ -1582,4 +1576,151 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fxFillFailed =>
       'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.';
+
+  @override
+  String get goalsTitle => 'Savings goals';
+
+  @override
+  String get goalsHelp =>
+      'Set money aside for something you want. Goals don\'t change your account balances.';
+
+  @override
+  String get goalsEmpty => 'No goals yet. Tap + to start one.';
+
+  @override
+  String goalsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n goals',
+      one: '1 goal',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalName => 'Goal name';
+
+  @override
+  String get goalNameRequired => 'Please name your goal';
+
+  @override
+  String get goalTarget => 'Target amount';
+
+  @override
+  String get goalTargetRequired => 'Enter an amount above zero';
+
+  @override
+  String get goalTargetDate => 'Target date (optional)';
+
+  @override
+  String get goalNoDate => 'No date';
+
+  @override
+  String get goalRemoveDate => 'Remove date';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String goalRemaining(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String goalEstimate(String date) {
+    return 'At this pace: $date';
+  }
+
+  @override
+  String goalNeededPerMonth(String amount) {
+    return '$amount a month gets you there on time';
+  }
+
+  @override
+  String goalDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalPastDue => 'Past its date';
+
+  @override
+  String get goalAddMoney => 'Add money';
+
+  @override
+  String get goalTakeOut => 'Take out';
+
+  @override
+  String get goalTakeOutTooMuch => 'You can\'t take out more than is saved';
+
+  @override
+  String get goalHistory => 'History';
+
+  @override
+  String get goalHistoryEmpty => 'Nothing added yet';
+
+  @override
+  String get goalNote => 'Note (optional)';
+
+  @override
+  String get deleteGoal => 'Delete goal';
+
+  @override
+  String deleteGoalBody(String name) {
+    return '“$name” and its history will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String streakDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakStart => 'Start a streak';
+
+  @override
+  String get streakStartHelp => 'Log today\'s spending, or mark a quiet day.';
+
+  @override
+  String get streakKeepHelp => 'Log something today to keep it going.';
+
+  @override
+  String streakDoneHelp(int best) {
+    return 'Today is logged. Best: $best';
+  }
+
+  @override
+  String get streakNothingToLog => 'Nothing to log today';
+
+  @override
+  String get streakRestMarked => 'Marked as a day with nothing to log';
+
+  @override
+  String get undo => 'Undo';
 }

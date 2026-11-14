@@ -53,6 +53,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.account_balance_wallet_outlined, l.accountsSetting, '/more/account-groups', subtitle: l.accountGroups),
         tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
         tile(Icons.celebration_outlined, l.eventsTitle, '/more/events'),
+        tile(Icons.savings_outlined, l.goalsTitle, '/goals', subtitle: l.goalsCount(ref.watch(goalsProvider).value?.length ?? 0)),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
         section(l.sectionSettings),
         tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),
@@ -63,8 +64,6 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
         tile(Icons.language, l.languageSetting, '/more/language'),
         tile(Icons.info_outline, l.aboutSetting, '/more/about'),
-        section(l.myFeatures),
-        ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: Text(l.myFeatures), subtitle: Text(l.comingInPhase)),
         if (kDebugMode)
           ListTile(
             leading: const Icon(Icons.bug_report_outlined),

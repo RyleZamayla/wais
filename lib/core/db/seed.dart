@@ -60,6 +60,8 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     await db.delete(db.transactions).go(); // tags and photo rows go with them
     await db.delete(db.recurringRules).go();
     await db.delete(db.budgets).go();
+    await db.delete(db.goalContributions).go();
+    await db.delete(db.goals).go();
     await db.delete(db.eventItems).go();
     await db.delete(db.events).go();
     await db.delete(db.tags).go();
@@ -420,5 +422,21 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     await budget(6000, shopping);
     await budget(4000, health);
     await budget(13000, home);
+
+    // Savings goals: one well under way with a date, one nearly done. Money is put aside on the
+    // 5th of each month (the goals never touch account balances).
+    Future<void> goal(String name, int targetPesos, int iconIndex, int color, int monthlyPesos, int firstMonth, {DateTime? due}) async {
+      final id = await db.into(db.goals).insert(GoalsCompanion.insert(
+            name: name, target: targetPesos * 100, targetDate: Value(due), iconIndex: Value(iconIndex), colorValue: Value(color),
+            createdAt: Value(DateTime(year, firstMonth, 1)),
+          ));
+      for (var m = firstMonth; m <= end.month; m++) {
+        final d = DateTime(year, m, 5);
+        if (d.isAfter(end)) break;
+        await db.into(db.goalContributions).insert(GoalContributionsCompanion.insert(goalId: id, amount: monthlyPesos * 100, date: d, note: Value(m == firstMonth ? 'First deposit' : null)));
+      }
+    }
+    await goal('Emergency fund', 150000, 8, 0xFF2EC4B6, 10000, 2, due: DateTime(year + 1, 3, 31));
+    await goal('New laptop', 60000, 5, 0xFF6C7BFF, 6000, 1, due: DateTime(year, 12, 31));
   });
 }

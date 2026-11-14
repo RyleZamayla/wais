@@ -75,14 +75,14 @@ void main() {
       final z = unzip(bytes);
       expect(z.files.map((f) => f.name).toSet(), {'manifest.json', 'database.sqlite', 'attachments/a.jpg'});
       final m = jsonDecode(utf8.decode(z.findFile('manifest.json')!.content as List<int>)) as Map;
-      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('WAIS', 1, 7, 1));
+      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('WAIS', 1, 8, 1));
       expect(utf8.decode(z.findFile('attachments/a.jpg')!.content as List<int>), 'photo of Wallet');
       expect(z.findFile('database.sqlite')!.size, greaterThan(1000));
     });
 
     test('inspect reads the manifest without changing anything', () async {
       final info = await a.service.inspect(await a.service.createBackup(now: DateTime.utc(2026, 11, 10, 1)));
-      expect((info.schemaVersion, info.photoCount), (7, 1));
+      expect((info.schemaVersion, info.photoCount), (8, 1));
       expect(info.createdAt.toUtc(), DateTime.utc(2026, 11, 10, 1));
     });
   });

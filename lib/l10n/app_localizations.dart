@@ -172,23 +172,11 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get tabDescription;
 
-  /// No description provided for @comingInPhase.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in a later phase'**
-  String get comingInPhase;
-
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
-
-  /// No description provided for @myFeatures.
-  ///
-  /// In en, this message translates to:
-  /// **'My Features'**
-  String get myFeatures;
 
   /// No description provided for @seedData.
   ///
@@ -211,7 +199,7 @@ abstract class AppLocalizations {
   /// No description provided for @liabilities.
   ///
   /// In en, this message translates to:
-  /// **'Liabilities'**
+  /// **'Owed'**
   String get liabilities;
 
   /// No description provided for @balancePayable.
@@ -2775,6 +2763,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.'**
   String get fxFillFailed;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set money aside for something you want. Goals don\'t change your account balances.'**
+  String get goalsHelp;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet. Tap + to start one.'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None yet} =1{1 goal} other{{n} goals}}'**
+  String goalsCount(int n);
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get goalName;
+
+  /// No description provided for @goalNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please name your goal'**
+  String get goalNameRequired;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get goalTarget;
+
+  /// No description provided for @goalTargetRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero'**
+  String get goalTargetRequired;
+
+  /// No description provided for @goalTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date (optional)'**
+  String get goalTargetDate;
+
+  /// No description provided for @goalNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get goalNoDate;
+
+  /// No description provided for @goalRemoveDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove date'**
+  String get goalRemoveDate;
+
+  /// No description provided for @goalSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalSavedOf(String saved, String target);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @goalRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String goalRemaining(String amount);
+
+  /// No description provided for @goalEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace: {date}'**
+  String goalEstimate(String date);
+
+  /// No description provided for @goalNeededPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month gets you there on time'**
+  String goalNeededPerMonth(String amount);
+
+  /// No description provided for @goalDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Due today} =1{1 day left} other{{n} days left}}'**
+  String goalDaysLeft(int n);
+
+  /// No description provided for @goalPastDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Past its date'**
+  String get goalPastDue;
+
+  /// No description provided for @goalAddMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get goalAddMoney;
+
+  /// No description provided for @goalTakeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out'**
+  String get goalTakeOut;
+
+  /// No description provided for @goalTakeOutTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t take out more than is saved'**
+  String get goalTakeOutTooMuch;
+
+  /// No description provided for @goalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get goalHistory;
+
+  /// No description provided for @goalHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added yet'**
+  String get goalHistoryEmpty;
+
+  /// No description provided for @goalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get goalNote;
+
+  /// No description provided for @deleteGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get deleteGoal;
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” and its history will be deleted. This can\'t be undone.'**
+  String deleteGoalBody(String name);
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1-day streak} other{{n}-day streak}}'**
+  String streakDays(int n);
+
+  /// No description provided for @streakStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a streak'**
+  String get streakStart;
+
+  /// No description provided for @streakStartHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Log today\'s spending, or mark a quiet day.'**
+  String get streakStartHelp;
+
+  /// No description provided for @streakKeepHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Log something today to keep it going.'**
+  String get streakKeepHelp;
+
+  /// No description provided for @streakDoneHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is logged. Best: {best}'**
+  String streakDoneHelp(int best);
+
+  /// No description provided for @streakNothingToLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to log today'**
+  String get streakNothingToLog;
+
+  /// No description provided for @streakRestMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as a day with nothing to log'**
+  String get streakRestMarked;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 }
 
 class _AppLocalizationsDelegate

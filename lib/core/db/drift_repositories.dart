@@ -607,3 +607,58 @@ class DriftEventRepository implements EventRepository {
     return [for (final a in photos) a.localPath];
   }
 }
+
+class DriftGoalRepository implements GoalRepository {
+  DriftGoalRepository(this.db);
+  final AppDatabase db;
+
+  @override
+  Stream<List<GoalInfo>> watchAll() =>
+      (db.select(db.goals)..orderBy([(g) => OrderingTerm(expression: g.id)])).watch().map((rows) => [
+            for (final g in rows)
+              GoalInfo(
+                id: g.id, name: g.name, target: g.target, targetDate: g.targetDate, iconIndex: g.iconIndex,
+                colorValue: g.colorValue, createdAt: g.createdAt,
+              )
+          ]);
+
+  @override
+  Stream<List<GoalContributionInfo>> watchContributions() =>
+      (db.select(db.goalContributions)..orderBy([(c) => OrderingTerm.desc(c.date), (c) => OrderingTerm.desc(c.id)]))
+          .watch()
+          .map((rows) => [for (final c in rows) GoalContributionInfo(id: c.id, goalId: c.goalId, amount: c.amount, date: c.date, note: c.note)]);
+
+  GoalsCompanion _companion(GoalDraft d) => GoalsCompanion(
+        name: Value(d.name),
+        target: Value(d.target),
+        targetDate: Value(d.targetDate == null ? null : DateTime(d.targetDate!.year, d.targetDate!.month, d.targetDate!.day)),
+        iconIndex: Value(d.iconIndex),
+        colorValue: Value(d.colorValue),
+      );
+
+  @override
+  Future<int> add(GoalDraft d) => db.into(db.goals).insert(_companion(d));
+
+  @override
+  Future<void> update(int id, GoalDraft d) => (db.update(db.goals)..where((g) => g.id.equals(id))).write(_companion(d));
+
+  @override
+  Future<void> delete(int id) => db.transaction(() async {
+        await (db.delete(db.goalContributions)..where((c) => c.goalId.equals(id))).go();
+        await (db.delete(db.goals)..where((g) => g.id.equals(id))).go();
+      });
+
+  @override
+  Future<int> contribute(int goalId, {required int amount, required DateTime date, String? note}) {
+    final trimmed = note?.trim();
+    return db.into(db.goalContributions).insert(GoalContributionsCompanion.insert(
+          goalId: goalId,
+          amount: amount,
+          date: DateTime(date.year, date.month, date.day),
+          note: Value(trimmed == null || trimmed.isEmpty ? null : trimmed),
+        ));
+  }
+
+  @override
+  Future<void> deleteContribution(int id) => (db.delete(db.goalContributions)..where((c) => c.id.equals(id))).go();
+}

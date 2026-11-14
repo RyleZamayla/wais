@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../streak/today_card.dart';
 import 'transaction_providers.dart';
 import 'transaction_widgets.dart';
 import 'views/calendar_view.dart';
@@ -65,6 +66,7 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
         },
       ),
       body: Column(children: [
+        const TodayCard(),
         // The Monthly tab is a year view, so its arrows move by year.
         ListenableBuilder(
           listenable: _tab,

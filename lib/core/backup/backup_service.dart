@@ -34,7 +34,7 @@ const Set<String> kDeviceSettingKeys = {'lock_enabled', 'lock_biometrics'};
 /// Tables in the order they can be filled without breaking references (parents first).
 const List<String> _tableOrder = [
   'account_groups', 'accounts', 'categories', 'tags', 'events', 'event_items', 'recurring_rules', 'transactions',
-  'transaction_tags', 'budgets', 'attachments', 'app_settings',
+  'transaction_tags', 'budgets', 'goals', 'goal_contributions', 'attachments', 'app_settings',
 ];
 
 /// Backups are a zip: `manifest.json`, `database.sqlite` (a consistent snapshot) and the photos

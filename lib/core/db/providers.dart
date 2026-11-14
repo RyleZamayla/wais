@@ -53,6 +53,7 @@ final transactionRepoProvider = Provider<TransactionRepository>(
     (ref) => DriftTransactionRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final budgetRepoProvider = Provider<BudgetRepository>((ref) => DriftBudgetRepository(ref.watch(databaseProvider)));
 final eventRepoProvider = Provider<EventRepository>((ref) => DriftEventRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
+final goalRepoProvider = Provider<GoalRepository>((ref) => DriftGoalRepository(ref.watch(databaseProvider)));
 final recurringRepoProvider = Provider<RecurringRepository>((ref) => DriftRecurringRepository(ref.watch(databaseProvider)));
 final tagRepoProvider = Provider<TagRepository>((ref) => DriftTagRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
@@ -79,6 +80,8 @@ class SettingKeys {
   static const lockEnabled = 'lock_enabled'; // mirrors "a passcode is set" for the UI; the code itself is in secure storage
   static const lockBiometrics = 'lock_biometrics';
   static const lastRecurringRun = 'last_recurring_run';
+  /// Days the user marked "nothing to log", as comma-separated yyyy-MM-dd dates (keeps the streak going).
+  static const restDays = 'streak_rest_days';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }
 
@@ -175,5 +178,7 @@ final allCategoriesProvider = StreamProvider<List<CategoryInfo>>((ref) => ref.wa
 final tagsProvider = StreamProvider<List<TagInfo>>((ref) => ref.watch(tagRepoProvider).watchAll());
 final budgetsProvider = StreamProvider<List<BudgetInfo>>((ref) => ref.watch(budgetRepoProvider).watchAll());
 final recurringProvider = StreamProvider<List<RecurringInfo>>((ref) => ref.watch(recurringRepoProvider).watchAll());
+final goalsProvider = StreamProvider<List<GoalInfo>>((ref) => ref.watch(goalRepoProvider).watchAll());
+final goalContributionsProvider = StreamProvider<List<GoalContributionInfo>>((ref) => ref.watch(goalRepoProvider).watchContributions());
 final eventsProvider = StreamProvider<List<EventInfo>>((ref) => ref.watch(eventRepoProvider).watchAll());
 final eventItemsProvider = StreamProvider<List<EventItemInfo>>((ref) => ref.watch(eventRepoProvider).watchAllItems());
