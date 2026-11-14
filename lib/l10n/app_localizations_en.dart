@@ -1723,4 +1723,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undo => 'Undo';
+
+  @override
+  String get recapTitle => 'Last week';
+
+  @override
+  String recapDates(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String recapSpent(String amount) {
+    return 'You spent $amount';
+  }
+
+  @override
+  String recapMore(int percent) {
+    return '$percent% more than the week before';
+  }
+
+  @override
+  String recapLess(int percent) {
+    return '$percent% less than the week before';
+  }
+
+  @override
+  String get recapSame => 'About the same as the week before';
+
+  @override
+  String recapTop(String category, String amount) {
+    return 'Most on $category: $amount';
+  }
+
+  @override
+  String recapBudgetLeft(String amount) {
+    return '$amount left in this month\'s budget';
+  }
+
+  @override
+  String recapBudgetOver(String amount) {
+    return '$amount over this month\'s budget';
+  }
+
+  @override
+  String get recapDismiss => 'Dismiss';
 }

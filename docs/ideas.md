@@ -178,8 +178,20 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Edge cases / rules:** Goal amounts do not affect account balances. Deleting a goal deletes its history after a confirmation.
 - **Done when:** I can create a goal, add contributions, and see progress.
 
+### Weekly recap
+- **Status:** Done
+- **Priority:** P2
+- **Problem / why I want it:** A reason to come back each week and a quick read on how spending is going.
+- **What it should do:**
+  - Once a week has ended, show a card for that week: total spent, the change on the week before, the category with the most spending (subcategories roll up into their parent) and what is left of this month's budget.
+  - Closing the card hides it for that week; the next week brings a new one.
+  - Weeks follow the first-weekday setting. A week with no spending shows nothing.
+- **Where it lives in the app:** below the streak card on the Trans tab (`lib/features/recap/weekly_recap_card.dart`, logic in `lib/core/utils/weekly_recap.dart`).
+- **Data needed:** none new. The closed week is a setting (`recap_dismissed_week`).
+- **Edge cases / rules:** Income and transfers are left out. The budget figure matches the Overview tab (every expense in the month).
+- **Done when:** the card shows last week's figures and stays closed once dismissed.
+
 ### Backlog (one-liners, to flesh out later)
-- Weekly recap card (Sunday: spent vs last week, top category, budget left)
 - Quiet milestones (first full month logged, under budget, 30-day streak)
 - Evening nudge that only fires if nothing was logged today
 - Setup checklist for new users (add account, set budget, turn on backup)

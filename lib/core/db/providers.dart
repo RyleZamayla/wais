@@ -82,6 +82,8 @@ class SettingKeys {
   static const lastRecurringRun = 'last_recurring_run';
   /// Days the user marked "nothing to log", as comma-separated yyyy-MM-dd dates (keeps the streak going).
   static const restDays = 'streak_rest_days';
+  /// The first day (yyyy-MM-dd) of the last week whose recap card the user closed.
+  static const recapDismissed = 'recap_dismissed_week';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }
 

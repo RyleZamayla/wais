@@ -955,5 +955,70 @@
   },
   "streakNothingToLog": "Nothing to log today",
   "streakRestMarked": "Marked as a day with nothing to log",
-  "undo": "Undo"
+  "undo": "Undo",
+  "recapTitle": "Last week",
+  "recapDates": "{start} – {end}",
+  "@recapDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSpent": "You spent {amount}",
+  "@recapSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapMore": "{percent}% more than the week before",
+  "@recapMore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLess": "{percent}% less than the week before",
+  "@recapLess": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recapSame": "About the same as the week before",
+  "recapTop": "Most on {category}: {amount}",
+  "@recapTop": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapBudgetLeft": "{amount} left in this month's budget",
+  "@recapBudgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapBudgetOver": "{amount} over this month's budget",
+  "@recapBudgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapDismiss": "Dismiss"
 }

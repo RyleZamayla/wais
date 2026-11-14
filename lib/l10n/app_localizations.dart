@@ -2979,6 +2979,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get undo;
+
+  /// No description provided for @recapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get recapTitle;
+
+  /// No description provided for @recapDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String recapDates(String start, String end);
+
+  /// No description provided for @recapSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {amount}'**
+  String recapSpent(String amount);
+
+  /// No description provided for @recapMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% more than the week before'**
+  String recapMore(int percent);
+
+  /// No description provided for @recapLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% less than the week before'**
+  String recapLess(int percent);
+
+  /// No description provided for @recapSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same as the week before'**
+  String get recapSame;
+
+  /// No description provided for @recapTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Most on {category}: {amount}'**
+  String recapTop(String category, String amount);
+
+  /// No description provided for @recapBudgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left in this month\'s budget'**
+  String recapBudgetLeft(String amount);
+
+  /// No description provided for @recapBudgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over this month\'s budget'**
+  String recapBudgetOver(String amount);
+
+  /// No description provided for @recapDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get recapDismiss;
 }
 
 class _AppLocalizationsDelegate
