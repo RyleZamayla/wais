@@ -9,6 +9,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 import '../milestones/milestones_screen.dart';
+import '../tour/tour_targets.dart';
+import '../tour/tour_controller.dart';
 
 /// The More tab.
 class SettingsScreen extends ConsumerWidget {
@@ -25,7 +27,8 @@ class SettingsScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
           child: Text(title, style: const TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
         );
-    Widget tile(IconData icon, String title, String route, {String? subtitle}) => ListTile(
+    Widget tile(IconData icon, String title, String route, {String? subtitle, Key? key}) => ListTile(
+          key: key,
           leading: Icon(icon),
           title: Text(title),
           subtitle: subtitle == null ? null : Text(subtitle),
@@ -46,6 +49,13 @@ class SettingsScreen extends ConsumerWidget {
           subtitle: Text(l.aboutTagline),
           onTap: () => context.push('/more/about'),
         ),
+        ListTile(
+          leading: const Icon(Icons.play_circle_outline),
+          title: Text(l.appTourTitle),
+          subtitle: Text(l.appTourSubtitle),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          onTap: () => ref.read(tourProvider.notifier).start(),
+        ),
         section(l.sectionTrans),
         tile(Icons.menu_book_outlined, l.transactionSettings, '/more/transaction-settings'),
         tile(Icons.repeat, l.repeatSetting, '/more/repeat'),
@@ -56,8 +66,9 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.account_balance_wallet_outlined, l.accountsSetting, '/more/account-groups', subtitle: l.accountGroups),
         tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
         tile(Icons.celebration_outlined, l.eventsTitle, '/more/events'),
-        tile(Icons.savings_outlined, l.goalsTitle, '/goals', subtitle: l.goalsCount(ref.watch(goalsProvider).value?.length ?? 0)),
+        tile(Icons.savings_outlined, l.goalsTitle, '/goals', key: tourKey(TourTarget.moreGoals), subtitle: l.goalsCount(ref.watch(goalsProvider).value?.length ?? 0)),
         ListTile(
+          key: tourKey(TourTarget.moreMilestones),
           leading: Badge(isLabelVisible: unseen > 0, smallSize: 9, child: const Icon(Icons.emoji_events_outlined)),
           title: Text(l.milestonesTitle),
           subtitle: milestones == null
@@ -68,11 +79,11 @@ class SettingsScreen extends ConsumerWidget {
         ),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
         section(l.sectionSettings),
-        tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup'),
+        tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup', key: tourKey(TourTarget.moreBackup)),
         tile(Icons.lock_outline, l.passcodeTitle, '/more/passcode', subtitle: onOff(flagOfOptIn(settings, SettingKeys.lockEnabled))),
         tile(Icons.payments_outlined, l.mainCurrency, '/more/currency', subtitle: l.currencyOption(main.code, main.symbol)),
         tile(Icons.currency_exchange, l.subCurrency, '/more/sub-currency', subtitle: sub == null ? l.none : l.currencyOption(sub.code, sub.symbol)),
-        tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
+        tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', key: tourKey(TourTarget.moreReminder), subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
         tile(Icons.language, l.languageSetting, '/more/language'),
         tile(Icons.info_outline, l.aboutSetting, '/more/about'),

@@ -14,6 +14,7 @@ import 'views/budget_view.dart';
 import 'views/event_budgets_view.dart';
 import 'views/note_view.dart';
 import 'views/stats_chart_view.dart';
+import '../tour/tour_targets.dart';
 
 enum _Segment { stats, budget, note }
 
@@ -96,6 +97,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen>
               children: [
                 Expanded(
                   child: SegmentedButton<_Segment>(
+                    key: tourKey(TourTarget.statsViews),
                     showSelectedIcon: false,
                     segments: [
                       ButtonSegment(
@@ -145,6 +147,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen>
             )
           else
             TabBar(
+              key: tourKey(TourTarget.statsPeriod),
               controller: _periodTab,
               onTap: (i) => notifier.setType(StatsPeriodType.values[i]),
               // Scales down a little rather than cutting a word, e.g. "Quarter" on a narrow phone or large text.

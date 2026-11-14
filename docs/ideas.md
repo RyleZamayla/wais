@@ -217,6 +217,18 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Edge cases / rules:** A phone cannot run code when a notification is due, so the skip is decided when the app last ran. Logging something outside the app is not possible, so this cannot misfire; if the app is never opened, the reminder keeps arriving daily.
 - **Done when:** logging today stops tonight's reminder, and deleting that entry brings it back.
 
+### App tour
+- **Status:** Done
+- **Priority:** P1
+- **Problem / why I want it:** Anyone who forgets how the app works should be able to go over it again, with the real buttons pointed out.
+- **What it should do:**
+  - An interactive tour of 21 steps: the screen dims, the real button stays lit with a ring, and a card says what it does. It covers the Journal, Insights, Accounts and More tabs.
+  - On "tap" steps (Calendar tab, Insights, Accounts, More) the lit area is open: the user taps the real thing and the tour moves on. Other steps wait for Next; Back and Skip are always there. It switches tabs and scrolls lists by itself.
+  - Finishing the tour (not skipping) is remembered.
+- **Where it lives in the app:** More > App tour, always there, one tap to start (`lib/features/tour/`: host, steps, targets). A screen takes part by giving a widget `key: tourKey(TourTarget.x)`.
+- **Data needed:** none new. Setting: `tour_done`.
+- **Edge cases / rules:** If a highlighted widget is not on screen the card shows centred without a highlight. Adding a step: add a `TourStepId` (and its two strings), and a `TourTarget` key if it needs one.
+- **Done when:** anyone can take the tour at any time and tap through the app with the real buttons lit.
+
 ### Backlog (one-liners, to flesh out later)
-- Setup checklist for new users (add account, set budget, turn on backup)
 - 

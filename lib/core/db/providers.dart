@@ -85,6 +85,8 @@ class SettingKeys {
   /// The first day (yyyy-MM-dd) of the last week whose recap card the user closed.
   /// Milestone ids (MilestoneId.name) the user has already looked at, comma-separated.
   static const milestonesSeen = 'milestones_seen';
+  /// '1' once the user has been through the whole app tour.
+  static const tourDone = 'tour_done';
   static const recapDismissed = 'recap_dismissed_week';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }

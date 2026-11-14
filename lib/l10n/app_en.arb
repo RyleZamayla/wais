@@ -1079,5 +1079,65 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tour_welcome_title": "Welcome to WAIS",
+  "tour_welcome_body": "Here is a quick tour of the main screens. You can tap the highlighted buttons yourself, and stop any time.",
+  "tour_today_title": "Your streak",
+  "tour_today_body": "Log something every day and your streak grows. On a day with nothing to log, tap “Nothing to log today” so it still counts. The savings icon opens your goals.",
+  "tour_period_title": "Pick a month",
+  "tour_period_body": "Use the arrows to move between months. Tap the month name to jump back to today.",
+  "tour_tabs_title": "Five ways to look at it",
+  "tour_tabs_body": "Days lists each day, Calendar shows a total for every day, Months is a year at a glance, Overview groups your spending and shows your budget, and Details lists entries that have a description.",
+  "tour_calendar_title": "Try the Calendar",
+  "tour_calendar_body": "Tap Calendar to see what you spent and earned each day.",
+  "tour_fab_title": "The + button",
+  "tour_fab_body": "Adds a transaction: an expense, income, or a transfer between accounts. On the Calendar tab it plans an event instead.",
+  "tour_search_title": "Search",
+  "tour_search_body": "Search your notes, categories and accounts to find an entry.",
+  "tour_bookmarks_title": "Starred entries",
+  "tour_bookmarks_body": "Star an entry to keep it handy. All your starred entries are listed here.",
+  "tour_filter_title": "Filter",
+  "tour_filter_body": "Show only certain categories or accounts. A dot appears here while a filter is on.",
+  "tour_openStats_title": "Open Insights",
+  "tour_openStats_body": "Tap Insights to see where your money goes.",
+  "tour_statsViews_title": "Three views",
+  "tour_statsViews_body": "Chart shows spending and income by category, Budget compares your spending with your budgets, and Notes groups entries by what you wrote.",
+  "tour_statsPeriod_title": "Choose a period",
+  "tour_statsPeriod_body": "Look at a week, a month, a quarter or a year, then use the arrows underneath to move between them.",
+  "tour_openAccounts_title": "Open Accounts",
+  "tour_openAccounts_body": "Tap Accounts to see where your money is kept.",
+  "tour_accountsAdd_title": "Add an account",
+  "tour_accountsAdd_body": "Cash, bank, e-wallet, card or loan. Everything you log belongs to an account, and the balances add up for you.",
+  "tour_accountsEdit_title": "Rearrange",
+  "tour_accountsEdit_body": "Tap the pencil to change the order of your account groups and accounts.",
+  "tour_openMore_title": "Open More",
+  "tour_openMore_body": "Tap More for settings and extras.",
+  "tour_goals_title": "Savings goals",
+  "tour_goals_body": "Set money aside for something you want and watch it grow.",
+  "tour_milestones_title": "Milestones",
+  "tour_milestones_body": "Small wins you earn by using the app. A dot shows when something is new.",
+  "tour_backup_title": "Back up your data",
+  "tour_backup_body": "Export everything to one file, or restore from one. Do this now and then, and before changing phones.",
+  "tour_reminder_title": "Daily reminder",
+  "tour_reminder_body": "Get a nudge each evening to log your spending. It stays quiet on days you have already logged.",
+  "tour_done_title": "You are all set",
+  "tour_done_body": "You can take this tour again any time from App tour under More.",
+  "tourNext": "Next",
+  "tourBack": "Back",
+  "tourSkip": "Skip tour",
+  "tourFinish": "Finish",
+  "tourStepOf": "{n} of {total}",
+  "@tourStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tourTapHint": "Tap the highlighted spot to continue",
+  "appTourTitle": "App tour",
+  "appTourSubtitle": "A guided walkthrough you can take any time"
 }

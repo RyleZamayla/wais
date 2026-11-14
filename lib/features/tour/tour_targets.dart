@@ -1,0 +1,30 @@
+import 'package:flutter/widgets.dart';
+
+/// Things on screen the app tour can point at. A screen gives the widget in question
+/// `key: tourKey(TourTarget.x)`; the tour finds it again by that key. If the widget is not on
+/// screen (a different tab is showing, say) the tour just shows its card without a highlight.
+enum TourTarget {
+  todayCard,
+  periodNav,
+  transTabs,
+  tabCalendar,
+  fab,
+  search,
+  bookmarks,
+  filter,
+  navStats,
+  statsViews,
+  statsPeriod,
+  navAccounts,
+  accountsAdd,
+  accountsEdit,
+  navMore,
+  moreGoals,
+  moreMilestones,
+  moreBackup,
+  moreReminder,
+}
+
+final Map<TourTarget, GlobalKey> _keys = {for (final t in TourTarget.values) t: GlobalKey(debugLabel: 'tour-${t.name}')};
+
+GlobalKey tourKey(TourTarget target) => _keys[target]!;

@@ -12,6 +12,7 @@ import '../../core/utils/list_utils.dart';
 import '../../core/utils/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'account_widgets.dart';
+import '../tour/tour_targets.dart';
 
 class AccountsScreen extends ConsumerStatefulWidget {
   const AccountsScreen({super.key});
@@ -36,11 +37,12 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         title: Text(l.tabAccounts),
         actions: [
           IconButton(
+            key: tourKey(TourTarget.accountsEdit),
             tooltip: _editing ? l.done : l.edit,
             icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
             onPressed: () => setState(() => _editing = !_editing),
           ),
-          IconButton(tooltip: l.addAccount, icon: const Icon(Icons.add), onPressed: () => context.push('/accounts/add')),
+          IconButton(key: tourKey(TourTarget.accountsAdd), tooltip: l.addAccount, icon: const Icon(Icons.add), onPressed: () => context.push('/accounts/add')),
         ],
       ),
       body: Column(children: [

@@ -3189,6 +3189,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log today to keep your {n}-day streak going.'**
   String reminderStreakBody(int n);
+
+  /// No description provided for @tour_welcome_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to WAIS'**
+  String get tour_welcome_title;
+
+  /// No description provided for @tour_welcome_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is a quick tour of the main screens. You can tap the highlighted buttons yourself, and stop any time.'**
+  String get tour_welcome_body;
+
+  /// No description provided for @tour_today_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak'**
+  String get tour_today_title;
+
+  /// No description provided for @tour_today_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log something every day and your streak grows. On a day with nothing to log, tap “Nothing to log today” so it still counts. The savings icon opens your goals.'**
+  String get tour_today_body;
+
+  /// No description provided for @tour_period_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month'**
+  String get tour_period_title;
+
+  /// No description provided for @tour_period_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the arrows to move between months. Tap the month name to jump back to today.'**
+  String get tour_period_body;
+
+  /// No description provided for @tour_tabs_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ways to look at it'**
+  String get tour_tabs_title;
+
+  /// No description provided for @tour_tabs_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Days lists each day, Calendar shows a total for every day, Months is a year at a glance, Overview groups your spending and shows your budget, and Details lists entries that have a description.'**
+  String get tour_tabs_body;
+
+  /// No description provided for @tour_calendar_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the Calendar'**
+  String get tour_calendar_title;
+
+  /// No description provided for @tour_calendar_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Calendar to see what you spent and earned each day.'**
+  String get tour_calendar_body;
+
+  /// No description provided for @tour_fab_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The + button'**
+  String get tour_fab_title;
+
+  /// No description provided for @tour_fab_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a transaction: an expense, income, or a transfer between accounts. On the Calendar tab it plans an event instead.'**
+  String get tour_fab_body;
+
+  /// No description provided for @tour_search_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get tour_search_title;
+
+  /// No description provided for @tour_search_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your notes, categories and accounts to find an entry.'**
+  String get tour_search_body;
+
+  /// No description provided for @tour_bookmarks_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred entries'**
+  String get tour_bookmarks_title;
+
+  /// No description provided for @tour_bookmarks_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Star an entry to keep it handy. All your starred entries are listed here.'**
+  String get tour_bookmarks_body;
+
+  /// No description provided for @tour_filter_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get tour_filter_title;
+
+  /// No description provided for @tour_filter_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Show only certain categories or accounts. A dot appears here while a filter is on.'**
+  String get tour_filter_body;
+
+  /// No description provided for @tour_openStats_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Insights'**
+  String get tour_openStats_title;
+
+  /// No description provided for @tour_openStats_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Insights to see where your money goes.'**
+  String get tour_openStats_body;
+
+  /// No description provided for @tour_statsViews_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Three views'**
+  String get tour_statsViews_title;
+
+  /// No description provided for @tour_statsViews_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart shows spending and income by category, Budget compares your spending with your budgets, and Notes groups entries by what you wrote.'**
+  String get tour_statsViews_body;
+
+  /// No description provided for @tour_statsPeriod_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period'**
+  String get tour_statsPeriod_title;
+
+  /// No description provided for @tour_statsPeriod_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at a week, a month, a quarter or a year, then use the arrows underneath to move between them.'**
+  String get tour_statsPeriod_body;
+
+  /// No description provided for @tour_openAccounts_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Accounts'**
+  String get tour_openAccounts_title;
+
+  /// No description provided for @tour_openAccounts_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Accounts to see where your money is kept.'**
+  String get tour_openAccounts_body;
+
+  /// No description provided for @tour_accountsAdd_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get tour_accountsAdd_title;
+
+  /// No description provided for @tour_accountsAdd_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, bank, e-wallet, card or loan. Everything you log belongs to an account, and the balances add up for you.'**
+  String get tour_accountsAdd_body;
+
+  /// No description provided for @tour_accountsEdit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rearrange'**
+  String get tour_accountsEdit_title;
+
+  /// No description provided for @tour_accountsEdit_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the pencil to change the order of your account groups and accounts.'**
+  String get tour_accountsEdit_body;
+
+  /// No description provided for @tour_openMore_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open More'**
+  String get tour_openMore_title;
+
+  /// No description provided for @tour_openMore_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap More for settings and extras.'**
+  String get tour_openMore_body;
+
+  /// No description provided for @tour_goals_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get tour_goals_title;
+
+  /// No description provided for @tour_goals_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Set money aside for something you want and watch it grow.'**
+  String get tour_goals_body;
+
+  /// No description provided for @tour_milestones_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get tour_milestones_title;
+
+  /// No description provided for @tour_milestones_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Small wins you earn by using the app. A dot shows when something is new.'**
+  String get tour_milestones_body;
+
+  /// No description provided for @tour_backup_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your data'**
+  String get tour_backup_title;
+
+  /// No description provided for @tour_backup_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Export everything to one file, or restore from one. Do this now and then, and before changing phones.'**
+  String get tour_backup_body;
+
+  /// No description provided for @tour_reminder_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get tour_reminder_title;
+
+  /// No description provided for @tour_reminder_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a nudge each evening to log your spending. It stays quiet on days you have already logged.'**
+  String get tour_reminder_body;
+
+  /// No description provided for @tour_done_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set'**
+  String get tour_done_title;
+
+  /// No description provided for @tour_done_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take this tour again any time from App tour under More.'**
+  String get tour_done_body;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip tour'**
+  String get tourSkip;
+
+  /// No description provided for @tourFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get tourFinish;
+
+  /// No description provided for @tourStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String tourStepOf(int n, int total);
+
+  /// No description provided for @tourTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the highlighted spot to continue'**
+  String get tourTapHint;
+
+  /// No description provided for @appTourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App tour'**
+  String get appTourTitle;
+
+  /// No description provided for @appTourSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A guided walkthrough you can take any time'**
+  String get appTourSubtitle;
 }
 
 class _AppLocalizationsDelegate

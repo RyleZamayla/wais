@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/period.dart';
 import '../../core/utils/streak.dart';
 import '../../l10n/app_localizations.dart';
+import '../tour/tour_targets.dart';
 
 /// A slim card at the top of the Trans tab: the logging streak, a way to mark a day with nothing
 /// to log, and a shortcut to the savings goals.
@@ -61,6 +62,7 @@ class TodayCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       child: Material(
+        key: tourKey(TourTarget.todayCard),
         color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(14),
         child: Padding(
