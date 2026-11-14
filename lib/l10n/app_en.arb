@@ -1121,7 +1121,7 @@
   "tour_reminder_title": "Daily reminder",
   "tour_reminder_body": "Get a nudge each evening to log your spending. It stays quiet on days you have already logged.",
   "tour_done_title": "You are all set",
-  "tour_done_body": "You can take this tour again any time from App tour under More.",
+  "tour_done_body": "You can take this tour again any time from App tour under More. The checklist on the Journal tab helps you set things up.",
   "tourNext": "Next",
   "tourBack": "Back",
   "tourSkip": "Skip tour",
@@ -1138,6 +1138,38 @@
     }
   },
   "tourTapHint": "Tap the highlighted spot to continue",
+  "gettingStartedTitle": "Getting started",
+  "gettingStartedHelp": "A few steps to get the most out of WAIS. Each one ticks itself when it is done.",
+  "setupProgress": "{done} of {total} done",
+  "@setupProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupNext": "Next: {step}",
+  "@setupNext": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "setupHide": "Hide",
+  "setupShowCard": "Show this checklist on the Journal tab",
+  "setupAllDone": "Everything is set up.",
+  "setup_tour": "Take the app tour",
+  "setup_account": "Add an account",
+  "setup_transaction": "Log your first transaction",
+  "setup_budget": "Set a budget",
+  "setup_backup": "Make a backup",
+  "setup_reminder": "Turn on the daily reminder",
+  "setup_passcode": "Set a passcode",
+  "setup_goal": "Create a savings goal",
   "appTourTitle": "App tour",
   "appTourSubtitle": "A guided walkthrough you can take any time"
 }

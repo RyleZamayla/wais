@@ -10,6 +10,7 @@ import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 import '../milestones/milestones_screen.dart';
 import '../tour/tour_targets.dart';
+import '../setup/setup_widgets.dart';
 import '../tour/tour_controller.dart';
 
 /// The More tab.
@@ -35,6 +36,7 @@ class SettingsScreen extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
           onTap: () => context.push(route),
         );
+    final setup = setupOf(ref);
     final milestones = milestonesOf(ref);
     final unseen = unseenMilestones(milestones, settings);
     String onOff(bool v) => v ? l.on : l.off;
@@ -48,6 +50,12 @@ class SettingsScreen extends ConsumerWidget {
           title: Text(l.appName, style: Theme.of(context).textTheme.titleMedium),
           subtitle: Text(l.aboutTagline),
           onTap: () => context.push('/more/about'),
+        ),
+        tile(
+          Icons.school_outlined,
+          l.gettingStartedTitle,
+          '/more/getting-started',
+          subtitle: setup == null ? null : l.setupProgress(setup.steps.where((s) => s.done).length, setup.steps.length),
         ),
         ListTile(
           leading: const Icon(Icons.play_circle_outline),

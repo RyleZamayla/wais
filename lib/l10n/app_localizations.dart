@@ -3439,7 +3439,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_done_body.
   ///
   /// In en, this message translates to:
-  /// **'You can take this tour again any time from App tour under More.'**
+  /// **'You can take this tour again any time from App tour under More. The checklist on the Journal tab helps you set things up.'**
   String get tour_done_body;
 
   /// No description provided for @tourNext.
@@ -3477,6 +3477,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the highlighted spot to continue'**
   String get tourTapHint;
+
+  /// No description provided for @gettingStartedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get gettingStartedTitle;
+
+  /// No description provided for @gettingStartedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A few steps to get the most out of WAIS. Each one ticks itself when it is done.'**
+  String get gettingStartedHelp;
+
+  /// No description provided for @setupProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupProgress(int done, int total);
+
+  /// No description provided for @setupNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}'**
+  String setupNext(String step);
+
+  /// No description provided for @setupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get setupHide;
+
+  /// No description provided for @setupShowCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this checklist on the Journal tab'**
+  String get setupShowCard;
+
+  /// No description provided for @setupAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is set up.'**
+  String get setupAllDone;
+
+  /// No description provided for @setup_tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the app tour'**
+  String get setup_tour;
+
+  /// No description provided for @setup_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get setup_account;
+
+  /// No description provided for @setup_transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first transaction'**
+  String get setup_transaction;
+
+  /// No description provided for @setup_budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a budget'**
+  String get setup_budget;
+
+  /// No description provided for @setup_backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup'**
+  String get setup_backup;
+
+  /// No description provided for @setup_reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the daily reminder'**
+  String get setup_reminder;
+
+  /// No description provided for @setup_passcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a passcode'**
+  String get setup_passcode;
+
+  /// No description provided for @setup_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a savings goal'**
+  String get setup_goal;
 
   /// No description provided for @appTourTitle.
   ///

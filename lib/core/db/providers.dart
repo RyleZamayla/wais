@@ -87,6 +87,10 @@ class SettingKeys {
   static const milestonesSeen = 'milestones_seen';
   /// '1' once the user has been through the whole app tour.
   static const tourDone = 'tour_done';
+  /// '1' when the user closed the getting-started card on the Journal tab.
+  static const setupHidden = 'setup_hidden';
+  /// When the last backup file was made (ISO date); set after it was handed to the share sheet.
+  static const lastBackup = 'last_backup';
   static const recapDismissed = 'recap_dismissed_week';
   static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }

@@ -59,6 +59,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         final stamp = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
         await ref.read(fileSharerProvider).shareFile(
               fileName: '${kAppName.toLowerCase()}-backup-$stamp.zip', bytes: bytes, mimeType: 'application/zip', origin: origin);
+        await ref.putSetting(SettingKeys.lastBackup, stamp); // lets the getting-started checklist tick "Make a backup"
       });
     } catch (_) {
       _show(l.backupShareFailed, error: true);

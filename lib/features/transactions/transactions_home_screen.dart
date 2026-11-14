@@ -14,6 +14,7 @@ import 'views/description_view.dart';
 import 'views/monthly_view.dart';
 import 'views/summary_view.dart';
 import '../tour/tour_targets.dart';
+import '../setup/setup_widgets.dart';
 
 /// The Trans tab: search, bookmarks and filter, a period navigator, and five views of the same data.
 class TransactionsHomeScreen extends ConsumerStatefulWidget {
@@ -70,6 +71,7 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
         },
       ),
       body: Column(children: [
+        const SetupCard(),
         const TodayCard(),
         const WeeklyRecapCard(),
         // The Monthly tab is a year view, so its arrows move by year.

@@ -1998,7 +1998,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_done_body =>
-      'You can take this tour again any time from App tour under More.';
+      'You can take this tour again any time from App tour under More. The checklist on the Journal tab helps you set things up.';
 
   @override
   String get tourNext => 'Next';
@@ -2019,6 +2019,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourTapHint => 'Tap the highlighted spot to continue';
+
+  @override
+  String get gettingStartedTitle => 'Getting started';
+
+  @override
+  String get gettingStartedHelp =>
+      'A few steps to get the most out of WAIS. Each one ticks itself when it is done.';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String setupNext(String step) {
+    return 'Next: $step';
+  }
+
+  @override
+  String get setupHide => 'Hide';
+
+  @override
+  String get setupShowCard => 'Show this checklist on the Journal tab';
+
+  @override
+  String get setupAllDone => 'Everything is set up.';
+
+  @override
+  String get setup_tour => 'Take the app tour';
+
+  @override
+  String get setup_account => 'Add an account';
+
+  @override
+  String get setup_transaction => 'Log your first transaction';
+
+  @override
+  String get setup_budget => 'Set a budget';
+
+  @override
+  String get setup_backup => 'Make a backup';
+
+  @override
+  String get setup_reminder => 'Turn on the daily reminder';
+
+  @override
+  String get setup_passcode => 'Set a passcode';
+
+  @override
+  String get setup_goal => 'Create a savings goal';
 
   @override
   String get appTourTitle => 'App tour';

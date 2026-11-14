@@ -230,5 +230,18 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Edge cases / rules:** If a highlighted widget is not on screen the card shows centred without a highlight. Adding a step: add a `TourStepId` (and its two strings), and a `TourTarget` key if it needs one.
 - **Done when:** anyone can take the tour at any time and tap through the app with the real buttons lit.
 
+### Getting started checklist
+- **Status:** Done
+- **Priority:** P1
+- **Problem / why I want it:** New users should find their way quickly.
+- **What it should do:**
+  - A card on the Journal tab for new users: "Getting started - 2 of 8 done", what comes next, a progress bar, and Hide. It opens the full checklist.
+  - Eight steps, each ticking itself: take the app tour, add an account, log a first transaction, set a budget, make a backup (an export counts), turn on the reminder, set a passcode, create a savings goal. Tapping a step opens its screen (the tour row starts the app tour).
+  - The card stays away once the user hides it, finishes everything, or has 30 or more entries (an established user). The full list is always under More > Getting started, with a switch to bring the card back.
+- **Where it lives in the app:** the card on the Journal tab and More > Getting started (`lib/features/setup/`, logic in `lib/core/utils/setup_steps.dart`).
+- **Data needed:** none new. Settings: `setup_hidden`, `last_backup` (set after a backup is exported), and the tour's `tour_done`.
+- **Edge cases / rules:** Entries count hand-made transactions only. "Next:" always suggests the tour until it has been finished.
+- **Done when:** a new user can follow the card to set the app up.
+
 ### Backlog (one-liners, to flesh out later)
 - 

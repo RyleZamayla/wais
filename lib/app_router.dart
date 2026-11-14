@@ -33,6 +33,7 @@ import 'features/settings/tag_settings_screen.dart';
 import 'features/settings/transaction_settings_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'shell.dart';
+import 'features/setup/setup_widgets.dart';
 
 /// Each app instance owns its router (keeps tests and hot restarts isolated).
 GoRouter createAppRouter() => GoRouter(
@@ -71,6 +72,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/events/new', builder: (c, s) => const EventFormScreen()),
     GoRoute(path: '/events/:id', builder: (c, s) => EventDetailScreen(eventId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/events/:id/edit', builder: (c, s) => EventFormScreen(eventId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/more/getting-started', builder: (c, s) => const GettingStartedScreen()),
     GoRoute(path: '/milestones', builder: (c, s) => const MilestonesScreen()),
     // Savings goals. '/goals/new' must precede '/goals/:id'.
     GoRoute(path: '/goals', builder: (c, s) => const GoalsScreen()),
