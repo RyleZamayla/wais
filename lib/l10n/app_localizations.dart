@@ -2047,7 +2047,7 @@ abstract class AppLocalizations {
   /// No description provided for @alarmIntro.
   ///
   /// In en, this message translates to:
-  /// **'Get a notification every day to remind you to record your income and expenses.'**
+  /// **'Get a notification every day to remind you to record your income and expenses. If you have already logged something that day, it stays quiet.'**
   String get alarmIntro;
 
   /// No description provided for @reminderEnable.
@@ -3183,6 +3183,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reach one of your savings goals.'**
   String get milestone_goalReached_body;
+
+  /// No description provided for @reminderStreakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log today to keep your {n}-day streak going.'**
+  String reminderStreakBody(int n);
 }
 
 class _AppLocalizationsDelegate

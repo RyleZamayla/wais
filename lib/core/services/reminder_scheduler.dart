@@ -10,8 +10,9 @@ abstract class ReminderScheduler {
   /// Asks the system for permission to show notifications. True if allowed.
   Future<bool> requestPermission();
 
-  /// Schedules (or reschedules) one notification every day at [hour]:[minute].
-  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body});
+  /// Schedules (or reschedules) one notification every day at [hour]:[minute]. With [skipToday]
+  /// the first one is tomorrow's, even if the time is still ahead today (the day is already logged).
+  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body, bool skipToday = false});
 
   Future<void> cancel();
 }
@@ -48,11 +49,11 @@ class DeviceReminderScheduler implements ReminderScheduler {
   }
 
   @override
-  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body}) async {
+  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body, bool skipToday = false}) async {
     await _init();
     final now = tz.TZDateTime.now(tz.local);
     var when = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
-    if (!when.isAfter(now)) when = when.add(const Duration(days: 1));
+    if (!when.isAfter(now) || skipToday) when = tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, hour, minute);
     await _plugin.zonedSchedule(
       id: _id,
       title: title,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/db/providers.dart';
+import '../../core/services/reminder_sync.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -18,8 +19,13 @@ class _AlarmScreenState extends ConsumerState<AlarmScreen> {
 
   Future<void> _schedule() {
     final l = AppLocalizations.of(context)!;
-    final t = reminderTimeOf(ref.read(settingsMapProvider).value);
-    return ref.read(reminderSchedulerProvider).scheduleDaily(hour: t.hour, minute: t.minute, title: l.reminderTitle, body: l.reminderBody);
+    return scheduleReminder(
+      scheduler: ref.read(reminderSchedulerProvider),
+      l: l,
+      settings: ref.read(settingsMapProvider).value,
+      transactions: ref.read(allTransactionsProvider).value,
+      now: ref.read(clockProvider)(),
+    );
   }
 
   Future<void> _toggle(bool on) async {

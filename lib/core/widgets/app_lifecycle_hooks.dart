@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../db/providers.dart';
 
 /// Whether background work (making due repeat transactions, ...) runs. Tests switch it off.
@@ -39,25 +38,6 @@ class _AppLifecycleHooksState extends ConsumerState<AppLifecycleHooks> with Widg
     if (!ref.read(backgroundTasksEnabledProvider)) return;
     try {
       await ref.read(recurringRepoProvider).generateDue(DateTime.now()); // repeat transactions that have come due
-    } catch (_) {
-      // Housekeeping must never stop the app from starting.
-    }
-    await _rearmReminder();
-  }
-
-  /// Schedules the daily reminder again, so it survives a reinstall or a change of time zone.
-  /// Reads the settings once rather than watching them, so nothing is left listening.
-  Future<void> _rearmReminder() async {
-    try {
-      final settings = ref.read(settingsRepoProvider);
-      if (await settings.get(SettingKeys.reminderEnabled) != '1') return;
-      final hour = await settings.get(SettingKeys.reminderHour);
-      final minute = await settings.get(SettingKeys.reminderMinute);
-      if (!mounted) return;
-      final l = AppLocalizations.of(context);
-      if (l == null) return;
-      final t = reminderTimeOf({SettingKeys.reminderHour: hour ?? '', SettingKeys.reminderMinute: minute ?? ''});
-      await ref.read(reminderSchedulerProvider).scheduleDaily(hour: t.hour, minute: t.minute, title: l.reminderTitle, body: l.reminderBody);
     } catch (_) {
       // Housekeeping must never stop the app from starting.
     }

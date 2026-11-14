@@ -7,6 +7,7 @@ import 'core/constants.dart';
 import 'core/db/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_lifecycle_hooks.dart';
+import 'core/widgets/reminder_sync.dart';
 import 'features/lock/lock_gate.dart';
 import 'core/widgets/tap_to_dismiss_keyboard.dart';
 import 'l10n/app_localizations.dart';
@@ -43,7 +44,7 @@ class _WaisAppState extends ConsumerState<WaisApp> {
       locale: localeOf(settings),
       themeMode: ThemeMode.dark, // dark by default; settings will switch this later
       routerConfig: _router,
-      builder: (context, child) => LockGate(child: AppLifecycleHooks(child: TapToDismissKeyboard(child: child ?? const SizedBox.shrink()))),
+      builder: (context, child) => LockGate(child: AppLifecycleHooks(child: ReminderSync(child: TapToDismissKeyboard(child: child ?? const SizedBox.shrink())))),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

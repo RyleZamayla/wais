@@ -34,7 +34,7 @@ class FakeClock {
 
 class FakeReminderScheduler implements ReminderScheduler {
   bool allow = true;
-  final List<({int hour, int minute, String title, String body})> scheduled = [];
+  final List<({int hour, int minute, String title, String body, bool skipToday})> scheduled = [];
   int cancels = 0;
   int permissionRequests = 0;
 
@@ -45,8 +45,8 @@ class FakeReminderScheduler implements ReminderScheduler {
   }
 
   @override
-  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body}) async =>
-      scheduled.add((hour: hour, minute: minute, title: title, body: body));
+  Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body, bool skipToday = false}) async =>
+      scheduled.add((hour: hour, minute: minute, title: title, body: body, skipToday: skipToday));
 
   @override
   Future<void> cancel() async => cancels++;

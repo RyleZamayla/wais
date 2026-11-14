@@ -614,7 +614,7 @@
       }
     }
   },
-  "alarmIntro": "Get a notification every day to remind you to record your income and expenses.",
+  "alarmIntro": "Get a notification every day to remind you to record your income and expenses. If you have already logged something that day, it stays quiet.",
   "reminderEnable": "Daily reminder",
   "reminderTime": "Reminder time",
   "reminderDenied": "Notifications are turned off for WAIS. Turn them on in your phone's Settings to get reminders.",
@@ -1071,5 +1071,13 @@
   "milestone_withinBudget_title": "Within budget",
   "milestone_withinBudget_body": "Finish a whole month at or under your budget.",
   "milestone_goalReached_title": "Goal reached",
-  "milestone_goalReached_body": "Reach one of your savings goals."
+  "milestone_goalReached_body": "Reach one of your savings goals.",
+  "reminderStreakBody": "Log today to keep your {n}-day streak going.",
+  "@reminderStreakBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

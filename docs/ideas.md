@@ -204,7 +204,19 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Edge cases / rules:** Entries count hand-made transactions only (not repeats that ran by themselves, not future-dated ones). Streak milestones use the longest run ever. A month in progress never counts. "Within budget" uses the budget as it is now.
 - **Done when:** milestones appear as the records earn them and the badge clears once viewed.
 
+### Evening nudge
+- **Status:** Done
+- **Priority:** P2
+- **Problem / why I want it:** The daily reminder should only speak up on days it is needed.
+- **What it should do:**
+  - When today is already logged (a transaction, or a day marked "nothing to log"), the first notification moves to tomorrow.
+  - While a streak is alive, the text says so: "Log today to keep your 12-day streak going."
+  - The reminder is scheduled again when the app opens or comes back to the foreground, and whenever today becomes logged or the streak changes.
+- **Where it lives in the app:** More > Reminder (same switch and time as before); logic in `lib/core/services/reminder_sync.dart` and `lib/core/widgets/reminder_sync.dart`.
+- **Data needed:** none new.
+- **Edge cases / rules:** A phone cannot run code when a notification is due, so the skip is decided when the app last ran. Logging something outside the app is not possible, so this cannot misfire; if the app is never opened, the reminder keeps arriving daily.
+- **Done when:** logging today stops tonight's reminder, and deleting that entry brings it back.
+
 ### Backlog (one-liners, to flesh out later)
-- Evening nudge that only fires if nothing was logged today
 - Setup checklist for new users (add account, set budget, turn on backup)
 - 

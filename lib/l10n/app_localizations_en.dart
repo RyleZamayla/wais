@@ -1131,7 +1131,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alarmIntro =>
-      'Get a notification every day to remind you to record your income and expenses.';
+      'Get a notification every day to remind you to record your income and expenses. If you have already logged something that day, it stays quiet.';
 
   @override
   String get reminderEnable => 'Daily reminder';
@@ -1848,4 +1848,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milestone_goalReached_body => 'Reach one of your savings goals.';
+
+  @override
+  String reminderStreakBody(int n) {
+    return 'Log today to keep your $n-day streak going.';
+  }
 }

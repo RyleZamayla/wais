@@ -1,9 +1,12 @@
 import 'package:wais/core/db/drift_repositories.dart';
+import 'package:wais/core/db/repositories.dart';
+import 'package:wais/core/db/tables.dart';
 import 'package:wais/core/db/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_harness.dart';
+import 'helpers/fake_attachment_files.dart';
 
 Future<void> openAlarm(WidgetTester tester) async {
   await tester.tap(find.text('More'));
@@ -120,6 +123,54 @@ void main() {
     await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.widgetWithText(TextButton, 'Reset everything')));
     await settleUntil(tester, () => find.text('Everything was reset').evaluate().isNotEmpty);
     expect(h.reminder.cancels, 1);
+    await finish(tester);
+  });
+
+  testWidgets('the reminder stays quiet today once something is logged, and mentions a live streak', (tester) async {
+    late int wallet;
+    final h = await bootApp(tester, beforeLaunch: (db, store) async {
+      final settings = DriftSettingsRepository(db);
+      await settings.set('reminder_enabled', '1');
+      final group = (await DriftAccountRepository(db).watchGroups().first).first;
+      wallet = await DriftAccountRepository(db).addAccount(AccountDraft(groupId: group.id, name: 'Wallet'));
+      // Yesterday was logged, today (the test clock says 10 Nov 2026) is not yet.
+      await DriftTransactionRepository(db, FakeAttachmentFiles()).add(TxDraft(type: TxType.expense, date: DateTime(2026, 11, 9), amount: 5000, accountId: wallet));
+    });
+    await settleUntil(tester, () => h.reminder.scheduled.isNotEmpty);
+    expect(h.reminder.scheduled.length, 1);
+    expect(h.reminder.scheduled.last.skipToday, isFalse);
+    expect(h.reminder.scheduled.last.body, 'Log today to keep your 1-day streak going.');
+
+    // Logging today moves the first notification to tomorrow.
+    await real(tester, () => DriftTransactionRepository(h.db, h.files).add(TxDraft(type: TxType.expense, date: DateTime(2026, 11, 10), amount: 100, accountId: wallet)));
+    await settleUntil(tester, () => h.reminder.scheduled.length == 2);
+    expect(h.reminder.scheduled.last.skipToday, isTrue);
+    expect(h.reminder.scheduled.last.body, 'Log today to keep your 2-day streak going.');
+    expect((h.reminder.scheduled.last.hour, h.reminder.scheduled.last.minute), (20, 0));
+
+    // Logging more the same day changes nothing, so nothing is scheduled again.
+    await real(tester, () => DriftTransactionRepository(h.db, h.files).add(TxDraft(type: TxType.expense, date: DateTime(2026, 11, 10), amount: 200, accountId: wallet)));
+    await settle(tester);
+    expect(h.reminder.scheduled.length, 2);
+    await finish(tester);
+  });
+
+  testWidgets('marking a quiet day does not schedule anything while the reminder is off', (tester) async {
+    final off = await bootApp(tester);
+    await tester.tap(find.text('Nothing to log today'));
+    await settle(tester);
+    expect(off.reminder.scheduled, isEmpty);
+    await finish(tester);
+  });
+
+  testWidgets('coming back to the app schedules the reminder again for the new day', (tester) async {
+    final h = await bootApp(tester, beforeLaunch: (db, store) => DriftSettingsRepository(db).set('reminder_enabled', '1'));
+    await settleUntil(tester, () => h.reminder.scheduled.isNotEmpty);
+    final before = h.reminder.scheduled.length;
+    h.clock.advance(const Duration(days: 1));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settleUntil(tester, () => h.reminder.scheduled.length > before);
+    expect(h.reminder.scheduled.last.skipToday, isFalse);
     await finish(tester);
   });
 }
