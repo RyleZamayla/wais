@@ -16,7 +16,7 @@ class CopyPasteScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.copyPasteSettings)),
       body: ListView(children: [
-        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.copyIntro, style: const TextStyle(color: AppColors.muted))),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.copyIntro, style: TextStyle(color: context.mc.muted))),
         row(l.copyAmount, SettingKeys.copyAmount),
         row(l.copyCategory, SettingKeys.copyCategory),
         row(l.copyNote, SettingKeys.copyNote),

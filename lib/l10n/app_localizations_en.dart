@@ -832,9 +832,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mainCurrency => 'Main currency';
 
   @override
-  String get subCurrency => 'Second currency';
-
-  @override
   String get alarmSetting => 'Reminder';
 
   @override
@@ -853,45 +850,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get none => 'None';
 
   @override
-  String get exchangeRates => 'Exchange rates';
-
-  @override
   String get mainCurrencyNote =>
       'Only the symbol changes. Amounts you have already recorded are not converted.';
-
-  @override
-  String get subCurrencyNote =>
-      'Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.';
-
-  @override
-  String get subCurrencyNoRate => 'No exchange rate is set for this pair yet.';
-
-  @override
-  String get setRates => 'Set exchange rates';
-
-  @override
-  String get ratesHelp =>
-      'How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.';
 
   @override
   String get rateInvalid => 'Enter a rate above zero';
 
   @override
-  String get ratesSaved => 'Exchange rates saved';
-
-  @override
   String oneEquals(String from) {
     return '1 $from =';
-  }
-
-  @override
-  String approx(String amount) {
-    return '≈ $amount';
-  }
-
-  @override
-  String reverseRate(String from, String rate, String to) {
-    return '1 $from = $rate $to';
   }
 
   @override
@@ -1153,6 +1120,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get styleIntro =>
       'Choose the accent colour used for buttons, highlights and the selected tab.';
+
+  @override
+  String get themeLabel => 'Appearance';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeSystem => 'Auto';
 
   @override
   String get systemDefault => 'Same as the phone';
@@ -1571,13 +1550,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Budgets and totals use the converted amount, fixed at this rate.';
 
   @override
-  String get fxFillOnline => 'Fill in from today\'s online rates';
-
-  @override
-  String get fxFillFailed =>
-      'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.';
-
-  @override
   String get goalsTitle => 'Savings goals';
 
   @override
@@ -1866,7 +1838,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_today_body =>
-      'Log something every day and your streak grows. On a day with nothing to log, tap “Nothing to log today” so it still counts. The savings icon opens your goals.';
+      'Log something every day and your streak grows. The savings icon on the right opens your goals.';
+
+  @override
+  String get tour_quietDay_title => 'A day with nothing to log';
+
+  @override
+  String get tour_quietDay_body =>
+      'Spent nothing today? Tap this calendar-tick icon (“Nothing to log today”) and the day still counts toward your streak. It shows until you log something, so you may not see it when today is already done.';
 
   @override
   String get tour_period_title => 'Pick a month';

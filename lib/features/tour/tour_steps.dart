@@ -7,6 +7,7 @@ import 'tour_targets.dart';
 enum TourStepId {
   welcome(null, '/trans'),
   today(TourTarget.todayCard, '/trans'),
+  quietDay(TourTarget.quietDay, '/trans'),
   period(TourTarget.periodNav, '/trans'),
   tabs(TourTarget.transTabs, '/trans'),
   calendar(TourTarget.tabCalendar, '/trans', tap: true),
@@ -36,6 +37,7 @@ enum TourStepId {
 String tourTitle(AppLocalizations l, TourStepId id) => switch (id) {
       TourStepId.welcome => l.tour_welcome_title,
       TourStepId.today => l.tour_today_title,
+      TourStepId.quietDay => l.tour_quietDay_title,
       TourStepId.period => l.tour_period_title,
       TourStepId.tabs => l.tour_tabs_title,
       TourStepId.calendar => l.tour_calendar_title,
@@ -60,6 +62,7 @@ String tourTitle(AppLocalizations l, TourStepId id) => switch (id) {
 String tourBody(AppLocalizations l, TourStepId id) => switch (id) {
       TourStepId.welcome => l.tour_welcome_body,
       TourStepId.today => l.tour_today_body,
+      TourStepId.quietDay => l.tour_quietDay_body,
       TourStepId.period => l.tour_period_body,
       TourStepId.tabs => l.tour_tabs_body,
       TourStepId.calendar => l.tour_calendar_body,

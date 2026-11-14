@@ -6,7 +6,7 @@ import 'package:wais/features/tour/tour_targets.dart';
 
 import 'helpers/app_harness.dart';
 
-const total = 21; // steps in the tour
+const total = 22; // steps in the tour
 
 Finder get card => find.byKey(const Key('tour-card'));
 Finder cardText(String text) =>
@@ -64,6 +64,8 @@ void main() {
       expect(tapArea, findsNothing); // the welcome step needs no tap
 
       await nextTo(tester, 'Your streak');
+      await nextTo(tester, 'A day with nothing to log');
+      expect(find.byKey(tourKey(TourTarget.quietDay)), findsOneWidget);
       await nextTo(tester, 'Pick a month');
       await nextTo(tester, 'Five ways to look at it');
       await nextTo(tester, 'Try the Calendar');

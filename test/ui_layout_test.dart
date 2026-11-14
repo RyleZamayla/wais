@@ -169,8 +169,6 @@ void main() {
             '/more/copy-paste',
             '/more/tags',
             '/more/currency',
-            '/more/sub-currency',
-            '/more/exchange-rates',
             '/more/budget',
             '/more/account-groups',
             '/more/categories/expense',

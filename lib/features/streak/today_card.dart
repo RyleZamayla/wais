@@ -89,12 +89,11 @@ class TodayCard extends ConsumerWidget {
                 ),
               ),
               if (!streak.todayDone)
-                TextButton(
+                IconButton(
+                  key: tourKey(TourTarget.quietDay),
+                  tooltip: l.streakNothingToLog,
+                  icon: const Icon(Icons.event_available_outlined),
                   onPressed: markQuietDay,
-                  child: Text(
-                    l.streakNothingToLog,
-                    textAlign: TextAlign.center,
-                  ),
                 ),
               IconButton(
                 tooltip: l.goalsTitle,

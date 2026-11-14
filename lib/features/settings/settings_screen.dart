@@ -22,18 +22,17 @@ class SettingsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsMapProvider).value;
     final main = currencyOf(settings);
-    final sub = subCurrencyOf(settings);
 
     Widget section(String title) => Padding(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-          child: Text(title, style: const TextStyle(color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+          child: Text(title, style: TextStyle(color: context.mc.muted, fontSize: 12, fontWeight: FontWeight.w600)),
         );
     Widget tile(IconData icon, String title, String route, {String? subtitle, Key? key}) => ListTile(
           key: key,
           leading: Icon(icon),
           title: Text(title),
           subtitle: subtitle == null ? null : Text(subtitle),
-          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          trailing: Icon(Icons.chevron_right, color: context.mc.muted),
           onTap: () => context.push(route),
         );
     final setup = setupOf(ref);
@@ -61,7 +60,7 @@ class SettingsScreen extends ConsumerWidget {
           leading: const Icon(Icons.play_circle_outline),
           title: Text(l.appTourTitle),
           subtitle: Text(l.appTourSubtitle),
-          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          trailing: Icon(Icons.chevron_right, color: context.mc.muted),
           onTap: () => ref.read(tourProvider.notifier).start(),
         ),
         section(l.sectionTrans),
@@ -82,7 +81,7 @@ class SettingsScreen extends ConsumerWidget {
           subtitle: milestones == null
               ? null
               : Text(unseen > 0 ? l.milestonesNew(unseen) : l.milestonesCount(milestones.where((m) => m.earned).length, milestones.length)),
-          trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          trailing: Icon(Icons.chevron_right, color: context.mc.muted),
           onTap: () => context.push('/milestones'),
         ),
         tile(Icons.sell_outlined, l.tagSettings, '/more/tags'),
@@ -90,7 +89,6 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.settings_backup_restore, l.backupTitle, '/more/backup', key: tourKey(TourTarget.moreBackup)),
         tile(Icons.lock_outline, l.passcodeTitle, '/more/passcode', subtitle: onOff(flagOfOptIn(settings, SettingKeys.lockEnabled))),
         tile(Icons.payments_outlined, l.mainCurrency, '/more/currency', subtitle: l.currencyOption(main.code, main.symbol)),
-        tile(Icons.currency_exchange, l.subCurrency, '/more/sub-currency', subtitle: sub == null ? l.none : l.currencyOption(sub.code, sub.symbol)),
         tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', key: tourKey(TourTarget.moreReminder), subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style'),
         tile(Icons.language, l.languageSetting, '/more/language'),

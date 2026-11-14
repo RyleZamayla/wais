@@ -105,7 +105,7 @@ class _MilestonesScreenState extends ConsumerState<MilestonesScreen> {
         for (final m in all)
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: m.earned ? AppColors.wallet.withValues(alpha: 0.2) : AppColors.surfaceHigh,
+              backgroundColor: m.earned ? AppColors.wallet.withValues(alpha: 0.2) : context.mc.surfaceHigh,
               child: Icon(m.earned ? Icons.emoji_events : Icons.lock_outline, color: m.earned ? AppColors.wallet : mc.muted),
             ),
             title: Row(children: [
@@ -122,7 +122,7 @@ class _MilestonesScreenState extends ConsumerState<MilestonesScreen> {
                 const SizedBox(height: 6),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(value: (m.current ?? 0) / m.target!, minHeight: 6, color: AppColors.accent, backgroundColor: AppColors.divider),
+                  child: LinearProgressIndicator(value: (m.current ?? 0) / m.target!, minHeight: 6, color: AppColors.accent, backgroundColor: context.mc.divider),
                 ),
                 const SizedBox(height: 2),
                 Text(l.milestoneProgress(m.current ?? 0, m.target!), style: TextStyle(color: mc.muted, fontSize: 11)),

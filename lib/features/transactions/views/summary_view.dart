@@ -95,7 +95,7 @@ class BudgetBar extends ConsumerWidget {
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final scheme = Theme.of(context).colorScheme;
     final p = progress;
-    final barColor = p.isOver ? mc.expense : (p.aheadOfPace ? const Color(0xFFFFB454) : scheme.primary);
+    final barColor = p.isOver ? mc.expense : (p.aheadOfPace ? mc.warn : scheme.primary);
     final today = p.todayFraction;
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -116,7 +116,7 @@ class BudgetBar extends ConsumerWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: Stack(children: [
-                  Container(color: AppColors.divider),
+                  Container(color: context.mc.divider),
                   FractionallySizedBox(widthFactor: p.spentFraction, child: Container(color: barColor)),
                 ]),
               ),
@@ -140,7 +140,7 @@ class BudgetBar extends ConsumerWidget {
         Text('${l.budgetTotal} ${fmt.withSymbol(p.budget)}', style: TextStyle(color: mc.muted, fontSize: 13)),
       ]),
       if (p.aheadOfPace && !p.isOver)
-        Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.budgetPace, style: const TextStyle(color: Color(0xFFFFB454), fontSize: 12))),
+        Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.budgetPace, style: TextStyle(color: context.mc.warn, fontSize: 12))),
     ]);
   }
 }

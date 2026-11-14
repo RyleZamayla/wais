@@ -19,7 +19,6 @@ void main() {
     ('Backup', 'Backup'),
     ('Passcode', 'Passcode'),
     ('Main currency', 'Main currency'),
-    ('Second currency', 'Second currency'),
     ('Reminder', 'Reminder'),
     ('Style', 'Style'),
     ('Language', 'Language'),
@@ -65,7 +64,6 @@ void main() {
     await tester.tap(find.text('More'));
     await settle(tester);
     expect(find.text('PHP (₱)'), findsOneWidget); // main currency
-    expect(find.text('None'), findsOneWidget); // sub currency
     expect(find.text('Off'), findsNWidgets(2)); // passcode and the alarm
     await finish(tester);
   });

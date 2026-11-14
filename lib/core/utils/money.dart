@@ -77,43 +77,6 @@ class Decimal2 {
   }
 }
 
-/// User-configurable conversion. Rates are "how many units of [to] equal 1 unit
-/// of [from]", stored as a plain double setting; results round to nearest minor unit.
-class CurrencyConverter {
-  CurrencyConverter(this._rates);
-
-  /// Key: "FROM>TO", e.g. "AUD>PHP" -> 38.5
-  final Map<String, double> _rates;
-
-  double? _direct(AppCurrency from, AppCurrency to) {
-    final direct = _rates['${from.code}>${to.code}'];
-    if (direct != null && direct > 0) return direct;
-    final inverse = _rates['${to.code}>${from.code}'];
-    if (inverse != null && inverse > 0) return 1 / inverse;
-    return null;
-  }
-
-  /// How many [to] one [from] is worth. Uses the pair itself, its inverse, or a path through the
-  /// third currency (e.g. AUD -> PHP from AUD -> USD and USD -> PHP). Null when none is configured.
-  double? rate(AppCurrency from, AppCurrency to) {
-    if (from == to) return 1;
-    final direct = _direct(from, to);
-    if (direct != null) return direct;
-    for (final via in AppCurrency.values) {
-      if (via == from || via == to) continue;
-      final a = _direct(from, via), b = _direct(via, to);
-      if (a != null && b != null) return a * b;
-    }
-    return null;
-  }
-
-  /// Returns null when no rate is configured for the pair.
-  int? convert(int minor, AppCurrency from, AppCurrency to) {
-    final r = rate(from, to);
-    return r == null ? null : (minor * r).round();
-  }
-}
-
 /// A rate as people write it: at most 6 significant digits, no trailing zeros ("58", "63.017", "0.0158").
 String formatRate(double rate) {
   final text = double.parse(rate.toStringAsPrecision(6)).toString();

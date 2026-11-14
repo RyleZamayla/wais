@@ -98,7 +98,7 @@ class GoalDetailScreen extends ConsumerWidget {
                       value: progress.fraction,
                       strokeWidth: 12,
                       color: color,
-                      backgroundColor: AppColors.divider,
+                      backgroundColor: context.mc.divider,
                     ),
                   ),
                   Column(
@@ -253,7 +253,7 @@ class GoalDetailScreen extends ConsumerWidget {
             onPressed: () => Navigator.pop(c, true),
             child: Text(
               l.delete,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
           ),
         ],

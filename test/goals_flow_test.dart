@@ -24,15 +24,15 @@ void main() {
   testWidgets('the Trans tab starts a streak when a quiet day is marked, and Undo takes it back', (tester) async {
     await bootApp(tester);
     expect(find.text('Start a streak'), findsOneWidget);
-    await tester.tap(find.text('Nothing to log today'));
+    await tester.tap(find.byTooltip('Nothing to log today'));
     await settle(tester);
     expect(find.text('1-day streak'), findsOneWidget);
     expect(find.text('Today is logged. Best: 1'), findsOneWidget);
-    expect(find.text('Nothing to log today'), findsNothing);
+    expect(find.byTooltip('Nothing to log today'), findsNothing);
     await tester.tap(find.text('Undo'));
     await settle(tester);
     expect(find.text('Start a streak'), findsOneWidget);
-    expect(find.text('Nothing to log today'), findsOneWidget);
+    expect(find.byTooltip('Nothing to log today'), findsOneWidget);
     await finish(tester);
   });
 

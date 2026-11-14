@@ -125,7 +125,7 @@ class BudgetView extends ConsumerWidget {
       final color = r.isOver
           ? mc.expense
           : (r.fraction > 0.8
-                ? const Color(0xFFFFB454)
+                ? mc.warn
                 : Color(r.category.colorValue));
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -162,7 +162,7 @@ class BudgetView extends ConsumerWidget {
                 value: r.fraction,
                 minHeight: 7,
                 color: color,
-                backgroundColor: AppColors.divider,
+                backgroundColor: context.mc.divider,
               ),
             ),
             const SizedBox(height: 4),

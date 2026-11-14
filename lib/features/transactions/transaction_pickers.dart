@@ -40,12 +40,12 @@ Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int?
             if (accounts.any((a) => a.groupId == g.id)) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: Text(g.name, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                child: Text(g.name, style: TextStyle(color: context.mc.muted, fontSize: 12)),
               ),
               for (final a in accounts.where((a) => a.groupId == g.id))
                 ListTile(
                   title: Text(a.name),
-                  trailing: Text(fmt.withSymbol(a.balance), style: const TextStyle(color: AppColors.muted)),
+                  trailing: Text(fmt.withSymbol(a.balance), style: TextStyle(color: context.mc.muted)),
                   selected: a.id == selectedId,
                   onTap: () => Navigator.pop(ctx, a),
                 ),
@@ -76,11 +76,11 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l.selectCategory, style: Theme.of(ctx).textTheme.titleMedium),
               const SizedBox(height: 2),
-              Text(l.categoryPickHint, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+              Text(l.categoryPickHint, style: TextStyle(color: context.mc.muted, fontSize: 12)),
             ]),
           ),
           ListTile(
-            leading: const Icon(Icons.block, color: AppColors.muted),
+            leading: Icon(Icons.block, color: context.mc.muted),
             title: Text(l.noCategory),
             trailing: selectedId == null ? const Icon(Icons.check_circle, key: Key('category-selected')) : null,
             selected: selectedId == null,
@@ -407,7 +407,7 @@ class PhotoThumb extends ConsumerWidget {
           child: IconButton(
             tooltip: l.removePhoto,
             visualDensity: VisualDensity.compact,
-            style: IconButton.styleFrom(backgroundColor: AppColors.surfaceHigh),
+            style: IconButton.styleFrom(backgroundColor: context.mc.surfaceHigh),
             icon: const Icon(Icons.close, size: 14),
             onPressed: onRemove,
           ),
@@ -419,5 +419,5 @@ class PhotoThumb extends ConsumerWidget {
 class _MissingPhoto extends StatelessWidget {
   const _MissingPhoto();
   @override
-  Widget build(BuildContext context) => Container(color: AppColors.surfaceHigh, child: const Icon(Icons.image_outlined, color: AppColors.muted));
+  Widget build(BuildContext context) => Container(color: context.mc.surfaceHigh, child: Icon(Icons.image_outlined, color: context.mc.muted));
 }

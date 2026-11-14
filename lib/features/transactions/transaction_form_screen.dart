@@ -411,7 +411,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               if (caption != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text(caption, style: TextStyle(fontSize: 12, color: _rateStatus == _RateStatus.failed ? const Color(0xFFFFB454) : mc.muted)),
+                  child: Text(caption, style: TextStyle(fontSize: 12, color: _rateStatus == _RateStatus.failed ? mc.warn : mc.muted)),
                 ),
               if (converted != null)
                 Padding(
@@ -436,7 +436,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.delete, style: const TextStyle(color: AppColors.expenseRed)),
+            child: Text(l.delete, style: TextStyle(color: context.mc.expense)),
           ),
         ],
       ),
@@ -510,10 +510,8 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     final event = allEvents.where((e) => e.id == _eventId).firstOrNull;
     final tags = ref.watch(tagsProvider).value ?? const <TagInfo>[];
     final hasRule = _existing?.record.recurringRuleId != null;
-    final subCurrency = _isForeign ? null : ref.watchSubCurrency();
     final main = ref.watchCurrency();
     final typed = parseMinor(_amount.text);
-    final convertedAmount = (subCurrency == null || typed == null || typed <= 0) ? null : ref.watchConverter().convert(typed, ref.watchCurrency(), subCurrency);
     const decimal = TextInputType.numberWithOptions(decimal: true);
     const moneyChars = MoneyInputFormatter();
 
@@ -551,7 +549,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 decoration: InputDecoration(
                   labelText: l.amount,
                   hintText: '0.00',
-                  hintStyle: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: AppColors.muted.withValues(alpha: 0.4)),
+                  hintStyle: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: context.mc.muted.withValues(alpha: 0.4)),
                   floatingLabelBehavior: FloatingLabelBehavior.always, // the currency symbol and 0.00 show before anything is typed
                   // The currency sign is the currency button: tap it to pick another currency (not on transfers).
                   prefix: isTransfer
@@ -582,13 +580,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               ),
             ),
             if (_isForeign) _currencySection(l, main, typed, locale),
-            if (subCurrency != null && convertedAmount != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Center(
-                  child: Text(l.approx(MoneyFormatter(subCurrency).withSymbol(convertedAmount)), style: const TextStyle(color: AppColors.muted, fontSize: 13)),
-                ),
-              ),
             const SizedBox(height: 12),
             _FieldTile(icon: Icons.event_outlined, label: l.date, value: DateFormat.yMMMEd(locale).format(_date), onTap: _pickDate),
             _FieldTile(
@@ -712,7 +703,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   child: Material(
                     elevation: 4,
                     borderRadius: BorderRadius.circular(12),
-                    color: AppColors.surfaceHigh,
+                    color: context.mc.surfaceHigh,
                     child: SizedBox(
                       width: box.maxWidth,
                       child: ListView(
@@ -726,7 +717,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            Text(l.moreDetails, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+            Text(l.moreDetails, style: TextStyle(color: context.mc.muted, fontSize: 12)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -775,8 +766,8 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                     child: Container(
                       width: 64,
                       height: 64,
-                      decoration: BoxDecoration(color: AppColors.surfaceHigh, borderRadius: BorderRadius.circular(10)),
-                      child: const Icon(Icons.add_a_photo_outlined, color: AppColors.muted),
+                      decoration: BoxDecoration(color: context.mc.surfaceHigh, borderRadius: BorderRadius.circular(10)),
+                      child: Icon(Icons.add_a_photo_outlined, color: context.mc.muted),
                     ),
                   ),
                 ),
@@ -839,30 +830,30 @@ class _FieldTile extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(icon, color: AppColors.muted, size: 22),
+                    Icon(icon, color: context.mc.muted, size: 22),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(label, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                          Text(label, style: TextStyle(color: context.mc.muted, fontSize: 12)),
                           const SizedBox(height: 2),
-                          Text(value, style: TextStyle(fontSize: 16, color: dimValue ? AppColors.muted : null)),
+                          Text(value, style: TextStyle(fontSize: 16, color: dimValue ? context.mc.muted : null)),
                         ],
                       ),
                     ),
-                    if (onTap != null) const Icon(Icons.chevron_right, color: AppColors.muted),
+                    if (onTap != null) Icon(Icons.chevron_right, color: context.mc.muted),
                   ],
                 ),
                 if (helper != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: Text(helper!, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                    child: Text(helper!, style: TextStyle(color: context.mc.muted, fontSize: 12)),
                   ),
                 if (error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: Text(error!, style: const TextStyle(color: AppColors.expenseRed, fontSize: 12)),
+                    child: Text(error!, style: TextStyle(color: context.mc.expense, fontSize: 12)),
                   ),
               ],
             ),

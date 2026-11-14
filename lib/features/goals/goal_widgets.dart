@@ -105,7 +105,7 @@ class GoalTile extends ConsumerWidget {
                       value: progress.fraction,
                       minHeight: 7,
                       color: progress.reached ? mc.income : color,
-                      backgroundColor: AppColors.divider,
+                      backgroundColor: context.mc.divider,
                     ),
                   ),
                   const SizedBox(height: 4),

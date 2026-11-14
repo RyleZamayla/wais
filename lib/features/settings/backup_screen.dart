@@ -81,7 +81,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           content: Text(l.importConfirmBody(DateFormat.yMMMd(Localizations.localeOf(ctx).toString()).add_jm().format(info.createdAt), info.photoCount)),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.replaceAction, style: const TextStyle(color: AppColors.expenseRed))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.replaceAction, style: TextStyle(color: context.mc.expense))),
           ],
         ),
       );
@@ -129,17 +129,17 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.info_outline, size: 18, color: AppColors.muted),
+            Icon(Icons.info_outline, size: 18, color: context.mc.muted),
             const SizedBox(width: 8),
-            Expanded(child: Text(l.backupNotEncrypted, style: const TextStyle(color: AppColors.muted, fontSize: 13))),
+            Expanded(child: Text(l.backupNotEncrypted, style: TextStyle(color: context.mc.muted, fontSize: 13))),
           ]),
         ),
         const Divider(),
-        action(Icons.delete_forever_outlined, l.backupReset, l.backupResetHint, _reset, color: AppColors.expenseRed),
+        action(Icons.delete_forever_outlined, l.backupReset, l.backupResetHint, _reset, color: context.mc.expense),
         if (_message != null)
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(_message!, style: TextStyle(color: _isError ? AppColors.expenseRed : AppColors.incomeBlue)),
+            child: Text(_message!, style: TextStyle(color: _isError ? context.mc.expense : context.mc.income)),
           ),
       ]),
     );
@@ -176,7 +176,7 @@ class _ResetDialogState extends State<_ResetDialog> {
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.cancel)),
-        TextButton(onPressed: matches ? () => Navigator.pop(context, true) : null, child: Text(l.backupReset, style: TextStyle(color: matches ? AppColors.expenseRed : null))),
+        TextButton(onPressed: matches ? () => Navigator.pop(context, true) : null, child: Text(l.backupReset, style: TextStyle(color: matches ? context.mc.expense : null))),
       ],
     );
   }

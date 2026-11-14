@@ -443,47 +443,18 @@
   "backupTitle": "Backup",
   "passcodeTitle": "Passcode",
   "mainCurrency": "Main currency",
-  "subCurrency": "Second currency",
   "alarmSetting": "Reminder",
   "styleSetting": "Style",
   "languageSetting": "Language",
   "on": "On",
   "off": "Off",
   "none": "None",
-  "exchangeRates": "Exchange rates",
   "mainCurrencyNote": "Only the symbol changes. Amounts you have already recorded are not converted.",
-  "subCurrencyNote": "Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.",
-  "subCurrencyNoRate": "No exchange rate is set for this pair yet.",
-  "setRates": "Set exchange rates",
-  "ratesHelp": "How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.",
   "rateInvalid": "Enter a rate above zero",
-  "ratesSaved": "Exchange rates saved",
   "oneEquals": "1 {from} =",
-  "approx": "≈ {amount}",
   "@oneEquals": {
     "placeholders": {
       "from": {
-        "type": "String"
-      }
-    }
-  },
-  "@approx": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "reverseRate": "1 {from} = {rate} {to}",
-  "@reverseRate": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "rate": {
-        "type": "String"
-      },
-      "to": {
         "type": "String"
       }
     }
@@ -621,6 +592,10 @@
   "reminderTitle": "Time to log your spending",
   "reminderBody": "Add today's income and expenses to stay on track.",
   "styleIntro": "Choose the accent colour used for buttons, highlights and the selected tab.",
+  "themeLabel": "Appearance",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSystem": "Auto",
   "systemDefault": "Same as the phone",
   "languageIntro": "English is the only language for now. More will be added over time.",
   "languageName_en": "English",
@@ -852,8 +827,6 @@
     }
   },
   "fxSaveHint": "Budgets and totals use the converted amount, fixed at this rate.",
-  "fxFillOnline": "Fill in from today's online rates",
-  "fxFillFailed": "Couldn't reach the rate service. Check your connection, or enter the rates yourself.",
   "goalsTitle": "Savings goals",
   "goalsHelp": "Set money aside for something you want. Goals don't change your account balances.",
   "goalsEmpty": "No goals yet. Tap + to start one.",
@@ -1083,7 +1056,9 @@
   "tour_welcome_title": "Welcome to WAIS",
   "tour_welcome_body": "Here is a quick tour of the main screens. You can tap the highlighted buttons yourself, and stop any time.",
   "tour_today_title": "Your streak",
-  "tour_today_body": "Log something every day and your streak grows. On a day with nothing to log, tap “Nothing to log today” so it still counts. The savings icon opens your goals.",
+  "tour_today_body": "Log something every day and your streak grows. The savings icon on the right opens your goals.",
+  "tour_quietDay_title": "A day with nothing to log",
+  "tour_quietDay_body": "Spent nothing today? Tap this calendar-tick icon (“Nothing to log today”) and the day still counts toward your streak. It shows until you log something, so you may not see it when today is already done.",
   "tour_period_title": "Pick a month",
   "tour_period_body": "Use the arrows to move between months. Tap the month name to jump back to today.",
   "tour_tabs_title": "Five ways to look at it",

@@ -161,7 +161,7 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
         content: Text('${l.deleteCategoryBody(e.name, count)}${hasSubs ? '\n${l.categoryHasSubs}' : ''}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: const TextStyle(color: AppColors.expenseRed))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: TextStyle(color: context.mc.expense))),
         ],
       ),
     );
@@ -188,7 +188,7 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
             decoration: InputDecoration(labelText: l.name, errorText: _showError ? l.nameRequired : null),
           ),
           const SizedBox(height: 16),
-          Text(l.color, style: TextStyle(color: AppColors.muted)),
+          Text(l.color, style: TextStyle(color: context.mc.muted)),
           const SizedBox(height: 8),
           Wrap(spacing: 10, runSpacing: 10, children: [
             for (final c in AppColors.chart)
@@ -202,7 +202,7 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
               ),
           ]),
           const SizedBox(height: 16),
-          Text(l.icon, style: TextStyle(color: AppColors.muted)),
+          Text(l.icon, style: TextStyle(color: context.mc.muted)),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (var i = 0; i < kCategoryIcons.length; i++)
@@ -212,11 +212,11 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: _icon == i ? Color(_color).withValues(alpha: 0.25) : AppColors.surfaceHigh,
+                    color: _icon == i ? Color(_color).withValues(alpha: 0.25) : context.mc.surfaceHigh,
                     borderRadius: BorderRadius.circular(12),
                     border: _icon == i ? Border.all(color: Color(_color)) : null,
                   ),
-                  child: Icon(kCategoryIcons[i], color: _icon == i ? Color(_color) : AppColors.muted),
+                  child: Icon(kCategoryIcons[i], color: _icon == i ? Color(_color) : context.mc.muted),
                 ),
               ),
           ]),
@@ -225,8 +225,8 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
             if (widget.existing != null)
               TextButton.icon(
                 onPressed: _delete,
-                icon: const Icon(Icons.delete_outline, color: AppColors.expenseRed),
-                label: Text(l.delete, style: const TextStyle(color: AppColors.expenseRed)),
+                icon: Icon(Icons.delete_outline, color: context.mc.expense),
+                label: Text(l.delete, style: TextStyle(color: context.mc.expense)),
               ),
             const Spacer(),
             FilledButton(onPressed: _save, child: Text(l.save)),

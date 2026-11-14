@@ -62,10 +62,10 @@ class _AlarmScreenState extends ConsumerState<AlarmScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.alarmSetting)),
       body: ListView(children: [
-        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.alarmIntro, style: const TextStyle(color: AppColors.muted))),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.alarmIntro, style: TextStyle(color: context.mc.muted))),
         SwitchListTile(secondary: const Icon(Icons.notifications_none), title: Text(l.reminderEnable), value: enabled, onChanged: _toggle),
         if (_denied)
-          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text(l.reminderDenied, style: const TextStyle(color: Color(0xFFFFB454)))),
+          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text(l.reminderDenied, style: TextStyle(color: context.mc.warn))),
         ListTile(
           enabled: enabled,
           leading: const Icon(Icons.schedule),

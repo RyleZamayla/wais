@@ -47,7 +47,7 @@ class NoteView extends ConsumerWidget {
                 constraints: const BoxConstraints(minWidth: 28),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: AppColors.surfaceHigh, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: context.mc.surfaceHigh, borderRadius: BorderRadius.circular(10)),
                 child: Text('${g.count}', style: TextStyle(fontSize: 12, color: mc.muted)),
               ),
               const SizedBox(width: 12),

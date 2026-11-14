@@ -41,7 +41,7 @@ class _PasscodeScreenState extends ConsumerState<PasscodeScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.passcodeTitle)),
       body: ListView(children: [
-        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.passcodeIntro, style: const TextStyle(color: AppColors.muted))),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text(l.passcodeIntro, style: TextStyle(color: context.mc.muted))),
         if (!on)
           ListTile(leading: const Icon(Icons.lock_outline), title: Text(l.passcodeOn), onTap: () => _flow('set', l.passcodeSetDone))
         else ...[
@@ -53,7 +53,7 @@ class _PasscodeScreenState extends ConsumerState<PasscodeScreen> {
             value: biometrics && _biometricsAvailable != false,
             onChanged: _biometricsAvailable == true ? (v) => ref.putSetting(SettingKeys.lockBiometrics, v ? '1' : '0') : null,
           ),
-          ListTile(leading: const Icon(Icons.lock_open_outlined, color: AppColors.expenseRed), title: Text(l.passcodeOff, style: const TextStyle(color: AppColors.expenseRed)), onTap: () => _flow('off', l.passcodeOffDone)),
+          ListTile(leading: Icon(Icons.lock_open_outlined, color: context.mc.expense), title: Text(l.passcodeOff, style: TextStyle(color: context.mc.expense)), onTap: () => _flow('off', l.passcodeOffDone)),
         ],
       ]),
     );

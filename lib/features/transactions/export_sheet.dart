@@ -144,14 +144,14 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
             onSelectionChanged: _busy ? null : (s) => setState(() => _scope = s.first),
           ),
           const SizedBox(height: 12),
-          Text(txs.isEmpty ? l.exportNothing : l.transactionsCount(txs.length), style: const TextStyle(color: AppColors.muted)),
+          Text(txs.isEmpty ? l.exportNothing : l.transactionsCount(txs.length), style: TextStyle(color: context.mc.muted)),
           if (filterOn)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(l.exportFilterNote, style: const TextStyle(color: Color(0xFFFFB454), fontSize: 12)),
+              child: Text(l.exportFilterNote, style: TextStyle(color: context.mc.warn, fontSize: 12)),
             ),
           if (_failed)
-            Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.exportFailed, style: const TextStyle(color: AppColors.expenseRed, fontSize: 12))),
+            Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.exportFailed, style: TextStyle(color: context.mc.expense, fontSize: 12))),
           const SizedBox(height: 16),
           Row(children: [
             Expanded(

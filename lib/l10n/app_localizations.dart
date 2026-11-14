@@ -1546,12 +1546,6 @@ abstract class AppLocalizations {
   /// **'Main currency'**
   String get mainCurrency;
 
-  /// No description provided for @subCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'Second currency'**
-  String get subCurrency;
-
   /// No description provided for @alarmSetting.
   ///
   /// In en, this message translates to:
@@ -1588,41 +1582,11 @@ abstract class AppLocalizations {
   /// **'None'**
   String get none;
 
-  /// No description provided for @exchangeRates.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rates'**
-  String get exchangeRates;
-
   /// No description provided for @mainCurrencyNote.
   ///
   /// In en, this message translates to:
   /// **'Only the symbol changes. Amounts you have already recorded are not converted.'**
   String get mainCurrencyNote;
-
-  /// No description provided for @subCurrencyNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Also show amounts in this currency, using your exchange rates. It is shown beside totals and while you type an amount.'**
-  String get subCurrencyNote;
-
-  /// No description provided for @subCurrencyNoRate.
-  ///
-  /// In en, this message translates to:
-  /// **'No exchange rate is set for this pair yet.'**
-  String get subCurrencyNoRate;
-
-  /// No description provided for @setRates.
-  ///
-  /// In en, this message translates to:
-  /// **'Set exchange rates'**
-  String get setRates;
-
-  /// No description provided for @ratesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'How much of your main currency one unit of another is worth. You only need to fill in what you use. Rates on transactions are looked up for their own date; these are only for the second currency shown beside totals.'**
-  String get ratesHelp;
 
   /// No description provided for @rateInvalid.
   ///
@@ -1630,29 +1594,11 @@ abstract class AppLocalizations {
   /// **'Enter a rate above zero'**
   String get rateInvalid;
 
-  /// No description provided for @ratesSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rates saved'**
-  String get ratesSaved;
-
   /// No description provided for @oneEquals.
   ///
   /// In en, this message translates to:
   /// **'1 {from} ='**
   String oneEquals(String from);
-
-  /// No description provided for @approx.
-  ///
-  /// In en, this message translates to:
-  /// **'≈ {amount}'**
-  String approx(String amount);
-
-  /// No description provided for @reverseRate.
-  ///
-  /// In en, this message translates to:
-  /// **'1 {from} = {rate} {to}'**
-  String reverseRate(String from, String rate, String to);
 
   /// No description provided for @currencyOption.
   ///
@@ -2085,6 +2031,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the accent colour used for buttons, highlights and the selected tab.'**
   String get styleIntro;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get themeLabel;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get themeSystem;
 
   /// No description provided for @systemDefault.
   ///
@@ -2752,18 +2722,6 @@ abstract class AppLocalizations {
   /// **'Budgets and totals use the converted amount, fixed at this rate.'**
   String get fxSaveHint;
 
-  /// No description provided for @fxFillOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill in from today\'s online rates'**
-  String get fxFillOnline;
-
-  /// No description provided for @fxFillFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t reach the rate service. Check your connection, or enter the rates yourself.'**
-  String get fxFillFailed;
-
   /// No description provided for @goalsTitle.
   ///
   /// In en, this message translates to:
@@ -3211,8 +3169,20 @@ abstract class AppLocalizations {
   /// No description provided for @tour_today_body.
   ///
   /// In en, this message translates to:
-  /// **'Log something every day and your streak grows. On a day with nothing to log, tap “Nothing to log today” so it still counts. The savings icon opens your goals.'**
+  /// **'Log something every day and your streak grows. The savings icon on the right opens your goals.'**
   String get tour_today_body;
+
+  /// No description provided for @tour_quietDay_title.
+  ///
+  /// In en, this message translates to:
+  /// **'A day with nothing to log'**
+  String get tour_quietDay_title;
+
+  /// No description provided for @tour_quietDay_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent nothing today? Tap this calendar-tick icon (“Nothing to log today”) and the day still counts toward your streak. It shows until you log something, so you may not see it when today is already done.'**
+  String get tour_quietDay_body;
 
   /// No description provided for @tour_period_title.
   ///

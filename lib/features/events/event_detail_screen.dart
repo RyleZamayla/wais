@@ -428,7 +428,7 @@ class _ItemDialogState extends ConsumerState<_ItemDialog> {
             onPressed: () => Navigator.pop(c2, true),
             child: Text(
               l.delete,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
           ),
         ],
@@ -494,7 +494,7 @@ class _ItemDialogState extends ConsumerState<_ItemDialog> {
                 child: Text(
                   shown ?? l.eventItemCategoryPick,
                   style: TextStyle(
-                    color: shown == null ? AppColors.muted : null,
+                    color: shown == null ? context.mc.muted : null,
                   ),
                 ),
               ),
@@ -524,7 +524,7 @@ class _ItemDialogState extends ConsumerState<_ItemDialog> {
             onPressed: _delete,
             child: Text(
               l.delete,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
           ),
         TextButton(
@@ -566,7 +566,7 @@ Future<void> showEventDeleteSheet(
                 const SizedBox(height: 4),
                 Text(
                   l.eventDeleteChoose(txCount),
-                  style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                  style: TextStyle(color: context.mc.muted, fontSize: 13),
                 ),
               ],
             ),
@@ -580,26 +580,26 @@ Future<void> showEventDeleteSheet(
           ),
           ListTile(
             key: const Key('event-delete-transactions-only'),
-            leading: const Icon(
+            leading: Icon(
               Icons.receipt_long_outlined,
-              color: AppColors.expenseRed,
+              color: context.mc.expense,
             ),
             title: Text(
               l.eventDeleteTxsOnly,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
             subtitle: Text(l.eventDeleteTxsOnlyHelp),
             onTap: () => Navigator.pop(ctx, EventDeleteChoice.transactionsOnly),
           ),
           ListTile(
             key: const Key('event-delete-all'),
-            leading: const Icon(
+            leading: Icon(
               Icons.delete_forever_outlined,
-              color: AppColors.expenseRed,
+              color: context.mc.expense,
             ),
             title: Text(
               l.eventDeleteAll,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
             subtitle: Text(l.eventDeleteAllHelp),
             onTap: () =>
@@ -630,7 +630,7 @@ Future<void> showEventDeleteSheet(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               l.delete,
-              style: const TextStyle(color: AppColors.expenseRed),
+              style: TextStyle(color: context.mc.expense),
             ),
           ),
         ],

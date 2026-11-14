@@ -157,7 +157,7 @@ void main() {
 
   testWidgets('marking a quiet day does not schedule anything while the reminder is off', (tester) async {
     final off = await bootApp(tester);
-    await tester.tap(find.text('Nothing to log today'));
+    await tester.tap(find.byTooltip('Nothing to log today'));
     await settle(tester);
     expect(off.reminder.scheduled, isEmpty);
     await finish(tester);

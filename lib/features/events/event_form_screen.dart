@@ -192,7 +192,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                         shape: BoxShape.circle,
                         color: i == _icon
                             ? Color(_color).withValues(alpha: 0.25)
-                            : AppColors.surfaceHigh,
+                            : context.mc.surfaceHigh,
                         border: i == _icon
                             ? Border.all(color: Color(_color), width: 2)
                             : null,

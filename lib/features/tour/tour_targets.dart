@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 /// screen (a different tab is showing, say) the tour just shows its card without a highlight.
 enum TourTarget {
   todayCard,
+  quietDay,
   periodNav,
   transTabs,
   tabCalendar,

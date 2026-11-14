@@ -107,7 +107,7 @@ class _LockGateState extends ConsumerState<LockGate> with WidgetsBindingObserver
     final settings = ref.watch(settingsMapProvider);
     final l = AppLocalizations.of(context);
     // Until the settings are read we cannot tell whether a lock is needed, so show nothing.
-    if (!settings.hasValue || l == null) return const ColoredBox(color: AppColors.bg);
+    if (!settings.hasValue || l == null) return ColoredBox(color: Theme.of(context).scaffoldBackgroundColor);
 
     final enabled = flagOfOptIn(settings.value, SettingKeys.lockEnabled);
     final unlocked = ref.watch(unlockedProvider);
@@ -133,7 +133,7 @@ class _PrivacyCover extends StatelessWidget {
   const _PrivacyCover({super.key});
 
   @override
-  Widget build(BuildContext context) => const ColoredBox(color: AppColors.bg, child: Center(child: Icon(Icons.lock_outline, size: 48, color: AppColors.muted)));
+  Widget build(BuildContext context) => ColoredBox(color: Theme.of(context).scaffoldBackgroundColor, child: Center(child: Icon(Icons.lock_outline, size: 48, color: context.mc.muted)));
 }
 
 class _LockScreen extends StatelessWidget {
@@ -146,7 +146,7 @@ class _LockScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return Material(
-      color: AppColors.bg,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
         child: Center(
           child: SingleChildScrollView(

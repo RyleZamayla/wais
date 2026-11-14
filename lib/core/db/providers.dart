@@ -66,7 +66,6 @@ class SettingKeys {
   static const monthStartDay = 'month_start_day';
   static const locale = 'locale';
   static const lastAccountId = 'last_account_id';
-  static const subCurrency = 'sub_currency';
   static const firstWeekday = 'first_weekday'; // DateTime.sunday (7) or DateTime.monday (1)
   static const copyAmount = 'copy_amount';
   static const copyCategory = 'copy_category';
@@ -77,6 +76,8 @@ class SettingKeys {
   static const reminderHour = 'reminder_hour';
   static const reminderMinute = 'reminder_minute';
   static const accent = 'accent';
+  /// 'dark' (default), 'light' or 'system'.
+  static const themeMode = 'theme_mode';
   static const lockEnabled = 'lock_enabled'; // mirrors "a passcode is set" for the UI; the code itself is in secure storage
   static const lockBiometrics = 'lock_biometrics';
   static const lastRecurringRun = 'last_recurring_run';
@@ -92,7 +93,6 @@ class SettingKeys {
   /// When the last backup file was made (ISO date); set after it was handed to the share sheet.
   static const lastBackup = 'last_backup';
   static const recapDismissed = 'recap_dismissed_week';
-  static String fxRate(AppCurrency from, AppCurrency to) => 'fx_${from.code}_${to.code}';
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -106,14 +106,6 @@ class SettingKeys {
 AppCurrency currencyOf(Map<String, String>? settings) => AppCurrency.fromCode(settings?[SettingKeys.currency]);
 
 MoneyFormatter moneyOf(Map<String, String>? settings) => MoneyFormatter(currencyOf(settings));
-
-/// The second currency amounts can also be shown in, or null for none.
-AppCurrency? subCurrencyOf(Map<String, String>? settings) {
-  final code = settings?[SettingKeys.subCurrency];
-  if (code == null || code.isEmpty) return null;
-  final c = AppCurrency.fromCode(code);
-  return c == currencyOf(settings) ? null : c; // the same as the main currency means none
-}
 
 /// First day of the week: [DateTime.sunday] (default) or [DateTime.monday].
 int firstWeekdayOf(Map<String, String>? settings) => settings?[SettingKeys.firstWeekday] == '${DateTime.monday}' ? DateTime.monday : DateTime.sunday;
@@ -144,19 +136,6 @@ bool flagOf(Map<String, String>? settings, String key) => settings?[key] != '0';
 /// Day of the month a "month" starts on (1 = calendar month).
 int monthStartDayOf(Map<String, String>? settings) => int.tryParse(settings?[SettingKeys.monthStartDay] ?? '') ?? 1;
 
-/// Rates are user-configured in Settings (e.g. how many PHP per 1 AUD / 1 USD).
-CurrencyConverter converterOf(Map<String, String>? settings) {
-  final s = settings ?? const <String, String>{};
-  final rates = <String, double>{};
-  for (final from in AppCurrency.values) {
-    for (final to in AppCurrency.values) {
-      final v = double.tryParse(s[SettingKeys.fxRate(from, to)] ?? '');
-      if (v != null) rates['${from.code}>${to.code}'] = v;
-    }
-  }
-  return CurrencyConverter(rates);
-}
-
 /// Categories of one type (income or expense), in display order.
 List<CategoryInfo> categoriesOfType(List<CategoryInfo>? all, TxType type) =>
     (all ?? const <CategoryInfo>[]).where((c) => c.type == type).toList();
@@ -164,14 +143,12 @@ List<CategoryInfo> categoriesOfType(List<CategoryInfo>? all, TxType type) =>
 extension AppWatchers on WidgetRef {
   AppCurrency watchCurrency() => currencyOf(watch(settingsMapProvider).value);
   MoneyFormatter watchMoney() => moneyOf(watch(settingsMapProvider).value);
-  AppCurrency? watchSubCurrency() => subCurrencyOf(watch(settingsMapProvider).value);
   int watchFirstWeekday() => firstWeekdayOf(watch(settingsMapProvider).value);
   bool watchFlag(String key) => flagOf(watch(settingsMapProvider).value, key);
 
   /// Saves one setting.
   Future<void> putSetting(String key, String value) => read(settingsRepoProvider).set(key, value);
   int watchMonthStartDay() => monthStartDayOf(watch(settingsMapProvider).value);
-  CurrencyConverter watchConverter() => converterOf(watch(settingsMapProvider).value);
   List<CategoryInfo> watchCategories(TxType type) => categoriesOfType(watch(allCategoriesProvider).value, type);
 
   MoneyFormatter readMoney() => moneyOf(read(settingsMapProvider).value);

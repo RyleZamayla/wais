@@ -82,7 +82,7 @@ class EventBar extends StatelessWidget {
         value: fraction,
         minHeight: 7,
         color: over ? mc.expense : color,
-        backgroundColor: AppColors.divider,
+        backgroundColor: context.mc.divider,
       ),
     );
   }
@@ -189,7 +189,7 @@ Future<EventPick?> showEventSheet(
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.block, color: AppColors.muted),
+              leading: Icon(Icons.block, color: context.mc.muted),
               title: Text(l.eventPickNone),
               selected: selectedId == null,
               onTap: () => Navigator.pop(ctx, (id: null)),
@@ -199,7 +199,7 @@ Future<EventPick?> showEventSheet(
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   l.eventPickEmpty,
-                  style: const TextStyle(color: AppColors.muted),
+                  style: TextStyle(color: context.mc.muted),
                 ),
               ),
             for (final e in events)

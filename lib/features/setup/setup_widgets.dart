@@ -114,7 +114,7 @@ class SetupCard extends ConsumerWidget {
                   const SizedBox(height: 6),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(value: done / setup.steps.length, minHeight: 5, color: AppColors.accent, backgroundColor: AppColors.divider),
+                    child: LinearProgressIndicator(value: done / setup.steps.length, minHeight: 5, color: AppColors.accent, backgroundColor: context.mc.divider),
                   ),
                 ]),
               ),

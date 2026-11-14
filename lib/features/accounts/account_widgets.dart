@@ -21,7 +21,7 @@ class GroupCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Row(children: [
-              Expanded(child: Text(title, style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600))),
+              Expanded(child: Text(title, style: TextStyle(color: context.mc.muted, fontWeight: FontWeight.w600))),
               ?trailing,
             ]),
           ),
@@ -113,7 +113,7 @@ class CardBillingInfo extends ConsumerWidget {
               child: LinearProgressIndicator(
                 value: u.clamp(0.0, 1.0),
                 minHeight: 6,
-                backgroundColor: AppColors.divider,
+                backgroundColor: context.mc.divider,
                 color: u > 0.8 ? mc.expense : Theme.of(context).colorScheme.primary,
               ),
             ),
@@ -138,7 +138,7 @@ Future<void> confirmDeleteAccount(BuildContext context, WidgetRef ref, AccountIn
       content: Text(l.deleteAccountBody(a.name, count)),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-        TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: const TextStyle(color: AppColors.expenseRed))),
+        TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: TextStyle(color: context.mc.expense))),
       ],
     ),
   );

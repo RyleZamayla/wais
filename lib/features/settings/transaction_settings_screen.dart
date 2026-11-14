@@ -35,14 +35,14 @@ class TransactionSettingsScreen extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-          child: Text(l.monthStartHelp, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+          child: Text(l.monthStartHelp, style: TextStyle(color: context.mc.muted, fontSize: 12)),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
           child: Text('${l.periodPreview} ${l.periodRange(fmt.format(range.start), fmt.format(range.end.subtract(const Duration(days: 1))))}', style: const TextStyle(fontSize: 13)),
         ),
         const SizedBox(height: 24),
-        Text(l.weekStartsOn, style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+        Text(l.weekStartsOn, style: TextStyle(color: context.mc.muted, fontSize: 12)),
         RadioGroup<int>(
           groupValue: firstWeekday,
           onChanged: (v) {

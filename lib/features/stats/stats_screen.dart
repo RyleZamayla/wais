@@ -257,7 +257,7 @@ class _KindToggle extends ConsumerWidget {
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: selected ? color : AppColors.divider,
+                  color: selected ? color : context.mc.divider,
                   width: selected ? 2.5 : 1,
                 ),
               ),

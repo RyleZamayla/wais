@@ -39,8 +39,9 @@ class AccountGroupsScreen extends ConsumerWidget {
                   icon: const Icon(Icons.delete_outline),
                   onPressed: () async {
                     final messenger = ScaffoldMessenger.of(context);
+                    final bg = context.mc.surfaceHigh;
                     if (!await repo.deleteGroup(groups[i].id)) {
-                      messenger.showSnackBar(SnackBar(content: Text(l.groupNotEmpty), backgroundColor: AppColors.surfaceHigh));
+                      messenger.showSnackBar(SnackBar(content: Text(l.groupNotEmpty), backgroundColor: bg));
                     }
                   },
                 ),

@@ -28,7 +28,7 @@ class TagSettingsScreen extends ConsumerWidget {
           content: Text(l.deleteTagBody(t.name, count)),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: const TextStyle(color: AppColors.expenseRed))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.delete, style: TextStyle(color: context.mc.expense))),
           ],
         ),
       );

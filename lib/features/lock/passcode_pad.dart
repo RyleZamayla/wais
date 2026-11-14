@@ -89,13 +89,13 @@ class _PasscodePadState extends State<PasscodePad> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: i < _digits.length ? scheme.primary : Colors.transparent,
-              border: Border.all(color: i < _digits.length ? scheme.primary : AppColors.muted, width: 1.5),
+              border: Border.all(color: i < _digits.length ? scheme.primary : context.mc.muted, width: 1.5),
             ),
           ),
       ]),
       SizedBox(
         height: 44,
-        child: Center(child: Text(message ?? '', textAlign: TextAlign.center, style: const TextStyle(color: AppColors.expenseRed, fontSize: 13))),
+        child: Center(child: Text(message ?? '', textAlign: TextAlign.center, style: TextStyle(color: context.mc.expense, fontSize: 13))),
       ),
       for (final row in const [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']])
         Padding(

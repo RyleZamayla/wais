@@ -71,7 +71,15 @@ class _TourHostState extends ConsumerState<TourHost> with WidgetsBindingObserver
       _ready = false;
     });
     if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
-    if (widget.router.routeInformationProvider.value.uri.path != step.path) widget.router.go(step.path);
+    // Go to the step's tab, and also leave any screen stacked over the tabs (the Getting started
+    // checklist, say): the tab's path can already be right while that screen still covers it, and
+    // then every highlight would point at widgets hidden underneath.
+    if (widget.router.routeInformationProvider.value.uri.path != step.path || widget.router.canPop()) {
+      while (widget.router.canPop()) {
+        widget.router.pop();
+      }
+      if (widget.router.routeInformationProvider.value.uri.path != step.path) widget.router.go(step.path);
+    }
 
     Rect? hole;
     final target = step.target;

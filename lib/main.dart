@@ -43,7 +43,7 @@ class _WaisAppState extends ConsumerState<WaisApp> {
       theme: AppTheme.light(accent: accent),
       darkTheme: AppTheme.dark(accent: accent),
       locale: localeOf(settings),
-      themeMode: ThemeMode.dark, // dark by default; settings will switch this later
+      themeMode: themeModeFor(settings?[SettingKeys.themeMode]),
       routerConfig: _router,
       builder: (context, child) => LockGate(child: AppLifecycleHooks(child: ReminderSync(child: TourHost(router: _router, child: TapToDismissKeyboard(child: child ?? const SizedBox.shrink()))))),
       localizationsDelegates: const [

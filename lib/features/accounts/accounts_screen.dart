@@ -9,7 +9,6 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/account_summary.dart';
 import '../../core/utils/card_billing.dart';
 import '../../core/utils/list_utils.dart';
-import '../../core/utils/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'account_widgets.dart';
 import '../tour/tour_targets.dart';
@@ -49,7 +48,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         TotalsHeader(totals: totals),
         Expanded(
           child: accounts.isEmpty && !_editing
-              ? Center(child: Text(l.noAccounts, style: TextStyle(color: AppColors.muted)))
+              ? Center(child: Text(l.noAccounts, style: TextStyle(color: context.mc.muted)))
               : _editing
                   ? _EditList(groups: groups, accounts: accounts)
                   : _ViewList(groups: groups, accounts: accounts, txs: txs),
@@ -68,9 +67,6 @@ class TotalsHeader extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
-    // The total in the sub currency, when one is chosen and a rate is known.
-    final sub = ref.watchSubCurrency();
-    final converted = sub == null ? null : ref.watchConverter().convert(totals.total, ref.watchCurrency(), sub);
     final scheme = Theme.of(context).colorScheme;
     final flow = totals.assets + totals.liabilities;
     final assetShare = flow <= 0 ? 1.0 : totals.assets / flow;
@@ -85,14 +81,12 @@ class TotalsHeader extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [scheme.primary.withValues(alpha: 0.22), scheme.surfaceContainer]),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [scheme.primary.withValues(alpha: scheme.brightness == Brightness.light ? 0.10 : 0.22), scheme.surfaceContainer]),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(l.netWorth, style: TextStyle(color: mc.muted, fontSize: 12, letterSpacing: 0.4)),
         const SizedBox(height: 2),
         FittedBox(fit: BoxFit.scaleDown, child: Text(fmt.withSymbol(totals.total), style: TextStyle(color: scheme.onSurface, fontSize: 30, fontWeight: FontWeight.w800))),
-        if (converted != null)
-          Text(l.approx(MoneyFormatter(sub!).withSymbol(converted)), style: TextStyle(color: mc.muted, fontSize: 12)),
         const SizedBox(height: 12),
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
@@ -173,7 +167,7 @@ class _EditList extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
                 child: Row(children: [
-                  Expanded(child: Text(groups[i].name, style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600))),
+                  Expanded(child: Text(groups[i].name, style: TextStyle(color: context.mc.muted, fontWeight: FontWeight.w600))),
                   ReorderableDragStartListener(index: i, child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_handle))),
                 ]),
               ),
@@ -205,10 +199,10 @@ class _EditAccounts extends ConsumerWidget {
             key: ValueKey('a${accounts[i].id}'),
             leading: IconButton(
               tooltip: l.delete,
-              icon: const Icon(Icons.remove_circle, color: AppColors.expenseRed),
+              icon: Icon(Icons.remove_circle, color: context.mc.expense),
               onPressed: () => confirmDeleteAccount(context, ref, accounts[i]),
             ),
-            title: Text(accounts[i].name, style: TextStyle(color: accounts[i].hidden ? AppColors.muted : null)),
+            title: Text(accounts[i].name, style: TextStyle(color: accounts[i].hidden ? context.mc.muted : null)),
             onTap: () => context.push('/accounts/${accounts[i].id}/edit'),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               IconButton(

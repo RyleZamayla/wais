@@ -25,7 +25,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 20),
         Text(l.aboutTagline, textAlign: TextAlign.center, style: text.titleLarge),
         const SizedBox(height: 8),
-        Text(l.aboutIntro, textAlign: TextAlign.center, style: text.bodyMedium?.copyWith(color: AppColors.muted)),
+        Text(l.aboutIntro, textAlign: TextAlign.center, style: text.bodyMedium?.copyWith(color: context.mc.muted)),
         const SizedBox(height: 28),
         for (final (part, name, body) in parts)
           Padding(
@@ -43,7 +43,7 @@ class AboutScreen extends StatelessWidget {
             ]),
           ),
         const SizedBox(height: 20),
-        Text(l.aboutPrivate, textAlign: TextAlign.center, style: text.bodySmall?.copyWith(color: AppColors.muted)),
+        Text(l.aboutPrivate, textAlign: TextAlign.center, style: text.bodySmall?.copyWith(color: context.mc.muted)),
       ]),
     );
   }

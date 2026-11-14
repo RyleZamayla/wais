@@ -91,7 +91,7 @@ and an Income / Expense toggle showing period totals.
 Build as real screens unless marked "later".
 - [ ] Backup: export and import the local database file; complete reset with a confirmation dialog
 - [ ] Passcode / biometric lock (on/off)
-- [ ] Main currency setting; sub-currency setting (stub for now, later)
+- [x] Main currency setting. Sub-currency (second currency) was built, then removed on 2026-11-14: not needed.
 - [ ] Alarm setting: daily reminder to log expenses (local notifications)
 - [ ] Style (theme) and Language setting (English first; use Flutter l10n, no hardcoded strings)
 - [ ] Transaction settings: monthly start date, carry-over setting, period options
