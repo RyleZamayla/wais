@@ -32,14 +32,14 @@ class DriftAccountRepository implements AccountRepository {
           return c != 0 ? c : (a.sortOrder != b.sortOrder ? a.sortOrder.compareTo(b.sortOrder) : a.id.compareTo(b.id));
         });
       final all = await db.select(db.transactions).get();
-      final recs = all.map((t) => (type: t.type, amount: t.amount, accountId: t.accountId, toAccountId: t.toAccountId, fee: t.feeMinor)).toList();
+      final changes = balanceChanges(all.map((t) => (type: t.type, amount: t.amount, accountId: t.accountId, toAccountId: t.toAccountId, fee: t.feeMinor)));
       return [
         for (final a in accs)
           AccountInfo(
             id: a.id, groupId: a.groupId, name: a.name, description: a.description,
             openingBalance: a.openingBalance, hidden: a.hidden, includeInTotals: a.includeInTotals,
             statementDay: a.statementDay, paymentDueDay: a.paymentDueDay, creditLimit: a.creditLimit,
-            balance: computeBalance(accountId: a.id, openingBalance: a.openingBalance, txs: recs),
+            balance: a.openingBalance + (changes[a.id] ?? 0),
           ),
       ];
     });

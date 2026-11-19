@@ -43,3 +43,22 @@ List<int> runningBalances(int opening, List<TxRecord> txsOldestFirst, int accoun
   var bal = opening;
   return [for (final t in txsOldestFirst) bal += txEffect(t, accountId)];
 }
+
+/// The effect of every transaction on every account, worked out in one pass over [txs]
+/// (account id -> change). Same rules as [computeBalance], without scanning the list once per account.
+Map<int, int> balanceChanges(Iterable<({TxType type, int amount, int accountId, int? toAccountId, int fee})> txs) {
+  final out = <int, int>{};
+  for (final t in txs) {
+    switch (t.type) {
+      case TxType.income:
+        out[t.accountId] = (out[t.accountId] ?? 0) + t.amount;
+      case TxType.expense:
+        out[t.accountId] = (out[t.accountId] ?? 0) - t.amount;
+      case TxType.transfer:
+        out[t.accountId] = (out[t.accountId] ?? 0) - (t.amount + t.fee);
+        final to = t.toAccountId;
+        if (to != null) out[to] = (out[to] ?? 0) + t.amount;
+    }
+  }
+  return out;
+}
