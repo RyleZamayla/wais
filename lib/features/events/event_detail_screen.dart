@@ -10,7 +10,7 @@ import '../../core/utils/category_icons.dart';
 import '../../core/utils/event_budget.dart';
 import '../../core/utils/money.dart';
 import '../../core/utils/period.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 import '../transactions/transaction_pickers.dart';
 import '../transactions/transaction_widgets.dart';
@@ -79,27 +79,30 @@ class EventDetailScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                   ],
+                  // The name gets the whole row, so a long category name wraps by words.
                   Expanded(
                     child: Text(
                       r.item.name,
                       style: const TextStyle(fontSize: 16),
                     ),
                   ),
-                  Text(
-                    l.eventSpentOfBudget(
-                      fmt.withSymbol(r.spent),
-                      fmt.withSymbol(r.item.amount),
-                    ),
-                    style: TextStyle(
-                      color: r.isOver ? mc.expense : mc.muted,
-                      fontSize: 13,
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 8),
               EventBar(fraction: r.fraction, over: r.isOver, color: itemColor),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
+              // Spent and remaining sit on top of each other, so amounts never squeeze the name.
+              Text(
+                l.eventSpentOfBudget(
+                  fmt.withSymbol(r.spent),
+                  fmt.withSymbol(r.item.amount),
+                ),
+                style: TextStyle(
+                  color: r.isOver ? mc.expense : mc.muted,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 2),
               Text(
                 r.isOver
                     ? '${l.budgetOver} ${fmt.withSymbol(-r.remaining)}'
@@ -480,14 +483,18 @@ class _ItemDialogState extends ConsumerState<_ItemDialog> {
               child: InputDecorator(
                 decoration: InputDecoration(
                   labelText: l.eventItemCategory,
-                  helperText: category == null ? null : l.eventItemCategoryHelp,
+                  helperText: category == null
+                      ? null
+                      : l.eventItemCategoryHelp,
                   helperMaxLines: 2,
                   errorText: categoryError,
                   prefixIcon: Icon(
                     category == null
                         ? Icons.sell_outlined
                         : categoryIcon(category.iconIndex),
-                    color: category == null ? null : Color(category.colorValue),
+                    color: category == null
+                        ? null
+                        : Color(category.colorValue),
                   ),
                   suffixIcon: const Icon(Icons.chevron_right),
                 ),
@@ -500,12 +507,8 @@ class _ItemDialogState extends ConsumerState<_ItemDialog> {
               ),
             ),
             const SizedBox(height: 12),
-            TextFormField(
+            MoneyTextField(
               controller: _amount,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: const [MoneyInputFormatter()],
               decoration: InputDecoration(
                 labelText: l.eventItemAmount,
                 prefixText: '$symbol ',

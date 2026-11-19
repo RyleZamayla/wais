@@ -58,7 +58,8 @@ void main() {
 
   test('a minus sign is allowed only when asked for, and only at the start', () {
     expect(typeIn('-500', negative: true).text, '-500');
-    expect(typeIn('5-00', negative: true).text, '500');
+    // A minus after a digit is subtraction, so it is kept as a formula ("5-00" = 5 minus 0), not stripped.
+    expect(typeIn('5-00', negative: true).text, '5-00');
     expect(typeIn('-500').text, '500');
     expect(typeIn('-1500', negative: true).text, '-1,500');
   });

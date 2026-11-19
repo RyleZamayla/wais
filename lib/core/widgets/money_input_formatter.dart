@@ -1,8 +1,42 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../utils/money.dart';
+
+/// Keyboard for amount fields: numbers plus the operators needed for formulas like "12.5*3+4".
+const moneyKeyboard = TextInputType.numberWithOptions(
+  decimal: true,
+  signed: true,
+);
+
+/// Turns a formula in [c] (e.g. "120+30/2") into its result ("135.00"). Leaves plain numbers and
+/// invalid formulas untouched so validation can explain them.
+void resolveAmountFormula(TextEditingController c) {
+  if (!looksLikeFormula(c.text)) return;
+  final m = parseMinor(c.text);
+  if (m == null) return;
+  final text = _formatMinor(m);
+  c.value = TextEditingValue(
+    text: text,
+    selection: TextSelection.collapsed(offset: text.length),
+  );
+}
+
+String _formatMinor(int minor) {
+  final abs = minor.abs();
+  final whole = (abs ~/ 100).toString();
+  final g = StringBuffer();
+  for (var i = 0; i < whole.length; i++) {
+    if (i > 0 && (whole.length - i) % 3 == 0) g.write(',');
+    g.write(whole[i]);
+  }
+  return '${minor < 0 ? '-' : ''}$g.${(abs % 100).toString().padLeft(2, '0')}';
+}
 
 /// Keeps a money field tidy while the user types: digits with thousands separators, at most one
 /// decimal point and two decimals, and (optionally) a leading minus. The cursor stays where the
-/// user is typing. [parseMinor] already ignores the commas.
+/// user is typing. [parseMinor] already ignores the commas. Formulas (+ - * / x ÷ brackets) are let
+/// through untouched, and typing "=" turns the formula into its result.
 class MoneyInputFormatter extends TextInputFormatter {
   const MoneyInputFormatter({this.allowNegative = false});
   final bool allowNegative;
@@ -10,7 +44,29 @@ class MoneyInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
     final raw = newValue.text;
-    final caret = newValue.selection.isValid ? newValue.selection.extentOffset.clamp(0, raw.length) : raw.length;
+    final bare = raw.replaceAll('=', '');
+    if (raw.contains('=') && bare.trim().isNotEmpty || looksLikeFormula(bare)) {
+      if (raw.contains('=')) {
+        final m = parseMinor(bare);
+        if (m != null && (m >= 0 || allowNegative)) {
+          final t = _formatMinor(m);
+          return TextEditingValue(
+            text: t,
+            selection: TextSelection.collapsed(offset: t.length),
+          );
+        }
+        return oldValue;
+      }
+      // Still typing a formula: keep only formula characters.
+      final f = bare.replaceAll(RegExp(r'[^0-9.+\-*/()x×÷,]'), '');
+      return TextEditingValue(
+        text: f,
+        selection: TextSelection.collapsed(offset: f.length),
+      );
+    }
+    final caret = newValue.selection.isValid
+        ? newValue.selection.extentOffset.clamp(0, raw.length)
+        : raw.length;
 
     // Keep only digits, one '.', and a leading '-'; remember how many kept characters sit before the caret.
     final kept = StringBuffer();

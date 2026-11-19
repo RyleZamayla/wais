@@ -8,7 +8,7 @@ import '../../core/db/repositories.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/money.dart';
 import '../../core/utils/period.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 import '../events/event_widgets.dart' show todayOf;
 import 'goal_widgets.dart';
@@ -126,12 +126,8 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                   (v == null || v.trim().isEmpty) ? l.goalNameRequired : null,
             ),
             const SizedBox(height: 12),
-            TextFormField(
+            MoneyTextField(
               controller: _target,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: const [MoneyInputFormatter()],
               decoration: InputDecoration(
                 labelText: l.goalTarget,
                 prefixText: '$symbol ',
@@ -235,7 +231,9 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                         color: c,
                         border: c.toARGB32() == _color
                             ? Border.all(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface,
                                 width: 2.5,
                               )
                             : null,

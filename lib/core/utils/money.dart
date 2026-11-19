@@ -62,7 +62,70 @@ int? parseMinor(String input) {
   final cleaned = input.replaceAll(',', '').trim();
   if (cleaned.isEmpty) return null;
   final v = Decimal2.tryParse(cleaned);
-  return v;
+  if (v != null) return v;
+  return evalMoneyExpression(cleaned);
+}
+
+/// True when [text] looks like a formula (e.g. "12.5*3+4") rather than a plain number.
+bool looksLikeFormula(String text) => RegExp(r'[+*/()x×÷]|.-').hasMatch(text.trim());
+
+/// Evaluates a simple formula such as "(120+30)/3" or "19.99*2" into minor units (rounded to the
+/// nearest cent). Supports + - * / x × ÷, brackets and a leading minus. Returns null if invalid.
+int? evalMoneyExpression(String input) {
+  final src = input.replaceAll(RegExp(r'[\s,=]'), '').replaceAll(RegExp('[x×X]'), '*').replaceAll('÷', '/');
+  if (src.isEmpty || !RegExp(r'^[0-9.+\-*/()]+$').hasMatch(src)) return null;
+  final p = _FormulaParser(src);
+  final v = p.expr();
+  if (v == null || p.i != src.length || !v.isFinite || v.abs() > 1e12) return null;
+  return (v * 100).round();
+}
+
+class _FormulaParser {
+  _FormulaParser(this.src);
+  final String src;
+  int i = 0;
+
+  double? expr() {
+    var v = term();
+    while (v != null && i < src.length && (src[i] == '+' || src[i] == '-')) {
+      final op = src[i++];
+      final r = term();
+      if (r == null) return null;
+      v = op == '+' ? v + r : v - r;
+    }
+    return v;
+  }
+
+  double? term() {
+    var v = factor();
+    while (v != null && i < src.length && (src[i] == '*' || src[i] == '/')) {
+      final op = src[i++];
+      final r = factor();
+      if (r == null) return null;
+      v = op == '*' ? v * r : v / r;
+    }
+    return v;
+  }
+
+  double? factor() {
+    if (i >= src.length) return null;
+    if (src[i] == '-') {
+      i++;
+      final v = factor();
+      return v == null ? null : -v;
+    }
+    if (src[i] == '(') {
+      i++;
+      final v = expr();
+      if (v == null || i >= src.length || src[i] != ')') return null;
+      i++;
+      return v;
+    }
+    final m = RegExp(r'\d+\.?\d*|\.\d+').matchAsPrefix(src, i);
+    if (m == null) return null;
+    i = m.end;
+    return double.tryParse(m.group(0)!);
+  }
 }
 
 /// Tiny exact decimal parser (avoids double rounding) -> minor units.

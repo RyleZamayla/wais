@@ -6,7 +6,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/utils/money.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 import 'group_dialog.dart';
 
@@ -107,94 +107,130 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
       DropdownMenuItem(value: null, child: Text(l.notSet)),
       for (var d = 1; d <= 31; d++) DropdownMenuItem(value: d, child: Text(l.dayOfMonth(d))),
     ];
-    const decimal = TextInputType.numberWithOptions(decimal: true, signed: true);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.accountId == null ? l.addAccount : l.editAccount)),
+      appBar: AppBar(
+        title: Text(widget.accountId == null ? l.addAccount : l.editAccount),
+      ),
       body: Form(
         key: _formKey,
-        child: ListView(keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, padding: const EdgeInsets.all(16), children: [
-          DropdownButtonFormField<int>(
-            key: ValueKey('$_groupId/$_groupFieldVersion'), // rebuild after a new group is chosen or the dialog is cancelled
-            initialValue: _groupId,
-            decoration: InputDecoration(labelText: l.group),
-            items: [
-              for (final g in groups) DropdownMenuItem(value: g.id, child: Text(g.name)),
-              DropdownMenuItem(
-                value: _newGroupValue,
-                child: Row(children: [
-                  Icon(Icons.add, size: 18, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(width: 8),
-                  Text(l.newGroup, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
-                ]),
-              ),
-            ],
-            onChanged: (v) async {
-              if (v == _newGroupValue) {
-                final g = await showGroupDialog(context, ref);
-                if (g != null && mounted) {
-                  setState(() {
-                    _createdGroup = g;
-                    _groupId = g.id;
-                  });
-                } else if (mounted) {
-                  setState(() => _groupFieldVersion++); // snap the field back to the current group
+        child: ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.all(16),
+          children: [
+            DropdownButtonFormField<int>(
+              key: ValueKey(
+                '$_groupId/$_groupFieldVersion',
+              ), // rebuild after a new group is chosen or the dialog is cancelled
+              initialValue: _groupId,
+              decoration: InputDecoration(labelText: l.group),
+              items: [
+                for (final g in groups)
+                  DropdownMenuItem(value: g.id, child: Text(g.name)),
+                DropdownMenuItem(
+                  value: _newGroupValue,
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.add,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        l.newGroup,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              onChanged: (v) async {
+                if (v == _newGroupValue) {
+                  final g = await showGroupDialog(context, ref);
+                  if (g != null && mounted) {
+                    setState(() {
+                      _createdGroup = g;
+                      _groupId = g.id;
+                    });
+                  } else if (mounted) {
+                    setState(
+                      () => _groupFieldVersion++,
+                    ); // snap the field back to the current group
+                  }
+                } else {
+                  setState(() => _groupId = v);
                 }
-              } else {
-                setState(() => _groupId = v);
-              }
-            },
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _name,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(labelText: l.name),
-            validator: (v) => (v == null || v.trim().isEmpty) ? l.nameRequired : null,
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _amount,
-            keyboardType: decimal,
-            inputFormatters: const [MoneyInputFormatter(allowNegative: true)],
-            decoration: InputDecoration(labelText: isCard ? l.amountOwed : l.openingBalance),
-            validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
-          ),
-          const SizedBox(height: 12),
-          TextFormField(controller: _desc, decoration: InputDecoration(labelText: l.description)),
-          if (isCard) ...[
-            const SizedBox(height: 12),
-            DropdownButtonFormField<int?>(
-              initialValue: _statementDay,
-              decoration: InputDecoration(labelText: l.statementDay),
-              items: days,
-              onChanged: (v) => setState(() => _statementDay = v),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<int?>(
-              initialValue: _dueDay,
-              decoration: InputDecoration(labelText: l.paymentDueDay),
-              items: days,
-              onChanged: (v) => setState(() => _dueDay = v),
+              },
             ),
             const SizedBox(height: 12),
             TextFormField(
-              controller: _limit,
-              keyboardType: decimal,
-              inputFormatters: const [MoneyInputFormatter()],
-              decoration: InputDecoration(labelText: l.creditLimit),
-              validator: (v) => (v == null || v.trim().isEmpty || parseMinor(v) != null) ? null : l.invalidAmount,
+              controller: _name,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l.name),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? l.nameRequired : null,
+            ),
+            const SizedBox(height: 12),
+            MoneyTextField(
+              controller: _amount,
+              allowNegative: true,
+              decoration: InputDecoration(
+                labelText: isCard ? l.amountOwed : l.openingBalance,
+              ),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty || parseMinor(v) != null)
+                  ? null
+                  : l.invalidAmount,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _desc,
+              decoration: InputDecoration(labelText: l.description),
+            ),
+            if (isCard) ...[
+              const SizedBox(height: 12),
+              DropdownButtonFormField<int?>(
+                initialValue: _statementDay,
+                decoration: InputDecoration(labelText: l.statementDay),
+                items: days,
+                onChanged: (v) => setState(() => _statementDay = v),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<int?>(
+                initialValue: _dueDay,
+                decoration: InputDecoration(labelText: l.paymentDueDay),
+                items: days,
+                onChanged: (v) => setState(() => _dueDay = v),
+              ),
+              const SizedBox(height: 12),
+              MoneyTextField(
+                controller: _limit,
+                decoration: InputDecoration(labelText: l.creditLimit),
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty || parseMinor(v) != null)
+                    ? null
+                    : l.invalidAmount,
+              ),
+            ],
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.includeInTotals),
+              value: _includeInTotals,
+              onChanged: (v) => setState(() => _includeInTotals = v),
+            ),
+            const SizedBox(height: 8),
+            FilledButton(
+              onPressed: () => _save(isCard),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(l.save),
+              ),
             ),
           ],
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.includeInTotals),
-            value: _includeInTotals,
-            onChanged: (v) => setState(() => _includeInTotals = v),
-          ),
-          const SizedBox(height: 8),
-          FilledButton(onPressed: () => _save(isCard), child: Padding(padding: const EdgeInsets.all(12), child: Text(l.save))),
-        ]),
+        ),
       ),
     );
   }

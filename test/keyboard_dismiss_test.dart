@@ -12,9 +12,9 @@ Future<void> openForm(WidgetTester tester) async {
   await settle(tester);
 }
 
-/// A tap on blank space below the form content, as a person would do to close the keyboard.
+/// A tap on blank space below the form content (and above the docked keypad), as a person would do to close the keyboard.
 Future<void> tapBlankSpace(WidgetTester tester) async {
-  await tester.tapAt(const Offset(400, 1650));
+  await tester.tapAt(const Offset(400, 1450));
   await settle(tester);
 }
 

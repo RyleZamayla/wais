@@ -8,7 +8,7 @@ import '../../core/db/repositories.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/goals.dart';
 import '../../core/utils/money.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 import '../events/event_widgets.dart' show todayOf;
 import 'goal_widgets.dart';
@@ -307,13 +307,9 @@ class _AmountDialogState extends ConsumerState<_AmountDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextFormField(
+            MoneyTextField(
               controller: _amount,
               autofocus: true,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: const [MoneyInputFormatter()],
               decoration: InputDecoration(
                 labelText: l.amount,
                 prefixText: '$symbol ',

@@ -8,7 +8,7 @@ import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/category_icons.dart';
 import '../../core/utils/money.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The monthly budget: one overall amount and, optionally, an amount per expense category.
@@ -86,43 +86,61 @@ class _BudgetSettingScreenState extends ConsumerState<BudgetSettingScreen> {
     final categories = ref.watchCategories(TxType.expense).where((c) => c.parentId == null).toList();
     if (!budgetsAsync.hasValue) return Scaffold(appBar: AppBar(title: Text(l.budgetSetting)), body: const Center(child: CircularProgressIndicator()));
     if (!_loaded) _load(budgetsAsync.value!);
-    const decimal = TextInputType.numberWithOptions(decimal: true);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.budgetSetting)),
       body: Form(
         key: _formKey,
-        child: ListView(keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
-          TextFormField(
-            controller: _overall,
-            keyboardType: decimal,
-            inputFormatters: const [MoneyInputFormatter()],
-            decoration: InputDecoration(labelText: l.overallBudget, prefixText: '$symbol ', prefixIcon: const Icon(Icons.price_check_outlined)),
-            validator: (v) => _validate(v, l),
-          ),
-          const SizedBox(height: 8),
-          Text(l.budgetHelp, style: TextStyle(color: mc.muted, fontSize: 12)),
-          const SizedBox(height: 24),
-          Text(l.categoryBudgets, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          for (final c in categories)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: TextFormField(
-                controller: _controllerFor(c.id),
-                keyboardType: decimal,
-                inputFormatters: const [MoneyInputFormatter()],
-                decoration: InputDecoration(
-                  labelText: c.name,
-                  prefixText: '$symbol ',
-                  prefixIcon: Icon(categoryIcon(c.iconIndex), color: Color(c.colorValue)),
+        child: ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: [
+            MoneyTextField(
+              controller: _overall,
+              decoration: InputDecoration(
+                labelText: l.overallBudget,
+                prefixText: '$symbol ',
+                prefixIcon: const Icon(Icons.price_check_outlined),
+              ),
+              validator: (v) => _validate(v, l),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l.budgetHelp,
+              style: TextStyle(color: mc.muted, fontSize: 12),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              l.categoryBudgets,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            for (final c in categories)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: MoneyTextField(
+                  controller: _controllerFor(c.id),
+                  decoration: InputDecoration(
+                    labelText: c.name,
+                    prefixText: '$symbol ',
+                    prefixIcon: Icon(
+                      categoryIcon(c.iconIndex),
+                      color: Color(c.colorValue),
+                    ),
+                  ),
+                  validator: (v) => _validate(v, l),
                 ),
-                validator: (v) => _validate(v, l),
+              ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: _save,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(l.save),
               ),
             ),
-          const SizedBox(height: 20),
-          FilledButton(onPressed: _save, child: Padding(padding: const EdgeInsets.all(12), child: Text(l.save))),
-        ]),
+          ],
+        ),
       ),
     );
   }

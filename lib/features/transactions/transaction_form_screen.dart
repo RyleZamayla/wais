@@ -8,7 +8,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/money_input_formatter.dart';
+import '../../core/widgets/money_text_field.dart';
 import '../../core/utils/money.dart';
 import '../../core/utils/period.dart';
 import '../../core/utils/recurrence.dart';
@@ -69,10 +69,23 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   @override
   void initState() {
     super.initState();
-    _amountFocus.addListener(() => _tidyOnBlur(_amountFocus, _amount, allowZero: false));
-    _amount.addListener(() => setState(() {})); // keeps the sub currency line in step with what is typed
+    _amountFocus.addListener(() {
+      _tidyOnBlur(_amountFocus, _amount, allowZero: false);
+    });
+    _amount.addListener(
+      () => setState(() {}),
+    ); // keeps the sub currency line in step with what is typed
     _rate.addListener(() => setState(() {}));
-    _feeFocus.addListener(() => _tidyOnBlur(_feeFocus, _fee, allowZero: true));
+    _feeFocus.addListener(() {
+      _tidyOnBlur(_feeFocus, _fee, allowZero: true);
+    });
+    // Focus the amount once when the form opens. (Not `autofocus:`, which fires again every time the
+    // field is rebuilt after scrolling, and pops the keypad up while the user is doing something else.)
+    if (!_isEdit) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _amountFocus.requestFocus();
+      });
+    }
     final loadId = widget.txId ?? widget.copyFromId;
     if (loadId != null) {
       _loading = true;
@@ -512,8 +525,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     final hasRule = _existing?.record.recurringRuleId != null;
     final main = ref.watchCurrency();
     final typed = parseMinor(_amount.text);
-    const decimal = TextInputType.numberWithOptions(decimal: true);
-    const moneyChars = MoneyInputFormatter();
 
     return Scaffold(
       appBar: appBar,
@@ -538,12 +549,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
-              child: TextFormField(
+              child: MoneyTextField(
                 controller: _amount,
                 focusNode: _amountFocus,
-                autofocus: !_isEdit,
-                keyboardType: decimal,
-                inputFormatters: [moneyChars],
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor),
                 decoration: InputDecoration(
@@ -672,11 +680,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 },
               ),
               const SizedBox(height: 4),
-              TextFormField(
+              MoneyTextField(
                 controller: _fee,
                 focusNode: _feeFocus,
-                keyboardType: decimal,
-                inputFormatters: [moneyChars],
                 decoration: InputDecoration(labelText: l.fee, helperText: l.feeHelper, prefixIcon: const Icon(Icons.receipt_long_outlined)),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return null;
