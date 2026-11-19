@@ -92,10 +92,16 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
         TabBar(
           key: tourKey(TourTarget.transTabs),
           controller: _tab,
-          isScrollable: true,
-          tabAlignment: TabAlignment.start,
-          labelPadding: const EdgeInsets.symmetric(horizontal: 10), // all five tab names fit on a phone without clipping
-          tabs: [Tab(text: l.tabDaily), Tab(key: tourKey(TourTarget.tabCalendar), text: l.tabCalendar), Tab(text: l.tabMonthly), Tab(text: l.tabSummary), Tab(text: l.tabDescription)],
+          // Five equal tabs spread across the full width, so they sit centred on any screen. A word
+          // scales down a little on a narrow phone or large text rather than being cut.
+          labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+          tabs: [
+            for (final (i, name) in [l.tabDaily, l.tabCalendar, l.tabMonthly, l.tabSummary, l.tabDescription].indexed)
+              Tab(
+                key: i == 1 ? tourKey(TourTarget.tabCalendar) : null,
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(name, maxLines: 1, softWrap: false)),
+              ),
+          ],
         ),
         Expanded(
           child: TabBarView(controller: _tab, children: const [DailyView(), CalendarView(), MonthlyView(), SummaryView(), DescriptionView()]),

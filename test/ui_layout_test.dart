@@ -48,17 +48,19 @@ Future<bool> loadRealFonts() async {
 }
 
 void main() {
-  for (final scale in [1.0, 1.3]) {
+  // 360x780 is a typical Android phone; 375x667 is an iPhone SE (2nd/3rd generation) and 320x568 the
+  // original SE, the smallest screens still in use.
+  for (final (w, hgt, scale) in [
+    for (final (w, h) in [(360, 780), (375, 667), (320, 568)])
+      for (final s in [1.0, 1.3]) (w, h, s),
+  ]) {
     testWidgets(
-      'no screen overflows on a 360-wide phone at text size ${(scale * 100).round()}%',
+      'no screen overflows on a $w-wide phone at text size ${(scale * 100).round()}%',
       (tester) async {
         final fonts = await loadRealFonts();
         final h = await bootApp(tester, tall: false);
         tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(
-          720,
-          1560,
-        ); // 360 x 780 logical points
+        tester.view.physicalSize = Size(w * 2.0, hgt * 2.0);
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
