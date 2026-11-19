@@ -1,7 +1,7 @@
 # WAIS
 
 Personal money manager (Flutter, iOS + Android). *Wais* is Filipino for savvy with money. All data is stored locally (Drift/SQLite); no backend.
-Project brief: `docs/ideas.md`. Debug sample data: `docs/sample-data.md`. Reference screenshots: `docs/reference/`.
+Project brief and feature notes: `docs/ideas.md`. Debug sample data: `docs/sample-data.md`. Reference screenshots: `docs/reference/`.
 
 ## Setup
 ```
@@ -27,7 +27,7 @@ flutter test
 ```
 
 ## Layout
-`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,events,settings,my_features}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language).
+`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,events,goals,streak,recap,milestones,setup,tour,lock,settings}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language).
 Money is integer minor units. The app name lives in `lib/core/constants.dart`.
 
 ## The name and mark
@@ -40,11 +40,14 @@ The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the da
 - Events: one-off planned events (a trip, a birthday) with their own budget items; spending is linked to an event and can be left out of the monthly figures.
 - Accounts: groups, credit-card billing cycle, balances derived from transactions.
 - Foreign currency: a transaction can be entered in another currency. It is stored in the main currency, with the amount paid, the currency and the rate kept alongside; the rate is looked up for the transaction's date and can be edited.
-- More: currencies and exchange rates, transaction/period settings, repeats and installments (including "first Monday"-style monthly repeats), backup/restore/reset, passcode and Face ID, daily reminder, accent colour, language.
+- Calculator keypad: amount and fee fields take formulas such as `120 + 45.50` or `300 ÷ 4` (+ − × ÷), worked out with = or Done, so there is no need to switch apps.
+- Engagement: logging streak (with "nothing to log today" days), savings goals, weekly recap, milestones, evening reminder that skips a day already logged, and a getting-started checklist.
+- App tour: an interactive 29-step walkthrough that lights up the real buttons. Always available under More > App tour (`lib/features/tour/`).
+- More: main currency, transaction/period settings, repeats and installments (including "first Monday"-style monthly repeats), event budgets, savings goals, milestones, backup/restore/reset, passcode and Face ID, daily reminder, style (dark/light/auto and accent colour), language.
 
 ## Things to know
 - Almost everything stays on the device. The one exception: looking up an exchange rate for a foreign-currency transaction asks the free Frankfurter service (`api.frankfurter.dev`), sending only the two currency codes and the date. If it cannot be reached, you type the rate yourself.
 - Backups are plain zip files and are **not encrypted**; keep them somewhere safe.
 - Changing the main currency only changes the label; stored amounts are not converted.
-- Not built yet: light theme, "carry-over" setting, extra languages (add `lib/l10n/app_<locale>.arb`), and the custom features in `docs/ideas.md` section 8.
+- Not built yet: the "carry-over" setting, extra languages (add `lib/l10n/app_<locale>.arb`), and the custom features in `docs/ideas.md` section 8.
 - Face ID, notifications and the Keychain only work on a real device or simulator, not in the unit tests.

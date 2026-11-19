@@ -14,10 +14,10 @@ with room for my own features.
   (placeholder constant `MoneyLedger`, defined in one place), Material Icons, and my own styling.
 - Do NOT use real figures from the screenshots as seed data. Use made-up sample data.
 - Flutter (Dart, null-safe), iOS and Android.
-- All data stored locally on the device. No backend, accounts, or network calls for now.
+- All data stored locally on the device. No backend or accounts. The only network call is the exchange-rate lookup for a foreign-currency transaction (the user can type the rate instead).
 - Keep the data layer behind repository interfaces so cloud sync can be added later.
-- Dark theme by default with a coral/red accent. Build a proper ThemeData/ColorScheme so a light theme can be added later.
-- Default currency PHP (₱). Currency is a setting, with one formatter used everywhere.
+- Dark theme by default with a coral/red accent. A light theme and an Auto option were added on 2026-11-14 (More > Style).
+- Default currency PHP (₱). The main currency is a setting (it only relabels; stored amounts are not converted), with one formatter used everywhere. A single transaction can also be entered in another currency; the rate is looked up for its date.
 
 ## 2. Suggested stack (propose changes if there is a good reason)
 - State management: Riverpod
@@ -61,7 +61,7 @@ A floating "+" button opens the add-transaction screen.
 
 #### Add / edit transaction screen
 - [ ] Toggle: Income / Expense / Transfer
-- [ ] Fields: Date (picker), Amount (numeric keypad or input), Category (picker), Account (picker), Note (autocomplete from previous notes)
+- [ ] Fields: Date (picker), Amount (in-app calculator keypad: + − × ÷ formulas, worked out with = or Done), Category (picker), Account (picker), Note (autocomplete from previous notes)
 - [ ] Transfer mode: From account, To account, Amount, optional fee
 - [ ] Extras: "+ Tag" chips, Description with attach-photo (stored locally), Rep/Inst. control (repeat or installment)
 - [ ] Edit mode: Delete, Copy, Bookmark buttons
@@ -222,12 +222,12 @@ Priority: `P1` (want soon), `P2` (nice to have), `P3` (someday).
 - **Priority:** P1
 - **Problem / why I want it:** Anyone who forgets how the app works should be able to go over it again, with the real buttons pointed out.
 - **What it should do:**
-  - An interactive tour of 21 steps: the screen dims, the real button stays lit with a ring, and a card says what it does. It covers the Journal, Insights, Accounts and More tabs.
+  - An interactive tour of 29 steps: the screen dims, the real button stays lit with a ring, and a short card says what it does. It covers the Journal, Insights, Accounts and More tabs, including the built-in calculator for amounts, other currencies, event planning, repeats, event budgets, passcode and style.
   - On "tap" steps (Calendar tab, Insights, Accounts, More) the lit area is open: the user taps the real thing and the tour moves on. Other steps wait for Next; Back and Skip are always there. It switches tabs and scrolls lists by itself.
   - Finishing the tour (not skipping) is remembered.
 - **Where it lives in the app:** More > App tour, always there, one tap to start (`lib/features/tour/`: host, steps, targets). A screen takes part by giving a widget `key: tourKey(TourTarget.x)`.
 - **Data needed:** none new. Setting: `tour_done`.
-- **Edge cases / rules:** If a highlighted widget is not on screen the card shows centred without a highlight. Adding a step: add a `TourStepId` (and its two strings), and a `TourTarget` key if it needs one.
+- **Edge cases / rules:** If a highlighted widget is not on screen the card shows centred without a highlight. Keep card text to one short sentence. Adding a step: add a `TourStepId` (and its two strings), and a `TourTarget` key if it needs one.
 - **Done when:** anyone can take the tour at any time and tap through the app with the real buttons lit.
 
 ### Getting started checklist
