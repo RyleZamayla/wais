@@ -20,10 +20,14 @@ enum TourTarget {
   accountsAdd,
   accountsEdit,
   navMore,
+  moreRepeat,
+  moreEvents,
   moreGoals,
   moreMilestones,
   moreBackup,
+  morePasscode,
   moreReminder,
+  moreStyle,
 }
 
 final Map<TourTarget, GlobalKey> _keys = {for (final t in TourTarget.values) t: GlobalKey(debugLabel: 'tour-${t.name}')};

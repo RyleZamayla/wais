@@ -3157,7 +3157,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_welcome_body.
   ///
   /// In en, this message translates to:
-  /// **'Here is a quick tour of the main screens. You can tap the highlighted buttons yourself, and stop any time.'**
+  /// **'A quick tour of the main screens. Stop any time.'**
   String get tour_welcome_body;
 
   /// No description provided for @tour_today_title.
@@ -3169,19 +3169,19 @@ abstract class AppLocalizations {
   /// No description provided for @tour_today_body.
   ///
   /// In en, this message translates to:
-  /// **'Log something every day and your streak grows. The savings icon on the right opens your goals.'**
+  /// **'Log something every day to grow your streak.'**
   String get tour_today_body;
 
   /// No description provided for @tour_quietDay_title.
   ///
   /// In en, this message translates to:
-  /// **'A day with nothing to log'**
+  /// **'Nothing to log?'**
   String get tour_quietDay_title;
 
   /// No description provided for @tour_quietDay_body.
   ///
   /// In en, this message translates to:
-  /// **'Spent nothing today? Tap this calendar-tick icon (“Nothing to log today”) and the day still counts toward your streak. It shows until you log something, so you may not see it when today is already done.'**
+  /// **'Tap this icon and the day still counts toward your streak.'**
   String get tour_quietDay_body;
 
   /// No description provided for @tour_period_title.
@@ -3193,19 +3193,19 @@ abstract class AppLocalizations {
   /// No description provided for @tour_period_body.
   ///
   /// In en, this message translates to:
-  /// **'Use the arrows to move between months. Tap the month name to jump back to today.'**
+  /// **'Arrows change the month. Tap the name to jump to today.'**
   String get tour_period_body;
 
   /// No description provided for @tour_tabs_title.
   ///
   /// In en, this message translates to:
-  /// **'Five ways to look at it'**
+  /// **'Five views'**
   String get tour_tabs_title;
 
   /// No description provided for @tour_tabs_body.
   ///
   /// In en, this message translates to:
-  /// **'Days lists each day, Calendar shows a total for every day, Months is a year at a glance, Overview groups your spending and shows your budget, and Details lists entries that have a description.'**
+  /// **'Days, Calendar, Months, Overview and Details: pick how you want to see your entries.'**
   String get tour_tabs_body;
 
   /// No description provided for @tour_calendar_title.
@@ -3217,7 +3217,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_calendar_body.
   ///
   /// In en, this message translates to:
-  /// **'Tap Calendar to see what you spent and earned each day.'**
+  /// **'Tap Calendar to see each day\'s totals.'**
   String get tour_calendar_body;
 
   /// No description provided for @tour_fab_title.
@@ -3229,8 +3229,44 @@ abstract class AppLocalizations {
   /// No description provided for @tour_fab_body.
   ///
   /// In en, this message translates to:
-  /// **'Adds a transaction: an expense, income, or a transfer between accounts. On the Calendar tab it plans an event instead.'**
+  /// **'Add an expense, income or transfer.'**
   String get tour_fab_body;
+
+  /// No description provided for @tour_formulas_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculator built in'**
+  String get tour_formulas_title;
+
+  /// No description provided for @tour_formulas_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Type sums like 120 + 45.50 right in the amount. No need to open another app.'**
+  String get tour_formulas_body;
+
+  /// No description provided for @tour_currency_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Other currencies'**
+  String get tour_currency_title;
+
+  /// No description provided for @tour_currency_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in another currency? Pick it when you add the entry and the rate is looked up for you.'**
+  String get tour_currency_body;
+
+  /// No description provided for @tour_events_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan an event'**
+  String get tour_events_title;
+
+  /// No description provided for @tour_events_body.
+  ///
+  /// In en, this message translates to:
+  /// **'On Calendar, + sets a budget for a trip, birthday or wedding, separate from your monthly budget.'**
+  String get tour_events_body;
 
   /// No description provided for @tour_search_title.
   ///
@@ -3241,7 +3277,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_search_body.
   ///
   /// In en, this message translates to:
-  /// **'Search your notes, categories and accounts to find an entry.'**
+  /// **'Find an entry by note, category or account.'**
   String get tour_search_body;
 
   /// No description provided for @tour_bookmarks_title.
@@ -3253,7 +3289,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_bookmarks_body.
   ///
   /// In en, this message translates to:
-  /// **'Star an entry to keep it handy. All your starred entries are listed here.'**
+  /// **'Your starred entries live here.'**
   String get tour_bookmarks_body;
 
   /// No description provided for @tour_filter_title.
@@ -3265,7 +3301,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_filter_body.
   ///
   /// In en, this message translates to:
-  /// **'Show only certain categories or accounts. A dot appears here while a filter is on.'**
+  /// **'Show only some categories or accounts.'**
   String get tour_filter_body;
 
   /// No description provided for @tour_openStats_title.
@@ -3289,7 +3325,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_statsViews_body.
   ///
   /// In en, this message translates to:
-  /// **'Chart shows spending and income by category, Budget compares your spending with your budgets, and Notes groups entries by what you wrote.'**
+  /// **'Chart, Budget and Notes.'**
   String get tour_statsViews_body;
 
   /// No description provided for @tour_statsPeriod_title.
@@ -3301,7 +3337,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_statsPeriod_body.
   ///
   /// In en, this message translates to:
-  /// **'Look at a week, a month, a quarter or a year, then use the arrows underneath to move between them.'**
+  /// **'View a week, month, quarter or year.'**
   String get tour_statsPeriod_body;
 
   /// No description provided for @tour_openAccounts_title.
@@ -3313,7 +3349,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_openAccounts_body.
   ///
   /// In en, this message translates to:
-  /// **'Tap Accounts to see where your money is kept.'**
+  /// **'Tap Accounts to see where your money is.'**
   String get tour_openAccounts_body;
 
   /// No description provided for @tour_accountsAdd_title.
@@ -3325,7 +3361,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_accountsAdd_body.
   ///
   /// In en, this message translates to:
-  /// **'Cash, bank, e-wallet, card or loan. Everything you log belongs to an account, and the balances add up for you.'**
+  /// **'Add cash, bank, e-wallet, card or loan accounts.'**
   String get tour_accountsAdd_body;
 
   /// No description provided for @tour_accountsEdit_title.
@@ -3337,7 +3373,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_accountsEdit_body.
   ///
   /// In en, this message translates to:
-  /// **'Tap the pencil to change the order of your account groups and accounts.'**
+  /// **'Tap the pencil to reorder.'**
   String get tour_accountsEdit_body;
 
   /// No description provided for @tour_openMore_title.
@@ -3352,6 +3388,54 @@ abstract class AppLocalizations {
   /// **'Tap More for settings and extras.'**
   String get tour_openMore_body;
 
+  /// No description provided for @tour_repeats_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get tour_repeats_title;
+
+  /// No description provided for @tour_repeats_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, salary or a subscription? Set it once and it logs itself.'**
+  String get tour_repeats_body;
+
+  /// No description provided for @tour_moreEvents_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Event budgets'**
+  String get tour_moreEvents_title;
+
+  /// No description provided for @tour_moreEvents_body.
+  ///
+  /// In en, this message translates to:
+  /// **'All your planned events and what you have spent on each.'**
+  String get tour_moreEvents_body;
+
+  /// No description provided for @tour_passcode_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Passcode'**
+  String get tour_passcode_title;
+
+  /// No description provided for @tour_passcode_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the app with a passcode or Face ID.'**
+  String get tour_passcode_body;
+
+  /// No description provided for @tour_style_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get tour_style_title;
+
+  /// No description provided for @tour_style_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a dark or light look and an accent colour.'**
+  String get tour_style_body;
+
   /// No description provided for @tour_goals_title.
   ///
   /// In en, this message translates to:
@@ -3361,7 +3445,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_goals_body.
   ///
   /// In en, this message translates to:
-  /// **'Set money aside for something you want and watch it grow.'**
+  /// **'Set money aside for something you want.'**
   String get tour_goals_body;
 
   /// No description provided for @tour_milestones_title.
@@ -3373,7 +3457,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_milestones_body.
   ///
   /// In en, this message translates to:
-  /// **'Small wins you earn by using the app. A dot shows when something is new.'**
+  /// **'Small wins you earn as you use the app.'**
   String get tour_milestones_body;
 
   /// No description provided for @tour_backup_title.
@@ -3385,7 +3469,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_backup_body.
   ///
   /// In en, this message translates to:
-  /// **'Export everything to one file, or restore from one. Do this now and then, and before changing phones.'**
+  /// **'Save or restore all your data. Do it before changing phones.'**
   String get tour_backup_body;
 
   /// No description provided for @tour_reminder_title.
@@ -3397,7 +3481,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_reminder_body.
   ///
   /// In en, this message translates to:
-  /// **'Get a nudge each evening to log your spending. It stays quiet on days you have already logged.'**
+  /// **'A nightly nudge to log, skipped if you already have.'**
   String get tour_reminder_body;
 
   /// No description provided for @tour_done_title.
@@ -3409,7 +3493,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_done_body.
   ///
   /// In en, this message translates to:
-  /// **'You can take this tour again any time from App tour under More. The checklist on the Journal tab helps you set things up.'**
+  /// **'Replay this any time from App tour under More.'**
   String get tour_done_body;
 
   /// No description provided for @tourNext.

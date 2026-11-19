@@ -74,8 +74,10 @@ class _TourHostState extends ConsumerState<TourHost> with WidgetsBindingObserver
     // Go to the step's tab, and also leave any screen stacked over the tabs (the Getting started
     // checklist, say): the tab's path can already be right while that screen still covers it, and
     // then every highlight would point at widgets hidden underneath.
-    if (widget.router.routeInformationProvider.value.uri.path != step.path || widget.router.canPop()) {
-      while (widget.router.canPop()) {
+    if (widget.router.routeInformationProvider.value.uri.path != step.path ||
+        widget.router.canPop()) {
+      // Bounded, so a screen that refuses to close can never spin this loop forever.
+      for (var pops = 0; pops < 10 && widget.router.canPop(); pops++) {
         widget.router.pop();
       }
       if (widget.router.routeInformationProvider.value.uri.path != step.path) widget.router.go(step.path);

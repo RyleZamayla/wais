@@ -1831,70 +1831,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_welcome_body =>
-      'Here is a quick tour of the main screens. You can tap the highlighted buttons yourself, and stop any time.';
+      'A quick tour of the main screens. Stop any time.';
 
   @override
   String get tour_today_title => 'Your streak';
 
   @override
-  String get tour_today_body =>
-      'Log something every day and your streak grows. The savings icon on the right opens your goals.';
+  String get tour_today_body => 'Log something every day to grow your streak.';
 
   @override
-  String get tour_quietDay_title => 'A day with nothing to log';
+  String get tour_quietDay_title => 'Nothing to log?';
 
   @override
   String get tour_quietDay_body =>
-      'Spent nothing today? Tap this calendar-tick icon (“Nothing to log today”) and the day still counts toward your streak. It shows until you log something, so you may not see it when today is already done.';
+      'Tap this icon and the day still counts toward your streak.';
 
   @override
   String get tour_period_title => 'Pick a month';
 
   @override
   String get tour_period_body =>
-      'Use the arrows to move between months. Tap the month name to jump back to today.';
+      'Arrows change the month. Tap the name to jump to today.';
 
   @override
-  String get tour_tabs_title => 'Five ways to look at it';
+  String get tour_tabs_title => 'Five views';
 
   @override
   String get tour_tabs_body =>
-      'Days lists each day, Calendar shows a total for every day, Months is a year at a glance, Overview groups your spending and shows your budget, and Details lists entries that have a description.';
+      'Days, Calendar, Months, Overview and Details: pick how you want to see your entries.';
 
   @override
   String get tour_calendar_title => 'Try the Calendar';
 
   @override
-  String get tour_calendar_body =>
-      'Tap Calendar to see what you spent and earned each day.';
+  String get tour_calendar_body => 'Tap Calendar to see each day\'s totals.';
 
   @override
   String get tour_fab_title => 'The + button';
 
   @override
-  String get tour_fab_body =>
-      'Adds a transaction: an expense, income, or a transfer between accounts. On the Calendar tab it plans an event instead.';
+  String get tour_fab_body => 'Add an expense, income or transfer.';
+
+  @override
+  String get tour_formulas_title => 'Calculator built in';
+
+  @override
+  String get tour_formulas_body =>
+      'Type sums like 120 + 45.50 right in the amount. No need to open another app.';
+
+  @override
+  String get tour_currency_title => 'Other currencies';
+
+  @override
+  String get tour_currency_body =>
+      'Paid in another currency? Pick it when you add the entry and the rate is looked up for you.';
+
+  @override
+  String get tour_events_title => 'Plan an event';
+
+  @override
+  String get tour_events_body =>
+      'On Calendar, + sets a budget for a trip, birthday or wedding, separate from your monthly budget.';
 
   @override
   String get tour_search_title => 'Search';
 
   @override
-  String get tour_search_body =>
-      'Search your notes, categories and accounts to find an entry.';
+  String get tour_search_body => 'Find an entry by note, category or account.';
 
   @override
   String get tour_bookmarks_title => 'Starred entries';
 
   @override
-  String get tour_bookmarks_body =>
-      'Star an entry to keep it handy. All your starred entries are listed here.';
+  String get tour_bookmarks_body => 'Your starred entries live here.';
 
   @override
   String get tour_filter_title => 'Filter';
 
   @override
-  String get tour_filter_body =>
-      'Show only certain categories or accounts. A dot appears here while a filter is on.';
+  String get tour_filter_body => 'Show only some categories or accounts.';
 
   @override
   String get tour_openStats_title => 'Open Insights';
@@ -1907,36 +1922,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tour_statsViews_title => 'Three views';
 
   @override
-  String get tour_statsViews_body =>
-      'Chart shows spending and income by category, Budget compares your spending with your budgets, and Notes groups entries by what you wrote.';
+  String get tour_statsViews_body => 'Chart, Budget and Notes.';
 
   @override
   String get tour_statsPeriod_title => 'Choose a period';
 
   @override
-  String get tour_statsPeriod_body =>
-      'Look at a week, a month, a quarter or a year, then use the arrows underneath to move between them.';
+  String get tour_statsPeriod_body => 'View a week, month, quarter or year.';
 
   @override
   String get tour_openAccounts_title => 'Open Accounts';
 
   @override
   String get tour_openAccounts_body =>
-      'Tap Accounts to see where your money is kept.';
+      'Tap Accounts to see where your money is.';
 
   @override
   String get tour_accountsAdd_title => 'Add an account';
 
   @override
   String get tour_accountsAdd_body =>
-      'Cash, bank, e-wallet, card or loan. Everything you log belongs to an account, and the balances add up for you.';
+      'Add cash, bank, e-wallet, card or loan accounts.';
 
   @override
   String get tour_accountsEdit_title => 'Rearrange';
 
   @override
-  String get tour_accountsEdit_body =>
-      'Tap the pencil to change the order of your account groups and accounts.';
+  String get tour_accountsEdit_body => 'Tap the pencil to reorder.';
 
   @override
   String get tour_openMore_title => 'Open More';
@@ -1945,39 +1957,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tour_openMore_body => 'Tap More for settings and extras.';
 
   @override
+  String get tour_repeats_title => 'Repeats';
+
+  @override
+  String get tour_repeats_body =>
+      'Rent, salary or a subscription? Set it once and it logs itself.';
+
+  @override
+  String get tour_moreEvents_title => 'Event budgets';
+
+  @override
+  String get tour_moreEvents_body =>
+      'All your planned events and what you have spent on each.';
+
+  @override
+  String get tour_passcode_title => 'Passcode';
+
+  @override
+  String get tour_passcode_body => 'Lock the app with a passcode or Face ID.';
+
+  @override
+  String get tour_style_title => 'Make it yours';
+
+  @override
+  String get tour_style_body =>
+      'Pick a dark or light look and an accent colour.';
+
+  @override
   String get tour_goals_title => 'Savings goals';
 
   @override
-  String get tour_goals_body =>
-      'Set money aside for something you want and watch it grow.';
+  String get tour_goals_body => 'Set money aside for something you want.';
 
   @override
   String get tour_milestones_title => 'Milestones';
 
   @override
-  String get tour_milestones_body =>
-      'Small wins you earn by using the app. A dot shows when something is new.';
+  String get tour_milestones_body => 'Small wins you earn as you use the app.';
 
   @override
   String get tour_backup_title => 'Back up your data';
 
   @override
   String get tour_backup_body =>
-      'Export everything to one file, or restore from one. Do this now and then, and before changing phones.';
+      'Save or restore all your data. Do it before changing phones.';
 
   @override
   String get tour_reminder_title => 'Daily reminder';
 
   @override
   String get tour_reminder_body =>
-      'Get a nudge each evening to log your spending. It stays quiet on days you have already logged.';
+      'A nightly nudge to log, skipped if you already have.';
 
   @override
   String get tour_done_title => 'You are all set';
 
   @override
-  String get tour_done_body =>
-      'You can take this tour again any time from App tour under More. The checklist on the Journal tab helps you set things up.';
+  String get tour_done_body => 'Replay this any time from App tour under More.';
 
   @override
   String get tourNext => 'Next';

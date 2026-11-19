@@ -6,7 +6,7 @@ import 'package:wais/features/tour/tour_targets.dart';
 
 import 'helpers/app_harness.dart';
 
-const total = 22; // steps in the tour
+const total = 29; // steps in the tour
 
 Finder get card => find.byKey(const Key('tour-card'));
 Finder cardText(String text) =>
@@ -64,10 +64,10 @@ void main() {
       expect(tapArea, findsNothing); // the welcome step needs no tap
 
       await nextTo(tester, 'Your streak');
-      await nextTo(tester, 'A day with nothing to log');
+      await nextTo(tester, 'Nothing to log?');
       expect(find.byKey(tourKey(TourTarget.quietDay)), findsOneWidget);
       await nextTo(tester, 'Pick a month');
-      await nextTo(tester, 'Five ways to look at it');
+      await nextTo(tester, 'Five views');
       await nextTo(tester, 'Try the Calendar');
       expect(tapArea, findsOneWidget);
       expect(find.text('Tap the highlighted spot to continue'), findsOneWidget);
@@ -83,6 +83,9 @@ void main() {
         findsOneWidget,
       ); // Calendar's button adds an event
 
+      await nextTo(tester, 'Calculator built in');
+      await nextTo(tester, 'Other currencies');
+      await nextTo(tester, 'Plan an event');
       await nextTo(tester, 'Search');
       await nextTo(tester, 'Starred entries');
       await nextTo(tester, 'Filter');
@@ -113,11 +116,15 @@ void main() {
       await tester.tap(find.byKey(tourKey(TourTarget.navMore)));
       await settleUntil(
         tester,
-        () => cardText('Savings goals').evaluate().isNotEmpty,
+        () => cardText('Repeats').evaluate().isNotEmpty,
       );
+      await nextTo(tester, 'Event budgets');
+      await nextTo(tester, 'Savings goals');
       await nextTo(tester, 'Milestones');
       await nextTo(tester, 'Back up your data');
+      await nextTo(tester, 'Passcode');
       await nextTo(tester, 'Daily reminder'); // scrolled into view by the tour
+      await nextTo(tester, 'Make it yours');
       await nextTo(tester, 'You are all set');
       expect(cardText('$total of $total'), findsOneWidget);
 

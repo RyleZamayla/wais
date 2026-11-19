@@ -14,9 +14,9 @@ void main() {
     await settleUntil(tester, () => cardText('Welcome to WAIS').evaluate().isNotEmpty);
     expect(find.text('Add an account'), findsNothing, reason: 'the checklist is still covering the app');
     await nextTo(tester, 'Your streak');
-    await nextTo(tester, 'A day with nothing to log');
+    await nextTo(tester, 'Nothing to log?');
     await nextTo(tester, 'Pick a month');
-    await nextTo(tester, 'Five ways to look at it');
+    await nextTo(tester, 'Five views');
     await nextTo(tester, 'Try the Calendar');
     expect(tapArea, findsOneWidget, reason: 'a tap step has no highlight');
     await finish(tester);
