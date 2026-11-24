@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/period.dart';
 import '../../core/utils/streak.dart';
 import '../../l10n/app_localizations.dart';
+import '../tour/tour_controller.dart';
 import '../tour/tour_targets.dart';
 
 /// A slim card at the top of the Trans tab: the logging streak, a way to mark a day with nothing
@@ -30,6 +31,8 @@ class TodayCard extends ConsumerWidget {
       restDays: rest,
       today: today,
     );
+    // The tour points at the quiet-day button, which is otherwise gone once today is logged.
+    final touring = ref.watch(tourProvider) != null;
     final hot = streak.current > 0;
     final color = hot ? AppColors.wallet : mc.muted;
 
@@ -88,7 +91,7 @@ class TodayCard extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (!streak.todayDone)
+              if (!streak.todayDone || touring)
                 IconButton(
                   key: tourKey(TourTarget.quietDay),
                   tooltip: l.streakNothingToLog,

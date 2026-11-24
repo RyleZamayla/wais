@@ -55,8 +55,12 @@ class _TourHostState extends ConsumerState<TourHost> with WidgetsBindingObserver
   /// scrolling it into view) and then shows the highlight and the card.
   Future<void> _prepare(int? index) async {
     final token = ++_token;
+    // Keep the Journal on the tab this step needs (and let it go when the tour ends).
+    ref.read(tourJournalTabProvider.notifier).want(index == null ? null : TourStepId.values[index].journalTab);
     if (index == null) {
       _pulse.stop();
+      // Skipped while the form is open: close it rather than leave the user inside it.
+      if (tourFormPaths.contains(widget.router.routeInformationProvider.value.uri.path)) _leaveStackedScreens();
       setState(() {
         _index = null;
         _hole = null;
@@ -74,24 +78,37 @@ class _TourHostState extends ConsumerState<TourHost> with WidgetsBindingObserver
     // Go to the step's tab, and also leave any screen stacked over the tabs (the Getting started
     // checklist, say): the tab's path can already be right while that screen still covers it, and
     // then every highlight would point at widgets hidden underneath.
-    if (widget.router.routeInformationProvider.value.uri.path != step.path ||
-        widget.router.canPop()) {
-      // Bounded, so a screen that refuses to close can never spin this loop forever.
-      for (var pops = 0; pops < 10 && widget.router.canPop(); pops++) {
-        widget.router.pop();
+    final router = widget.router;
+    String here() => router.routeInformationProvider.value.uri.path;
+    if (tourFormPaths.contains(step.path)) {
+      // A form is opened on top of the Journal (so Back and the later steps close it again),
+      // unless the user's own tap on + already did.
+      final open = here() == step.path ||
+          router.state.uri.path == step.path ||
+          (step.target != null && tourKey(step.target!).currentContext != null);
+      if (!open) {
+        _leaveStackedScreens();
+        if (here() != '/trans') router.go('/trans');
+        router.push(step.path);
       }
-      if (widget.router.routeInformationProvider.value.uri.path != step.path) widget.router.go(step.path);
+    } else if (here() != step.path || router.canPop()) {
+      _leaveStackedScreens();
+      if (here() != step.path) router.go(step.path);
     }
 
     Rect? hole;
     final target = step.target;
     if (target != null) {
-      // The tab may take a frame or two to appear.
-      for (var i = 0; i < 12 && hole == null; i++) {
+      // The tab may take a frame or two to appear, and a screen sliding away (the new-transaction
+      // form closing) can still be moving things: take the spot once it has held still for a frame.
+      Rect? last;
+      for (var i = 0; i < 40; i++) {
         await WidgetsBinding.instance.endOfFrame;
         if (!mounted || token != _token) return;
         hole = await _measure(target, token);
         if (token != _token) return;
+        if (hole != null && hole == last) break;
+        last = hole;
       }
     }
     if (!mounted || token != _token) return;
@@ -99,6 +116,14 @@ class _TourHostState extends ConsumerState<TourHost> with WidgetsBindingObserver
       _hole = hole;
       _ready = true;
     });
+  }
+
+  /// Closes screens stacked over the tabs. Bounded, so a screen that refuses to close can never
+  /// spin this loop forever.
+  void _leaveStackedScreens() {
+    for (var pops = 0; pops < 10 && widget.router.canPop(); pops++) {
+      widget.router.pop();
+    }
   }
 
   Future<Rect?> _measure(TourTarget target, int token) async {

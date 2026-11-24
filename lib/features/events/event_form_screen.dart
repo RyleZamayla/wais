@@ -7,6 +7,8 @@ import '../../core/db/repositories.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/period.dart';
 import '../../l10n/app_localizations.dart';
+import '../tour/tour_controller.dart';
+import '../tour/tour_targets.dart';
 import 'event_widgets.dart';
 
 /// Create an event, or edit one ([eventId]). A new event opens its detail screen afterwards,
@@ -115,6 +117,8 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
       excludeFromMonthly: _exclude,
     );
     final days = daysBetween(_start, _end) + 1;
+    // Global keys for the tour, only while it runs: two forms can be open at once.
+    final touring = ref.watch(tourProvider) != null;
 
     return Scaffold(
       appBar: AppBar(title: Text(_isEdit ? l.editEvent : l.newEvent)),
@@ -125,6 +129,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             TextFormField(
+              key: touring ? tourKey(TourTarget.eventName) : null,
               controller: _name,
               autofocus: !_isEdit,
               textCapitalization: TextCapitalization.words,
@@ -234,6 +239,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             ),
             const SizedBox(height: 12),
             SwitchListTile(
+              key: touring ? tourKey(TourTarget.eventSeparate) : null,
               contentPadding: EdgeInsets.zero,
               title: Text(l.eventExcludeMonthly),
               subtitle: Text(l.eventExcludeMonthlyHelp),

@@ -16,8 +16,8 @@ void main() {
     await nextTo(tester, 'Your streak');
     await nextTo(tester, 'Nothing to log?');
     await nextTo(tester, 'Pick a month');
-    await nextTo(tester, 'Five views');
-    await nextTo(tester, 'Try the Calendar');
+    await nextTo(tester, 'Four views');
+    await nextTo(tester, 'The + button');
     expect(tapArea, findsOneWidget, reason: 'a tap step has no highlight');
     await finish(tester);
   }

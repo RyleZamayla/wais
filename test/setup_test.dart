@@ -196,7 +196,7 @@ void main() {
       tester,
       () => find.text('Welcome to WAIS').evaluate().isNotEmpty,
     );
-    expect(find.text('1 of 29'), findsOneWidget);
+    expect(find.text('1 of 31'), findsOneWidget);
     await tester.tap(find.text('Skip tour'));
     await settle(tester);
     await finish(tester);

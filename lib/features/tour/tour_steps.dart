@@ -1,6 +1,15 @@
 import '../../l10n/app_localizations.dart';
 import 'tour_targets.dart';
 
+/// The new-transaction form, which the tour opens for the formulas and currency steps.
+const formPath = '/transactions/new';
+
+/// The new-event form, which the tour opens for the event steps.
+const eventFormPath = '/events/new';
+
+/// Screens the tour opens on top of the Journal.
+const tourFormPaths = {formPath, eventFormPath};
+
 /// The steps of the app tour, in order. [path] is the tab the step belongs to (the tour switches
 /// to it), [target] what gets highlighted, and [tap] whether the user is meant to tap the
 /// highlighted thing themselves (the tour moves on when they do) instead of pressing Next.
@@ -10,14 +19,16 @@ enum TourStepId {
   quietDay(TourTarget.quietDay, '/trans'),
   period(TourTarget.periodNav, '/trans'),
   tabs(TourTarget.transTabs, '/trans'),
+  fab(TourTarget.fab, '/trans', tap: true),
+  formulas(TourTarget.formAmount, formPath),
+  currency(TourTarget.formCurrency, formPath),
   calendar(TourTarget.tabCalendar, '/trans', tap: true),
-  fab(TourTarget.fab, '/trans'),
-  formulas(TourTarget.fab, '/trans'),
-  currency(null, '/trans'),
-  events(TourTarget.fab, '/trans'),
-  search(TourTarget.search, '/trans'),
-  bookmarks(TourTarget.bookmarks, '/trans'),
-  filter(TourTarget.filter, '/trans'),
+  events(TourTarget.fab, '/trans', tap: true, journalTab: 1),
+  eventName(TourTarget.eventName, eventFormPath, journalTab: 1),
+  eventSeparate(TourTarget.eventSeparate, eventFormPath, journalTab: 1),
+  search(TourTarget.search, '/trans', journalTab: 1),
+  bookmarks(TourTarget.bookmarks, '/trans', journalTab: 1),
+  filter(TourTarget.filter, '/trans', journalTab: 1),
   openStats(TourTarget.navStats, '/trans', tap: true),
   statsViews(TourTarget.statsViews, '/stats'),
   statsPeriod(TourTarget.statsPeriod, '/stats'),
@@ -35,10 +46,14 @@ enum TourStepId {
   style(TourTarget.moreStyle, '/more'),
   done(null, '/more');
 
-  const TourStepId(this.target, this.path, {this.tap = false});
+  const TourStepId(this.target, this.path, {this.tap = false, this.journalTab = 0});
   final TourTarget? target;
   final String path;
   final bool tap;
+
+  /// Which Journal tab (0 Days, 1 Calendar) the step needs. The + button, for one, adds a transaction
+  /// on Days but an event on Calendar, so the tour moves the Journal there itself.
+  final int journalTab;
 }
 
 String tourTitle(AppLocalizations l, TourStepId id) => switch (id) {
@@ -52,6 +67,8 @@ String tourTitle(AppLocalizations l, TourStepId id) => switch (id) {
       TourStepId.formulas => l.tour_formulas_title,
       TourStepId.currency => l.tour_currency_title,
       TourStepId.events => l.tour_events_title,
+      TourStepId.eventName => l.tour_eventName_title,
+      TourStepId.eventSeparate => l.tour_eventSeparate_title,
       TourStepId.search => l.tour_search_title,
       TourStepId.bookmarks => l.tour_bookmarks_title,
       TourStepId.filter => l.tour_filter_title,
@@ -84,6 +101,8 @@ String tourBody(AppLocalizations l, TourStepId id) => switch (id) {
       TourStepId.formulas => l.tour_formulas_body,
       TourStepId.currency => l.tour_currency_body,
       TourStepId.events => l.tour_events_body,
+      TourStepId.eventName => l.tour_eventName_body,
+      TourStepId.eventSeparate => l.tour_eventSeparate_body,
       TourStepId.search => l.tour_search_body,
       TourStepId.bookmarks => l.tour_bookmarks_body,
       TourStepId.filter => l.tour_filter_body,
