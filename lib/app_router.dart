@@ -5,6 +5,7 @@ import 'features/stats/stats_detail_screen.dart';
 import 'features/stats/stats_screen.dart';
 import 'features/transactions/bookmarks_screen.dart';
 import 'features/transactions/filter_screen.dart';
+import 'features/transactions/group_expenses_screen.dart';
 import 'features/transactions/search_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_home_screen.dart';
@@ -64,6 +65,7 @@ GoRouter createAppRouter() => GoRouter(
         initialEventId: int.tryParse(s.uri.queryParameters['event'] ?? ''),
       ),
     ),
+    GoRoute(path: '/transactions/group/:id', builder: (c, s) => GroupExpensesScreen(groupId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/transactions/search', builder: (c, s) => const SearchScreen()),
     GoRoute(path: '/transactions/bookmarks', builder: (c, s) => const BookmarksScreen()),
     GoRoute(path: '/filter', builder: (c, s) => const FilterScreen()),

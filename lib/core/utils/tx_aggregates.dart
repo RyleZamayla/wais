@@ -142,6 +142,26 @@ List<({AccountGroupInfo group, int expense})> expenseByGroup(
   ];
 }
 
+/// The transactions behind one group's expense in [expenseByGroup], newest first as given, each with
+/// what it cost: an expense's amount, or a transfer's fee (charged to the account it is sent from).
+List<({TxRecord tx, int spent})> expensesOfGroup(
+  Iterable<TxRecord> txs,
+  Iterable<AccountInfo> accounts,
+  int groupId,
+) {
+  final inGroup = {for (final a in accounts) if (a.groupId == groupId) a.id};
+  return [
+    for (final t in txs)
+      if (inGroup.contains(t.accountId))
+        if (switch (t.type) {
+          TxType.expense => t.amount,
+          TxType.transfer => t.feeMinor,
+          TxType.income => 0,
+        } case final spent when spent > 0)
+          (tx: t, spent: spent),
+  ];
+}
+
 /// Id used for "no category" in category sums and filters.
 const int kUncategorisedId = -1;
 

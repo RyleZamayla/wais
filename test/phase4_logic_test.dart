@@ -167,6 +167,27 @@ void main() {
     });
   });
 
+  group('expensesOfGroup', () {
+    AccountInfo acct(int id, int group) =>
+        AccountInfo(id: id, groupId: group, name: 'A$id', openingBalance: 0, balance: 0, hidden: false, includeInTotals: true);
+    test('lists the expenses and transfer fees of one group, adding up to its expenseByGroup total', () {
+      final txs = [
+        tx(TxType.expense, DateTime(2026, 11, 1), 100, account: 1),
+        tx(TxType.expense, DateTime(2026, 11, 2), 50, account: 2),
+        tx(TxType.income, DateTime(2026, 11, 3), 9999, account: 1),
+        tx(TxType.transfer, DateTime(2026, 11, 3), 5000, account: 1, to: 2, fee: 15),
+        tx(TxType.transfer, DateTime(2026, 11, 4), 700, account: 1, to: 2),
+        tx(TxType.transfer, DateTime(2026, 11, 5), 700, account: 2, to: 1, fee: 5),
+      ];
+      final accounts = [acct(1, 10), acct(2, 20)];
+      final cash = expensesOfGroup(txs, accounts, 10);
+      expect(cash.map((r) => r.spent), [100, 15]); // no income, no fee-free transfer, nothing from the other group
+      expect(expensesOfGroup(txs, accounts, 20).map((r) => r.spent), [50, 5]);
+      final total = expenseByGroup(txs, accounts, [AccountGroupInfo(id: 10, name: 'Cash', kind: AccountKind.asset, sortOrder: 1)]);
+      expect(total.single.expense, cash.fold<int>(0, (a, r) => a + r.spent));
+    });
+  });
+
   group('category and account sums', () {
     final txs = [
       tx(TxType.expense, DateTime(2026, 11, 1), 100, category: 5),

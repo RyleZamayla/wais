@@ -355,6 +355,26 @@ void main() {
       await finish(tester);
     });
 
+    testWidgets('tapping an account group lists the expenses behind it, and a row opens for editing', (tester) async {
+      final h = await bootApp(tester);
+      await seedMonth(tester, h);
+      await openTab(tester, 'Overview');
+      await tester.tap(find.descendant(of: find.byType(ListView), matching: find.text('Accounts')));
+      await settle(tester);
+      // The group's page: its name, the month's total, and what it is made of
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Accounts')), findsOneWidget);
+      expect(find.text('₱1,215.00'), findsOneWidget);
+      expect(find.text('Internet'), findsOneWidget);
+      expect(find.text('Top up'), findsOneWidget); // the transfer counts for its fee
+      expect(find.text('₱15.00'), findsOneWidget);
+      expect(find.text('Lunch'), findsNothing); // that one is in Cash
+      expect(find.text('Monthly pay'), findsNothing); // income is not an expense
+      await tester.tap(find.text('Internet'));
+      await settle(tester);
+      expect(find.text('Edit transaction'), findsOneWidget);
+      await finish(tester);
+    });
+
     testWidgets('budget: remaining, spent, total and the Today marker', (tester) async {
       final h = await bootApp(tester);
       await seedMonth(tester, h);
@@ -379,26 +399,6 @@ void main() {
       await openTab(tester, 'Overview');
       expect(find.text('Over budget'), findsOneWidget);
       expect(find.text('-₱565.00'), findsOneWidget);
-      await finish(tester);
-    });
-  });
-
-  group('Description', () {
-    testWidgets('lists only transactions with a description and searches them', (tester) async {
-      final h = await bootApp(tester);
-      await seedMonth(tester, h);
-      await openTab(tester, 'Details');
-      expect(find.text('Internet'), findsOneWidget);
-      expect(find.text('Fibre plan, paid early'), findsOneWidget);
-      expect(find.text('Lunch'), findsNothing);
-
-      await tester.enterText(find.widgetWithText(TextField, 'Search descriptions'), 'fibre');
-      await settle(tester);
-      expect(find.text('Internet'), findsOneWidget);
-
-      await tester.enterText(find.widgetWithText(TextField, 'Search descriptions'), 'zzz');
-      await settle(tester);
-      expect(find.text('No matches'), findsOneWidget);
       await finish(tester);
     });
   });
@@ -573,9 +573,9 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('the five tabs are there', (tester) async {
+  testWidgets('the four tabs are there', (tester) async {
     await bootApp(tester);
-    for (final t in ['Days', 'Calendar', 'Months', 'Overview', 'Details']) {
+    for (final t in ['Days', 'Calendar', 'Months', 'Overview']) {
       expect(find.widgetWithText(Tab, t), findsOneWidget);
     }
     expect(find.byType(AppBar), findsOneWidget);

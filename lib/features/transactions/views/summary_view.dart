@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/db/providers.dart';
 import '../../../core/db/repositories.dart';
@@ -52,12 +53,23 @@ class SummaryView extends ConsumerWidget {
             ? Text(l.summaryNoExpenses, style: TextStyle(color: mc.muted))
             : Column(children: [
                 for (final e in byGroup)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(children: [
-                      Expanded(child: Text(e.group.name)),
-                      Text(fmt.withSymbol(e.expense), style: TextStyle(color: mc.expense, fontWeight: FontWeight.w600)),
-                    ]),
+                  // Tapping a group lists the expenses behind its total.
+                  InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () => context.push('/transactions/group/${e.group.id}'),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(children: [
+                        Expanded(
+                          child: Text(
+                            e.group.name,
+                            style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline, decorationColor: Theme.of(context).colorScheme.primary),
+                          ),
+                        ),
+                        Text(fmt.withSymbol(e.expense), style: TextStyle(color: mc.expense, fontWeight: FontWeight.w600)),
+                        Icon(Icons.chevron_right, size: 20, color: mc.muted),
+                      ]),
+                    ),
                   ),
               ]),
       ),
