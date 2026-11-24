@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/db/providers.dart';
+import '../../core/db/repositories.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/milestones.dart';
 import '../../core/utils/period.dart';
@@ -23,6 +24,7 @@ List<Milestone>? milestonesOf(WidgetRef ref) {
     budgets: budgets,
     goals: goals,
     contributions: contributions,
+    accounts: ref.watch(accountsProvider).value ?? const <AccountInfo>[],
     today: dateOnly(ref.watch(clockProvider)()),
     monthStartDay: monthStartDayOf(settings),
   );
@@ -32,11 +34,17 @@ String milestoneTitle(AppLocalizations l, MilestoneId id) => switch (id) {
       MilestoneId.firstEntry => l.milestone_firstEntry_title,
       MilestoneId.entries100 => l.milestone_entries100_title,
       MilestoneId.entries500 => l.milestone_entries500_title,
+      MilestoneId.entries1000 => l.milestone_entries1000_title,
+      MilestoneId.firstIncome => l.milestone_firstIncome_title,
+      MilestoneId.firstTransfer => l.milestone_firstTransfer_title,
       MilestoneId.streak7 => l.milestone_streak7_title,
       MilestoneId.streak30 => l.milestone_streak30_title,
       MilestoneId.streak100 => l.milestone_streak100_title,
+      MilestoneId.streak365 => l.milestone_streak365_title,
       MilestoneId.fullMonth => l.milestone_fullMonth_title,
+      MilestoneId.budgetSet => l.milestone_budgetSet_title,
       MilestoneId.withinBudget => l.milestone_withinBudget_title,
+      MilestoneId.goalSet => l.milestone_goalSet_title,
       MilestoneId.goalReached => l.milestone_goalReached_title,
     };
 
@@ -44,11 +52,17 @@ String milestoneBody(AppLocalizations l, MilestoneId id) => switch (id) {
       MilestoneId.firstEntry => l.milestone_firstEntry_body,
       MilestoneId.entries100 => l.milestone_entries100_body,
       MilestoneId.entries500 => l.milestone_entries500_body,
+      MilestoneId.entries1000 => l.milestone_entries1000_body,
+      MilestoneId.firstIncome => l.milestone_firstIncome_body,
+      MilestoneId.firstTransfer => l.milestone_firstTransfer_body,
       MilestoneId.streak7 => l.milestone_streak7_body,
       MilestoneId.streak30 => l.milestone_streak30_body,
       MilestoneId.streak100 => l.milestone_streak100_body,
+      MilestoneId.streak365 => l.milestone_streak365_body,
       MilestoneId.fullMonth => l.milestone_fullMonth_body,
+      MilestoneId.budgetSet => l.milestone_budgetSet_body,
       MilestoneId.withinBudget => l.milestone_withinBudget_body,
+      MilestoneId.goalSet => l.milestone_goalSet_body,
       MilestoneId.goalReached => l.milestone_goalReached_body,
     };
 

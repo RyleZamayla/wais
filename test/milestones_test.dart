@@ -111,6 +111,27 @@ void main() {
       },
     );
 
+    test('income, transfer, budget and goal milestones come from what exists', () {
+      expect(run(const []).values.where((x) => x.earned), isEmpty);
+      TxRecord of(TxType t, {int? rule}) => TxRecord(id: 1, type: t, date: DateTime(2026, 11, 1), amount: 100, accountId: 1, recurringRuleId: rule);
+      var m = run([of(TxType.income), of(TxType.transfer)]);
+      expect(m[MilestoneId.firstIncome]!.earned, isTrue);
+      expect(m[MilestoneId.firstTransfer]!.earned, isTrue);
+      m = run([of(TxType.income, rule: 3)]);
+      expect(m[MilestoneId.firstIncome]!.earned, isFalse);
+      m = run(const [], budgets: const [BudgetInfo(id: 1, amount: 50000)]);
+      expect(m[MilestoneId.budgetSet]!.earned, isTrue);
+      expect(m[MilestoneId.goalSet]!.earned, isFalse);
+      expect(run(const []).length, 15);
+    });
+
+    test('the long counts reach 1,000 entries and a 365-day streak', () {
+      final m = run(daily(DateTime(2026, 1, 1), 300));
+      expect(m[MilestoneId.entries1000]!.earned, isFalse);
+      expect(m[MilestoneId.entries1000]!.current, 300);
+      expect(m[MilestoneId.streak365]!.target, 365);
+    });
+
     test(
       'within budget needs a finished month with spending, all inside the budget',
       () {
@@ -219,7 +240,7 @@ void main() {
 
       await tester.tap(find.text('Milestones'));
       await settle(tester);
-      expect(find.text('1 of 9 earned'), findsOneWidget);
+      expect(find.text('1 of 15 earned'), findsOneWidget);
       expect(find.text('First entry'), findsOneWidget);
       expect(find.text('New'), findsOneWidget);
       // Towards 100 entries and towards a 100-day streak.
@@ -229,7 +250,7 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
       expect(find.text('1 new'), findsNothing);
-      expect(find.text('1 of 9 earned'), findsOneWidget);
+      expect(find.text('1 of 15 earned'), findsOneWidget);
       await finish(tester);
     },
   );

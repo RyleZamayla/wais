@@ -1,4 +1,5 @@
 import '../db/repositories.dart';
+import '../db/tables.dart';
 import 'budget.dart';
 import 'goals.dart';
 import 'period.dart';
@@ -6,7 +7,23 @@ import 'streak.dart';
 import 'tx_aggregates.dart';
 
 /// Every milestone, in the order they are shown. Ids are stored in settings, so never rename one.
-enum MilestoneId { firstEntry, entries100, entries500, streak7, streak30, streak100, fullMonth, withinBudget, goalReached }
+enum MilestoneId {
+  firstEntry,
+  entries100,
+  entries500,
+  entries1000,
+  firstIncome,
+  firstTransfer,
+  streak7,
+  streak30,
+  streak100,
+  streak365,
+  fullMonth,
+  budgetSet,
+  withinBudget,
+  goalSet,
+  goalReached,
+}
 
 class Milestone {
   const Milestone({required this.id, required this.earned, this.current, this.target});
@@ -27,6 +44,7 @@ List<Milestone> computeMilestones({
   required Iterable<BudgetInfo> budgets,
   required Iterable<GoalInfo> goals,
   required Iterable<GoalContributionInfo> contributions,
+  Iterable<AccountInfo> accounts = const [],
   required DateTime today,
   int monthStartDay = 1,
 }) {
@@ -41,17 +59,27 @@ List<Milestone> computeMilestones({
     counting(MilestoneId.firstEntry, manual, 1),
     counting(MilestoneId.entries100, manual, 100),
     counting(MilestoneId.entries500, manual, 500),
+    counting(MilestoneId.entries1000, manual, 1000),
+    Milestone(id: MilestoneId.firstIncome, earned: _has(transactions, TxType.income, now)),
+    Milestone(id: MilestoneId.firstTransfer, earned: _has(transactions, TxType.transfer, now)),
     counting(MilestoneId.streak7, longest, 7),
     counting(MilestoneId.streak30, longest, 30),
     counting(MilestoneId.streak100, longest, 100),
+    counting(MilestoneId.streak365, longest, 365),
     Milestone(id: MilestoneId.fullMonth, earned: _hasFullMonth(counted, now)),
+    Milestone(id: MilestoneId.budgetSet, earned: totalBudget(budgets) > 0),
     Milestone(id: MilestoneId.withinBudget, earned: _hasMonthWithinBudget(transactions, budgets, now, monthStartDay)),
+    Milestone(id: MilestoneId.goalSet, earned: goals.isNotEmpty),
     Milestone(
       id: MilestoneId.goalReached,
-      earned: goals.any((g) => computeGoalProgress(goal: g, contributions: contributions, today: now).reached),
+      earned: goals.any((g) => computeGoalProgress(goal: g, contributions: contributions, accounts: accounts, today: now).reached),
     ),
   ];
 }
+
+/// Any hand-made transaction of [type] dated today or earlier.
+bool _has(Iterable<TxRecord> transactions, TxType type, DateTime today) =>
+    transactions.any((t) => t.type == type && t.recurringRuleId == null && !dateOnly(t.date).isAfter(today));
 
 /// A calendar month that is over and in which every single day counted.
 bool _hasFullMonth(Set<DateTime> counted, DateTime today) {
