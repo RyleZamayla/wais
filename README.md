@@ -35,7 +35,7 @@ WAIS stands for **W**allet, **A**ccounts, **I**ncome and **S**pending. The app s
 The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the database file name (`cashcompass`) keep the app's first name on purpose, so existing installs and data are not lost.
 
 ## Features
-- Trans tab: Daily, Calendar, Monthly, Summary and Description views, search, bookmarks, filter, Excel/CSV export.
+- Trans tab: Daily, Calendar, Monthly and Summary views, search, bookmarks, filter, Excel/CSV export.
 - Stats tab: category chart, budget progress, notes and event budgets.
 - Events: one-off planned events (a trip, a birthday) with their own budget items; spending is linked to an event and can be left out of the monthly figures.
 - Accounts: groups, credit-card billing cycle, balances derived from transactions.

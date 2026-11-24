@@ -49,7 +49,7 @@ Bottom navigation, 4 tabs:
 
 ### 5.1 Transactions tab
 Top bar: search icon, bookmarks (favorites) icon, filter icon. Below it: month navigator
-(prev/next arrows and label), then sub-tabs **Daily, Calendar, Monthly, Summary, Description**.
+(prev/next arrows and label), then sub-tabs **Daily, Calendar, Monthly, Summary**.
 A header shows Income (blue), Expense (red), Total for the selected period.
 A floating "+" button opens the add-transaction screen.
 
@@ -57,7 +57,6 @@ A floating "+" button opens the add-transaction screen.
 - [ ] **Calendar**: month grid. Each cell shows income (blue), expense (red), and net (white). Today highlighted. Tapping a day shows or jumps to that day's transactions.
 - [ ] **Monthly**: yearly view. Navigator shows the year; each month is an expandable row (income, expense, net). Expanding shows weekly ranges (e.g. 11/1 ~ 11/7) with income and expense totals. Current week highlighted.
 - [ ] **Summary**: card with expenses grouped by account type; budget card (total budget, progress bar with a "Today" marker, spent vs remaining); "Export data to Excel" button (.xlsx or .csv, then share sheet).
-- [ ] **Description**: searchable list of transactions that have a description.
 
 #### Add / edit transaction screen
 - [ ] Toggle: Income / Expense / Transfer
@@ -117,7 +116,7 @@ Check each off when I have approved it.
 - [ ] **Phase 1**: project setup, theme, navigation shell, Drift schema and repositories, seed data
 - [ ] **Phase 2**: accounts and categories (CRUD)
 - [ ] **Phase 3**: add/edit transaction screen, including transfers
-- [ ] **Phase 4**: Daily, Calendar, Monthly, Summary, Description views, and the filter screen
+- [ ] **Phase 4**: Daily, Calendar, Monthly, Summary views, and the filter screen
 - [ ] **Phase 5**: Stats (charts, budget, notes)
 - [ ] **Phase 6**: settings, backup/restore, recurring transactions, notifications, passcode
 - [ ] **Phase 7**: Excel/CSV export, polish, tests

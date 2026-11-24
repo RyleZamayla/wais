@@ -12,7 +12,7 @@ import 'tables.dart';
 /// One row to be saved, kept in memory until everything has been worked out.
 class _Row {
   _Row(this.date, this.type, this.amount, this.account, {
-    this.to, this.cat, this.fee = 0, this.note, this.desc, this.starred = false, this.tags = const [], this.rule,
+    this.to, this.cat, this.fee = 0, this.note, this.starred = false, this.tags = const [], this.rule,
     this.event, this.item, this.fxCurrency, this.fxMinor, this.fxRate,
   });
   final DateTime date;
@@ -20,7 +20,7 @@ class _Row {
   final int amount, account;
   final int? to, cat;
   final int fee;
-  final String? note, desc;
+  final String? note;
   final bool starred;
   final List<String> tags;
 
@@ -169,11 +169,11 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     }
 
     void spend(DateTime d, int amount, int acct, int cat, String note, {
-      String? desc, bool starred = false, List<String> tags = const [], String? rule, int? ev, int? evItem,
+      bool starred = false, List<String> tags = const [], String? rule, int? ev, int? evItem,
       String? fxCurrency, int? fxMinor, double? fxRate,
     }) {
       refill(d, acct, amount);
-      add(_Row(d, TxType.expense, amount, acct, cat: cat, note: note, desc: desc, starred: starred, tags: tags, rule: rule,
+      add(_Row(d, TxType.expense, amount, acct, cat: cat, note: note, starred: starred, tags: tags, rule: rule,
           event: ev, item: evItem, fxCurrency: fxCurrency, fxMinor: fxMinor, fxRate: fxRate));
       if (acct == card) cardCharges.add((d, amount));
     }
@@ -187,28 +187,28 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
 
     /// Paid in another currency: the main-currency amount comes from the rate on the day.
     void spendFx(DateTime d, AppCurrency cur, int minor, int acct, int cat, String note, {
-      String? desc, bool starred = false, List<String> tags = const [], int? ev, int? evItem,
+      bool starred = false, List<String> tags = const [], int? ev, int? evItem,
     }) {
       final r = rate(cur, d);
       spend(d, (minor * r).round(), acct, cat, note,
-          desc: desc, starred: starred, tags: tags, ev: ev, evItem: evItem, fxCurrency: cur.code, fxMinor: minor, fxRate: r);
+          starred: starred, tags: tags, ev: ev, evItem: evItem, fxCurrency: cur.code, fxMinor: minor, fxRate: r);
     }
 
-    void earn(DateTime d, int amount, int acct, String cat, String note, {String? desc, bool starred = false, List<String> tags = const []}) =>
-        add(_Row(d, TxType.income, amount, acct, cat: income(cat), note: note, desc: desc, starred: starred, tags: tags));
+    void earn(DateTime d, int amount, int acct, String cat, String note, {bool starred = false, List<String> tags = const []}) =>
+        add(_Row(d, TxType.income, amount, acct, cat: income(cat), note: note, starred: starred, tags: tags));
 
     // One-off happenings, filed under the day they fall on.
     final on = <DateTime, List<void Function(DateTime)>>{};
     void at(int month, int day, void Function(DateTime) f) => (on[DateTime(year, month, day)] ??= []).add(f);
 
     // Singapore, March: flights booked in January, then the trip itself in SGD (rates and amounts vary by day).
-    at(1, 19, (d) => spend(d, 2480000, card, transport, 'Flights to Singapore', desc: 'Return flights for the March trip', tags: const ['Trip'], ev: sg, evItem: item('Singapore trip', 'Flights')));
+    at(1, 19, (d) => spend(d, 2480000, card, transport, 'Flights to Singapore', tags: const ['Trip'], ev: sg, evItem: item('Singapore trip', 'Flights')));
     at(3, 12, (d) => add(_Row(d, TxType.transfer, 3500000, savings, to: bank, note: 'Trip fund')));
     at(3, 18, (d) => spend(d, 85000, card, bills, 'Travel insurance', tags: const ['Trip'], ev: sg, evItem: item('Singapore trip', 'Travel insurance')));
-    void sgp(int day, int minor, int cat, String note, String itemName, {String? desc, bool starred = false}) =>
-        at(3, day, (d) => spendFx(d, AppCurrency.sgd, minor, card, cat, note, desc: desc, starred: starred, tags: const ['Trip'], ev: sg, evItem: item('Singapore trip', itemName)));
+    void sgp(int day, int minor, int cat, String note, String itemName, {bool starred = false}) =>
+        at(3, day, (d) => spendFx(d, AppCurrency.sgd, minor, card, cat, note, starred: starred, tags: const ['Trip'], ev: sg, evItem: item('Singapore trip', itemName)));
     sgp(20, 14200, sub['Snacks & coffee']!, 'Airport snack', 'Food');
-    sgp(20, 52000, fun, 'Hotel', 'Hotel', desc: 'Four nights near Marina Bay', starred: true);
+    sgp(20, 52000, fun, 'Hotel', 'Hotel', starred: true);
     sgp(20, 2000, transport, 'Transit card top-up', 'Local transport');
     sgp(20, 3200, sub['Dining out']!, 'Dinner at the hawker centre', 'Food');
     sgp(21, 1180, sub['Dining out']!, 'Hawker lunch', 'Food');
@@ -216,7 +216,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     sgp(21, 4800, sub['Dining out']!, 'Dinner', 'Food');
     sgp(22, 7400, sub['Outings']!, 'Sentosa day pass', 'Activities');
     sgp(22, 1840, sub['Ride-hailing']!, 'Taxi', 'Local transport');
-    sgp(22, 9600, sub['Dining out']!, 'Chilli crab dinner', 'Food', desc: 'The big dinner of the trip', starred: true);
+    sgp(22, 9600, sub['Dining out']!, 'Chilli crab dinner', 'Food', starred: true);
     sgp(23, 3400, sub['Dining out']!, 'Brunch', 'Food');
     sgp(23, 12800, sub['Gifts']!, 'Souvenirs', 'Shopping');
     sgp(23, 840, sub['Commute']!, 'MRT', 'Local transport');
@@ -224,12 +224,12 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     sgp(24, 8500, shopping, 'Duty free', 'Shopping');
 
     // Mum's 60th, June: bought over a few weeks; the caterer ends up over budget.
-    at(5, 24, (d) => spend(d, 650000, card, sub['Gifts']!, 'Gift for Mama', desc: 'A watch she had been eyeing', starred: true, tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Gift')));
+    at(5, 24, (d) => spend(d, 650000, card, sub['Gifts']!, 'Gift for Mama', starred: true, tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Gift')));
     at(5, 30, (d) => spend(d, 1500000, bank, food, 'Catering deposit', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Catering')));
     at(6, 6, (d) => spend(d, 420000, card, food, 'Cake order', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Cake')));
     at(6, 12, (d) => spend(d, 280000, ewallet, home, 'Decorations', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Decor')));
     at(6, 13, (d) {
-      spend(d, 1680000, bank, food, 'Catering balance', desc: 'Final payment, a few extra dishes added on the day', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Catering'));
+      spend(d, 1680000, bank, food, 'Catering balance', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Catering'));
       spend(d, 500000, bank, other, 'Photographer', tags: const ['Family', 'Birthday'], ev: mum, evItem: item("Mum's 60th birthday", 'Photographer'));
     });
 
@@ -239,7 +239,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       spend(d, 185000, card, sub['Dining out']!, 'Dinner in Baguio', tags: const ['Trip'], ev: baguio, evItem: item('Baguio weekend', 'Food'));
     });
     at(10, 18, (d) {
-      spend(d, 540000, card, sub['Outings']!, 'Hotel', desc: 'Weekend in Baguio with the family', starred: true, tags: const ['Trip', 'Family'], ev: baguio, evItem: item('Baguio weekend', 'Hotel'));
+      spend(d, 540000, card, sub['Outings']!, 'Hotel', starred: true, tags: const ['Trip', 'Family'], ev: baguio, evItem: item('Baguio weekend', 'Hotel'));
       spend(d, 95000, ewallet, sub['Outings']!, 'Strawberry farm', tags: const ['Trip', 'Family'], ev: baguio, evItem: item('Baguio weekend', 'Activities'));
     });
     at(10, 19, (d) => spend(d, 135000, wallet, shopping, 'Pasalubong', tags: const ['Trip'], ev: baguio, evItem: item('Baguio weekend', 'Pasalubong')));
@@ -251,19 +251,19 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
 
     // Other things that happened this year.
     at(2, 14, (d) => spend(d, 320000, card, sub['Dining out']!, 'Valentine dinner', starred: true, tags: const ['Date night']));
-    at(2, 20, (d) => spendFx(d, AppCurrency.usd, 4900, card, other, 'Online course', desc: 'Spreadsheet skills course, billed in USD', tags: const ['Work']));
-    at(4, 8, (d) => spend(d, 450000, bank, sub['Medical']!, 'Annual check-up', desc: 'Yearly health check with blood tests'));
-    at(4, 20, (d) => earn(d, 850000, bank, 'Other', 'Tax refund', desc: 'Refund after the annual tax filing', starred: true));
-    at(6, 15, (d) => earn(d, 2000000, bank, 'Bonus', 'Mid-year bonus', desc: 'Mid-year bonus', starred: true, tags: const ['Work']));
-    at(7, 18, (d) => spend(d, 650000, card, sub['Medical']!, 'Dentist', desc: 'Cleaning and one filling', starred: true));
-    at(8, 8, (d) => spend(d, 380000, card, shopping, 'Laptop battery', desc: 'Replacement battery for the work laptop', tags: const ['Work']));
-    at(8, 12, (d) => spendFx(d, AppCurrency.aud, 8550, card, shopping, 'Online order from Sydney', desc: 'Hiking boots, shipped from Sydney'));
+    at(2, 20, (d) => spendFx(d, AppCurrency.usd, 4900, card, other, 'Online course', tags: const ['Work']));
+    at(4, 8, (d) => spend(d, 450000, bank, sub['Medical']!, 'Annual check-up'));
+    at(4, 20, (d) => earn(d, 850000, bank, 'Other', 'Tax refund', starred: true));
+    at(6, 15, (d) => earn(d, 2000000, bank, 'Bonus', 'Mid-year bonus', starred: true, tags: const ['Work']));
+    at(7, 18, (d) => spend(d, 650000, card, sub['Medical']!, 'Dentist', starred: true));
+    at(8, 8, (d) => spend(d, 380000, card, shopping, 'Laptop battery', tags: const ['Work']));
+    at(8, 12, (d) => spendFx(d, AppCurrency.aud, 8550, card, shopping, 'Online order from Sydney'));
     at(8, 20, (d) => earn(d, 195000, ewallet, 'Other', 'Refund for a returned item'));
     at(9, 9, (d) {
-      spend(d, 420000, card, sub['Dining out']!, 'Birthday dinner', desc: 'Dinner with the family', tags: const ['Family', 'Birthday']);
+      spend(d, 420000, card, sub['Dining out']!, 'Birthday dinner', tags: const ['Family', 'Birthday']);
       earn(d, 200000, ewallet, 'Other', 'Birthday gift from Tita', tags: const ['Family', 'Birthday']);
     });
-    at(10, 15, (d) => earn(d, 1200000, bank, 'Bonus', 'Performance bonus', desc: 'Annual performance bonus', starred: true, tags: const ['Work']));
+    at(10, 15, (d) => earn(d, 1200000, bank, 'Bonus', 'Performance bonus', starred: true, tags: const ['Work']));
 
     final gym = WeekdayPattern(nth: 1, weekday: DateTime.monday); // first Monday of the month
 
@@ -280,7 +280,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       if (d.day == 28 && const [3, 6, 9].contains(d.month)) earn(d, pesos(1250, 1800), savings, 'Investments', 'Dividend');
       if (d.day == 24 && chance(0.65)) earn(d, pesos(3000, 9000), bank, 'Other', 'Freelance project', tags: const ['Work']);
       if (d.day == 28 && reimbursable > 0) {
-        earn(d, reimbursable, bank, 'Other', 'Expense reimbursement', desc: 'Work lunches paid back by the office', tags: const ['Work', 'Reimbursable']);
+        earn(d, reimbursable, bank, 'Other', 'Expense reimbursement', tags: const ['Work', 'Reimbursable']);
         reimbursable = 0;
       }
 
@@ -289,7 +289,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       if (d.day == 1) spend(d, 1200000, bank, sub['Rent']!, 'Rent', rule: 'rent');
       if (d.day == 2) spend(d, pesos(100, 300), ewallet, sub['Internet & phone']!, 'Mobile load');
       if (d.day == 3) spend(d, 14900, ewallet, sub['Streaming']!, 'Spotify');
-      if (d.day == 8) spend(d, 129900, bank, sub['Internet & phone']!, 'Internet', desc: d.month == 1 ? 'Fibre plan, 300 Mbps' : null);
+      if (d.day == 8) spend(d, 129900, bank, sub['Internet & phone']!, 'Internet');
       if (d.day == 8) spend(d, pesos(1100, 1500), card, sub['Fuel']!, 'Fuel');
       if (d.day == 9 && chance(0.7)) spend(d, pesos(300, 900), wallet, sub['Pharmacy']!, 'Pharmacy');
       if (d.day == 10) {
@@ -302,9 +302,9 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
           add(_Row(d, TxType.transfer, pay, bank, to: card, note: 'Card payment'));
           cardPaid += pay;
         }
-        if (const [1, 4, 7, 10].contains(d.month)) spend(d, 320000, bank, sub['Insurance']!, 'Insurance premium', desc: 'Quarterly premium');
+        if (const [1, 4, 7, 10].contains(d.month)) spend(d, 320000, bank, sub['Insurance']!, 'Insurance premium');
       }
-      if (d.day == 12 && d.month >= 3) spend(d, 250000, card, sub['Internet & phone']!, 'Phone plan', desc: d.month == 3 ? 'New phone on a 12-month plan' : null, rule: 'phone');
+      if (d.day == 12 && d.month >= 3) spend(d, 250000, card, sub['Internet & phone']!, 'Phone plan', rule: 'phone');
       if (d.day == 14) spend(d, pesos(350, 500), wallet, sub['Personal care']!, 'Haircut');
       if (d.day == 15) add(_Row(d, TxType.transfer, 400000, bank, to: loan, note: 'Loan repayment'));
       if (d.day == 15) {
@@ -316,7 +316,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       if (d.day == 20) spend(d, 54900, card, sub['Streaming']!, 'Netflix', rule: 'netflix');
       if (d.day == 22) spend(d, pesos(1100, 1500), card, sub['Fuel']!, 'Fuel');
       if (d.day == 22 && d.month.isOdd) spend(d, 120000, wallet, sub['Household']!, 'Cooking gas');
-      if (d.day == 25) spendFx(d, AppCurrency.usd, 299, card, sub['Internet & phone']!, 'Cloud storage', desc: 'Monthly plan, billed in USD');
+      if (d.day == 25) spendFx(d, AppCurrency.usd, 299, card, sub['Internet & phone']!, 'Cloud storage');
       if (d.month >= 2 && d == nthWeekdayOfMonth(d.year, d.month, gym)) spend(d, 150000, bank, health, 'Gym membership', rule: 'gym');
 
       // Weekdays: commute, meals and the odd coffee.
@@ -329,7 +329,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
         if (chance(0.3)) spend(d, pesos(40, 120), wallet, sub['Snacks & coffee']!, 'Snacks');
         if (chance(0.04)) {
           final lunch = pesos(600, 1500);
-          spend(d, lunch, card, sub['Dining out']!, 'Client lunch', desc: 'Paid on the card, to be reimbursed', tags: const ['Work', 'Reimbursable']);
+          spend(d, lunch, card, sub['Dining out']!, 'Client lunch', tags: const ['Work', 'Reimbursable']);
           reimbursable += lunch;
         }
         if (chance(0.88)) spend(d, pesos(60, 160), wallet, sub['Commute']!, 'Commute');
@@ -356,7 +356,10 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
       }
 
       // Now and then, any day.
-      if (!travelling && chance(0.04)) spend(d, pesos(1200, 4200), card, shopping, 'Shopping', desc: chance(0.25) ? 'Clothes and a few things for the house' : null, starred: chance(0.1));
+      if (!travelling && chance(0.04)) {
+        chance(0.25); // this draw once decided on a description; kept so every later amount stays the same
+        spend(d, pesos(1200, 4200), card, shopping, 'Shopping', starred: chance(0.1));
+      }
       if (chance(0.05)) {
         // No note and no category: the kind of entry that gets logged in a hurry.
         final amount = pesos(30, 150);
@@ -378,7 +381,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     for (final r in rows) {
       final id = await db.into(db.transactions).insert(TransactionsCompanion.insert(
             type: r.type, date: r.date, amount: r.amount, accountId: r.account, toAccountId: Value(r.to), categoryId: Value(r.cat),
-            feeMinor: Value(r.fee), note: Value(r.note), description: Value(r.desc), bookmarked: Value(r.starred),
+            feeMinor: Value(r.fee), note: Value(r.note), bookmarked: Value(r.starred),
             eventId: Value(r.event), eventItemId: Value(r.item),
             foreignAmount: Value(r.fxMinor), foreignCurrency: Value(r.fxCurrency), fxRate: Value(r.fxRate)));
       for (final t in r.tags) {
@@ -423,20 +426,22 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     await budget(4000, health);
     await budget(13000, home);
 
-    // Savings goals: one well under way with a date, one nearly done. Money is put aside on the
-    // 5th of each month (the goals never touch account balances).
-    Future<void> goal(String name, int targetPesos, int iconIndex, int color, int monthlyPesos, int firstMonth, {DateTime? due}) async {
+    // Savings goals, one of each kind: the emergency fund follows the Sample Savings account (its
+    // progress is that account's balance, so it needs no deposits), the laptop is filled in by hand
+    // with money put aside on the 5th of each month. Neither touches account balances.
+    Future<void> goal(String name, int targetPesos, int iconIndex, int color, int firstMonth, {int? monthlyPesos, int? linkedAccount, DateTime? due}) async {
       final id = await db.into(db.goals).insert(GoalsCompanion.insert(
             name: name, target: targetPesos * 100, targetDate: Value(due), iconIndex: Value(iconIndex), colorValue: Value(color),
-            createdAt: Value(DateTime(year, firstMonth, 1)),
+            createdAt: Value(DateTime(year, firstMonth, 1)), accountId: Value(linkedAccount),
           ));
+      if (monthlyPesos == null) return;
       for (var m = firstMonth; m <= end.month; m++) {
         final d = DateTime(year, m, 5);
         if (d.isAfter(end)) break;
         await db.into(db.goalContributions).insert(GoalContributionsCompanion.insert(goalId: id, amount: monthlyPesos * 100, date: d, note: Value(m == firstMonth ? 'First deposit' : null)));
       }
     }
-    await goal('Emergency fund', 150000, 8, 0xFF2EC4B6, 10000, 2, due: DateTime(year + 1, 3, 31));
-    await goal('New laptop', 60000, 5, 0xFF6C7BFF, 6000, 1, due: DateTime(year, 12, 31));
+    await goal('Emergency fund', 300000, 8, 0xFF2EC4B6, 2, linkedAccount: savings, due: DateTime(year + 1, 3, 31));
+    await goal('New laptop', 60000, 5, 0xFF6C7BFF, 1, monthlyPesos: 6000, due: DateTime(year, 12, 31));
   });
 }

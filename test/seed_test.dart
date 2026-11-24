@@ -6,6 +6,7 @@ import 'package:wais/core/db/tables.dart';
 import 'package:wais/core/utils/balance.dart';
 import 'package:wais/core/utils/account_summary.dart';
 import 'package:wais/core/utils/card_billing.dart';
+import 'package:wais/core/utils/goals.dart';
 import 'package:wais/core/utils/tx_aggregates.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:drift/native.dart';
@@ -82,6 +83,29 @@ void main() {
     expect((await db.select(db.events).get()).length, 4);
     expect((await db.select(db.eventItems).get()).length, 7 + 5 + 5 + 4);
     expect((await db.select(db.goals).get()).length, 2);
+  });
+
+  test('one goal follows the Savings account and one is filled in by hand', () async {
+    final db = await seeded();
+    final goals = await DriftGoalRepository(db).watchAll().first;
+    final accounts = await DriftAccountRepository(db).watchAccounts().first;
+    final savings = accounts.firstWhere((a) => a.name == 'Sample Savings');
+    final emergency = goals.firstWhere((g) => g.name == 'Emergency fund');
+    final laptop = goals.firstWhere((g) => g.name == 'New laptop');
+    expect(emergency.accountId, savings.id);
+    expect(laptop.accountId, isNull);
+
+    final contributions = await DriftGoalRepository(db).watchContributions().first;
+    expect(contributions.where((c) => c.goalId == emergency.id), isEmpty); // nothing to add by hand
+    expect(contributions.where((c) => c.goalId == laptop.id), isNotEmpty);
+
+    final today = DateTime(2026, 11, 20);
+    final linked = computeGoalProgress(goal: emergency, contributions: contributions, accounts: accounts, today: today);
+    expect(linked.saved, savings.balance); // follows the account
+    expect(linked.saved, greaterThan(0));
+    expect(linked.reached, isFalse); // under way, not done
+    final byHand = computeGoalProgress(goal: laptop, contributions: contributions, accounts: accounts, today: today);
+    expect(byHand.saved, contributions.where((c) => c.goalId == laptop.id).fold<int>(0, (a, c) => a + c.amount));
   });
 
   test('six accounts across the groups; the card and the loan are the liabilities, nothing else is overdrawn', () async {
@@ -208,7 +232,7 @@ void main() {
     expect(await repo.generateDue(DateTime(2026, 12, 12)), 3); // gym 7 Dec, rent 1 Dec, phone 12 Dec
   });
 
-  test('every feature has something to show: subcategories, tags, descriptions, bookmarks, uncategorised, budgets', () async {
+  test('every feature has something to show: subcategories, tags, bookmarks, uncategorised, budgets, and no hidden descriptions', () async {
     final db = await seeded();
     final cats = await db.select(db.categories).get();
     for (final (child, parent) in [
@@ -222,7 +246,7 @@ void main() {
     }
     final txs = await allTx(db);
     expect(txs.where((t) => t.bookmarked).length, greaterThanOrEqualTo(8));
-    expect(txs.where((t) => (t.description ?? '').isNotEmpty).length, greaterThanOrEqualTo(20));
+    expect(txs.where((t) => (t.description ?? '').isNotEmpty), isEmpty); // the form has no description, so none are made up
     expect(txs.where((t) => t.type == TxType.expense && t.categoryId == null).length, greaterThan(5));
     expect(txs.where((t) => t.note == 'Groceries').length, greaterThan(35)); // weekly
     final tagged = await db.select(db.transactionTags).get();
