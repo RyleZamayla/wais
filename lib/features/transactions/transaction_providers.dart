@@ -75,3 +75,14 @@ extension TransWatchers on WidgetRef {
         {for (final a in watch(accountsProvider).value ?? const <AccountInfo>[]) a.id: a},
       );
 }
+
+/// Counts double taps on the Journal button in the bottom bar. The Journal listens and goes back to
+/// its Days tab each time it changes.
+class JournalDaysRequest extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void request() => state = state + 1;
+}
+
+final journalDaysRequestProvider = NotifierProvider<JournalDaysRequest, int>(JournalDaysRequest.new);
