@@ -11,6 +11,7 @@ import '../../core/utils/period.dart';
 import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
 import '../events/event_widgets.dart' show todayOf;
+import '../transactions/transaction_pickers.dart' show showAccountSheet;
 import 'goal_widgets.dart';
 
 /// Create a goal, or edit one ([goalId]). A new goal opens its detail screen afterwards.
@@ -27,6 +28,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
   final _name = TextEditingController();
   final _target = TextEditingController();
   DateTime? _date;
+  int? _accountId; // the account the goal follows, if any
   int _icon = 0;
   int _color = AppColors.chart.first.toARGB32();
   bool _loaded = false;
@@ -46,6 +48,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
     _name.text = g.name;
     _target.text = (g.target / 100).toStringAsFixed(2);
     _date = g.targetDate;
+    _accountId = g.accountId;
     _icon = g.iconIndex;
     _color = g.colorValue;
   }
@@ -71,6 +74,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
         name: _name.text.trim(),
         target: parseMinor(_target.text)!,
         targetDate: _date,
+        accountId: _accountId,
         iconIndex: _icon,
         colorValue: _color,
       );
@@ -93,6 +97,8 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final symbol = ref.watchCurrency().symbol;
+    ref.watch(groupsProvider); // keeps the groups loaded: the account sheet reads them when it opens
+    final linked = (ref.watch(accountsProvider).value ?? const <AccountInfo>[]).where((a) => a.id == _accountId).firstOrNull;
     if (_isEdit && !_loaded) {
       final g = (ref.watch(goalsProvider).value ?? const <GoalInfo>[])
           .where((g) => g.id == widget.goalId)
@@ -179,6 +185,51 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                           tooltip: l.goalRemoveDate,
                           icon: const Icon(Icons.close),
                           onPressed: () => setState(() => _date = null),
+                        )
+                      else
+                        Icon(Icons.chevron_right, color: mc.muted),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Material(
+              color: Theme.of(context).colorScheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                key: const Key('goalAccountTile'),
+                borderRadius: BorderRadius.circular(14),
+                onTap: () async {
+                  final a = await showAccountSheet(context, ref, selectedId: _accountId);
+                  if (a != null) setState(() => _accountId = a.id);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  child: Row(
+                    children: [
+                      Icon(Icons.account_balance_wallet_outlined, color: mc.muted),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l.goalLinkedAccount, style: TextStyle(color: mc.muted, fontSize: 12)),
+                            const SizedBox(height: 2),
+                            Text(linked?.name ?? l.goalNoAccount, style: const TextStyle(fontSize: 16)),
+                            if (linked != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: Text(l.goalLinkHelp, style: TextStyle(color: mc.muted, fontSize: 12)),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (linked != null)
+                        IconButton(
+                          tooltip: l.goalRemoveAccount,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _accountId = null),
                         )
                       else
                         Icon(Icons.chevron_right, color: mc.muted),

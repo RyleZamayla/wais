@@ -51,12 +51,14 @@ Map<int, GoalProgress> goalProgressMap(WidgetRef ref) {
   final contributions =
       ref.watch(goalContributionsProvider).value ??
       const <GoalContributionInfo>[];
+  final accounts = ref.watch(accountsProvider).value ?? const <AccountInfo>[];
   final today = todayOf(ref);
   return {
     for (final g in goals)
       g.id: computeGoalProgress(
         goal: g,
         contributions: contributions,
+        accounts: accounts,
         today: today,
       ),
   };

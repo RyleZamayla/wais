@@ -107,6 +107,37 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('a goal linked to an account follows its balance, with nothing to add by hand', (tester) async {
+    final h = await bootApp(tester);
+    final ids = await seedAccounts(tester, h.db); // Wallet starts with 1,000.00
+    await openGoals(tester);
+    await tester.tap(find.byTooltip('New goal'));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextFormField, 'Goal name'), 'Trip fund');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Target amount'), '5000');
+    await tester.ensureVisible(find.byKey(const Key('goalAccountTile')));
+    await tester.tap(find.byKey(const Key('goalAccountTile')));
+    await settle(tester);
+    await tester.tap(find.text('Wallet').last);
+    await settle(tester);
+    expect(find.text('Wallet'), findsOneWidget); // now shown on the form
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+
+    expect(find.text('Follows the balance of Wallet'), findsOneWidget);
+    expect(find.text('₱1,000.00 of ₱5,000.00'), findsOneWidget);
+    expect(find.text('Add money'), findsNothing);
+    expect(find.text('Take out'), findsNothing);
+    expect(find.text('History'), findsNothing);
+
+    // Spending from the account moves the goal.
+    final repo = DriftTransactionRepository(h.db, h.files);
+    await real(tester, () => repo.add(TxDraft(type: TxType.expense, date: DateTime.now(), amount: 30000, accountId: ids.wallet)));
+    await settle(tester);
+    expect(find.text('₱700.00 of ₱5,000.00'), findsOneWidget);
+    await finish(tester);
+  });
+
   testWidgets('a goal that is reached says so, and deleting it asks first', (tester) async {
     final h = await bootApp(tester);
     final repo = DriftGoalRepository(h.db);

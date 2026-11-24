@@ -39,9 +39,12 @@ class GoalDetailScreen extends ConsumerWidget {
             : const Center(child: CircularProgressIndicator()),
       );
     }
+    final accounts = ref.watch(accountsProvider).value ?? const <AccountInfo>[];
+    final linked = linkedAccountOf(goal, accounts);
     final progress = computeGoalProgress(
       goal: goal,
       contributions: contributions,
+      accounts: accounts,
       today: todayOf(ref),
     );
     final history = contributions
@@ -138,74 +141,94 @@ class GoalDetailScreen extends ConsumerWidget {
                 child: Text(f, style: TextStyle(color: mc.muted)),
               ),
             ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: () =>
-                      _contribute(context, ref, goal, progress, takeOut: false),
-                  icon: const Icon(Icons.add),
-                  label: Text(l.goalAddMoney),
+          if (linked != null)
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  l.goalLinkedTo(linked.name),
+                  style: TextStyle(color: mc.muted),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: progress.saved > 0
-                      ? () => _contribute(
-                          context,
-                          ref,
-                          goal,
-                          progress,
-                          takeOut: true,
-                        )
-                      : null,
-                  icon: const Icon(Icons.remove),
-                  label: Text(l.goalTakeOut),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Text(l.goalHistory, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          if (history.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Text(
-                l.goalHistoryEmpty,
-                style: TextStyle(color: mc.muted),
               ),
             ),
-          for (final c in history)
-            Dismissible(
-              key: ValueKey('goal-contribution-${c.id}'),
-              direction: DismissDirection.endToStart,
-              background: Container(
-                color: mc.expense,
-                alignment: Alignment.centerRight,
-                padding: const EdgeInsets.only(right: 16),
-                child: const Icon(Icons.delete_outline, color: Colors.white),
-              ),
-              onDismissed: (_) =>
-                  ref.read(goalRepoProvider).deleteContribution(c.id),
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  '${c.amount >= 0 ? '+' : '-'}${fmt.withSymbol(c.amount.abs())}',
-                  style: TextStyle(
-                    color: c.amount >= 0 ? mc.income : mc.expense,
+          const SizedBox(height: 20),
+          // A goal that follows an account moves with that account: nothing to add or take out by hand.
+          if (linked == null) ...[
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _contribute(
+                      context,
+                      ref,
+                      goal,
+                      progress,
+                      takeOut: false,
+                    ),
+                    icon: const Icon(Icons.add),
+                    label: Text(l.goalAddMoney),
                   ),
                 ),
-                subtitle: Text(
-                  [
-                    DateFormat.yMMMd(locale).format(c.date),
-                    if (c.note != null) c.note!,
-                  ].join(' · '),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: progress.saved > 0
+                        ? () => _contribute(
+                            context,
+                            ref,
+                            goal,
+                            progress,
+                            takeOut: true,
+                          )
+                        : null,
+                    icon: const Icon(Icons.remove),
+                    label: Text(l.goalTakeOut),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+          ],
+          if (linked == null) ...[
+            Text(l.goalHistory, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            if (history.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  l.goalHistoryEmpty,
+                  style: TextStyle(color: mc.muted),
                 ),
               ),
-            ),
+            for (final c in history)
+              Dismissible(
+                key: ValueKey('goal-contribution-${c.id}'),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  color: mc.expense,
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.only(right: 16),
+                  child: const Icon(Icons.delete_outline, color: Colors.white),
+                ),
+                onDismissed: (_) =>
+                    ref.read(goalRepoProvider).deleteContribution(c.id),
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '${c.amount >= 0 ? '+' : '-'}${fmt.withSymbol(c.amount.abs())}',
+                    style: TextStyle(
+                      color: c.amount >= 0 ? mc.income : mc.expense,
+                    ),
+                  ),
+                  subtitle: Text(
+                    [
+                      DateFormat.yMMMd(locale).format(c.date),
+                      if (c.note != null) c.note!,
+                    ].join(' · '),
+                  ),
+                ),
+              ),
+          ],
         ],
       ),
     );
@@ -251,10 +274,7 @@ class GoalDetailScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(c, true),
-            child: Text(
-              l.delete,
-              style: TextStyle(color: context.mc.expense),
-            ),
+            child: Text(l.delete, style: TextStyle(color: context.mc.expense)),
           ),
         ],
       ),

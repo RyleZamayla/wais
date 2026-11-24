@@ -347,19 +347,25 @@ abstract class GoalRepository {
 }
 
 class GoalDraft {
-  GoalDraft({required this.name, required this.target, this.targetDate, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6});
+  GoalDraft({required this.name, required this.target, this.targetDate, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6, this.accountId});
   final String name;
   final int target;
   final DateTime? targetDate;
   final int iconIndex, colorValue;
+
+  /// The account the goal follows; null = progress is counted from money put towards it by hand.
+  final int? accountId;
 }
 
 class GoalInfo {
   const GoalInfo({
     required this.id, required this.name, required this.target, required this.iconIndex,
-    required this.colorValue, required this.createdAt, this.targetDate,
+    required this.colorValue, required this.createdAt, this.targetDate, this.accountId,
   });
   final int id, target, iconIndex, colorValue;
+
+  /// The account whose balance is this goal's progress, or null for a goal filled in by hand.
+  final int? accountId;
   final String name;
   final DateTime? targetDate;
   final DateTime createdAt;

@@ -4077,6 +4077,20 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, Goal> {
     requiredDuringInsert: false,
     defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<int> accountId = GeneratedColumn<int>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (id) ON DELETE SET NULL',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4086,6 +4100,7 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, Goal> {
     iconIndex,
     colorValue,
     createdAt,
+    accountId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4142,6 +4157,12 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, Goal> {
         createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
       );
     }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
     return context;
   }
 
@@ -4179,6 +4200,10 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, Goal> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}account_id'],
+      ),
     );
   }
 
@@ -4196,6 +4221,9 @@ class Goal extends DataClass implements Insertable<Goal> {
   final int iconIndex;
   final int colorValue;
   final DateTime createdAt;
+
+  /// The account whose balance is the goal's progress; null = progress is what was put towards it by hand.
+  final int? accountId;
   const Goal({
     required this.id,
     required this.name,
@@ -4204,6 +4232,7 @@ class Goal extends DataClass implements Insertable<Goal> {
     required this.iconIndex,
     required this.colorValue,
     required this.createdAt,
+    this.accountId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4217,6 +4246,9 @@ class Goal extends DataClass implements Insertable<Goal> {
     map['icon_index'] = Variable<int>(iconIndex);
     map['color_value'] = Variable<int>(colorValue);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<int>(accountId);
+    }
     return map;
   }
 
@@ -4231,6 +4263,9 @@ class Goal extends DataClass implements Insertable<Goal> {
       iconIndex: Value(iconIndex),
       colorValue: Value(colorValue),
       createdAt: Value(createdAt),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
     );
   }
 
@@ -4247,6 +4282,7 @@ class Goal extends DataClass implements Insertable<Goal> {
       iconIndex: serializer.fromJson<int>(json['iconIndex']),
       colorValue: serializer.fromJson<int>(json['colorValue']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      accountId: serializer.fromJson<int?>(json['accountId']),
     );
   }
   @override
@@ -4260,6 +4296,7 @@ class Goal extends DataClass implements Insertable<Goal> {
       'iconIndex': serializer.toJson<int>(iconIndex),
       'colorValue': serializer.toJson<int>(colorValue),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'accountId': serializer.toJson<int?>(accountId),
     };
   }
 
@@ -4271,6 +4308,7 @@ class Goal extends DataClass implements Insertable<Goal> {
     int? iconIndex,
     int? colorValue,
     DateTime? createdAt,
+    Value<int?> accountId = const Value.absent(),
   }) => Goal(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -4279,6 +4317,7 @@ class Goal extends DataClass implements Insertable<Goal> {
     iconIndex: iconIndex ?? this.iconIndex,
     colorValue: colorValue ?? this.colorValue,
     createdAt: createdAt ?? this.createdAt,
+    accountId: accountId.present ? accountId.value : this.accountId,
   );
   Goal copyWithCompanion(GoalsCompanion data) {
     return Goal(
@@ -4293,6 +4332,7 @@ class Goal extends DataClass implements Insertable<Goal> {
           ? data.colorValue.value
           : this.colorValue,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
     );
   }
 
@@ -4305,7 +4345,8 @@ class Goal extends DataClass implements Insertable<Goal> {
           ..write('targetDate: $targetDate, ')
           ..write('iconIndex: $iconIndex, ')
           ..write('colorValue: $colorValue, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('accountId: $accountId')
           ..write(')'))
         .toString();
   }
@@ -4319,6 +4360,7 @@ class Goal extends DataClass implements Insertable<Goal> {
     iconIndex,
     colorValue,
     createdAt,
+    accountId,
   );
   @override
   bool operator ==(Object other) =>
@@ -4330,7 +4372,8 @@ class Goal extends DataClass implements Insertable<Goal> {
           other.targetDate == this.targetDate &&
           other.iconIndex == this.iconIndex &&
           other.colorValue == this.colorValue &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.accountId == this.accountId);
 }
 
 class GoalsCompanion extends UpdateCompanion<Goal> {
@@ -4341,6 +4384,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
   final Value<int> iconIndex;
   final Value<int> colorValue;
   final Value<DateTime> createdAt;
+  final Value<int?> accountId;
   const GoalsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -4349,6 +4393,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
     this.iconIndex = const Value.absent(),
     this.colorValue = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.accountId = const Value.absent(),
   });
   GoalsCompanion.insert({
     this.id = const Value.absent(),
@@ -4358,6 +4403,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
     this.iconIndex = const Value.absent(),
     this.colorValue = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.accountId = const Value.absent(),
   }) : name = Value(name),
        target = Value(target);
   static Insertable<Goal> custom({
@@ -4368,6 +4414,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
     Expression<int>? iconIndex,
     Expression<int>? colorValue,
     Expression<DateTime>? createdAt,
+    Expression<int>? accountId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4377,6 +4424,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
       if (iconIndex != null) 'icon_index': iconIndex,
       if (colorValue != null) 'color_value': colorValue,
       if (createdAt != null) 'created_at': createdAt,
+      if (accountId != null) 'account_id': accountId,
     });
   }
 
@@ -4388,6 +4436,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
     Value<int>? iconIndex,
     Value<int>? colorValue,
     Value<DateTime>? createdAt,
+    Value<int?>? accountId,
   }) {
     return GoalsCompanion(
       id: id ?? this.id,
@@ -4397,6 +4446,7 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
       iconIndex: iconIndex ?? this.iconIndex,
       colorValue: colorValue ?? this.colorValue,
       createdAt: createdAt ?? this.createdAt,
+      accountId: accountId ?? this.accountId,
     );
   }
 
@@ -4424,6 +4474,9 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (accountId.present) {
+      map['account_id'] = Variable<int>(accountId.value);
+    }
     return map;
   }
 
@@ -4436,7 +4489,8 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
           ..write('targetDate: $targetDate, ')
           ..write('iconIndex: $iconIndex, ')
           ..write('colorValue: $colorValue, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('accountId: $accountId')
           ..write(')'))
         .toString();
   }
@@ -6241,6 +6295,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
+        'accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('goals', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
         'goals',
         limitUpdateKind: UpdateKind.delete,
       ),
@@ -6589,6 +6650,25 @@ final class $$AccountsTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<$GoalsTable, List<Goal>> _goalsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.goals,
+    aliasName: $_aliasNameGenerator(db.accounts.id, db.goals.accountId),
+  );
+
+  $$GoalsTableProcessedTableManager get goalsRefs {
+    final manager = $$GoalsTableTableManager(
+      $_db,
+      $_db.goals,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_goalsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$AccountsTableFilterComposer
@@ -6671,6 +6751,31 @@ class $$AccountsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> goalsRefs(
+    Expression<bool> Function($$GoalsTableFilterComposer f) f,
+  ) {
+    final $$GoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -6830,6 +6935,31 @@ class $$AccountsTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> goalsRefs<T extends Object>(
+    Expression<T> Function($$GoalsTableAnnotationComposer a) f,
+  ) {
+    final $$GoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AccountsTableTableManager
@@ -6845,7 +6975,7 @@ class $$AccountsTableTableManager
           $$AccountsTableUpdateCompanionBuilder,
           (Account, $$AccountsTableReferences),
           Account,
-          PrefetchHooks Function({bool groupId})
+          PrefetchHooks Function({bool groupId, bool goalsRefs})
         > {
   $$AccountsTableTableManager(_$AppDatabase db, $AccountsTable table)
     : super(
@@ -6918,10 +7048,10 @@ class $$AccountsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({groupId = false}) {
+          prefetchHooksCallback: ({groupId = false, goalsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [],
+              explicitlyWatchedTables: [if (goalsRefs) db.goals],
               addJoins:
                   <
                     T extends TableManagerState<
@@ -6955,7 +7085,19 @@ class $$AccountsTableTableManager
                     return state;
                   },
               getPrefetchedDataCallback: (items) async {
-                return [];
+                return [
+                  if (goalsRefs)
+                    await $_getPrefetchedData<Account, $AccountsTable, Goal>(
+                      currentTable: table,
+                      referencedTable: $$AccountsTableReferences
+                          ._goalsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$AccountsTableReferences(db, table, p0).goalsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.accountId == item.id),
+                      typedResults: items,
+                    ),
+                ];
               },
             );
           },
@@ -6975,7 +7117,7 @@ typedef $$AccountsTableProcessedTableManager =
       $$AccountsTableUpdateCompanionBuilder,
       (Account, $$AccountsTableReferences),
       Account,
-      PrefetchHooks Function({bool groupId})
+      PrefetchHooks Function({bool groupId, bool goalsRefs})
     >;
 typedef $$CategoriesTableCreateCompanionBuilder =
     CategoriesCompanion Function({
@@ -10117,6 +10259,7 @@ typedef $$GoalsTableCreateCompanionBuilder =
       Value<int> iconIndex,
       Value<int> colorValue,
       Value<DateTime> createdAt,
+      Value<int?> accountId,
     });
 typedef $$GoalsTableUpdateCompanionBuilder =
     GoalsCompanion Function({
@@ -10127,11 +10270,29 @@ typedef $$GoalsTableUpdateCompanionBuilder =
       Value<int> iconIndex,
       Value<int> colorValue,
       Value<DateTime> createdAt,
+      Value<int?> accountId,
     });
 
 final class $$GoalsTableReferences
     extends BaseReferences<_$AppDatabase, $GoalsTable, Goal> {
   $$GoalsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $AccountsTable _accountIdTable(_$AppDatabase db) => db.accounts
+      .createAlias($_aliasNameGenerator(db.goals.accountId, db.accounts.id));
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<int>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
 
   static MultiTypedResultKey<$GoalContributionsTable, List<GoalContribution>>
   _goalContributionsRefsTable(_$AppDatabase db) =>
@@ -10200,6 +10361,29 @@ class $$GoalsTableFilterComposer extends Composer<_$AppDatabase, $GoalsTable> {
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<bool> goalContributionsRefs(
     Expression<bool> Function($$GoalContributionsTableFilterComposer f) f,
@@ -10270,6 +10454,29 @@ class $$GoalsTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$GoalsTableAnnotationComposer
@@ -10305,6 +10512,29 @@ class $$GoalsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<T> goalContributionsRefs<T extends Object>(
     Expression<T> Function($$GoalContributionsTableAnnotationComposer a) f,
@@ -10346,7 +10576,7 @@ class $$GoalsTableTableManager
           $$GoalsTableUpdateCompanionBuilder,
           (Goal, $$GoalsTableReferences),
           Goal,
-          PrefetchHooks Function({bool goalContributionsRefs})
+          PrefetchHooks Function({bool accountId, bool goalContributionsRefs})
         > {
   $$GoalsTableTableManager(_$AppDatabase db, $GoalsTable table)
     : super(
@@ -10368,6 +10598,7 @@ class $$GoalsTableTableManager
                 Value<int> iconIndex = const Value.absent(),
                 Value<int> colorValue = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int?> accountId = const Value.absent(),
               }) => GoalsCompanion(
                 id: id,
                 name: name,
@@ -10376,6 +10607,7 @@ class $$GoalsTableTableManager
                 iconIndex: iconIndex,
                 colorValue: colorValue,
                 createdAt: createdAt,
+                accountId: accountId,
               ),
           createCompanionCallback:
               ({
@@ -10386,6 +10618,7 @@ class $$GoalsTableTableManager
                 Value<int> iconIndex = const Value.absent(),
                 Value<int> colorValue = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int?> accountId = const Value.absent(),
               }) => GoalsCompanion.insert(
                 id: id,
                 name: name,
@@ -10394,6 +10627,7 @@ class $$GoalsTableTableManager
                 iconIndex: iconIndex,
                 colorValue: colorValue,
                 createdAt: createdAt,
+                accountId: accountId,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -10401,37 +10635,72 @@ class $$GoalsTableTableManager
                     (e.readTable(table), $$GoalsTableReferences(db, table, e)),
               )
               .toList(),
-          prefetchHooksCallback: ({goalContributionsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [
-                if (goalContributionsRefs) db.goalContributions,
-              ],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (goalContributionsRefs)
-                    await $_getPrefetchedData<
-                      Goal,
-                      $GoalsTable,
-                      GoalContribution
-                    >(
-                      currentTable: table,
-                      referencedTable: $$GoalsTableReferences
-                          ._goalContributionsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$GoalsTableReferences(
-                        db,
-                        table,
-                        p0,
-                      ).goalContributionsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.goalId == item.id),
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({accountId = false, goalContributionsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (goalContributionsRefs) db.goalContributions,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (accountId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.accountId,
+                                    referencedTable: $$GoalsTableReferences
+                                        ._accountIdTable(db),
+                                    referencedColumn: $$GoalsTableReferences
+                                        ._accountIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (goalContributionsRefs)
+                        await $_getPrefetchedData<
+                          Goal,
+                          $GoalsTable,
+                          GoalContribution
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GoalsTableReferences
+                              ._goalContributionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GoalsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).goalContributionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.goalId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -10448,7 +10717,7 @@ typedef $$GoalsTableProcessedTableManager =
       $$GoalsTableUpdateCompanionBuilder,
       (Goal, $$GoalsTableReferences),
       Goal,
-      PrefetchHooks Function({bool goalContributionsRefs})
+      PrefetchHooks Function({bool accountId, bool goalContributionsRefs})
     >;
 typedef $$GoalContributionsTableCreateCompanionBuilder =
     GoalContributionsCompanion Function({

@@ -74,6 +74,24 @@ void main() {
         GoalInfo(id: 1, name: 'Trip', target: target, iconIndex: 0, colorValue: 0, createdAt: d(1, 1), targetDate: due);
     GoalContributionInfo put(int amount, DateTime date, {int goalId = 1}) => GoalContributionInfo(id: 0, goalId: goalId, amount: amount, date: date);
 
+    AccountInfo account(int balance) =>
+        AccountInfo(id: 7, groupId: 1, name: 'Savings', openingBalance: 0, balance: balance, hidden: false, includeInTotals: true);
+    GoalInfo linkedGoal({int target = 100000}) =>
+        GoalInfo(id: 1, name: 'Trip', target: target, iconIndex: 0, colorValue: 0, createdAt: d(1, 1), accountId: 7);
+
+    test('a goal linked to an account follows its balance and ignores money added by hand', () {
+      final p = computeGoalProgress(goal: linkedGoal(), contributions: [put(99999, d(1, 5))], accounts: [account(40000)], today: d(1, 8));
+      expect(p.saved, 40000);
+      expect(p.remaining, 60000);
+      expect(p.fraction, closeTo(0.4, 1e-9));
+      expect(computeGoalProgress(goal: linkedGoal(), contributions: const [], accounts: [account(100000)], today: d(1, 8)).reached, isTrue);
+    });
+    test('an overdrawn account counts as nothing saved, and a goal whose account is gone goes back to hand-added money', () {
+      expect(computeGoalProgress(goal: linkedGoal(), contributions: const [], accounts: [account(-500)], today: d(1, 8)).saved, 0);
+      final p = computeGoalProgress(goal: linkedGoal(), contributions: [put(25000, d(1, 5))], accounts: const [], today: d(1, 8));
+      expect(p.saved, 25000);
+    });
+
     test('sums contributions and takes-outs, ignoring other goals', () {
       final p = computeGoalProgress(goal: goal(), contributions: [put(30000, d(1, 5)), put(-5000, d(1, 6)), put(99999, d(1, 7), goalId: 2)], today: d(1, 8));
       expect(p.saved, 25000);

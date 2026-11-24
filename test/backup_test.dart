@@ -75,14 +75,14 @@ void main() {
       final z = unzip(bytes);
       expect(z.files.map((f) => f.name).toSet(), {'manifest.json', 'database.sqlite', 'attachments/a.jpg'});
       final m = jsonDecode(utf8.decode(z.findFile('manifest.json')!.content as List<int>)) as Map;
-      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('WAIS', 1, 8, 1));
+      expect((m['app'], m['format'], m['schemaVersion'], m['photos']), ('WAIS', 1, 9, 1));
       expect(utf8.decode(z.findFile('attachments/a.jpg')!.content as List<int>), 'photo of Wallet');
       expect(z.findFile('database.sqlite')!.size, greaterThan(1000));
     });
 
     test('inspect reads the manifest without changing anything', () async {
       final info = await a.service.inspect(await a.service.createBackup(now: DateTime.utc(2026, 11, 10, 1)));
-      expect((info.schemaVersion, info.photoCount), (8, 1));
+      expect((info.schemaVersion, info.photoCount), (9, 1));
       expect(info.createdAt.toUtc(), DateTime.utc(2026, 11, 10, 1));
     });
   });
@@ -149,6 +149,31 @@ void main() {
       final r = (await DriftRecurringRepository(b.db).watchAll().first).single;
       expect((r.paused, r.occurrences, r.feeMinor), (false, 1, 0)); // the new columns take their defaults
       expect((await DriftTransactionRepository(b.db, b.files).watchAll().first).length, 1);
+    });
+
+    test('a version 8 backup (descriptions, goals with no linked account) restores, and the old descriptions survive', () async {
+      await DriftGoalRepository(a.db).add(GoalDraft(name: 'Trip', target: 100000));
+      final z = unzip(await a.service.createBackup());
+      final scratch = await Directory.systemTemp.createTemp('v8-backup');
+      final path = p.join(scratch.path, 'v8.sqlite');
+      await File(path).writeAsBytes(z.findFile('database.sqlite')!.content as List<int>);
+      final old = sql.sqlite3.open(path);
+      old.execute("UPDATE transactions SET description = 'Old description'");
+      old.execute('ALTER TABLE goals DROP COLUMN account_id');
+      old.execute('PRAGMA user_version = 8');
+      old.execute("INSERT INTO app_settings (key, value) VALUES ('copy_description', '1'), ('last_account_id', '1')");
+      old.dispose();
+      final bytes = zip(Archive()
+        ..addFile(entry('manifest.json', manifest(version: 8)))
+        ..addFile(entry('database.sqlite', await File(path).readAsBytes())));
+      await scratch.delete(recursive: true);
+
+      await b.service.restore(bytes);
+      final t = (await DriftTransactionRepository(b.db, b.files).watchAll().first).single;
+      expect(t.description, 'Old description'); // no longer editable, but not lost
+      expect(t.note, 'Lunch');
+      final g = (await DriftGoalRepository(b.db).watchAll().first).single;
+      expect(g.accountId, isNull); // old goals stay on manual contributions
     });
 
     test('a backup made before the rename (manifest says CashCompass) still restores', () async {

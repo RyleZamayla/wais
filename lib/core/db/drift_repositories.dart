@@ -618,7 +618,7 @@ class DriftGoalRepository implements GoalRepository {
             for (final g in rows)
               GoalInfo(
                 id: g.id, name: g.name, target: g.target, targetDate: g.targetDate, iconIndex: g.iconIndex,
-                colorValue: g.colorValue, createdAt: g.createdAt,
+                colorValue: g.colorValue, createdAt: g.createdAt, accountId: g.accountId,
               )
           ]);
 
@@ -634,6 +634,7 @@ class DriftGoalRepository implements GoalRepository {
         targetDate: Value(d.targetDate == null ? null : DateTime(d.targetDate!.year, d.targetDate!.month, d.targetDate!.day)),
         iconIndex: Value(d.iconIndex),
         colorValue: Value(d.colorValue),
+        accountId: Value(d.accountId),
       );
 
   @override

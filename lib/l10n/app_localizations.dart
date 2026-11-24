@@ -166,12 +166,6 @@ abstract class AppLocalizations {
   /// **'Overview'**
   String get tabSummary;
 
-  /// No description provided for @tabDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get tabDescription;
-
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -706,12 +700,6 @@ abstract class AppLocalizations {
   /// **'Choose tags'**
   String get tagsTitle;
 
-  /// No description provided for @descriptionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get descriptionHint;
-
   /// No description provided for @moreDetails.
   ///
   /// In en, this message translates to:
@@ -1167,18 +1155,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spending is ahead of the calendar'**
   String get budgetPace;
-
-  /// No description provided for @descriptionSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search descriptions'**
-  String get descriptionSearchHint;
-
-  /// No description provided for @noDescriptions.
-  ///
-  /// In en, this message translates to:
-  /// **'No transactions with a description in this period.'**
-  String get noDescriptions;
 
   /// No description provided for @goToThisMonth.
   ///
@@ -1701,12 +1677,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note'**
   String get copyNote;
-
-  /// No description provided for @copyDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get copyDescription;
 
   /// No description provided for @copyTags.
   ///
@@ -2860,6 +2830,36 @@ abstract class AppLocalizations {
   /// **'You can\'t take out more than is saved'**
   String get goalTakeOutTooMuch;
 
+  /// No description provided for @goalLinkedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked account (optional)'**
+  String get goalLinkedAccount;
+
+  /// No description provided for @goalNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'None, I add money myself'**
+  String get goalNoAccount;
+
+  /// No description provided for @goalLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress follows this account\'s balance, so there is nothing to add by hand.'**
+  String get goalLinkHelp;
+
+  /// No description provided for @goalRemoveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink account'**
+  String get goalRemoveAccount;
+
+  /// No description provided for @goalLinkedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the balance of {account}'**
+  String goalLinkedTo(Object account);
+
   /// No description provided for @goalHistory.
   ///
   /// In en, this message translates to:
@@ -3070,6 +3070,42 @@ abstract class AppLocalizations {
   /// **'Log 500 transactions.'**
   String get milestone_entries500_body;
 
+  /// No description provided for @milestone_entries1000_title.
+  ///
+  /// In en, this message translates to:
+  /// **'1,000 entries'**
+  String get milestone_entries1000_title;
+
+  /// No description provided for @milestone_entries1000_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 1,000 transactions.'**
+  String get milestone_entries1000_body;
+
+  /// No description provided for @milestone_firstIncome_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get milestone_firstIncome_title;
+
+  /// No description provided for @milestone_firstIncome_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first income.'**
+  String get milestone_firstIncome_body;
+
+  /// No description provided for @milestone_firstTransfer_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved money'**
+  String get milestone_firstTransfer_title;
+
+  /// No description provided for @milestone_firstTransfer_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first transfer between accounts.'**
+  String get milestone_firstTransfer_body;
+
   /// No description provided for @milestone_streak7_title.
   ///
   /// In en, this message translates to:
@@ -3106,6 +3142,18 @@ abstract class AppLocalizations {
   /// **'Keep a 100-day streak.'**
   String get milestone_streak100_body;
 
+  /// No description provided for @milestone_streak365_title.
+  ///
+  /// In en, this message translates to:
+  /// **'A year in a row'**
+  String get milestone_streak365_title;
+
+  /// No description provided for @milestone_streak365_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a 365-day streak.'**
+  String get milestone_streak365_body;
+
   /// No description provided for @milestone_fullMonth_title.
   ///
   /// In en, this message translates to:
@@ -3118,6 +3166,18 @@ abstract class AppLocalizations {
   /// **'Log something, or mark a quiet day, on every day of a whole month.'**
   String get milestone_fullMonth_body;
 
+  /// No description provided for @milestone_budgetSet_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget set'**
+  String get milestone_budgetSet_title;
+
+  /// No description provided for @milestone_budgetSet_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly budget.'**
+  String get milestone_budgetSet_body;
+
   /// No description provided for @milestone_withinBudget_title.
   ///
   /// In en, this message translates to:
@@ -3129,6 +3189,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish a whole month at or under your budget.'**
   String get milestone_withinBudget_body;
+
+  /// No description provided for @milestone_goalSet_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Aiming high'**
+  String get milestone_goalSet_title;
+
+  /// No description provided for @milestone_goalSet_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first savings goal.'**
+  String get milestone_goalSet_body;
 
   /// No description provided for @milestone_goalReached_title.
   ///
@@ -3199,13 +3271,13 @@ abstract class AppLocalizations {
   /// No description provided for @tour_tabs_title.
   ///
   /// In en, this message translates to:
-  /// **'Five views'**
+  /// **'Four views'**
   String get tour_tabs_title;
 
   /// No description provided for @tour_tabs_body.
   ///
   /// In en, this message translates to:
-  /// **'Days, Calendar, Months, Overview and Details: pick how you want to see your entries.'**
+  /// **'Days, Calendar, Months and Overview: pick how you want to see your entries.'**
   String get tour_tabs_body;
 
   /// No description provided for @tour_calendar_title.
@@ -3229,7 +3301,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_fab_body.
   ///
   /// In en, this message translates to:
-  /// **'Add an expense, income or transfer.'**
+  /// **'Add an expense, income or transfer. Tap it to look inside.'**
   String get tour_fab_body;
 
   /// No description provided for @tour_formulas_title.
@@ -3241,7 +3313,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_formulas_body.
   ///
   /// In en, this message translates to:
-  /// **'Type sums like 120 + 45.50 right in the amount. No need to open another app.'**
+  /// **'Type sums like 120 + 45.50 right in the amount, then press = . No need to open another app.'**
   String get tour_formulas_body;
 
   /// No description provided for @tour_currency_title.
@@ -3253,7 +3325,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_currency_body.
   ///
   /// In en, this message translates to:
-  /// **'Paid in another currency? Pick it when you add the entry and the rate is looked up for you.'**
+  /// **'Paid in another currency? Tap the sign to pick it. The rate is looked up for you.'**
   String get tour_currency_body;
 
   /// No description provided for @tour_events_title.
@@ -3265,8 +3337,32 @@ abstract class AppLocalizations {
   /// No description provided for @tour_events_body.
   ///
   /// In en, this message translates to:
-  /// **'On Calendar, + sets a budget for a trip, birthday or wedding, separate from your monthly budget.'**
+  /// **'On Calendar, + plans a trip, birthday or wedding with its own budget. Tap it to look inside.'**
   String get tour_events_body;
+
+  /// No description provided for @tour_eventName_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and dates'**
+  String get tour_eventName_title;
+
+  /// No description provided for @tour_eventName_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the event and pick its dates. Budget items come next.'**
+  String get tour_eventName_body;
+
+  /// No description provided for @tour_eventSeparate_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it separate'**
+  String get tour_eventSeparate_title;
+
+  /// No description provided for @tour_eventSeparate_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch this on to keep its spending out of your monthly budget.'**
+  String get tour_eventSeparate_body;
 
   /// No description provided for @tour_search_title.
   ///

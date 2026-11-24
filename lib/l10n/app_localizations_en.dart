@@ -45,9 +45,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSummary => 'Overview';
 
   @override
-  String get tabDescription => 'Details';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -359,9 +356,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagsTitle => 'Choose tags';
 
   @override
-  String get descriptionHint => 'Description';
-
-  @override
   String get moreDetails => 'More details';
 
   @override
@@ -612,13 +606,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetPace => 'Spending is ahead of the calendar';
-
-  @override
-  String get descriptionSearchHint => 'Search descriptions';
-
-  @override
-  String get noDescriptions =>
-      'No transactions with a description in this period.';
 
   @override
   String get goToThisMonth => 'Go to this month';
@@ -919,9 +906,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyNote => 'Note';
-
-  @override
-  String get copyDescription => 'Description';
 
   @override
   String get copyTags => 'Tags';
@@ -1646,6 +1630,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalTakeOutTooMuch => 'You can\'t take out more than is saved';
 
   @override
+  String get goalLinkedAccount => 'Linked account (optional)';
+
+  @override
+  String get goalNoAccount => 'None, I add money myself';
+
+  @override
+  String get goalLinkHelp =>
+      'Progress follows this account\'s balance, so there is nothing to add by hand.';
+
+  @override
+  String get goalRemoveAccount => 'Unlink account';
+
+  @override
+  String goalLinkedTo(Object account) {
+    return 'Follows the balance of $account';
+  }
+
+  @override
   String get goalHistory => 'History';
 
   @override
@@ -1784,6 +1786,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milestone_entries500_body => 'Log 500 transactions.';
 
   @override
+  String get milestone_entries1000_title => '1,000 entries';
+
+  @override
+  String get milestone_entries1000_body => 'Log 1,000 transactions.';
+
+  @override
+  String get milestone_firstIncome_title => 'Money in';
+
+  @override
+  String get milestone_firstIncome_body => 'Log your first income.';
+
+  @override
+  String get milestone_firstTransfer_title => 'Moved money';
+
+  @override
+  String get milestone_firstTransfer_body =>
+      'Log your first transfer between accounts.';
+
+  @override
   String get milestone_streak7_title => 'A week in a row';
 
   @override
@@ -1802,6 +1823,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milestone_streak100_body => 'Keep a 100-day streak.';
 
   @override
+  String get milestone_streak365_title => 'A year in a row';
+
+  @override
+  String get milestone_streak365_body => 'Keep a 365-day streak.';
+
+  @override
   String get milestone_fullMonth_title => 'Every day of a month';
 
   @override
@@ -1809,11 +1836,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log something, or mark a quiet day, on every day of a whole month.';
 
   @override
+  String get milestone_budgetSet_title => 'Budget set';
+
+  @override
+  String get milestone_budgetSet_body => 'Set a monthly budget.';
+
+  @override
   String get milestone_withinBudget_title => 'Within budget';
 
   @override
   String get milestone_withinBudget_body =>
       'Finish a whole month at or under your budget.';
+
+  @override
+  String get milestone_goalSet_title => 'Aiming high';
+
+  @override
+  String get milestone_goalSet_body => 'Create your first savings goal.';
 
   @override
   String get milestone_goalReached_title => 'Goal reached';
@@ -1854,11 +1893,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Arrows change the month. Tap the name to jump to today.';
 
   @override
-  String get tour_tabs_title => 'Five views';
+  String get tour_tabs_title => 'Four views';
 
   @override
   String get tour_tabs_body =>
-      'Days, Calendar, Months, Overview and Details: pick how you want to see your entries.';
+      'Days, Calendar, Months and Overview: pick how you want to see your entries.';
 
   @override
   String get tour_calendar_title => 'Try the Calendar';
@@ -1870,28 +1909,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tour_fab_title => 'The + button';
 
   @override
-  String get tour_fab_body => 'Add an expense, income or transfer.';
+  String get tour_fab_body =>
+      'Add an expense, income or transfer. Tap it to look inside.';
 
   @override
   String get tour_formulas_title => 'Calculator built in';
 
   @override
   String get tour_formulas_body =>
-      'Type sums like 120 + 45.50 right in the amount. No need to open another app.';
+      'Type sums like 120 + 45.50 right in the amount, then press = . No need to open another app.';
 
   @override
   String get tour_currency_title => 'Other currencies';
 
   @override
   String get tour_currency_body =>
-      'Paid in another currency? Pick it when you add the entry and the rate is looked up for you.';
+      'Paid in another currency? Tap the sign to pick it. The rate is looked up for you.';
 
   @override
   String get tour_events_title => 'Plan an event';
 
   @override
   String get tour_events_body =>
-      'On Calendar, + sets a budget for a trip, birthday or wedding, separate from your monthly budget.';
+      'On Calendar, + plans a trip, birthday or wedding with its own budget. Tap it to look inside.';
+
+  @override
+  String get tour_eventName_title => 'Name and dates';
+
+  @override
+  String get tour_eventName_body =>
+      'Name the event and pick its dates. Budget items come next.';
+
+  @override
+  String get tour_eventSeparate_title => 'Keep it separate';
+
+  @override
+  String get tour_eventSeparate_body =>
+      'Switch this on to keep its spending out of your monthly budget.';
 
   @override
   String get tour_search_title => 'Search';

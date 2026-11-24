@@ -123,6 +123,9 @@ class Goals extends Table {
   IntColumn get iconIndex => integer().withDefault(const Constant(0))();
   IntColumn get colorValue => integer().withDefault(const Constant(0xFF2EC4B6))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  /// The account whose balance is the goal's progress; null = progress is what was put towards it by hand.
+  IntColumn get accountId => integer().nullable().references(Accounts, #id, onDelete: KeyAction.setNull)();
 }
 
 /// Money put towards a goal (positive) or taken back out of it (negative), minor units.

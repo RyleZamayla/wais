@@ -29,10 +29,22 @@ class GoalProgress {
   final int? daysLeft;
 }
 
-GoalProgress computeGoalProgress({required GoalInfo goal, required Iterable<GoalContributionInfo> contributions, required DateTime today}) {
+/// The account a goal follows, or null for a goal filled in by hand (or whose account is gone).
+AccountInfo? linkedAccountOf(GoalInfo goal, Iterable<AccountInfo> accounts) =>
+    goal.accountId == null ? null : accounts.where((a) => a.id == goal.accountId).firstOrNull;
+
+/// A goal linked to an account counts that account's balance (never below zero) as saved, and
+/// ignores money put towards it by hand. Without a link, saved is what was put towards it.
+GoalProgress computeGoalProgress({
+  required GoalInfo goal,
+  required Iterable<GoalContributionInfo> contributions,
+  required DateTime today,
+  Iterable<AccountInfo> accounts = const [],
+}) {
   final now = dateOnly(today);
-  final mine = contributions.where((c) => c.goalId == goal.id).toList();
-  final saved = mine.fold<int>(0, (s, c) => s + c.amount);
+  final linked = linkedAccountOf(goal, accounts);
+  final mine = linked != null ? const <GoalContributionInfo>[] : contributions.where((c) => c.goalId == goal.id).toList();
+  final saved = linked != null ? (linked.balance < 0 ? 0 : linked.balance) : mine.fold<int>(0, (s, c) => s + c.amount);
   final target = goal.target;
   final remaining = (target - saved).clamp(0, target);
   final reached = saved >= target;
