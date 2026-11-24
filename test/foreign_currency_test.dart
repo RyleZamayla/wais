@@ -13,8 +13,13 @@ Finder field(String label) => find.widgetWithText(TextFormField, label);
 final today = DateTime.now();
 DateTime daysAgo(int n) => DateTime(today.year, today.month, today.day - n);
 
+/// Opens a new transaction and picks the Wallet account (a new transaction starts with no account).
 Future<void> openNew(WidgetTester tester) async {
   await tester.tap(find.byTooltip('New transaction'));
+  await settle(tester);
+  await tester.tap(find.text('Select account').first);
+  await settle(tester);
+  await tester.tap(find.text('Wallet').last);
   await settle(tester);
 }
 

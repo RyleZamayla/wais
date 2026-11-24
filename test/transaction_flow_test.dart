@@ -14,6 +14,14 @@ Future<void> openNewTransaction(WidgetTester tester) async {
   await settle(tester);
 }
 
+/// A new transaction starts with no account; picks [name] on the (first) account tile.
+Future<void> pickAccount(WidgetTester tester, String name) async {
+  await tester.tap(find.text('Select account').first);
+  await settle(tester);
+  await tester.tap(find.text(name).last);
+  await settle(tester);
+}
+
 Future<void> save(WidgetTester tester) async {
   await tester.tap(find.text('Save'));
   await settle(tester);
@@ -26,6 +34,7 @@ void main() {
     final food = await categoryId(tester, h.db, 'Food');
 
     await openNewTransaction(tester);
+    await pickAccount(tester, 'Wallet');
     expect(find.text('New transaction'), findsOneWidget);
 
     await tester.enterText(field('Amount'), '1,234.50');
@@ -70,6 +79,7 @@ void main() {
     final h = await bootApp(tester);
     final ids = await seedAccounts(tester, h.db);
     await openNewTransaction(tester);
+    await pickAccount(tester, 'Wallet');
 
     await tester.tap(find.text('Transfer').first);
     await settle(tester);
@@ -98,6 +108,7 @@ void main() {
     final h = await bootApp(tester);
     final ids = await seedAccounts(tester, h.db);
     await openNewTransaction(tester);
+    await pickAccount(tester, 'Wallet');
     await tester.tap(find.text('Transfer').first);
     await settle(tester);
     await tester.tap(find.text('Select account'));
@@ -132,6 +143,35 @@ void main() {
     final d = (await real(tester, () => repo.getDetail(id)))!;
     expect(d.record.amount, 7500);
     expect(d.record.note, 'Lunch');
+    await finish(tester);
+  });
+
+  testWidgets('the form has no description field, and one saved earlier survives an edit and is not copied', (tester) async {
+    final h = await bootApp(tester);
+    final ids = await seedAccounts(tester, h.db);
+    final food = await categoryId(tester, h.db, 'Food');
+    final repo = DriftTransactionRepository(h.db, h.files);
+    final id = await real(tester, () => repo.add(TxDraft(
+          type: TxType.expense, date: DateTime(DateTime.now().year, DateTime.now().month, 1), amount: 5000,
+          accountId: ids.wallet, categoryId: food, note: 'Lunch', description: 'With the team')));
+    await settle(tester);
+
+    await tester.tap(find.text('Lunch'));
+    await settle(tester);
+    expect(find.text('Edit transaction'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Description'), findsNothing);
+    await tester.enterText(field('Amount'), '75');
+    await save(tester);
+    final d = (await real(tester, () => repo.getDetail(id)))!;
+    expect(d.record.amount, 7500);
+    expect(d.record.description, 'With the team'); // kept, though the form cannot show it
+
+    await tester.tap(find.text('Lunch'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Copy'));
+    await settle(tester);
+    expect(find.text('New transaction'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Description'), findsNothing);
     await finish(tester);
   });
 
@@ -218,6 +258,7 @@ void main() {
     await seedAccounts(tester, h.db);
     h.files.toPick.add('attachments/receipt.jpg');
     await openNewTransaction(tester);
+    await pickAccount(tester, 'Wallet');
     await tester.enterText(field('Amount'), '30');
 
     // Tag: create "Work" in the sheet
@@ -307,21 +348,26 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('the last used account is remembered for the next transaction', (tester) async {
+  testWidgets('a new transaction starts with no account and will not save until one is picked', (tester) async {
     final h = await bootApp(tester);
-    final ids = await seedAccounts(tester, h.db);
+    await seedAccounts(tester, h.db);
     await openNewTransaction(tester);
-    await tester.tap(find.text('Wallet')); // current account tile
+    expect(find.text('Select account'), findsOneWidget);
+
+    await tester.enterText(field('Amount'), '10');
+    await save(tester);
+    expect(find.text('Choose an account'), findsOneWidget); // still on the form, nothing saved
+
+    await tester.tap(find.text('Select account'));
     await settle(tester);
     await tester.tap(find.text('Bank'));
     await settle(tester);
-    await tester.enterText(field('Amount'), '10');
     await save(tester);
+    expect(find.text('Choose an account'), findsNothing);
 
+    // The account is not carried over to the next new transaction.
     await openNewTransaction(tester);
-    expect(find.text('Bank'), findsOneWidget);
-    expect(find.text('Wallet'), findsNothing);
-    expect(ids.bank, isNonZero);
+    expect(find.text('Select account'), findsOneWidget);
     await finish(tester);
   });
 }

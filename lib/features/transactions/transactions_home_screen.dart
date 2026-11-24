@@ -10,9 +10,9 @@ import 'transaction_providers.dart';
 import 'transaction_widgets.dart';
 import 'views/calendar_view.dart';
 import 'views/daily_view.dart';
-import 'views/description_view.dart';
 import 'views/monthly_view.dart';
 import 'views/summary_view.dart';
+import '../tour/tour_controller.dart';
 import '../tour/tour_targets.dart';
 import '../setup/setup_widgets.dart';
 
@@ -27,7 +27,15 @@ class TransactionsHomeScreen extends ConsumerStatefulWidget {
 class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen> with SingleTickerProviderStateMixin {
   static const _calendarTab = 1;
   static const _monthlyTab = 2;
-  late final TabController _tab = TabController(length: 5, vsync: this);
+  late final TabController _tab = TabController(length: 4, vsync: this);
+
+  @override
+  void initState() {
+    super.initState();
+    // A tour that is already running decides which tab shows (the Journal may be built after it).
+    final want = ref.read(tourJournalTabProvider);
+    if (want != null && want >= 0 && want < _tab.length) _tab.index = want;
+  }
 
   @override
   void dispose() {
@@ -38,6 +46,13 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    // Double tap on the Journal button in the bottom bar: back to Days.
+    ref.listen<int>(journalDaysRequestProvider, (_, _) {
+      if (_tab.index != 0) _tab.animateTo(0);
+    });
+    ref.listen<int?>(tourJournalTabProvider, (_, want) {
+      if (want != null && want >= 0 && want < _tab.length && want != _tab.index) _tab.animateTo(want);
+    });
     final filterOn = ref.watch(txFilterProvider).isActive;
     final month = ref.watch(selectedMonthProvider);
     final notifier = ref.read(selectedMonthProvider.notifier);
@@ -92,11 +107,11 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
         TabBar(
           key: tourKey(TourTarget.transTabs),
           controller: _tab,
-          // Five equal tabs spread across the full width, so they sit centred on any screen. A word
+          // Four equal tabs spread across the full width, so they sit centred on any screen. A word
           // scales down a little on a narrow phone or large text rather than being cut.
           labelPadding: const EdgeInsets.symmetric(horizontal: 2),
           tabs: [
-            for (final (i, name) in [l.tabDaily, l.tabCalendar, l.tabMonthly, l.tabSummary, l.tabDescription].indexed)
+            for (final (i, name) in [l.tabDaily, l.tabCalendar, l.tabMonthly, l.tabSummary].indexed)
               Tab(
                 key: i == 1 ? tourKey(TourTarget.tabCalendar) : null,
                 child: FittedBox(fit: BoxFit.scaleDown, child: Text(name, maxLines: 1, softWrap: false)),
@@ -104,7 +119,7 @@ class _TransactionsHomeScreenState extends ConsumerState<TransactionsHomeScreen>
           ],
         ),
         Expanded(
-          child: TabBarView(controller: _tab, children: const [DailyView(), CalendarView(), MonthlyView(), SummaryView(), DescriptionView()]),
+          child: TabBarView(controller: _tab, children: const [DailyView(), CalendarView(), MonthlyView(), SummaryView()]),
         ),
       ]),
     );

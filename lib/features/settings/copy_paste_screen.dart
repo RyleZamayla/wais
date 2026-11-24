@@ -20,7 +20,6 @@ class CopyPasteScreen extends ConsumerWidget {
         row(l.copyAmount, SettingKeys.copyAmount),
         row(l.copyCategory, SettingKeys.copyCategory),
         row(l.copyNote, SettingKeys.copyNote),
-        row(l.copyDescription, SettingKeys.copyDescription),
         row(l.copyTags, SettingKeys.copyTags),
       ]),
     );

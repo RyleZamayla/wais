@@ -148,6 +148,10 @@ void main() {
     await settle(tester);
     expect(find.text('Mia wedding'), findsWidgets); // pre-selected from the event screen
     expect(find.text('Budget item'), findsNothing); // the category decides, there is no second picker
+    await tester.tap(find.text('Select account').first);
+    await settle(tester);
+    await tester.tap(find.text('Wallet').last);
+    await settle(tester);
     await tester.enterText(find.byType(TextFormField).first, '500');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await settle(tester);
@@ -413,6 +417,10 @@ void regressions() {
     await tester.tap(find.byTooltip('Add'));
     await settle(tester);
     await tester.tap(find.byKey(const Key('event-add-expense')));
+    await settle(tester);
+    await tester.tap(find.text('Select account').first);
+    await settle(tester);
+    await tester.tap(find.text('Wallet').last);
     await settle(tester);
     await tester.enterText(find.byType(TextFormField).first, '250');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));

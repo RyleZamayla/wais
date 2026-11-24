@@ -134,7 +134,6 @@ void main() {
       }
       await tester.tap(find.widgetWithText(SwitchListTile, 'Note'));
       await tester.tap(find.widgetWithText(SwitchListTile, 'Tags'));
-      await tester.tap(find.widgetWithText(SwitchListTile, 'Description'));
       await settle(tester);
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
@@ -150,7 +149,7 @@ void main() {
       expect(tester.widget<TextFormField>(find.widgetWithText(TextFormField, 'Amount')).controller!.text, '50.00'); // still copied
       expect(find.text('Food'), findsOneWidget); // category copied
       expect(tester.widget<TextField>(find.widgetWithText(TextField, 'Note')).controller!.text, '');
-      expect(tester.widget<TextField>(find.widgetWithText(TextField, 'Description')).controller!.text, '');
+      expect(find.widgetWithText(TextField, 'Description'), findsNothing); // the form has no description any more
       expect(find.widgetWithText(InputChip, 'Work'), findsNothing);
       expect(id, isNonZero);
 

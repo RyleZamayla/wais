@@ -119,7 +119,6 @@ void main() {
             'Calendar',
             'Months',
             'Overview',
-            'Details',
             'Days',
           ]) {
             await tester.tap(find.widgetWithText(Tab, t));

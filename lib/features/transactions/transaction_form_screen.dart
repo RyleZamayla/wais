@@ -14,6 +14,8 @@ import '../../core/utils/period.dart';
 import '../../core/utils/recurrence.dart';
 import '../../l10n/app_localizations.dart';
 import '../events/event_widgets.dart';
+import '../tour/tour_controller.dart';
+import '../tour/tour_targets.dart';
 import 'transaction_pickers.dart';
 
 /// Add a transaction, edit one ([txId]), or add a copy of one ([copyFromId]).
@@ -34,7 +36,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   final _amount = TextEditingController();
   final _fee = TextEditingController();
   final _note = TextEditingController();
-  final _desc = TextEditingController();
   final _noteFocus = FocusNode();
   final _amountFocus = FocusNode();
   final _feeFocus = FocusNode();
@@ -42,7 +43,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   TxType _type = TxType.expense;
   DateTime _date = dateOnly(DateTime.now());
   int? _accountId, _toAccountId, _categoryId, _eventId, _eventItemId;
-  int? _lastAccountId;
   final Set<int> _tagIds = {};
   List<String> _photos = [];
   RecurrenceDraft? _recurrence;
@@ -92,13 +92,12 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       _load(loadId);
     } else {
       _eventId = widget.initialEventId;
-      _loadLastAccount();
     }
   }
 
   @override
   void dispose() {
-    for (final c in [_amount, _fee, _note, _desc, _rate]) {
+    for (final c in [_amount, _fee, _note, _rate]) {
       c.dispose();
     }
     _noteFocus.dispose();
@@ -119,11 +118,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     } else if (m > 0) {
       ctrl.text = _plain(m);
     }
-  }
-
-  Future<void> _loadLastAccount() async {
-    final v = await ref.read(settingsRepoProvider).get(SettingKeys.lastAccountId);
-    if (mounted) setState(() => _lastAccountId = int.tryParse(v ?? ''));
   }
 
   Future<void> _load(int id) async {
@@ -154,7 +148,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       _amount.text = keep(SettingKeys.copyAmount) ? _plain(foreign != null && r.foreignAmount != null ? r.foreignAmount! : r.amount) : '';
       _fee.text = r.feeMinor > 0 && keep(SettingKeys.copyAmount) ? _plain(r.feeMinor) : '';
       _note.text = keep(SettingKeys.copyNote) ? (r.note ?? '') : '';
-      _desc.text = keep(SettingKeys.copyDescription) ? (r.description ?? '') : '';
       if (keep(SettingKeys.copyTags)) _tagIds.addAll(d.tagIds);
       _eventId = r.eventId;
       _eventItemId = r.eventItemId;
@@ -244,12 +237,8 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
 
   String _plain(int minor) => MoneyFormatter(AppCurrency.php).plain(minor); // with thousands separators, as the field shows them
 
-  int? _resolvedAccount(List<AccountInfo> accounts) {
-    if (_accountId != null) return _accountId;
-    final visible = accounts.where((a) => !a.hidden).toList();
-    if (visible.any((a) => a.id == _lastAccountId)) return _lastAccountId;
-    return visible.isEmpty ? null : visible.first.id;
-  }
+  /// A new transaction starts with no account; the user picks one.
+  int? _resolvedAccount(List<AccountInfo> accounts) => _accountId;
 
   void _setType(TxType t) {
     if (t == _type) return;
@@ -327,7 +316,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     _saving = true;
     try {
       final note = _note.text.trim();
-      final desc = _desc.text.trim();
       final typedAmount = parseMinor(_amount.text)!;
       final rate = _isForeign ? double.parse(_rate.text.trim()) : null;
       final draft = TxDraft(
@@ -343,7 +331,8 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
         categoryId: isTransfer ? null : _categoryId,
         feeMinor: isTransfer ? (parseMinor(_fee.text) ?? 0) : 0,
         note: note.isEmpty ? null : note,
-        description: desc.isEmpty ? null : desc,
+        // The form no longer has a description (the note covers it); one entered earlier is kept.
+        description: _existing?.record.description,
         tagIds: _tagIds.toList(),
         photoPaths: _photos,
         recurrence: _recurrence,
@@ -356,7 +345,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       } else {
         await repo.add(draft);
       }
-      await ref.read(settingsRepoProvider).set(SettingKeys.lastAccountId, '$accountId');
       if (mounted) context.pop();
     } finally {
       _saving = false;
@@ -525,6 +513,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     final hasRule = _existing?.record.recurringRuleId != null;
     final main = ref.watchCurrency();
     final typed = parseMinor(_amount.text);
+    // The tour points at the amount and currency while it runs. The keys are global, so they stay off
+    // otherwise: two forms can be open at once (Copy from an edit screen).
+    final touring = ref.watch(tourProvider) != null;
 
     return Scaffold(
       appBar: appBar,
@@ -547,6 +538,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             ),
             const SizedBox(height: 16),
             Container(
+              key: touring ? tourKey(TourTarget.formAmount) : null,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
               child: MoneyTextField(
@@ -563,6 +555,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   prefix: isTransfer
                       ? Text('${main.symbol} ', style: TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: typeColor))
                       : Tooltip(
+                          key: touring ? tourKey(TourTarget.formCurrency) : null,
                           message: l.fxCurrencyTitle,
                           child: InkWell(
                             key: const Key('currencyButton'),
@@ -610,6 +603,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 icon: Icons.account_balance_wallet_outlined,
                 label: l.account,
                 value: acct(accountId)?.name ?? l.selectAccount,
+                dimValue: accountId == null,
                 error: _submitted && accountId == null ? l.accountRequired : null,
                 onTap: () async {
                   final a = await showAccountSheet(context, ref, selectedId: accountId);
@@ -746,14 +740,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   },
                 ),
               ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _desc,
-              minLines: 2,
-              maxLines: 5,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l.descriptionHint, alignLabelWithHint: true),
             ),
             const SizedBox(height: 12),
             Wrap(

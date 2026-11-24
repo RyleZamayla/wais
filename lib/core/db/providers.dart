@@ -65,12 +65,10 @@ class SettingKeys {
   static const currency = 'currency';
   static const monthStartDay = 'month_start_day';
   static const locale = 'locale';
-  static const lastAccountId = 'last_account_id';
   static const firstWeekday = 'first_weekday'; // DateTime.sunday (7) or DateTime.monday (1)
   static const copyAmount = 'copy_amount';
   static const copyCategory = 'copy_category';
   static const copyNote = 'copy_note';
-  static const copyDescription = 'copy_description';
   static const copyTags = 'copy_tags';
   static const reminderEnabled = 'reminder_enabled';
   static const reminderHour = 'reminder_hour';
