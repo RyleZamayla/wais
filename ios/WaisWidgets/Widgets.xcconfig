@@ -1,0 +1,2 @@
+// Takes the app's version from Flutter so the widgets always carry the same version as the app.
+#include "../Flutter/Generated.xcconfig"
