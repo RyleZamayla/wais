@@ -47,6 +47,3 @@ app.*.map.json
 # Reference screenshots contain personal figures; keep them out of git
 docs/reference/
 .DS_Store
-
-# Generated store screenshots, posters and widget mock-ups (see tool/)
-store_screenshots/
