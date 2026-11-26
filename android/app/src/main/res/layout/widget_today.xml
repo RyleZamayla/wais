@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/today_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:padding="@dimen/widget_padding">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <TextView android:id="@+id/today_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginEnd="34dp" android:text="@string/widget_today" android:maxLines="1"
+            android:fontFamily="sans-serif-medium" android:textSize="13sp" android:textColor="@color/widget_on_surface_variant" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="2dp">
+            <TextView android:id="@+id/today_amount" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical|start" android:maxLines="1" android:text="₱485"
+                android:textColor="@color/widget_on_surface" android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="34sp" android:autoSizeStepGranularity="1sp" />
+            <TextView android:id="@+id/today_amount_over" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical|start" android:maxLines="1" android:text="₱485" android:visibility="gone"
+                android:textColor="@color/widget_error" android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="34sp" android:autoSizeStepGranularity="1sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_note" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Logged today" android:maxLines="1" android:ellipsize="end" android:textSize="12sp" android:textColor="@color/widget_on_surface_variant" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <ImageView android:id="@+id/today_week" android:layout_width="match_parent" android:layout_height="36dp"
+            android:layout_marginBottom="8dp" android:scaleType="fitStart" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/today_streak" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="12-day streak" android:maxLines="1" android:ellipsize="end" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/widget_streak" />
+            <TextView android:id="@+id/today_streak_idle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="12-day streak" android:maxLines="1" android:ellipsize="end" android:textSize="13sp" android:visibility="gone"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/widget_on_surface_variant" />
+        </FrameLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/today_add" android:layout_width="30dp" android:layout_height="30dp"
+        android:layout_gravity="top|end" android:background="@drawable/widget_chip" android:padding="6dp"
+        android:src="@drawable/ic_widget_plus" android:contentDescription="@string/widget_add" />
+</FrameLayout>

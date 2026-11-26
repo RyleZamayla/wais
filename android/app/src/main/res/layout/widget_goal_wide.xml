@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/goal_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="@dimen/widget_padding">
+    <FrameLayout android:layout_width="wrap_content" android:layout_height="match_parent">
+        <ImageView android:id="@+id/goal_ring" android:layout_width="104dp" android:layout_height="match_parent"
+            android:scaleType="fitCenter" android:contentDescription="@null" />
+        <TextView android:id="@+id/goal_big" android:layout_width="104dp" android:layout_height="match_parent"
+            android:gravity="center" android:maxLines="2" android:padding="24dp" android:text="58%"
+            android:textColor="@color/widget_on_surface" android:fontFamily="sans-serif-medium"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="22sp" android:autoSizeStepGranularity="1sp" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="16dp" android:orientation="vertical">
+        <TextView android:id="@+id/goal_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Emergency fund" android:maxLines="2" android:ellipsize="end"
+            android:textColor="@color/widget_on_surface" android:fontFamily="sans-serif-medium" android:textSize="17sp" />
+        <TextView android:id="@+id/goal_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="₱176.2k of ₱300k" android:maxLines="1" android:ellipsize="end"
+            android:textSize="14sp" android:textColor="@color/widget_on_surface_variant" />
+    </LinearLayout>
+</LinearLayout>

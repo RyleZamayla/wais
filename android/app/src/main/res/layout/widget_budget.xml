@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/budget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="@dimen/widget_padding">
+    <TextView android:id="@+id/budget_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/widget_budget" android:maxLines="1" android:fontFamily="sans-serif-medium" android:textSize="13sp" android:textColor="@color/widget_on_surface_variant" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="2dp">
+            <TextView android:id="@+id/budget_big" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical|start" android:maxLines="1" android:text="₱14,000"
+                android:textColor="@color/widget_on_surface" android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="34sp" android:autoSizeStepGranularity="1sp" />
+            <TextView android:id="@+id/budget_big_over" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical|start" android:maxLines="1" android:text="₱14,000" android:visibility="gone"
+                android:textColor="@color/widget_error" android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="34sp" android:autoSizeStepGranularity="1sp" />
+        </FrameLayout>
+    <TextView android:id="@+id/budget_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="left of ₱75,000" android:maxLines="1" android:ellipsize="end" android:textSize="12sp" android:textColor="@color/widget_on_surface_variant" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <ImageView android:id="@+id/budget_bar" android:layout_width="match_parent" android:layout_height="8dp"
+        android:scaleType="fitXY" android:contentDescription="@null" />
+    <TextView android:id="@+id/budget_days" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="5 days left" android:maxLines="1" android:textSize="13sp"
+        android:fontFamily="sans-serif-medium" android:textColor="@color/widget_on_surface" />
+</LinearLayout>

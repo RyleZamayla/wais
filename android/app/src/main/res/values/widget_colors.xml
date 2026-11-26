@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget colours. Surfaces and text follow the phone's theme (Material You on Android 12+);
+     the data colours stay WAIS's own so a figure always looks like WAIS. -->
+<resources>
+    <color name="widget_surface">#FFF2F5F8</color>
+    <color name="widget_on_surface">#FF111A22</color>
+    <color name="widget_on_surface_variant">#FF55626E</color>
+    <color name="widget_streak">#FF9A5B00</color>
+    <color name="widget_error">#FFC0344F</color>
+    <color name="widget_accent">#FF22B3A5</color>
+    <color name="widget_on_accent">#FF0B1A20</color>
+</resources>

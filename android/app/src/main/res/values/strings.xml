@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today">Today</string>
+    <string name="widget_budget">Budget</string>
+    <string name="widget_add">Add</string>
+    <string name="widget_open_to_set_up">Open WAIS to set up</string>
+    <string name="widget_today_desc">Today\'s spending and your logging streak, with a button to add an entry.</string>
+    <string name="widget_budget_desc">What is left of this month\'s budget.</string>
+    <string name="widget_goal_desc">Progress towards one of your savings goals.</string>
+    <string name="widget_quick_add_desc">One tap to log an expense.</string>
+</resources>
