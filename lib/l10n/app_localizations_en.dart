@@ -2144,4 +2144,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTourSubtitle => 'A guided walkthrough you can take any time';
+
+  @override
+  String get widgetsTitle => 'Home screen widgets';
+
+  @override
+  String get widgetsSubtitle => 'Streak, budget and goals at a glance';
+
+  @override
+  String get widgetsHelp =>
+      'Add a WAIS widget from your home screen\'s widget picker. Widgets show what the app last knew, so open WAIS now and then to refresh them.';
+
+  @override
+  String get widgetsHelpIos =>
+      'Touch and hold your home screen (or lock screen), tap + (or Customise), then choose WAIS. Widgets show what the app last knew, so open WAIS now and then to refresh them.';
+
+  @override
+  String get widgetsHideAmounts => 'Hide amounts on widgets';
+
+  @override
+  String get widgetsHideAmountsHelp =>
+      'Show dots instead of money. Always on while the app passcode is on.';
+
+  @override
+  String get widgetsLockedNote =>
+      'Amounts stay hidden because the passcode is on.';
+
+  @override
+  String get widgetsAddToHome => 'Add to home screen';
+
+  @override
+  String get widgetsAddCouldNot =>
+      'Your launcher did not let WAIS add it. Add it from the widget picker instead.';
+
+  @override
+  String get widgetKindToday => 'Today and streak';
+
+  @override
+  String get widgetKindBudget => 'Month budget';
+
+  @override
+  String get widgetKindGoal => 'Savings goal';
+
+  @override
+  String get widgetKindQuickAdd => 'Quick add';
+
+  @override
+  String get widgetToday => 'Today';
+
+  @override
+  String get widgetLogged => 'Logged today';
+
+  @override
+  String get widgetNothingLogged => 'Nothing logged yet';
+
+  @override
+  String get widgetBudget => 'Budget';
+
+  @override
+  String widgetLeftOf(String total) {
+    return 'left of $total';
+  }
+
+  @override
+  String get widgetOverBudget => 'over budget';
+
+  @override
+  String widgetOverBy(String total) {
+    return 'over $total';
+  }
+
+  @override
+  String widgetDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetSetBudget => 'Set a monthly budget';
+
+  @override
+  String get widgetNoGoal => 'Add a savings goal';
+
+  @override
+  String get widgetGoalReached => 'Goal reached';
+
+  @override
+  String widgetGoalOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get widgetAdd => 'Add';
+
+  @override
+  String get widgetOpenToUpdate => 'Open WAIS to update';
+
+  @override
+  String get widgetSpent => 'spent';
 }

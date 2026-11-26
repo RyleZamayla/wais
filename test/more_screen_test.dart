@@ -21,6 +21,7 @@ void main() {
     ('Main currency', 'Main currency'),
     ('Reminder', 'Reminder'),
     ('Style', 'Style'),
+    ('Home screen widgets', 'Home screen widgets'),
     ('Language', 'Language'),
     ('About WAIS', 'About WAIS'),
   ];

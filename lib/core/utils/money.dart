@@ -50,6 +50,12 @@ class MoneyFormatter {
     return minor < 0 && units > 0 ? '-$body' : body;
   }
 
+  /// Whole units only, for glanceable places such as widgets: 1234.56 -> "₱1,235".
+  String whole(int minor) => '${minor < 0 && (minor.abs() / 100).round() > 0 ? '-' : ''}${currency.symbol}${_whole.format((minor.abs() / 100).round())}';
+
+  /// Shortest form: whole units, then k / M (see [compact]): 17622000 -> "₱176.2k".
+  String short(int minor) => '${compact(minor).startsWith('-') ? '-' : ''}${currency.symbol}${compact(minor.abs())}';
+
   /// "₱1,234.56" (negative: "-₱1,234.56").
   String withSymbol(int minor) {
     final abs = minor.abs();

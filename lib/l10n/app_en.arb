@@ -1176,5 +1176,64 @@
   "setup_passcode": "Set a passcode",
   "setup_goal": "Create a savings goal",
   "appTourTitle": "App tour",
-  "appTourSubtitle": "A guided walkthrough you can take any time"
+  "appTourSubtitle": "A guided walkthrough you can take any time",
+  "widgetsTitle": "Home screen widgets",
+  "widgetsSubtitle": "Streak, budget and goals at a glance",
+  "widgetsHelp": "Add a WAIS widget from your home screen's widget picker. Widgets show what the app last knew, so open WAIS now and then to refresh them.",
+  "widgetsHelpIos": "Touch and hold your home screen (or lock screen), tap + (or Customise), then choose WAIS. Widgets show what the app last knew, so open WAIS now and then to refresh them.",
+  "widgetsHideAmounts": "Hide amounts on widgets",
+  "widgetsHideAmountsHelp": "Show dots instead of money. Always on while the app passcode is on.",
+  "widgetsLockedNote": "Amounts stay hidden because the passcode is on.",
+  "widgetsAddToHome": "Add to home screen",
+  "widgetsAddCouldNot": "Your launcher did not let WAIS add it. Add it from the widget picker instead.",
+  "widgetKindToday": "Today and streak",
+  "widgetKindBudget": "Month budget",
+  "widgetKindGoal": "Savings goal",
+  "widgetKindQuickAdd": "Quick add",
+  "widgetToday": "Today",
+  "widgetLogged": "Logged today",
+  "widgetNothingLogged": "Nothing logged yet",
+  "widgetBudget": "Budget",
+  "widgetLeftOf": "left of {total}",
+  "@widgetLeftOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetOverBudget": "over budget",
+  "widgetOverBy": "over {total}",
+  "@widgetOverBy": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetDaysLeft": "{n, plural, =1{1 day left} other{{n} days left}}",
+  "@widgetDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetSetBudget": "Set a monthly budget",
+  "widgetNoGoal": "Add a savings goal",
+  "widgetGoalReached": "Goal reached",
+  "widgetGoalOf": "{saved} of {target}",
+  "@widgetGoalOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAdd": "Add",
+  "widgetOpenToUpdate": "Open WAIS to update",
+  "widgetSpent": "spent"
 }

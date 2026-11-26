@@ -31,7 +31,7 @@ flutter test
 Money is integer minor units. The app name lives in `lib/core/constants.dart`.
 
 ## The name and mark
-WAIS stands for **W**allet, **A**ccounts, **I**ncome and **S**pending. The app shows this through its mark instead of spelling it out: four tiles, each with its own colour and glyph (amber wallet, teal bank, mint arrow in, rose arrow out). The same colours are used for income and expense across the app. The mark is `lib/core/widgets/wais_mark.dart` (also on the lock screen and About screen), and `python3 tool/make_icons.py` redraws the app icons from the same shapes (needs Pillow).
+WAIS stands for **W**allet, **A**ccounts, **I**ncome and **S**pending. The mark is a W that zigzags down and up, like money going out and coming in. Its four strokes carry the four ideas in their own colours (amber, teal, mint, rose), the same colours used for income and expense across the app. The mark is `lib/core/widgets/wais_mark.dart` (lock screen, About, More). `python3 tool/make_icons.py` redraws the iOS and Android launcher icons (including the Android adaptive and themed layers), the 512 px Play Store icon and the W on its own for widgets in `store_assets/` (needs Pillow). Keep the W's corners in `make_icons.py` and `wais_mark.dart` in step.
 The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the database file name (`cashcompass`) keep the app's first name on purpose, so existing installs and data are not lost.
 
 ## Features
@@ -43,10 +43,13 @@ The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the da
 - Calculator keypad: amount and fee fields take formulas such as `120 + 45.50` or `300 ÷ 4` (+ − × ÷), worked out with = or Done, so there is no need to switch apps.
 - Engagement: logging streak (with "nothing to log today" days), savings goals, weekly recap, milestones, evening reminder that skips a day already logged, and a getting-started checklist.
 - App tour: an interactive 29-step walkthrough that lights up the real buttons. Always available under More > App tour (`lib/features/tour/`).
+- Home screen widgets (Android and iOS): Today and streak (with a 7-day chart), Month budget, Savings goal and Quick add; on iOS also as lock screen widgets. The app hands the widgets finished text and numbers (`lib/core/services/home_widgets.dart`, `widget_snapshot.dart`, kept current by `home_widget_sync.dart`); the native side only draws them, so it never touches the database: Android in `android/app/src/main/kotlin/.../widgets/`, iOS in `ios/WaisWidgets/` (SwiftUI/WidgetKit; `tool/render_ios_widgets.sh` draws the views to PNGs). Taps open the app through `wais://app/<route>`. More > Home screen widgets has the hide-amounts switch, and on Android add buttons (iOS has no such API).
+  iOS needs the App Group `group.com.ryle.cashcompass` on both `com.ryle.cashcompass` and `com.ryle.cashcompass.WaisWidgets` for the signing team (Xcode's automatic signing registers it). The extension takes its version from Flutter through `ios/WaisWidgets/Widgets.xcconfig`.
 - More: main currency, transaction/period settings, repeats and installments (including "first Monday"-style monthly repeats), event budgets, savings goals, milestones, backup/restore/reset, passcode and Face ID, daily reminder, style (dark/light/auto and accent colour), language.
 
 ## Things to know
 - Almost everything stays on the device. The one exception: looking up an exchange rate for a foreign-currency transaction asks the free Frankfurter service (`api.frankfurter.dev`), sending only the two currency codes and the date. If it cannot be reached, you type the rate yourself.
+- Widgets show what the app last knew, so a figure for an earlier day or month shows a dash until the app is opened. Amounts turn to dots while the app passcode is on, or when the user switches Hide amounts on.
 - Backups are plain zip files and are **not encrypted**; keep them somewhere safe.
 - Changing the main currency only changes the label; stored amounts are not converted.
 - Not built yet: the "carry-over" setting, extra languages (add `lib/l10n/app_<locale>.arb`), and the custom features in `docs/ideas.md` section 8.

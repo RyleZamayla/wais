@@ -3729,6 +3729,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A guided walkthrough you can take any time'**
   String get appTourSubtitle;
+
+  /// No description provided for @widgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen widgets'**
+  String get widgetsTitle;
+
+  /// No description provided for @widgetsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak, budget and goals at a glance'**
+  String get widgetsSubtitle;
+
+  /// No description provided for @widgetsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a WAIS widget from your home screen\'s widget picker. Widgets show what the app last knew, so open WAIS now and then to refresh them.'**
+  String get widgetsHelp;
+
+  /// No description provided for @widgetsHelpIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold your home screen (or lock screen), tap + (or Customise), then choose WAIS. Widgets show what the app last knew, so open WAIS now and then to refresh them.'**
+  String get widgetsHelpIos;
+
+  /// No description provided for @widgetsHideAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts on widgets'**
+  String get widgetsHideAmounts;
+
+  /// No description provided for @widgetsHideAmountsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show dots instead of money. Always on while the app passcode is on.'**
+  String get widgetsHideAmountsHelp;
+
+  /// No description provided for @widgetsLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts stay hidden because the passcode is on.'**
+  String get widgetsLockedNote;
+
+  /// No description provided for @widgetsAddToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get widgetsAddToHome;
+
+  /// No description provided for @widgetsAddCouldNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your launcher did not let WAIS add it. Add it from the widget picker instead.'**
+  String get widgetsAddCouldNot;
+
+  /// No description provided for @widgetKindToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today and streak'**
+  String get widgetKindToday;
+
+  /// No description provided for @widgetKindBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Month budget'**
+  String get widgetKindBudget;
+
+  /// No description provided for @widgetKindGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goal'**
+  String get widgetKindGoal;
+
+  /// No description provided for @widgetKindQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get widgetKindQuickAdd;
+
+  /// No description provided for @widgetToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetToday;
+
+  /// No description provided for @widgetLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged today'**
+  String get widgetLogged;
+
+  /// No description provided for @widgetNothingLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet'**
+  String get widgetNothingLogged;
+
+  /// No description provided for @widgetBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get widgetBudget;
+
+  /// No description provided for @widgetLeftOf.
+  ///
+  /// In en, this message translates to:
+  /// **'left of {total}'**
+  String widgetLeftOf(String total);
+
+  /// No description provided for @widgetOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'over budget'**
+  String get widgetOverBudget;
+
+  /// No description provided for @widgetOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'over {total}'**
+  String widgetOverBy(String total);
+
+  /// No description provided for @widgetDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day left} other{{n} days left}}'**
+  String widgetDaysLeft(int n);
+
+  /// No description provided for @widgetSetBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly budget'**
+  String get widgetSetBudget;
+
+  /// No description provided for @widgetNoGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a savings goal'**
+  String get widgetNoGoal;
+
+  /// No description provided for @widgetGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get widgetGoalReached;
+
+  /// No description provided for @widgetGoalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String widgetGoalOf(String saved, String target);
+
+  /// No description provided for @widgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get widgetAdd;
+
+  /// No description provided for @widgetOpenToUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WAIS to update'**
+  String get widgetOpenToUpdate;
+
+  /// No description provided for @widgetSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'spent'**
+  String get widgetSpent;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ import 'package:drift/drift.dart' show OrderingTerm, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_attachment_files.dart';
@@ -70,7 +71,7 @@ class Harness {
 /// [beforeLaunch] runs against the database and the fake keychain before the app starts, for
 /// states such as "a passcode was already set when the app was opened".
 Future<Harness> bootApp(WidgetTester tester,
-    {bool tall = true, bool backgroundTasks = false, Future<void> Function(AppDatabase db, FakeLockStore store)? beforeLaunch}) async {
+    {bool tall = true, bool backgroundTasks = false, Future<void> Function(AppDatabase db, FakeLockStore store)? beforeLaunch, List<Override> overrides = const []}) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   if (tall) useTallScreen(tester);
   final db = AppDatabase(NativeDatabase.memory());
@@ -98,6 +99,7 @@ Future<Harness> bootApp(WidgetTester tester,
       // Background database work started in the fake-time zone can stall later real database calls,
       // so it is off unless a test asks for it (and then makes no real database calls of its own).
       backgroundTasksEnabledProvider.overrideWithValue(backgroundTasks),
+      ...overrides,
     ],
     child: const WaisApp(),
   ));

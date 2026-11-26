@@ -9,6 +9,7 @@ import '../services/attachment_files.dart';
 import '../services/backup_picker.dart';
 import '../services/file_sharer.dart';
 import '../services/fx_service.dart';
+import '../services/home_widgets.dart';
 import '../services/reminder_scheduler.dart';
 import '../utils/money.dart';
 import 'tables.dart';
@@ -46,6 +47,7 @@ class UnlockedNotifier extends Notifier<bool> {
 final unlockedProvider = NotifierProvider<UnlockedNotifier, bool>(UnlockedNotifier.new);
 
 final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => DeviceReminderScheduler());
+final homeWidgetBridgeProvider = Provider<HomeWidgetBridge>((ref) => ChannelHomeWidgetBridge());
 /// Looks up exchange rates for a date. Replaced by a fake in tests, so they never touch the network.
 final fxServiceProvider = Provider<FxRateService>((ref) => FrankfurterFxService());
 final fileSharerProvider = Provider<FileSharer>((ref) => DeviceFileSharer());
@@ -78,6 +80,7 @@ class SettingKeys {
   static const themeMode = 'theme_mode';
   static const lockEnabled = 'lock_enabled'; // mirrors "a passcode is set" for the UI; the code itself is in secure storage
   static const lockBiometrics = 'lock_biometrics';
+  static const widgetHideAmounts = 'widget_hide_amounts'; // widgets show dots instead of money
   static const lastRecurringRun = 'last_recurring_run';
   /// Days the user marked "nothing to log", as comma-separated yyyy-MM-dd dates (keeps the streak going).
   static const restDays = 'streak_rest_days';

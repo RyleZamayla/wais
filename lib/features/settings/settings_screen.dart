@@ -91,6 +91,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.payments_outlined, l.mainCurrency, '/more/currency', subtitle: l.currencyOption(main.code, main.symbol)),
         tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', key: tourKey(TourTarget.moreReminder), subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style', key: tourKey(TourTarget.moreStyle)),
+        tile(Icons.widgets_outlined, l.widgetsTitle, '/more/widgets', subtitle: l.widgetsSubtitle),
         tile(Icons.language, l.languageSetting, '/more/language'),
         tile(Icons.info_outline, l.aboutSetting, '/more/about'),
         if (kDebugMode)
