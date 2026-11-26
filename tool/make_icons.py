@@ -1,55 +1,72 @@
-"""Draws the WAIS app icon and writes every iOS and Android launcher size.
+"""Draws the WAIS app icon (the zigzag W) and writes every launcher size.
 
 Run from the project root:  python3 tool/make_icons.py
-The glyph shapes are the same fractions used in lib/core/widgets/wais_mark.dart.
+The W is four strokes, one per colour of the app's name (Wallet amber, Accounts teal, Income mint,
+Spending rose). It zigzags down and up like money going out and coming in.
+The same shape is drawn in lib/core/widgets/wais_mark.dart: keep the two in step.
+
+Writes:  iOS AppIcon set, Android legacy mipmaps, the Android adaptive icon layers (foreground,
+background, one-colour layer for themed icons), the 512 px Play Store icon, and store_assets/ with
+the W on its own (colour and one-colour) for widgets and marketing.
 """
 import json, os
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
-BG = (30, 49, 64)  # icon background: lighter than the app's navy so the edge shows on dark wallpapers
-INK_NAVY = (15, 26, 36)
+BG = (30, 49, 64)  # lighter than the app's navy so the edge shows on dark wallpapers
 COLORS = [(255, 180, 84), (46, 196, 182), (61, 220, 151), (240, 100, 126)]
-INK = INK_NAVY
+GLOW = (46, 196, 182)
+# Corners of the W as fractions of the icon, and the stroke width. The W is centred on the icon.
+POINTS = [(0.17, 0.27), (0.335, 0.73), (0.5, 0.40), (0.665, 0.73), (0.83, 0.27)]
+STROKE = 0.115
 SS = 4  # supersampling
 
 
-def tile(d, ox, oy, t, part):
-    color = COLORS[part]
-    d.rounded_rectangle([ox, oy, ox + t, oy + t], radius=t * 0.26, fill=color)
-
-    def R(l, tp, r, b): return [ox + l * t, oy + tp * t, ox + r * t, oy + b * t]
-    def P(pts): return [(ox + x * t, oy + y * t) for x, y in pts]
-    if part == 0:
-        d.rounded_rectangle(R(.14, .30, .86, .80), radius=.10 * t, fill=INK)
-        c, rad = (ox + .70 * t, oy + .55 * t), .06 * t
-        d.ellipse([c[0] - rad, c[1] - rad, c[0] + rad, c[1] + rad], fill=color)
-    elif part == 1:
-        d.polygon(P([(.5, .14), (.88, .38), (.12, .38)]), fill=INK)
-        for x in (.20, .44, .68):
-            d.rectangle(R(x, .46, x + .12, .72), fill=INK)
-        d.rectangle(R(.14, .78, .86, .86), fill=INK)
-    elif part == 2:
-        d.rectangle(R(.43, .16, .57, .52), fill=INK)
-        d.polygon(P([(.25, .46), (.75, .46), (.5, .74)]), fill=INK)
-        d.rectangle(R(.20, .80, .80, .88), fill=INK)
-    else:
-        d.rectangle(R(.20, .12, .80, .20), fill=INK)
-        d.rectangle(R(.43, .48, .57, .84), fill=INK)
-        d.polygon(P([(.25, .54), (.75, .54), (.5, .26)]), fill=INK)
-
-
-def master(px=1024, margin=0.0):
-    """Square icon, opaque (iOS rounds the corners itself). margin shrinks the mark for Android."""
-    n = px * SS
-    img = Image.new("RGB", (n, n), BG)
-    d = ImageDraw.Draw(img)
-    inner = n * (1 - 2 * margin)
-    o = n * margin
-    pad, gap = inner * 0.09, inner * 0.06
-    t = (inner - 2 * pad - gap) / 2
+def draw_w(d, n, colors=None, scale=1.0):
+    """The W on a square of side n; scale < 1 shrinks it towards the centre."""
+    pts = [(n / 2 + (x - 0.5) * n * scale, n / 2 + (y - 0.5) * n * scale) for x, y in POINTS]
+    w = STROKE * n * scale
+    cols = colors or COLORS
     for i in range(4):
-        tile(d, o + pad + (i % 2) * (t + gap), o + pad + (i // 2) * (t + gap), t, i)
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        # PIL's wide lines come out thinner than the round ends on a slant, so draw the stroke as a shape
+        dx, dy = x1 - x0, y1 - y0
+        ln = (dx * dx + dy * dy) ** 0.5
+        nx, ny = -dy / ln * w / 2, dx / ln * w / 2
+        d.polygon([(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)], fill=cols[i])
+        for x, y in ((x0, y0), (x1, y1)):
+            d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=cols[i])
+    for i in range(1, 4):  # the joins take the colour of the stroke that goes on from them
+        x, y = pts[i]
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=cols[i])
+
+
+def background(px):
+    n = px * SS
+    img = Image.new("RGBA", (n, n), BG + (255,))
+    glow = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    r = n * 0.38
+    ImageDraw.Draw(glow).ellipse([n * 0.5 - r, n * 0.55 - r, n * 0.5 + r, n * 0.55 + r], fill=GLOW + (60,))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(r * 0.5)))
     return img.resize((px, px), Image.LANCZOS)
+
+
+def w_only(px, colors=None, scale=1.0):
+    n = px * SS
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    draw_w(ImageDraw.Draw(img), n, colors, scale)
+    return img.resize((px, px), Image.LANCZOS)
+
+
+def master(px=1024, scale=1.0):
+    """Square icon, opaque (iOS and Play round the corners themselves)."""
+    img = background(px)
+    img.alpha_composite(w_only(px, scale=scale))
+    return img.convert("RGB")
+
+
+def save(img, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path)
 
 
 ios = "ios/Runner/Assets.xcassets/AppIcon.appiconset"
@@ -59,7 +76,29 @@ with open(f"{ios}/Contents.json") as f:
         px = round(float(im["size"].split("x")[0]) * int(im["scale"].rstrip("x")))
         big.resize((px, px), Image.LANCZOS).save(f"{ios}/{im['filename']}")
 
-android = master(1024, margin=0.06)
+res = "android/app/src/main/res"
+legacy = master(1024, scale=0.9)  # Android before 8 shows the picture as it is, so leave a little margin
 for folder, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
-    android.resize((px, px), Image.LANCZOS).save(f"android/app/src/main/res/mipmap-{folder}/ic_launcher.png")
+    legacy.resize((px, px), Image.LANCZOS).save(f"{res}/mipmap-{folder}/ic_launcher.png")
+
+# Adaptive icon: a 108 dp canvas of which only the middle 66% is always visible, so the W stays inside it.
+SAFE = 0.70
+save(w_only(432, scale=SAFE), f"{res}/drawable-nodpi/ic_launcher_foreground.png")
+save(background(432).convert("RGB"), f"{res}/drawable-nodpi/ic_launcher_background.png")
+save(w_only(432, colors=[(0, 0, 0)] * 4, scale=SAFE), f"{res}/drawable-nodpi/ic_launcher_monochrome.png")
+os.makedirs(f"{res}/mipmap-anydpi-v26", exist_ok=True)
+with open(f"{res}/mipmap-anydpi-v26/ic_launcher.xml", "w") as f:
+    f.write(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@drawable/ic_launcher_background" />\n'
+        '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n'
+        '    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />\n'
+        '</adaptive-icon>\n'
+    )
+
+# Store listing icon and the W on its own (widgets, posters).
+save(master(512, scale=1.0), "store_assets/play_store_icon_512.png")
+save(w_only(1024), "store_assets/mark_w_colour.png")
+save(w_only(1024, colors=[(255, 255, 255)] * 4), "store_assets/mark_w_white.png")
 print("icons written")

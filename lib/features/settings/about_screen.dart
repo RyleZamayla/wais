@@ -4,7 +4,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/wais_mark.dart';
 import '../../l10n/app_localizations.dart';
 
-/// The mark, and what each of its four tiles stands for in the app.
+/// The mark, and what each of its four strokes stands for in the app.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
