@@ -100,9 +100,10 @@ class _CatAvatar extends StatelessWidget {
 }
 
 /// Bottom sheet to add ([existing] == null) or edit a category. [parent] makes it a subcategory.
-Future<void> showCategorySheet(BuildContext context, WidgetRef ref,
+/// Returns the id of a category that was added, or null (cancelled, edited or deleted).
+Future<int?> showCategorySheet(BuildContext context, WidgetRef ref,
     {required TxType type, CategoryInfo? existing, CategoryInfo? parent}) {
-  return showModalBottomSheet<void>(
+  return showModalBottomSheet<int>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -139,12 +140,13 @@ class _CategorySheetState extends ConsumerState<_CategorySheet> {
     }
     final repo = ref.read(categoryRepoProvider);
     final draft = CategoryDraft(name: name, type: widget.type, parentId: widget.parent?.id ?? widget.existing?.parentId, iconIndex: _icon, colorValue: _color);
+    int? addedId;
     if (widget.existing == null) {
-      await repo.add(draft);
+      addedId = await repo.add(draft);
     } else {
       await repo.update(widget.existing!.id, draft);
     }
-    if (mounted) Navigator.pop(context);
+    if (mounted) Navigator.pop(context, addedId);
   }
 
   Future<void> _delete() async {

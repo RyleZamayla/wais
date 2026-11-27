@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/db/providers.dart';
@@ -159,17 +160,22 @@ class EventTile extends ConsumerWidget {
 /// The result of a pick: [id] is null when "no event" / "no item" was chosen.
 typedef EventPick = ({int? id});
 
+class _CreateEvent {
+  const _CreateEvent();
+}
+
+/// Lets the user pick an event (or none), or plan a new one on the spot.
 Future<EventPick?> showEventSheet(
   BuildContext context,
   WidgetRef ref, {
   int? selectedId,
-}) {
+}) async {
   final l = AppLocalizations.of(context)!;
   // Newest first, so the event being planned now is near the top.
   final events = [
     ...(ref.read(eventsProvider).value ?? const <EventInfo>[]),
   ].reversed.toList();
-  return showModalBottomSheet<EventPick>(
+  final picked = await showModalBottomSheet<Object>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -187,6 +193,12 @@ Future<EventPick?> showEventSheet(
                 l.eventPickTitle,
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
+            ),
+            ListTile(
+              key: const Key('new-event'),
+              leading: Icon(Icons.add_circle_outline, color: Theme.of(ctx).colorScheme.primary),
+              title: Text(l.newEvent, style: TextStyle(color: Theme.of(ctx).colorScheme.primary, fontWeight: FontWeight.w600)),
+              onTap: () => Navigator.pop(ctx, const _CreateEvent()),
             ),
             ListTile(
               leading: Icon(Icons.block, color: context.mc.muted),
@@ -219,6 +231,13 @@ Future<EventPick?> showEventSheet(
       ),
     ),
   );
+  if (picked is EventPick) return picked;
+  if (picked is! _CreateEvent || !context.mounted) return null;
+  // The full event form (name, dates, icon, colour, monthly budget) opens on top and hands back the id.
+  final id = await GoRouter.of(context).push<int>('/events/new?pick=1');
+  if (id == null) return null;
+  await ref.read(eventRepoProvider).watchAll().firstWhere((list) => list.any((e) => e.id == id));
+  return (id: id);
 }
 
 /// Progress for every event, computed from the three watched lists.

@@ -75,12 +75,13 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
       creditLimit: isCard ? limit : null,
     );
     final repo = ref.read(accountRepoProvider);
+    int? addedId; // handed back so a picker that opened this form can select the new account
     if (widget.accountId == null) {
-      await repo.addAccount(draft);
+      addedId = await repo.addAccount(draft);
     } else {
       await repo.updateAccount(widget.accountId!, draft);
     }
-    if (mounted) context.pop();
+    if (mounted) context.pop(addedId);
   }
 
   @override

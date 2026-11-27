@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
@@ -11,6 +12,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/category_icons.dart';
 import '../../core/utils/recurrence.dart';
 import '../../l10n/app_localizations.dart';
+import '../settings/category_settings_screen.dart' show showCategorySheet;
 
 String frequencyLabel(AppLocalizations l, Frequency f) => switch (f) {
       Frequency.daily => l.frequencyDaily,
@@ -19,15 +21,29 @@ String frequencyLabel(AppLocalizations l, Frequency f) => switch (f) {
       Frequency.yearly => l.frequencyYearly,
     };
 
-/// Lets the user pick one account. Hidden accounts are offered only if already selected.
-Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int? selectedId, int? excludeId}) {
+/// What a picker sheet returns when the user chose "New …" instead of an existing item.
+class _CreateNew {
+  const _CreateNew();
+}
+
+/// The "New …" row at the top of a picker sheet, for records that are not set up yet.
+Widget _newRow(BuildContext ctx, String label, {Key? key}) => ListTile(
+      key: key,
+      leading: Icon(Icons.add_circle_outline, color: Theme.of(ctx).colorScheme.primary),
+      title: Text(label, style: TextStyle(color: Theme.of(ctx).colorScheme.primary, fontWeight: FontWeight.w600)),
+      onTap: () => Navigator.pop(ctx, const _CreateNew()),
+    );
+
+/// Lets the user pick one account, or add a new one on the spot. Hidden accounts are offered only
+/// if already selected.
+Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int? selectedId, int? excludeId}) async {
   final l = AppLocalizations.of(context)!;
   final fmt = ref.readMoney();
   final groups = ref.read(groupsProvider).value ?? const <AccountGroupInfo>[];
   final accounts = (ref.read(accountsProvider).value ?? const <AccountInfo>[])
       .where((a) => a.id != excludeId && (!a.hidden || a.id == selectedId))
       .toList();
-  return showModalBottomSheet<AccountInfo>(
+  final picked = await showModalBottomSheet<Object>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -36,6 +52,7 @@ Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int?
         constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.7),
         child: ListView(shrinkWrap: true, children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text(l.selectAccount, style: Theme.of(ctx).textTheme.titleMedium)),
+          _newRow(ctx, l.addAccount, key: const Key('new-account')),
           for (final g in groups)
             if (accounts.any((a) => a.groupId == g.id)) ...[
               Padding(
@@ -54,16 +71,24 @@ Future<AccountInfo?> showAccountSheet(BuildContext context, WidgetRef ref, {int?
       ),
     ),
   );
+  if (picked is AccountInfo) return picked;
+  if (picked is! _CreateNew || !context.mounted) return null;
+  // The full account form (groups, cards...) opens on top and hands back the new id.
+  final id = await GoRouter.of(context).push<int>('/accounts/add');
+  if (id == null) return null;
+  final repo = ref.read(accountRepoProvider);
+  return (await repo.watchAccounts().firstWhere((list) => list.any((a) => a.id == id))).firstWhere((a) => a.id == id);
 }
 
 /// Result of the category sheet: [id] is null when "No category" was chosen.
 typedef CategoryChoice = ({int? id});
 
-Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef ref, {required TxType type, int? selectedId}) {
+/// Lets the user pick a category (or none), or add a new one on the spot.
+Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef ref, {required TxType type, int? selectedId}) async {
   final l = AppLocalizations.of(context)!;
   final all = ref.readCategories(type);
   final top = all.where((c) => c.parentId == null).toList();
-  return showModalBottomSheet<CategoryChoice>(
+  final picked = await showModalBottomSheet<Object>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -79,6 +104,7 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
               Text(l.categoryPickHint, style: TextStyle(color: context.mc.muted, fontSize: 12)),
             ]),
           ),
+          _newRow(ctx, l.addCategory, key: const Key('new-category')),
           ListTile(
             leading: Icon(Icons.block, color: context.mc.muted),
             title: Text(l.noCategory),
@@ -117,6 +143,10 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
       ),
     ),
   );
+  if (picked is CategoryChoice) return picked;
+  if (picked is! _CreateNew || !context.mounted) return null;
+  final id = await showCategorySheet(context, ref, type: type);
+  return id == null ? null : (id: id);
 }
 
 Widget _icon(CategoryInfo c) => CircleAvatar(
