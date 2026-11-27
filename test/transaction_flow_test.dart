@@ -68,12 +68,6 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('with no accounts the form asks the user to add one first', (tester) async {
-    await bootApp(tester);
-    await openNewTransaction(tester);
-    expect(find.textContaining('Add an account first'), findsOneWidget);
-    await finish(tester);
-  });
 
   testWidgets('transfer with a fee debits the fee from the source account only', (tester) async {
     final h = await bootApp(tester);

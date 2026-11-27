@@ -429,10 +429,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountRequired => 'Choose an account';
 
   @override
-  String get noAccountsYet =>
-      'Add an account first, then come back to record a transaction.';
-
-  @override
   String get noTransactionsHint => 'No transactions yet. Tap + to add one.';
 
   @override

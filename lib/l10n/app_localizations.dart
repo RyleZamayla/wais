@@ -844,12 +844,6 @@ abstract class AppLocalizations {
   /// **'Choose an account'**
   String get accountRequired;
 
-  /// No description provided for @noAccountsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Add an account first, then come back to record a transaction.'**
-  String get noAccountsYet;
-
   /// No description provided for @noTransactionsHint.
   ///
   /// In en, this message translates to:

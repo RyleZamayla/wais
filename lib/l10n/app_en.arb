@@ -187,7 +187,6 @@
   "sameAccountError": "Choose two different accounts",
   "amountRequired": "Enter an amount greater than zero",
   "accountRequired": "Choose an account",
-  "noAccountsYet": "Add an account first, then come back to record a transaction.",
   "noTransactionsHint": "No transactions yet. Tap + to add one.",
   "transferLabel": "Transfer",
   "transactionSaved": "Saved",

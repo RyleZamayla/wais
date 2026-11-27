@@ -481,25 +481,6 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
         body: const Center(child: CircularProgressIndicator()),
       );
     }
-    if (accounts.isEmpty) {
-      return Scaffold(
-        appBar: appBar,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l.noAccountsYet, textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                FilledButton(onPressed: () => context.push('/accounts/add'), child: Text(l.addAccount)),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
     final accountId = _resolvedAccount(accounts);
     AccountInfo? acct(int? id) => accounts.where((a) => a.id == id).firstOrNull;
     final categories = ref.watch(allCategoriesProvider).value ?? const <CategoryInfo>[];
