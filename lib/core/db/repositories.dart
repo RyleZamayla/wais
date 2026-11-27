@@ -15,6 +15,8 @@ abstract class AccountRepository {
 
   /// [orderedIds] are the accounts of one group in their new order.
   Future<void> reorderAccounts(List<int> orderedIds);
+  /// Switches the inactivity alert of an account on ([days] and [since]) or off (both null).
+  Future<void> setInactivityAlert(int id, {int? days, DateTime? since});
   Future<int> countTransactions(int accountId);
 
   /// Also deletes the account's transactions (transfers touching it) and recurring rules.
@@ -168,12 +170,16 @@ class AccountInfo {
     required this.id, required this.groupId, required this.name, required this.openingBalance,
     required this.balance, required this.hidden, required this.includeInTotals,
     this.description, this.statementDay, this.paymentDueDay, this.creditLimit,
+    this.inactivityDays, this.inactivitySince,
   });
   final int id, groupId, openingBalance, balance;
   final String name;
   final String? description;
   final bool hidden, includeInTotals;
   final int? statementDay, paymentDueDay, creditLimit;
+  /// Alert after this many days without a transaction; null when the alert is off.
+  final int? inactivityDays;
+  final DateTime? inactivitySince;
 }
 
 class CategoryDraft {

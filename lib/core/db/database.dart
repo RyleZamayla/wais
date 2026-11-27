@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +61,11 @@ class AppDatabase extends _$AppDatabase {
           }
           // v9: a goal can follow an account's balance.
           if (from < 9) await m.addColumn(goals, goals.accountId);
+          // v10: an account can warn when it has had no transactions for a while.
+          if (from < 10) {
+            await m.addColumn(accounts, accounts.inactivityDays);
+            await m.addColumn(accounts, accounts.inactivitySince);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

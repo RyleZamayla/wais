@@ -24,6 +24,10 @@ class Accounts extends Table {
   IntColumn get statementDay => integer().nullable()(); // day of month the statement closes
   IntColumn get paymentDueDay => integer().nullable()();
   IntColumn get creditLimit => integer().nullable()(); // minor units
+  /// Inactivity alert: warn when nothing has been logged for this many days (null = no alert).
+  IntColumn get inactivityDays => integer().nullable()();
+  /// When the alert was switched on, so an account with no transactions yet counts from then.
+  DateTimeColumn get inactivitySince => dateTime().nullable()();
 }
 
 class Categories extends Table {

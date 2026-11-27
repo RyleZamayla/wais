@@ -39,6 +39,7 @@ class DriftAccountRepository implements AccountRepository {
             id: a.id, groupId: a.groupId, name: a.name, description: a.description,
             openingBalance: a.openingBalance, hidden: a.hidden, includeInTotals: a.includeInTotals,
             statementDay: a.statementDay, paymentDueDay: a.paymentDueDay, creditLimit: a.creditLimit,
+            inactivityDays: a.inactivityDays, inactivitySince: a.inactivitySince,
             balance: a.openingBalance + (changes[a.id] ?? 0),
           ),
       ];
@@ -68,6 +69,10 @@ class DriftAccountRepository implements AccountRepository {
         statementDay: Value(d.statementDay), paymentDueDay: Value(d.paymentDueDay),
         creditLimit: Value(d.creditLimit),
       ));
+
+  @override
+  Future<void> setInactivityAlert(int id, {int? days, DateTime? since}) =>
+      (db.update(db.accounts)..where((a) => a.id.equals(id))).write(AccountsCompanion(inactivityDays: Value(days), inactivitySince: Value(days == null ? null : since)));
 
   @override
   Future<void> setHidden(int id, bool hidden) =>

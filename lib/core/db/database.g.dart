@@ -441,6 +441,29 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _inactivityDaysMeta = const VerificationMeta(
+    'inactivityDays',
+  );
+  @override
+  late final GeneratedColumn<int> inactivityDays = GeneratedColumn<int>(
+    'inactivity_days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _inactivitySinceMeta = const VerificationMeta(
+    'inactivitySince',
+  );
+  @override
+  late final GeneratedColumn<DateTime> inactivitySince =
+      GeneratedColumn<DateTime>(
+        'inactivity_since',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -454,6 +477,8 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     statementDay,
     paymentDueDay,
     creditLimit,
+    inactivityDays,
+    inactivitySince,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -552,6 +577,24 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
         ),
       );
     }
+    if (data.containsKey('inactivity_days')) {
+      context.handle(
+        _inactivityDaysMeta,
+        inactivityDays.isAcceptableOrUnknown(
+          data['inactivity_days']!,
+          _inactivityDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('inactivity_since')) {
+      context.handle(
+        _inactivitySinceMeta,
+        inactivitySince.isAcceptableOrUnknown(
+          data['inactivity_since']!,
+          _inactivitySinceMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -605,6 +648,14 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
         DriftSqlType.int,
         data['${effectivePrefix}credit_limit'],
       ),
+      inactivityDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}inactivity_days'],
+      ),
+      inactivitySince: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}inactivity_since'],
+      ),
     );
   }
 
@@ -626,6 +677,12 @@ class Account extends DataClass implements Insertable<Account> {
   final int? statementDay;
   final int? paymentDueDay;
   final int? creditLimit;
+
+  /// Inactivity alert: warn when nothing has been logged for this many days (null = no alert).
+  final int? inactivityDays;
+
+  /// When the alert was switched on, so an account with no transactions yet counts from then.
+  final DateTime? inactivitySince;
   const Account({
     required this.id,
     required this.groupId,
@@ -638,6 +695,8 @@ class Account extends DataClass implements Insertable<Account> {
     this.statementDay,
     this.paymentDueDay,
     this.creditLimit,
+    this.inactivityDays,
+    this.inactivitySince,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -660,6 +719,12 @@ class Account extends DataClass implements Insertable<Account> {
     }
     if (!nullToAbsent || creditLimit != null) {
       map['credit_limit'] = Variable<int>(creditLimit);
+    }
+    if (!nullToAbsent || inactivityDays != null) {
+      map['inactivity_days'] = Variable<int>(inactivityDays);
+    }
+    if (!nullToAbsent || inactivitySince != null) {
+      map['inactivity_since'] = Variable<DateTime>(inactivitySince);
     }
     return map;
   }
@@ -685,6 +750,12 @@ class Account extends DataClass implements Insertable<Account> {
       creditLimit: creditLimit == null && nullToAbsent
           ? const Value.absent()
           : Value(creditLimit),
+      inactivityDays: inactivityDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(inactivityDays),
+      inactivitySince: inactivitySince == null && nullToAbsent
+          ? const Value.absent()
+          : Value(inactivitySince),
     );
   }
 
@@ -705,6 +776,8 @@ class Account extends DataClass implements Insertable<Account> {
       statementDay: serializer.fromJson<int?>(json['statementDay']),
       paymentDueDay: serializer.fromJson<int?>(json['paymentDueDay']),
       creditLimit: serializer.fromJson<int?>(json['creditLimit']),
+      inactivityDays: serializer.fromJson<int?>(json['inactivityDays']),
+      inactivitySince: serializer.fromJson<DateTime?>(json['inactivitySince']),
     );
   }
   @override
@@ -722,6 +795,8 @@ class Account extends DataClass implements Insertable<Account> {
       'statementDay': serializer.toJson<int?>(statementDay),
       'paymentDueDay': serializer.toJson<int?>(paymentDueDay),
       'creditLimit': serializer.toJson<int?>(creditLimit),
+      'inactivityDays': serializer.toJson<int?>(inactivityDays),
+      'inactivitySince': serializer.toJson<DateTime?>(inactivitySince),
     };
   }
 
@@ -737,6 +812,8 @@ class Account extends DataClass implements Insertable<Account> {
     Value<int?> statementDay = const Value.absent(),
     Value<int?> paymentDueDay = const Value.absent(),
     Value<int?> creditLimit = const Value.absent(),
+    Value<int?> inactivityDays = const Value.absent(),
+    Value<DateTime?> inactivitySince = const Value.absent(),
   }) => Account(
     id: id ?? this.id,
     groupId: groupId ?? this.groupId,
@@ -751,6 +828,12 @@ class Account extends DataClass implements Insertable<Account> {
         ? paymentDueDay.value
         : this.paymentDueDay,
     creditLimit: creditLimit.present ? creditLimit.value : this.creditLimit,
+    inactivityDays: inactivityDays.present
+        ? inactivityDays.value
+        : this.inactivityDays,
+    inactivitySince: inactivitySince.present
+        ? inactivitySince.value
+        : this.inactivitySince,
   );
   Account copyWithCompanion(AccountsCompanion data) {
     return Account(
@@ -777,6 +860,12 @@ class Account extends DataClass implements Insertable<Account> {
       creditLimit: data.creditLimit.present
           ? data.creditLimit.value
           : this.creditLimit,
+      inactivityDays: data.inactivityDays.present
+          ? data.inactivityDays.value
+          : this.inactivityDays,
+      inactivitySince: data.inactivitySince.present
+          ? data.inactivitySince.value
+          : this.inactivitySince,
     );
   }
 
@@ -793,7 +882,9 @@ class Account extends DataClass implements Insertable<Account> {
           ..write('sortOrder: $sortOrder, ')
           ..write('statementDay: $statementDay, ')
           ..write('paymentDueDay: $paymentDueDay, ')
-          ..write('creditLimit: $creditLimit')
+          ..write('creditLimit: $creditLimit, ')
+          ..write('inactivityDays: $inactivityDays, ')
+          ..write('inactivitySince: $inactivitySince')
           ..write(')'))
         .toString();
   }
@@ -811,6 +902,8 @@ class Account extends DataClass implements Insertable<Account> {
     statementDay,
     paymentDueDay,
     creditLimit,
+    inactivityDays,
+    inactivitySince,
   );
   @override
   bool operator ==(Object other) =>
@@ -826,7 +919,9 @@ class Account extends DataClass implements Insertable<Account> {
           other.sortOrder == this.sortOrder &&
           other.statementDay == this.statementDay &&
           other.paymentDueDay == this.paymentDueDay &&
-          other.creditLimit == this.creditLimit);
+          other.creditLimit == this.creditLimit &&
+          other.inactivityDays == this.inactivityDays &&
+          other.inactivitySince == this.inactivitySince);
 }
 
 class AccountsCompanion extends UpdateCompanion<Account> {
@@ -841,6 +936,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
   final Value<int?> statementDay;
   final Value<int?> paymentDueDay;
   final Value<int?> creditLimit;
+  final Value<int?> inactivityDays;
+  final Value<DateTime?> inactivitySince;
   const AccountsCompanion({
     this.id = const Value.absent(),
     this.groupId = const Value.absent(),
@@ -853,6 +950,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.statementDay = const Value.absent(),
     this.paymentDueDay = const Value.absent(),
     this.creditLimit = const Value.absent(),
+    this.inactivityDays = const Value.absent(),
+    this.inactivitySince = const Value.absent(),
   });
   AccountsCompanion.insert({
     this.id = const Value.absent(),
@@ -866,6 +965,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.statementDay = const Value.absent(),
     this.paymentDueDay = const Value.absent(),
     this.creditLimit = const Value.absent(),
+    this.inactivityDays = const Value.absent(),
+    this.inactivitySince = const Value.absent(),
   }) : groupId = Value(groupId),
        name = Value(name);
   static Insertable<Account> custom({
@@ -880,6 +981,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Expression<int>? statementDay,
     Expression<int>? paymentDueDay,
     Expression<int>? creditLimit,
+    Expression<int>? inactivityDays,
+    Expression<DateTime>? inactivitySince,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -893,6 +996,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       if (statementDay != null) 'statement_day': statementDay,
       if (paymentDueDay != null) 'payment_due_day': paymentDueDay,
       if (creditLimit != null) 'credit_limit': creditLimit,
+      if (inactivityDays != null) 'inactivity_days': inactivityDays,
+      if (inactivitySince != null) 'inactivity_since': inactivitySince,
     });
   }
 
@@ -908,6 +1013,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Value<int?>? statementDay,
     Value<int?>? paymentDueDay,
     Value<int?>? creditLimit,
+    Value<int?>? inactivityDays,
+    Value<DateTime?>? inactivitySince,
   }) {
     return AccountsCompanion(
       id: id ?? this.id,
@@ -921,6 +1028,8 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       statementDay: statementDay ?? this.statementDay,
       paymentDueDay: paymentDueDay ?? this.paymentDueDay,
       creditLimit: creditLimit ?? this.creditLimit,
+      inactivityDays: inactivityDays ?? this.inactivityDays,
+      inactivitySince: inactivitySince ?? this.inactivitySince,
     );
   }
 
@@ -960,6 +1069,12 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     if (creditLimit.present) {
       map['credit_limit'] = Variable<int>(creditLimit.value);
     }
+    if (inactivityDays.present) {
+      map['inactivity_days'] = Variable<int>(inactivityDays.value);
+    }
+    if (inactivitySince.present) {
+      map['inactivity_since'] = Variable<DateTime>(inactivitySince.value);
+    }
     return map;
   }
 
@@ -976,7 +1091,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
           ..write('sortOrder: $sortOrder, ')
           ..write('statementDay: $statementDay, ')
           ..write('paymentDueDay: $paymentDueDay, ')
-          ..write('creditLimit: $creditLimit')
+          ..write('creditLimit: $creditLimit, ')
+          ..write('inactivityDays: $inactivityDays, ')
+          ..write('inactivitySince: $inactivitySince')
           ..write(')'))
         .toString();
   }
@@ -6612,6 +6729,8 @@ typedef $$AccountsTableCreateCompanionBuilder =
       Value<int?> statementDay,
       Value<int?> paymentDueDay,
       Value<int?> creditLimit,
+      Value<int?> inactivityDays,
+      Value<DateTime?> inactivitySince,
     });
 typedef $$AccountsTableUpdateCompanionBuilder =
     AccountsCompanion Function({
@@ -6626,6 +6745,8 @@ typedef $$AccountsTableUpdateCompanionBuilder =
       Value<int?> statementDay,
       Value<int?> paymentDueDay,
       Value<int?> creditLimit,
+      Value<int?> inactivityDays,
+      Value<DateTime?> inactivitySince,
     });
 
 final class $$AccountsTableReferences
@@ -6727,6 +6848,16 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<int> get creditLimit => $composableBuilder(
     column: $table.creditLimit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get inactivityDays => $composableBuilder(
+    column: $table.inactivityDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get inactivitySince => $composableBuilder(
+    column: $table.inactivitySince,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6838,6 +6969,16 @@ class $$AccountsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get inactivityDays => $composableBuilder(
+    column: $table.inactivityDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get inactivitySince => $composableBuilder(
+    column: $table.inactivitySince,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$AccountGroupsTableOrderingComposer get groupId {
     final $$AccountGroupsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6910,6 +7051,16 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<int> get creditLimit => $composableBuilder(
     column: $table.creditLimit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get inactivityDays => $composableBuilder(
+    column: $table.inactivityDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get inactivitySince => $composableBuilder(
+    column: $table.inactivitySince,
     builder: (column) => column,
   );
 
@@ -7001,6 +7152,8 @@ class $$AccountsTableTableManager
                 Value<int?> statementDay = const Value.absent(),
                 Value<int?> paymentDueDay = const Value.absent(),
                 Value<int?> creditLimit = const Value.absent(),
+                Value<int?> inactivityDays = const Value.absent(),
+                Value<DateTime?> inactivitySince = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
                 groupId: groupId,
@@ -7013,6 +7166,8 @@ class $$AccountsTableTableManager
                 statementDay: statementDay,
                 paymentDueDay: paymentDueDay,
                 creditLimit: creditLimit,
+                inactivityDays: inactivityDays,
+                inactivitySince: inactivitySince,
               ),
           createCompanionCallback:
               ({
@@ -7027,6 +7182,8 @@ class $$AccountsTableTableManager
                 Value<int?> statementDay = const Value.absent(),
                 Value<int?> paymentDueDay = const Value.absent(),
                 Value<int?> creditLimit = const Value.absent(),
+                Value<int?> inactivityDays = const Value.absent(),
+                Value<DateTime?> inactivitySince = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
                 groupId: groupId,
@@ -7039,6 +7196,8 @@ class $$AccountsTableTableManager
                 statementDay: statementDay,
                 paymentDueDay: paymentDueDay,
                 creditLimit: creditLimit,
+                inactivityDays: inactivityDays,
+                inactivitySince: inactivitySince,
               ),
           withReferenceMapper: (p0) => p0
               .map(
