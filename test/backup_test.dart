@@ -129,6 +129,16 @@ void main() {
       expect(await DriftSettingsRepository(b.db).get('currency'), 'AUD'); // ordinary settings do come back
     });
 
+    test('notification switches belong to the device: permission was never asked on a restored phone', () async {
+      await DriftSettingsRepository(a.db).set('reminder_enabled', '1');
+      await DriftSettingsRepository(a.db).set('inactivity_enabled', '1');
+      await DriftSettingsRepository(a.db).set('inactivity_hour', '8');
+      await b.service.restore(await a.service.createBackup());
+      expect(await DriftSettingsRepository(b.db).get('reminder_enabled'), isNull); // stays off here until switched on
+      expect(await DriftSettingsRepository(b.db).get('inactivity_enabled'), isNull);
+      expect(await DriftSettingsRepository(b.db).get('inactivity_hour'), '8'); // the chosen time does come back
+    });
+
     test('a backup made before repeat rules had paused/anchor/fee columns still restores', () async {
       final z = unzip(await a.service.createBackup());
       final scratch = await Directory.systemTemp.createTemp('old-backup');

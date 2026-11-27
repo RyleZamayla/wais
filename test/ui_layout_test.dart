@@ -163,6 +163,7 @@ void main() {
             '/more/about',
             '/more/language',
             '/more/alarm',
+            '/more/inactivity',
             '/more/backup',
             '/more/passcode',
             '/more/passcode/flow?mode=set',

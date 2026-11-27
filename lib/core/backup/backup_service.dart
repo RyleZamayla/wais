@@ -29,7 +29,9 @@ class BackupInfo {
 }
 
 /// Settings that belong to this device, not to the data: they stay as they are on restore.
-const Set<String> kDeviceSettingKeys = {'lock_enabled', 'lock_biometrics'};
+/// The passcode is per device, and so is permission to show notifications: a restored "reminder on"
+/// would look switched on while the new phone has never been asked, and nothing would ever show.
+const Set<String> kDeviceSettingKeys = {'lock_enabled', 'lock_biometrics', 'reminder_enabled', 'inactivity_enabled'};
 
 /// Tables in the order they can be filled without breaking references (parents first).
 const List<String> _tableOrder = [
