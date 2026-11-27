@@ -631,6 +631,7 @@
   "editEvent": "Edit event",
   "eventName": "Event name",
   "eventNameRequired": "Give the event a name",
+  "eventNameTaken": "You already have an event with this name",
   "eventDates": "Dates",
   "eventDateRange": "{start} – {end}",
   "@eventDateRange": {

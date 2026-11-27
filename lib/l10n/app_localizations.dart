@@ -2266,6 +2266,12 @@ abstract class AppLocalizations {
   /// **'Give the event a name'**
   String get eventNameRequired;
 
+  /// No description provided for @eventNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an event with this name'**
+  String get eventNameTaken;
+
   /// No description provided for @eventDates.
   ///
   /// In en, this message translates to:

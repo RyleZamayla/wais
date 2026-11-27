@@ -73,7 +73,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/filter', builder: (c, s) => const FilterScreen()),
     GoRoute(path: '/transactions/:id', builder: (c, s) => TransactionFormScreen(txId: int.parse(s.pathParameters['id']!))),
     // Planned events. '/events/new' must precede '/events/:id'.
-    GoRoute(path: '/events/new', builder: (c, s) => const EventFormScreen()),
+    GoRoute(path: '/events/new', builder: (c, s) => EventFormScreen(pickMode: s.uri.queryParameters['pick'] == '1')),
     GoRoute(path: '/events/:id', builder: (c, s) => EventDetailScreen(eventId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/events/:id/edit', builder: (c, s) => EventFormScreen(eventId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/more/getting-started', builder: (c, s) => const GettingStartedScreen()),

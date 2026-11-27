@@ -12,10 +12,12 @@ import '../tour/tour_targets.dart';
 import 'event_widgets.dart';
 
 /// Create an event, or edit one ([eventId]). A new event opens its detail screen afterwards,
-/// where the budget items are added.
+/// where the budget items are added. With [pickMode] (opened from a picker) it instead closes and
+/// hands back the new event's id, so the caller can use it straight away.
 class EventFormScreen extends ConsumerStatefulWidget {
-  const EventFormScreen({super.key, this.eventId});
+  const EventFormScreen({super.key, this.eventId, this.pickMode = false});
   final int? eventId;
+  final bool pickMode;
 
   @override
   ConsumerState<EventFormScreen> createState() => _EventFormScreenState();
@@ -83,7 +85,13 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
         if (mounted) context.pop();
       } else {
         final id = await repo.add(draft);
-        if (mounted) context.pushReplacement('/events/$id');
+        if (mounted) {
+          if (widget.pickMode) {
+            context.pop(id);
+          } else {
+            context.pushReplacement('/events/$id');
+          }
+        }
       }
     } finally {
       _saving = false;
@@ -137,8 +145,14 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                 labelText: l.eventName,
                 prefixIcon: const Icon(Icons.celebration_outlined),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? l.eventNameRequired : null,
+              validator: (v) {
+                final name = (v ?? '').trim();
+                if (name.isEmpty) return l.eventNameRequired;
+                // Two events with one name are easy to mix up when tagging an expense.
+                final taken = (eventsAsync.value ?? const <EventInfo>[])
+                    .any((e) => e.id != widget.eventId && e.name.trim().toLowerCase() == name.toLowerCase());
+                return taken ? l.eventNameTaken : null;
+              },
             ),
             const SizedBox(height: 12),
             Material(

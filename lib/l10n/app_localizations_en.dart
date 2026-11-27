@@ -1246,6 +1246,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventNameRequired => 'Give the event a name';
 
   @override
+  String get eventNameTaken => 'You already have an event with this name';
+
+  @override
   String get eventDates => 'Dates';
 
   @override
