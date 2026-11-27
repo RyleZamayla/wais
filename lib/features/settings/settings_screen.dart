@@ -90,6 +90,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.lock_outline, l.passcodeTitle, '/more/passcode', key: tourKey(TourTarget.morePasscode), subtitle: onOff(flagOfOptIn(settings, SettingKeys.lockEnabled))),
         tile(Icons.payments_outlined, l.mainCurrency, '/more/currency', subtitle: l.currencyOption(main.code, main.symbol)),
         tile(Icons.notifications_none, l.alarmSetting, '/more/alarm', key: tourKey(TourTarget.moreReminder), subtitle: onOff(flagOfOptIn(settings, SettingKeys.reminderEnabled))),
+        tile(Icons.history_toggle_off, l.inactivitySetting, '/more/inactivity', subtitle: onOff(flagOfOptIn(settings, SettingKeys.inactivityEnabled))),
         tile(Icons.palette_outlined, l.styleSetting, '/more/style', key: tourKey(TourTarget.moreStyle)),
         tile(Icons.widgets_outlined, l.widgetsTitle, '/more/widgets', subtitle: l.widgetsSubtitle),
         tile(Icons.language, l.languageSetting, '/more/language'),

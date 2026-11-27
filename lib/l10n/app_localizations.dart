@@ -3897,6 +3897,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'spent'**
   String get widgetSpent;
+
+  /// No description provided for @inactivitySetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive accounts'**
+  String get inactivitySetting;
+
+  /// No description provided for @inactivityIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded to use an account before inactivity gets it frozen or closed.'**
+  String get inactivityIntro;
+
+  /// No description provided for @inactivityEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive account alerts'**
+  String get inactivityEnable;
+
+  /// No description provided for @inactivityTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification time'**
+  String get inactivityTime;
+
+  /// No description provided for @inactivityAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts to watch'**
+  String get inactivityAccounts;
+
+  /// No description provided for @inactivityNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first, then choose which ones to watch here.'**
+  String get inactivityNoAccounts;
+
+  /// No description provided for @inactivityAfterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert after'**
+  String get inactivityAfterTitle;
+
+  /// No description provided for @inactivityAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{After 1 day} other{After {n} days}}'**
+  String inactivityAfter(int n);
+
+  /// No description provided for @inactivityDaysOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String inactivityDaysOption(int n);
+
+  /// No description provided for @inactivityLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity {date}'**
+  String inactivityLast(String date);
+
+  /// No description provided for @inactivityNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get inactivityNoActivity;
+
+  /// No description provided for @inactivityNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} may go inactive'**
+  String inactivityNotifTitle(String name);
+
+  /// No description provided for @inactivityNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged for {n} days or more. Make a small transaction so it isn\'t frozen or closed.'**
+  String inactivityNotifBody(int n);
 }
 
 class _AppLocalizationsDelegate

@@ -23,6 +23,7 @@ import 'features/accounts/accounts_screen.dart';
 import 'features/settings/about_screen.dart';
 import 'features/settings/widgets_screen.dart';
 import 'features/settings/alarm_screen.dart';
+import 'features/settings/inactivity_screen.dart';
 import 'features/settings/backup_screen.dart';
 import 'features/settings/budget_setting_screen.dart';
 import 'features/settings/category_settings_screen.dart';
@@ -106,6 +107,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/more/about', builder: (c, s) => const AboutScreen()),
     GoRoute(path: '/more/language', builder: (c, s) => const LanguageScreen()),
     GoRoute(path: '/more/alarm', builder: (c, s) => const AlarmScreen()),
+    GoRoute(path: '/more/inactivity', builder: (c, s) => const InactivityScreen()),
     GoRoute(path: '/more/backup', builder: (c, s) => const BackupScreen()),
     GoRoute(path: '/more/passcode', builder: (c, s) => const PasscodeScreen()),
     GoRoute(path: '/more/passcode/flow', builder: (c, s) => PasscodeFlowScreen(mode: s.uri.queryParameters['mode'] ?? 'set')),

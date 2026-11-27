@@ -65,7 +65,7 @@ void main() {
     await tester.tap(find.text('More'));
     await settle(tester);
     expect(find.text('PHP (₱)'), findsOneWidget); // main currency
-    expect(find.text('Off'), findsNWidgets(2)); // passcode and the alarm
+    expect(find.text('Off'), findsNWidgets(3)); // passcode, the alarm and inactive-account alerts
     await finish(tester);
   });
 }

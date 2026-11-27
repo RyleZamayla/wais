@@ -15,10 +15,31 @@ abstract class ReminderScheduler {
   Future<void> scheduleDaily({required int hour, required int minute, required String title, required String body, bool skipToday = false});
 
   Future<void> cancel();
+
+  /// Replaces every inactive-account notification with [alerts] (an empty list clears them).
+  Future<void> scheduleInactivity(List<InactivityAlert> alerts);
+
+  Future<void> cancelInactivity();
+}
+
+/// One notification warning that an account has gone quiet.
+class InactivityAlert {
+  const InactivityAlert({required this.accountId, required this.title, required this.body, required this.when, required this.weekly});
+  final int accountId;
+  final String title, body;
+
+  /// When it should show (local time).
+  final DateTime when;
+
+  /// Repeat every week at that time (for an account that is already overdue) instead of once.
+  final bool weekly;
 }
 
 class DeviceReminderScheduler implements ReminderScheduler {
   static const _id = 1;
+
+  /// Inactive-account notifications use this id plus the account id, so they never clash with the daily reminder.
+  static const _inactivityBase = 1000;
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
@@ -72,5 +93,32 @@ class DeviceReminderScheduler implements ReminderScheduler {
   Future<void> cancel() async {
     await _init();
     await _plugin.cancel(id: _id);
+  }
+
+  @override
+  Future<void> scheduleInactivity(List<InactivityAlert> alerts) async {
+    await cancelInactivity();
+    for (final a in alerts) {
+      await _plugin.zonedSchedule(
+        id: _inactivityBase + a.accountId,
+        title: a.title,
+        body: a.body,
+        scheduledDate: tz.TZDateTime.from(a.when, tz.local),
+        notificationDetails: const NotificationDetails(
+          iOS: DarwinNotificationDetails(),
+          android: AndroidNotificationDetails('inactive_accounts', 'Inactive accounts', importance: Importance.defaultImportance),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: a.weekly ? DateTimeComponents.dayOfWeekAndTime : null,
+      );
+    }
+  }
+
+  @override
+  Future<void> cancelInactivity() async {
+    await _init();
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (p.id >= _inactivityBase) await _plugin.cancel(id: p.id);
+    }
   }
 }

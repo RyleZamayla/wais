@@ -1235,5 +1235,53 @@
   },
   "widgetAdd": "Add",
   "widgetOpenToUpdate": "Open WAIS to update",
-  "widgetSpent": "spent"
+  "widgetSpent": "spent",
+  "inactivitySetting": "Inactive accounts",
+  "inactivityIntro": "Get reminded to use an account before inactivity gets it frozen or closed.",
+  "inactivityEnable": "Inactive account alerts",
+  "inactivityTime": "Notification time",
+  "inactivityAccounts": "Accounts to watch",
+  "inactivityNoAccounts": "Add an account first, then choose which ones to watch here.",
+  "inactivityAfterTitle": "Alert after",
+  "inactivityAfter": "{n, plural, =1{After 1 day} other{After {n} days}}",
+  "@inactivityAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "inactivityDaysOption": "{n, plural, =1{1 day} other{{n} days}}",
+  "@inactivityDaysOption": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "inactivityLast": "Last activity {date}",
+  "@inactivityLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inactivityNoActivity": "No transactions yet",
+  "inactivityNotifTitle": "{name} may go inactive",
+  "@inactivityNotifTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inactivityNotifBody": "Nothing logged for {n} days or more. Make a small transaction so it isn't frozen or closed.",
+  "@inactivityNotifBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

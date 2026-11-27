@@ -75,6 +75,10 @@ class SettingKeys {
   static const reminderEnabled = 'reminder_enabled';
   static const reminderHour = 'reminder_hour';
   static const reminderMinute = 'reminder_minute';
+  /// Alerts for accounts that have had no transactions for a while (each account sets its own days).
+  static const inactivityEnabled = 'inactivity_enabled';
+  static const inactivityHour = 'inactivity_hour';
+  static const inactivityMinute = 'inactivity_minute';
   static const accent = 'accent';
   /// 'dark' (default), 'light' or 'system'.
   static const themeMode = 'theme_mode';
@@ -115,6 +119,12 @@ int firstWeekdayOf(Map<String, String>? settings) => settings?[SettingKeys.first
 ({int hour, int minute}) reminderTimeOf(Map<String, String>? settings) => (
       hour: (int.tryParse(settings?[SettingKeys.reminderHour] ?? '') ?? 20).clamp(0, 23),
       minute: (int.tryParse(settings?[SettingKeys.reminderMinute] ?? '') ?? 0).clamp(0, 59),
+    );
+
+/// The time of day the inactive-account alerts arrive, as (hour, minute); 10:00 until chosen.
+({int hour, int minute}) inactivityTimeOf(Map<String, String>? settings) => (
+      hour: (int.tryParse(settings?[SettingKeys.inactivityHour] ?? '') ?? 10).clamp(0, 23),
+      minute: (int.tryParse(settings?[SettingKeys.inactivityMinute] ?? '') ?? 0).clamp(0, 59),
     );
 
 /// The language the user picked, or null to follow the phone. Only languages the app has

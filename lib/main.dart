@@ -8,6 +8,7 @@ import 'core/db/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_lifecycle_hooks.dart';
 import 'core/widgets/home_widget_sync.dart';
+import 'core/widgets/inactivity_sync.dart';
 import 'core/widgets/reminder_sync.dart';
 import 'features/lock/lock_gate.dart';
 import 'features/tour/tour_host.dart';
@@ -47,7 +48,7 @@ class _WaisAppState extends ConsumerState<WaisApp> {
       locale: localeOf(settings),
       themeMode: themeModeFor(settings?[SettingKeys.themeMode]),
       routerConfig: _router,
-      builder: (context, child) => LockGate(child: AppLifecycleHooks(child: ReminderSync(child: HomeWidgetSync(child: TourHost(router: _router, child: TapToDismissKeyboard(child: MoneyKeypadHost(child: child ?? const SizedBox.shrink()))))))),
+      builder: (context, child) => LockGate(child: AppLifecycleHooks(child: ReminderSync(child: InactivitySync(child: HomeWidgetSync(child: TourHost(router: _router, child: TapToDismissKeyboard(child: MoneyKeypadHost(child: child ?? const SizedBox.shrink())))))))),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

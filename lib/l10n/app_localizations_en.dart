@@ -2247,4 +2247,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetSpent => 'spent';
+
+  @override
+  String get inactivitySetting => 'Inactive accounts';
+
+  @override
+  String get inactivityIntro =>
+      'Get reminded to use an account before inactivity gets it frozen or closed.';
+
+  @override
+  String get inactivityEnable => 'Inactive account alerts';
+
+  @override
+  String get inactivityTime => 'Notification time';
+
+  @override
+  String get inactivityAccounts => 'Accounts to watch';
+
+  @override
+  String get inactivityNoAccounts =>
+      'Add an account first, then choose which ones to watch here.';
+
+  @override
+  String get inactivityAfterTitle => 'Alert after';
+
+  @override
+  String inactivityAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'After $n days',
+      one: 'After 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inactivityDaysOption(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inactivityLast(String date) {
+    return 'Last activity $date';
+  }
+
+  @override
+  String get inactivityNoActivity => 'No transactions yet';
+
+  @override
+  String inactivityNotifTitle(String name) {
+    return '$name may go inactive';
+  }
+
+  @override
+  String inactivityNotifBody(int n) {
+    return 'Nothing logged for $n days or more. Make a small transaction so it isn\'t frozen or closed.';
+  }
 }
