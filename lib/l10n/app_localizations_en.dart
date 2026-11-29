@@ -1248,6 +1248,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsPast => 'Past';
 
   @override
+  String get eventsFinished => 'Finished';
+
+  @override
+  String get eventMarkFinished => 'Mark as finished';
+
+  @override
+  String get eventReopen => 'Reopen event';
+
+  @override
+  String get eventFinishedBadge => 'Finished';
+
+  @override
+  String get eventMarkedFinished =>
+      'Marked as finished. It no longer shows when you pick an event.';
+
+  @override
+  String get eventReopened => 'Event reopened';
+
+  @override
   String get newEvent => 'New event';
 
   @override

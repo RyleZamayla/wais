@@ -21,14 +21,22 @@ class EventsScreen extends ConsumerWidget {
     final progress = eventProgressMap(ref);
     final today = todayOf(ref);
     final events = eventsAsync.value ?? const <EventInfo>[];
-    final upcoming = [
+    final open = [
       for (final e in events)
+        if (!e.finished) e,
+    ];
+    final upcoming = [
+      for (final e in open)
         if (!e.endDate.isBefore(today)) e,
     ];
     final past = [
-      for (final e in events)
+      for (final e in open)
         if (e.endDate.isBefore(today)) e,
     ].reversed.toList(); // most recent first
+    final finished = [
+      for (final e in events)
+        if (e.finished) e,
+    ].reversed.toList();
 
     Widget section(String title) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
@@ -78,6 +86,10 @@ class EventsScreen extends ConsumerWidget {
                 if (past.isNotEmpty) ...[
                   section(l.eventsPast),
                   for (final e in past) tile(e),
+                ],
+                if (finished.isNotEmpty) ...[
+                  section(l.eventsFinished),
+                  for (final e in finished) tile(e),
                 ],
               ],
             ),

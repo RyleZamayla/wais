@@ -3338,6 +3338,21 @@ class $EventsTable extends Events with TableInfo<$EventsTable, Event> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _finishedMeta = const VerificationMeta(
+    'finished',
+  );
+  @override
+  late final GeneratedColumn<bool> finished = GeneratedColumn<bool>(
+    'finished',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("finished" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3347,6 +3362,7 @@ class $EventsTable extends Events with TableInfo<$EventsTable, Event> {
     iconIndex,
     colorValue,
     excludeFromMonthly,
+    finished,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3408,6 +3424,12 @@ class $EventsTable extends Events with TableInfo<$EventsTable, Event> {
         ),
       );
     }
+    if (data.containsKey('finished')) {
+      context.handle(
+        _finishedMeta,
+        finished.isAcceptableOrUnknown(data['finished']!, _finishedMeta),
+      );
+    }
     return context;
   }
 
@@ -3445,6 +3467,10 @@ class $EventsTable extends Events with TableInfo<$EventsTable, Event> {
         DriftSqlType.bool,
         data['${effectivePrefix}exclude_from_monthly'],
       )!,
+      finished: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}finished'],
+      )!,
     );
   }
 
@@ -3464,6 +3490,10 @@ class Event extends DataClass implements Insertable<Event> {
 
   /// When true, spending linked to this event is left out of the monthly budget figures.
   final bool excludeFromMonthly;
+
+  /// Set by hand when the event is over and done with. A finished event is left out of the event
+  /// picker (so the list stays short) but keeps its transactions and shows under "Finished".
+  final bool finished;
   const Event({
     required this.id,
     required this.name,
@@ -3472,6 +3502,7 @@ class Event extends DataClass implements Insertable<Event> {
     required this.iconIndex,
     required this.colorValue,
     required this.excludeFromMonthly,
+    required this.finished,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3483,6 +3514,7 @@ class Event extends DataClass implements Insertable<Event> {
     map['icon_index'] = Variable<int>(iconIndex);
     map['color_value'] = Variable<int>(colorValue);
     map['exclude_from_monthly'] = Variable<bool>(excludeFromMonthly);
+    map['finished'] = Variable<bool>(finished);
     return map;
   }
 
@@ -3495,6 +3527,7 @@ class Event extends DataClass implements Insertable<Event> {
       iconIndex: Value(iconIndex),
       colorValue: Value(colorValue),
       excludeFromMonthly: Value(excludeFromMonthly),
+      finished: Value(finished),
     );
   }
 
@@ -3511,6 +3544,7 @@ class Event extends DataClass implements Insertable<Event> {
       iconIndex: serializer.fromJson<int>(json['iconIndex']),
       colorValue: serializer.fromJson<int>(json['colorValue']),
       excludeFromMonthly: serializer.fromJson<bool>(json['excludeFromMonthly']),
+      finished: serializer.fromJson<bool>(json['finished']),
     );
   }
   @override
@@ -3524,6 +3558,7 @@ class Event extends DataClass implements Insertable<Event> {
       'iconIndex': serializer.toJson<int>(iconIndex),
       'colorValue': serializer.toJson<int>(colorValue),
       'excludeFromMonthly': serializer.toJson<bool>(excludeFromMonthly),
+      'finished': serializer.toJson<bool>(finished),
     };
   }
 
@@ -3535,6 +3570,7 @@ class Event extends DataClass implements Insertable<Event> {
     int? iconIndex,
     int? colorValue,
     bool? excludeFromMonthly,
+    bool? finished,
   }) => Event(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -3543,6 +3579,7 @@ class Event extends DataClass implements Insertable<Event> {
     iconIndex: iconIndex ?? this.iconIndex,
     colorValue: colorValue ?? this.colorValue,
     excludeFromMonthly: excludeFromMonthly ?? this.excludeFromMonthly,
+    finished: finished ?? this.finished,
   );
   Event copyWithCompanion(EventsCompanion data) {
     return Event(
@@ -3557,6 +3594,7 @@ class Event extends DataClass implements Insertable<Event> {
       excludeFromMonthly: data.excludeFromMonthly.present
           ? data.excludeFromMonthly.value
           : this.excludeFromMonthly,
+      finished: data.finished.present ? data.finished.value : this.finished,
     );
   }
 
@@ -3569,7 +3607,8 @@ class Event extends DataClass implements Insertable<Event> {
           ..write('endDate: $endDate, ')
           ..write('iconIndex: $iconIndex, ')
           ..write('colorValue: $colorValue, ')
-          ..write('excludeFromMonthly: $excludeFromMonthly')
+          ..write('excludeFromMonthly: $excludeFromMonthly, ')
+          ..write('finished: $finished')
           ..write(')'))
         .toString();
   }
@@ -3583,6 +3622,7 @@ class Event extends DataClass implements Insertable<Event> {
     iconIndex,
     colorValue,
     excludeFromMonthly,
+    finished,
   );
   @override
   bool operator ==(Object other) =>
@@ -3594,7 +3634,8 @@ class Event extends DataClass implements Insertable<Event> {
           other.endDate == this.endDate &&
           other.iconIndex == this.iconIndex &&
           other.colorValue == this.colorValue &&
-          other.excludeFromMonthly == this.excludeFromMonthly);
+          other.excludeFromMonthly == this.excludeFromMonthly &&
+          other.finished == this.finished);
 }
 
 class EventsCompanion extends UpdateCompanion<Event> {
@@ -3605,6 +3646,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
   final Value<int> iconIndex;
   final Value<int> colorValue;
   final Value<bool> excludeFromMonthly;
+  final Value<bool> finished;
   const EventsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -3613,6 +3655,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
     this.iconIndex = const Value.absent(),
     this.colorValue = const Value.absent(),
     this.excludeFromMonthly = const Value.absent(),
+    this.finished = const Value.absent(),
   });
   EventsCompanion.insert({
     this.id = const Value.absent(),
@@ -3622,6 +3665,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
     this.iconIndex = const Value.absent(),
     this.colorValue = const Value.absent(),
     this.excludeFromMonthly = const Value.absent(),
+    this.finished = const Value.absent(),
   }) : name = Value(name),
        startDate = Value(startDate),
        endDate = Value(endDate);
@@ -3633,6 +3677,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
     Expression<int>? iconIndex,
     Expression<int>? colorValue,
     Expression<bool>? excludeFromMonthly,
+    Expression<bool>? finished,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3643,6 +3688,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
       if (colorValue != null) 'color_value': colorValue,
       if (excludeFromMonthly != null)
         'exclude_from_monthly': excludeFromMonthly,
+      if (finished != null) 'finished': finished,
     });
   }
 
@@ -3654,6 +3700,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
     Value<int>? iconIndex,
     Value<int>? colorValue,
     Value<bool>? excludeFromMonthly,
+    Value<bool>? finished,
   }) {
     return EventsCompanion(
       id: id ?? this.id,
@@ -3663,6 +3710,7 @@ class EventsCompanion extends UpdateCompanion<Event> {
       iconIndex: iconIndex ?? this.iconIndex,
       colorValue: colorValue ?? this.colorValue,
       excludeFromMonthly: excludeFromMonthly ?? this.excludeFromMonthly,
+      finished: finished ?? this.finished,
     );
   }
 
@@ -3690,6 +3738,9 @@ class EventsCompanion extends UpdateCompanion<Event> {
     if (excludeFromMonthly.present) {
       map['exclude_from_monthly'] = Variable<bool>(excludeFromMonthly.value);
     }
+    if (finished.present) {
+      map['finished'] = Variable<bool>(finished.value);
+    }
     return map;
   }
 
@@ -3702,7 +3753,8 @@ class EventsCompanion extends UpdateCompanion<Event> {
           ..write('endDate: $endDate, ')
           ..write('iconIndex: $iconIndex, ')
           ..write('colorValue: $colorValue, ')
-          ..write('excludeFromMonthly: $excludeFromMonthly')
+          ..write('excludeFromMonthly: $excludeFromMonthly, ')
+          ..write('finished: $finished')
           ..write(')'))
         .toString();
   }
@@ -9758,6 +9810,7 @@ typedef $$EventsTableCreateCompanionBuilder =
       Value<int> iconIndex,
       Value<int> colorValue,
       Value<bool> excludeFromMonthly,
+      Value<bool> finished,
     });
 typedef $$EventsTableUpdateCompanionBuilder =
     EventsCompanion Function({
@@ -9768,6 +9821,7 @@ typedef $$EventsTableUpdateCompanionBuilder =
       Value<int> iconIndex,
       Value<int> colorValue,
       Value<bool> excludeFromMonthly,
+      Value<bool> finished,
     });
 
 final class $$EventsTableReferences
@@ -9834,6 +9888,11 @@ class $$EventsTableFilterComposer
 
   ColumnFilters<bool> get excludeFromMonthly => $composableBuilder(
     column: $table.excludeFromMonthly,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get finished => $composableBuilder(
+    column: $table.finished,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9906,6 +9965,11 @@ class $$EventsTableOrderingComposer
     column: $table.excludeFromMonthly,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get finished => $composableBuilder(
+    column: $table.finished,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$EventsTableAnnotationComposer
@@ -9941,6 +10005,9 @@ class $$EventsTableAnnotationComposer
     column: $table.excludeFromMonthly,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get finished =>
+      $composableBuilder(column: $table.finished, builder: (column) => column);
 
   Expression<T> eventItemsRefs<T extends Object>(
     Expression<T> Function($$EventItemsTableAnnotationComposer a) f,
@@ -10003,6 +10070,7 @@ class $$EventsTableTableManager
                 Value<int> iconIndex = const Value.absent(),
                 Value<int> colorValue = const Value.absent(),
                 Value<bool> excludeFromMonthly = const Value.absent(),
+                Value<bool> finished = const Value.absent(),
               }) => EventsCompanion(
                 id: id,
                 name: name,
@@ -10011,6 +10079,7 @@ class $$EventsTableTableManager
                 iconIndex: iconIndex,
                 colorValue: colorValue,
                 excludeFromMonthly: excludeFromMonthly,
+                finished: finished,
               ),
           createCompanionCallback:
               ({
@@ -10021,6 +10090,7 @@ class $$EventsTableTableManager
                 Value<int> iconIndex = const Value.absent(),
                 Value<int> colorValue = const Value.absent(),
                 Value<bool> excludeFromMonthly = const Value.absent(),
+                Value<bool> finished = const Value.absent(),
               }) => EventsCompanion.insert(
                 id: id,
                 name: name,
@@ -10029,6 +10099,7 @@ class $$EventsTableTableManager
                 iconIndex: iconIndex,
                 colorValue: colorValue,
                 excludeFromMonthly: excludeFromMonthly,
+                finished: finished,
               ),
           withReferenceMapper: (p0) => p0
               .map(

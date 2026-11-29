@@ -520,6 +520,7 @@ class DriftEventRepository implements EventRepository {
                   EventInfo(
                     id: e.id, name: e.name, startDate: e.startDate, endDate: e.endDate,
                     iconIndex: e.iconIndex, colorValue: e.colorValue, excludeFromMonthly: e.excludeFromMonthly,
+                    finished: e.finished,
                   )
               ]);
 
@@ -545,6 +546,10 @@ class DriftEventRepository implements EventRepository {
 
   @override
   Future<void> update(int id, EventDraft d) => (db.update(db.events)..where((e) => e.id.equals(id))).write(_companion(d));
+
+  @override
+  Future<void> setFinished(int id, bool finished) =>
+      (db.update(db.events)..where((e) => e.id.equals(id))).write(EventsCompanion(finished: Value(finished)));
 
   @override
   Future<int> saveItem(int eventId, {int? itemId, required String name, required int amount, int? categoryId}) async {

@@ -124,6 +124,9 @@ abstract class EventRepository {
   Future<int> add(EventDraft draft);
   Future<void> update(int id, EventDraft draft);
 
+  /// Marks the event finished (or open again). Nothing else about it changes.
+  Future<void> setFinished(int id, bool finished);
+
   /// Adds an item ([itemId] null) or changes one.
   Future<int> saveItem(int eventId, {int? itemId, required String name, required int amount, int? categoryId});
 
@@ -293,11 +296,15 @@ class EventInfo {
   const EventInfo({
     required this.id, required this.name, required this.startDate, required this.endDate,
     required this.iconIndex, required this.colorValue, required this.excludeFromMonthly,
+    this.finished = false,
   });
   final int id, iconIndex, colorValue;
   final String name;
   final DateTime startDate, endDate;
   final bool excludeFromMonthly;
+
+  /// Marked as done by the user: not offered in the event picker any more.
+  final bool finished;
 
   /// True when [day] (date only) falls inside the event, both ends included.
   bool covers(DateTime day) => !day.isBefore(startDate) && !day.isAfter(endDate);

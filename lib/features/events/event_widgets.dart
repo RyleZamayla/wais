@@ -124,7 +124,9 @@ class EventTile extends ConsumerWidget {
                 children: [
                   Text(event.name, style: const TextStyle(fontSize: 16)),
                   Text(
-                    eventDatesLabel(context, event),
+                    event.finished
+                        ? '${eventDatesLabel(context, event)} · ${l.eventFinishedBadge}'
+                        : eventDatesLabel(context, event),
                     style: TextStyle(color: mc.muted, fontSize: 12),
                   ),
                   if (hasMoney) ...[
@@ -172,8 +174,10 @@ Future<EventPick?> showEventSheet(
 }) async {
   final l = AppLocalizations.of(context)!;
   // Newest first, so the event being planned now is near the top.
+  // Finished events are left out so the list stays short, unless one is already chosen.
   final events = [
-    ...(ref.read(eventsProvider).value ?? const <EventInfo>[]),
+    for (final e in ref.read(eventsProvider).value ?? const <EventInfo>[])
+      if (!e.finished || e.id == selectedId) e,
   ].reversed.toList();
   final picked = await showModalBottomSheet<Object>(
     context: context,

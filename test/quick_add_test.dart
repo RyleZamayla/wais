@@ -121,6 +121,24 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('a finished event is left out of the event picker, and reopening brings it back', (tester) async {
+    final h = await bootApp(tester);
+    await seedAccounts(tester, h.db);
+    final repo = DriftEventRepository(h.db, h.files);
+    final day = DateTime(2026, 11, 1);
+    await real(tester, () async {
+      final a = await repo.add(EventDraft(name: 'Old wedding', startDate: day, endDate: day));
+      await repo.add(EventDraft(name: 'Next trip', startDate: day, endDate: day));
+      await repo.setFinished(a, true);
+    });
+    await openNewTransaction(tester);
+    await tester.tap(find.text('Not part of an event'));
+    await settle(tester);
+    expect(find.text('Next trip'), findsOneWidget);
+    expect(find.text('Old wedding'), findsNothing);
+    await finish(tester);
+  });
+
   testWidgets('a new event is planned from the picker with the full event form, and selected', (tester) async {
     final h = await bootApp(tester);
     await seedAccounts(tester, h.db);

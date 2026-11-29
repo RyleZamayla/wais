@@ -2266,6 +2266,42 @@ abstract class AppLocalizations {
   /// **'Past'**
   String get eventsPast;
 
+  /// No description provided for @eventsFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get eventsFinished;
+
+  /// No description provided for @eventMarkFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as finished'**
+  String get eventMarkFinished;
+
+  /// No description provided for @eventReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen event'**
+  String get eventReopen;
+
+  /// No description provided for @eventFinishedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get eventFinishedBadge;
+
+  /// No description provided for @eventMarkedFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as finished. It no longer shows when you pick an event.'**
+  String get eventMarkedFinished;
+
+  /// No description provided for @eventReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Event reopened'**
+  String get eventReopened;
+
   /// No description provided for @newEvent.
   ///
   /// In en, this message translates to:

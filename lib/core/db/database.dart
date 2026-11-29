@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -66,6 +66,8 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(accounts, accounts.inactivityDays);
             await m.addColumn(accounts, accounts.inactivitySince);
           }
+          // v11: an event can be marked finished, which hides it from the event picker.
+          if (from < 11) await m.addColumn(events, events.finished);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

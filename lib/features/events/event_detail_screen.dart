@@ -188,6 +188,16 @@ class EventDetailScreen extends ConsumerWidget {
         title: Text(event.name),
         actions: [
           IconButton(
+            key: const Key('event-finish'),
+            tooltip: event.finished ? l.eventReopen : l.eventMarkFinished,
+            icon: Icon(event.finished ? Icons.replay : Icons.check_circle_outline),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await ref.read(eventRepoProvider).setFinished(eventId, !event.finished);
+              messenger.showSnackBar(SnackBar(content: Text(event.finished ? l.eventReopened : l.eventMarkedFinished)));
+            },
+          ),
+          IconButton(
             tooltip: l.editEvent,
             icon: const Icon(Icons.edit_outlined),
             onPressed: () => context.push('/events/$eventId/edit'),

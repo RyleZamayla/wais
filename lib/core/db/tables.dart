@@ -102,6 +102,10 @@ class Events extends Table {
 
   /// When true, spending linked to this event is left out of the monthly budget figures.
   BoolColumn get excludeFromMonthly => boolean().withDefault(const Constant(false))();
+
+  /// Set by hand when the event is over and done with. A finished event is left out of the event
+  /// picker (so the list stays short) but keeps its transactions and shows under "Finished".
+  BoolColumn get finished => boolean().withDefault(const Constant(false))();
 }
 
 /// One thing to budget for inside an event (venue, food, flights...).
