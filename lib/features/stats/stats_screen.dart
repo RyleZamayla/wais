@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/db/providers.dart';
@@ -165,19 +166,26 @@ class _StatsScreenState extends ConsumerState<StatsScreen>
                   ),
               ],
             ),
-          PeriodNavigator(
-            label: statsPeriodLabel(
-              context,
-              effectiveType,
-              period.anchor,
-              startDay: startDay,
-              firstWeekday: ref.watchFirstWeekday(),
+          if (effectiveType == StatsPeriodType.custom)
+            _CustomRangePicker(
+              start: range.start,
+              end: range.end.subtract(const Duration(days: 1)),
+              onChanged: notifier.setCustom,
+            )
+          else
+            PeriodNavigator(
+              label: statsPeriodLabel(
+                context,
+                effectiveType,
+                period.anchor,
+                startDay: startDay,
+                firstWeekday: ref.watchFirstWeekday(),
+              ),
+              todayTooltip: l.goToThisMonth,
+              onPrevious: () => notifier.shift(-1, as: effectiveType),
+              onNext: () => notifier.shift(1, as: effectiveType),
+              onToday: notifier.goToToday,
             ),
-            todayTooltip: l.goToThisMonth,
-            onPrevious: () => notifier.shift(-1, as: effectiveType),
-            onNext: () => notifier.shift(1, as: effectiveType),
-            onToday: notifier.goToToday,
-          ),
           if (showKind)
             _KindToggle(
               kind: _kind,
@@ -294,6 +302,70 @@ class _KindToggle extends ConsumerWidget {
         tab(TxType.income, l.typeIncome, totals.income, mc.income),
         tab(TxType.expense, l.typeExpense, totals.expense, mc.expense),
       ],
+    );
+  }
+}
+
+/// Start and end date for the Custom period: two tappable fields, each opening a date picker.
+/// Picking a start after the end (or an end before the start) moves the other date along.
+class _CustomRangePicker extends StatelessWidget {
+  const _CustomRangePicker({
+    required this.start,
+    required this.end,
+    required this.onChanged,
+  });
+  final DateTime start, end;
+  final void Function(DateTime start, DateTime end) onChanged;
+
+  Future<DateTime?> _pick(BuildContext context, DateTime initial) =>
+      showDatePicker(
+        context: context,
+        initialDate: initial,
+        firstDate: DateTime(2000),
+        lastDate: DateTime(2100),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final fmt = DateFormat.yMMMd(locale);
+    Widget field(
+      Key key,
+      String label,
+      DateTime value,
+      Future<void> Function() onTap,
+    ) => Expanded(
+      child: InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: label,
+            prefixIcon: const Icon(Icons.event_outlined),
+            border: const OutlineInputBorder(),
+            isDense: true,
+          ),
+          child: Text(fmt.format(value)),
+        ),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Row(
+        children: [
+          field(const Key('custom-start'), l.customFrom, start, () async {
+            final d = await _pick(context, start);
+            if (d != null) onChanged(d, end.isBefore(d) ? d : end);
+          }),
+          const SizedBox(width: 12),
+          field(const Key('custom-end'), l.customTo, end, () async {
+            final d = await _pick(context, end);
+            if (d != null) onChanged(start.isAfter(d) ? d : start, d);
+          }),
+        ],
+      ),
     );
   }
 }

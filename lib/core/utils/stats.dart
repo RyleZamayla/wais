@@ -3,16 +3,24 @@ import '../db/tables.dart';
 import 'period.dart';
 import 'tx_aggregates.dart';
 
-/// Period lengths offered on the Stats tab.
-enum StatsPeriodType { week, month, quarter, year }
+/// Period lengths offered on the Stats tab. [custom] is any start and end date the user picks.
+enum StatsPeriodType { week, month, quarter, year, custom }
 
-/// A period type and any date inside it. Moving to the next period moves [anchor].
+/// A period type and any date inside it. Moving to the next period moves [anchor]. A [custom]
+/// period instead carries its own first and last day ([customStart], [customEnd], both inclusive).
 class StatsPeriod {
-  const StatsPeriod(this.type, this.anchor);
+  const StatsPeriod(this.type, this.anchor, {this.customStart, this.customEnd});
   final StatsPeriodType type;
   final DateTime anchor;
+  final DateTime? customStart, customEnd;
 
-  StatsPeriod withType(StatsPeriodType t) => StatsPeriod(t, anchor);
+  StatsPeriod withType(StatsPeriodType t) => StatsPeriod(t, anchor, customStart: customStart, customEnd: customEnd);
+}
+
+/// The dates a fresh custom period starts with: the last 30 days up to [today].
+({DateTime start, DateTime end}) defaultCustomDates(DateTime today) {
+  final t = dateOnly(today);
+  return (start: DateTime(t.year, t.month, t.day - 29), end: t);
 }
 
 /// The dates a period covers. Weeks start on [firstWeekday] (Sunday by default). Months, quarters and years follow
@@ -20,6 +28,12 @@ class StatsPeriod {
 DateRange statsRange(StatsPeriod p, {int startDay = 1, int firstWeekday = DateTime.sunday}) {
   final a = dateOnly(p.anchor);
   switch (p.type) {
+    case StatsPeriodType.custom:
+      final d = defaultCustomDates(a);
+      var start = dateOnly(p.customStart ?? d.start);
+      var end = dateOnly(p.customEnd ?? d.end);
+      if (end.isBefore(start)) (start, end) = (end, start);
+      return DateRange(start, DateTime(end.year, end.month, end.day + 1)); // the last day is included
     case StatsPeriodType.week:
       final start = startOfWeek(a, firstWeekday: firstWeekday);
       return DateRange(start, DateTime(start.year, start.month, start.day + 7));
@@ -39,6 +53,7 @@ DateRange statsRange(StatsPeriod p, {int startDay = 1, int firstWeekday = DateTi
 /// The anchor of the period [delta] periods away (negative = earlier).
 DateTime shiftAnchor(StatsPeriod p, int delta, {int startDay = 1}) {
   final a = dateOnly(p.anchor);
+  if (p.type == StatsPeriodType.custom) return a; // a custom range has no "next"
   if (p.type == StatsPeriodType.week) return DateTime(a.year, a.month, a.day + 7 * delta);
   final m = monthOf(a, startDay: startDay);
   final months = switch (p.type) { StatsPeriodType.month => delta, StatsPeriodType.quarter => 3 * delta, _ => 12 * delta };

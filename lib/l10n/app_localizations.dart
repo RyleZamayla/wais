@@ -1348,6 +1348,24 @@ abstract class AppLocalizations {
   /// **'Year'**
   String get periodYear;
 
+  /// No description provided for @periodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get periodCustom;
+
+  /// No description provided for @customFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get customFrom;
+
+  /// No description provided for @customTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get customTo;
+
   /// No description provided for @budgetSetting.
   ///
   /// In en, this message translates to:

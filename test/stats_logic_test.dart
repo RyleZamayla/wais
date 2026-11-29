@@ -17,6 +17,19 @@ void main() {
   final categories = {for (final c in [cat(1, 'Food'), cat(2, 'Dining', parent: 1), cat(3, 'Bills'), cat(4, 'Salary', type: TxType.income)]) c.id: c};
 
   group('statsRange', () {
+    test('custom covers the picked first and last day, both included', () {
+      final p = StatsPeriod(StatsPeriodType.custom, DateTime(2026, 11, 29), customStart: DateTime(2026, 10, 15), customEnd: DateTime(2026, 11, 3));
+      final r = statsRange(p);
+      expect((r.start, r.end), (DateTime(2026, 10, 15), DateTime(2026, 11, 4)));
+      expect(r.contains(DateTime(2026, 11, 3)), isTrue);
+      expect(r.contains(DateTime(2026, 11, 4)), isFalse);
+    });
+    test('custom with the dates the wrong way round swaps them, and with none is the last 30 days', () {
+      final swapped = statsRange(StatsPeriod(StatsPeriodType.custom, DateTime(2026, 11, 29), customStart: DateTime(2026, 11, 20), customEnd: DateTime(2026, 11, 10)));
+      expect((swapped.start, swapped.end), (DateTime(2026, 11, 10), DateTime(2026, 11, 21)));
+      final fresh = statsRange(StatsPeriod(StatsPeriodType.custom, DateTime(2026, 11, 29)));
+      expect((fresh.start, fresh.end), (DateTime(2026, 10, 31), DateTime(2026, 11, 30)));
+    });
     test('week is Sunday to Saturday, end exclusive', () {
       final r = statsRange(StatsPeriod(StatsPeriodType.week, DateTime(2026, 11, 11))); // a Wednesday
       expect(r.start, DateTime(2026, 11, 8));

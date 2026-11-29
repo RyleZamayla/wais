@@ -723,6 +723,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodYear => 'Year';
 
   @override
+  String get periodCustom => 'Custom';
+
+  @override
+  String get customFrom => 'From';
+
+  @override
+  String get customTo => 'To';
+
+  @override
   String get budgetSetting => 'Budgets';
 
   @override

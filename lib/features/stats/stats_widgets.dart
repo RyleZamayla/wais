@@ -30,11 +30,15 @@ IconData shareIcon(int id, Map<int, CategoryInfo> categories) {
 }
 
 /// "Nov 2026", "Q4 2026", "2026" or "Nov 8 – Nov 14, 2026".
-String statsPeriodLabel(BuildContext context, StatsPeriodType type, DateTime anchor, {required int startDay, int firstWeekday = DateTime.sunday}) {
+String statsPeriodLabel(BuildContext context, StatsPeriodType type, DateTime anchor, {required int startDay, int firstWeekday = DateTime.sunday, DateRange? custom}) {
   final l = AppLocalizations.of(context)!;
   final locale = Localizations.localeOf(context).toString();
   final labelled = monthOf(anchor, startDay: startDay);
   switch (type) {
+    case StatsPeriodType.custom:
+      final r = custom ?? statsRange(StatsPeriod(type, anchor));
+      final ymd = DateFormat.yMMMd(locale);
+      return l.periodRange(ymd.format(r.start), ymd.format(r.end.subtract(const Duration(days: 1))));
     case StatsPeriodType.month:
       return DateFormat.yMMM(locale).format(DateTime(labelled.year, labelled.month));
     case StatsPeriodType.quarter:
@@ -55,6 +59,7 @@ String periodTypeName(AppLocalizations l, StatsPeriodType t) => switch (t) {
       StatsPeriodType.month => l.periodMonth,
       StatsPeriodType.quarter => l.periodQuarter,
       StatsPeriodType.year => l.periodYear,
+      StatsPeriodType.custom => l.periodCustom,
     };
 
 /// A small coloured pill, e.g. the share of a category.
