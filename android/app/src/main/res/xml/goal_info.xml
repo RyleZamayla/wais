@@ -7,5 +7,6 @@
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_goal"
     android:previewLayout="@layout/widget_goal"
+    android:previewImage="@drawable/widget_preview_goal"
     android:description="@string/widget_goal_desc"
     android:widgetCategory="home_screen" />
