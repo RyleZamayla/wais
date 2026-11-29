@@ -1423,8 +1423,20 @@ abstract class AppLocalizations {
   /// No description provided for @budgetHelp.
   ///
   /// In en, this message translates to:
-  /// **'Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.'**
+  /// **'Leave a field empty for no budget. A category budget also covers its subcategories, so budgets are set on main categories only. With no overall budget, the category budgets add up to the total.'**
   String get budgetHelp;
+
+  /// No description provided for @budgetCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {names}'**
+  String budgetCovers(String names);
+
+  /// No description provided for @budgetNoCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories yet. Add one to give it a budget.'**
+  String get budgetNoCategories;
 
   /// No description provided for @budgetSaved.
   ///

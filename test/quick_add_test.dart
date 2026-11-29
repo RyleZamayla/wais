@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wais/core/db/database.dart';
 import 'package:wais/core/db/drift_repositories.dart';
 import 'package:wais/core/db/repositories.dart';
 import 'package:wais/core/db/tables.dart';
@@ -79,6 +80,26 @@ void main() {
     final cats = await real(tester, () => h.db.select(h.db.categories).get());
     final pets = cats.singleWhere((c) => c.name == 'Pets');
     expect(pets.type, TxType.expense); // follows the type the transaction is set to
+    await finish(tester);
+  });
+
+  testWidgets('a subcategory is added under a main category from the picker, and selected', (tester) async {
+    final h = await bootApp(tester);
+    await seedAccounts(tester, h.db);
+    final parentId = await real(
+      tester,
+      () => h.db.into(h.db.categories).insert(CategoriesCompanion.insert(name: 'Pets', type: TxType.expense)),
+    );
+    await openNewTransaction(tester);
+    await tester.tap(find.text('No category'));
+    await settle(tester);
+    await tester.tap(find.byKey(Key('new-sub-$parentId')));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Name'), 'Vet');
+    await saveSheet(tester);
+    final cats = await real(tester, () => h.db.select(h.db.categories).get());
+    expect(cats.singleWhere((c) => c.name == 'Vet').parentId, parentId);
+    expect(find.textContaining('Vet'), findsOneWidget);
     await finish(tester);
   });
 

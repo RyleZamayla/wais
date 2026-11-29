@@ -26,6 +26,12 @@ class _CreateNew {
   const _CreateNew();
 }
 
+/// The category sheet's "add a subcategory under this one" choice.
+class _CreateSub {
+  const _CreateSub(this.parent);
+  final CategoryInfo parent;
+}
+
 /// The "New …" row at the top of a picker sheet, for records that are not set up yet.
 Widget _newRow(BuildContext ctx, String label, {Key? key}) => ListTile(
       key: key,
@@ -121,7 +127,15 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
                 leading: _icon(c),
                 title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                 subtitle: subs.isEmpty ? null : Text(l.categorySubCount(subs.length), style: const TextStyle(fontSize: 12)),
-                trailing: selected ? const Icon(Icons.check_circle, key: Key('category-selected')) : null,
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (selected) const Icon(Icons.check_circle, key: Key('category-selected')),
+                  IconButton(
+                    key: Key('new-sub-${c.id}'),
+                    tooltip: l.addSubcategory,
+                    icon: const Icon(Icons.subdirectory_arrow_right),
+                    onPressed: () => Navigator.pop(ctx, _CreateSub(c)),
+                  ),
+                ]),
                 selected: selected,
                 onTap: () => Navigator.pop(ctx, (id: c.id)),
               );
@@ -144,8 +158,15 @@ Future<CategoryChoice?> showCategorySheetPicker(BuildContext context, WidgetRef 
     ),
   );
   if (picked is CategoryChoice) return picked;
-  if (picked is! _CreateNew || !context.mounted) return null;
-  final id = await showCategorySheet(context, ref, type: type);
+  if (!context.mounted) return null;
+  final int? id;
+  if (picked is _CreateSub) {
+    id = await showCategorySheet(context, ref, type: type, parent: picked.parent);
+  } else if (picked is _CreateNew) {
+    id = await showCategorySheet(context, ref, type: type);
+  } else {
+    return null;
+  }
   return id == null ? null : (id: id);
 }
 

@@ -760,7 +760,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetHelp =>
-      'Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.';
+      'Leave a field empty for no budget. A category budget also covers its subcategories, so budgets are set on main categories only. With no overall budget, the category budgets add up to the total.';
+
+  @override
+  String budgetCovers(String names) {
+    return 'Includes $names';
+  }
+
+  @override
+  String get budgetNoCategories =>
+      'No expense categories yet. Add one to give it a budget.';
 
   @override
   String get budgetSaved => 'Budget saved';

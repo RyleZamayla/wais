@@ -392,7 +392,16 @@
   "budgetNotSetShort": "No budget set",
   "overallBudget": "Overall monthly budget",
   "categoryBudgets": "Category budgets (monthly)",
-  "budgetHelp": "Leave a field empty for no budget. A category budget also covers its subcategories. With no overall budget, the category budgets add up to the total.",
+  "budgetHelp": "Leave a field empty for no budget. A category budget also covers its subcategories, so budgets are set on main categories only. With no overall budget, the category budgets add up to the total.",
+  "budgetCovers": "Includes {names}",
+  "@budgetCovers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetNoCategories": "No expense categories yet. Add one to give it a budget.",
   "budgetSaved": "Budget saved",
   "statsFiltersIgnored": "Stats always include every transaction, whatever the Trans filter says.",
   "quarterLabel": "Q{quarter} {year}",
