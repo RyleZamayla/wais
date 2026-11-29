@@ -17,6 +17,7 @@ enum TourTarget {
   search,
   bookmarks,
   filter,
+  exportButton,
   navStats,
   statsViews,
   statsPeriod,

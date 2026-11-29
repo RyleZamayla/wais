@@ -10,6 +10,7 @@ import '../../../core/utils/period.dart';
 import '../../../core/utils/tx_aggregates.dart';
 import '../../../l10n/app_localizations.dart';
 import '../transaction_providers.dart';
+import '../../tour/tour_targets.dart';
 import '../export_sheet.dart';
 import '../transaction_widgets.dart';
 
@@ -83,6 +84,7 @@ class SummaryView extends ConsumerWidget {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
         child: OutlinedButton.icon(
+          key: tourKey(TourTarget.exportButton),
           onPressed: () => showExportSheet(context),
           icon: const Icon(Icons.table_chart_outlined),
           label: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(l.exportExcel)),

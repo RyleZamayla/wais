@@ -3400,6 +3400,18 @@ abstract class AppLocalizations {
   /// **'Show only some categories or accounts.'**
   String get tour_filter_body;
 
+  /// No description provided for @tour_export_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to a spreadsheet'**
+  String get tour_export_title;
+
+  /// No description provided for @tour_export_body.
+  ///
+  /// In en, this message translates to:
+  /// **'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.'**
+  String get tour_export_body;
+
   /// No description provided for @tour_openStats_title.
   ///
   /// In en, this message translates to:

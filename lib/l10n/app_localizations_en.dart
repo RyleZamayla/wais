@@ -1965,6 +1965,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tour_filter_body => 'Show only some categories or accounts.';
 
   @override
+  String get tour_export_title => 'Export to a spreadsheet';
+
+  @override
+  String get tour_export_body =>
+      'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.';
+
+  @override
   String get tour_openStats_title => 'Open Insights';
 
   @override

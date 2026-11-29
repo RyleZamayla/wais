@@ -7,7 +7,7 @@ import 'package:wais/features/tour/tour_targets.dart';
 
 import 'helpers/app_harness.dart';
 
-const total = 31; // steps in the tour
+const total = 32; // steps in the tour
 
 Finder get card => find.byKey(const Key('tour-card'));
 Finder cardText(String text) =>
@@ -123,6 +123,8 @@ void main() {
       expect(find.byKey(tourKey(TourTarget.eventName)), findsNothing); // the form closed again
       await nextTo(tester, 'Starred entries');
       await nextTo(tester, 'Filter');
+      await nextTo(tester, 'Export to a spreadsheet');
+      expect(find.byKey(tourKey(TourTarget.exportButton)), findsOneWidget);
       await nextTo(tester, 'Open Insights');
       expect(tapArea, findsOneWidget);
       await tester.tap(find.byKey(tourKey(TourTarget.navStats)));

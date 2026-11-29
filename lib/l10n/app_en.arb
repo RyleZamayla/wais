@@ -1095,6 +1095,8 @@
   "tour_bookmarks_body": "Your starred entries live here.",
   "tour_filter_title": "Filter",
   "tour_filter_body": "Show only some categories or accounts.",
+  "tour_export_title": "Export to a spreadsheet",
+  "tour_export_body": "On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.",
   "tour_openStats_title": "Open Insights",
   "tour_openStats_body": "Tap Insights to see where your money goes.",
   "tour_statsViews_title": "Three views",
