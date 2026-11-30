@@ -1237,7 +1237,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNeverBody =>
-      '• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank';
+      '• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank\n• No payment details: WAIS is a paid app, and Google Play handles your one-time purchase. There are no in-app purchases or subscriptions.';
 
   @override
   String get privacyPermissionsTitle => 'Permissions';

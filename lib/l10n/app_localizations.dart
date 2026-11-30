@@ -2245,7 +2245,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNeverBody.
   ///
   /// In en, this message translates to:
-  /// **'• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank'**
+  /// **'• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank\n• No payment details: WAIS is a paid app, and Google Play handles your one-time purchase. There are no in-app purchases or subscriptions.'**
   String get privacyNeverBody;
 
   /// No description provided for @privacyPermissionsTitle.

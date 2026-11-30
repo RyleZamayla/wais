@@ -634,7 +634,7 @@
   "privacyOnlineTitle": "The one online lookup",
   "privacyOnlineBody": "When you record a transaction in a currency other than your main one, WAIS can fetch that day's exchange rate from Frankfurter (frankfurter.dev), which publishes European Central Bank rates. Only the two currency codes and the date are sent, never amounts, records or anything that identifies you. Like any internet request, the service can see your IP address. If it fails, you type the rate yourself.",
   "privacyNeverTitle": "What WAIS never does",
-  "privacyNeverBody": "• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank",
+  "privacyNeverBody": "• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank\n• No payment details: WAIS is a paid app, and Google Play handles your one-time purchase. There are no in-app purchases or subscriptions.",
   "privacyPermissionsTitle": "Permissions",
   "privacyPermissionsBody": "• Biometrics: optional unlock. Android does the check and WAIS only learns yes or no.\n• Notifications and restart: your reminders, scheduled on the phone.\n• Camera or photos: only the picture you choose to attach.\n• Files and sharing: only when you restore, export or share, to a place you pick.\n• Internet: only for the exchange-rate lookup.\n• Widgets: show figures from your phone. Anyone who can see your home screen can see them.",
   "privacyBackupsTitle": "Backups and exports",
