@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show compute, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +7,8 @@ import '../../core/constants.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/export/transaction_export.dart';
+import '../../core/export/workbook_export.dart';
+import '../../core/export/workbook_labels.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/period.dart';
 import '../../l10n/app_localizations.dart';
@@ -93,9 +96,14 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
       final stem = _fileStem();
       final sharer = ref.read(fileSharerProvider);
       if (format == ExportFormat.xlsx) {
+        final input = _workbookInput(l, txs, lookup, tagNames);
+        // A big history takes a moment to lay out, so it is done off the screen's thread. The work is a
+        // plain top-level function: a closure written here would drag this screen along to the other
+        // thread, and a screen cannot be sent there.
+        final bytes = txs.length > 2000 ? await compute(buildWorkbook, input) : buildWorkbook(input);
         await sharer.shareFile(
           fileName: '$stem.xlsx',
-          bytes: buildXlsx(table, sheetName: l.exportSheetName),
+          bytes: bytes,
           mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           origin: origin,
         );
@@ -103,7 +111,8 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
         await sharer.shareFile(fileName: '$stem.csv', bytes: buildCsvBytes(table), mimeType: 'text/csv', origin: origin);
       }
       if (mounted) Navigator.pop(context);
-    } catch (_) {
+    } catch (error, stack) {
+      debugPrint('Export failed: $error\n$stack');
       if (mounted) {
         setState(() {
           _busy = false;
@@ -111,6 +120,42 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
         });
       }
     }
+  }
+
+  /// What goes into the workbook: the chosen entries, plus the budgets, accounts, events and goals
+  /// that give the other sheets something to show.
+  WorkbookInput _workbookInput(AppLocalizations l, List<TxRecord> txs, TxLookup lookup, Map<int, List<String>> tagNames) {
+    final locale = Localizations.localeOf(context).toString();
+    final month = ref.read(selectedMonthProvider);
+    final settings = ref.read(settingsMapProvider).value;
+    final currency = currencyOf(settings);
+    return WorkbookInput(
+      txs: txs,
+      allTxs: ref.read(allTransactionsProvider).value ?? txs,
+      categories: ref.read(allCategoriesProvider).value ?? const [],
+      accounts: ref.read(accountsProvider).value ?? const [],
+      groups: ref.read(groupsProvider).value ?? const [],
+      budgets: ref.read(budgetsProvider).value ?? const [],
+      events: ref.read(eventsProvider).value ?? const [],
+      eventItems: ref.read(eventItemsProvider).value ?? const [],
+      goals: ref.read(goalsProvider).value ?? const [],
+      contributions: ref.read(goalContributionsProvider).value ?? const [],
+      tagNames: tagNames,
+      currencyCode: currency.code,
+      currencySymbol: currency.symbol,
+      appName: kAppName,
+      generatedAt: DateTime.now(),
+      scopeLabel: switch (_scope) {
+        ExportScope.month => DateFormat.yMMM(locale).format(DateTime(month.year, month.month)),
+        ExportScope.year => '${month.year}',
+        ExportScope.all => l.exportAllTime,
+      },
+      monthStartDay: monthStartDayOf(settings),
+      monthNames: [for (var m = 1; m <= 12; m++) DateFormat.MMM(locale).format(DateTime(2026, m))],
+      // 2026-11-02 is a Monday.
+      weekdayNames: [for (var d = 0; d < 7; d++) DateFormat.E(locale).format(DateTime(2026, 11, 2 + d))],
+      labels: WorkbookLabels.from(l),
+    );
   }
 
   Rect? _originOf(BuildContext context) {

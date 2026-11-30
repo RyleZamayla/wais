@@ -6,7 +6,6 @@ import 'package:wais/core/db/repositories.dart';
 import 'package:wais/core/db/tables.dart';
 import 'package:wais/core/export/transaction_export.dart';
 import 'package:drift/native.dart';
-import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/fake_attachment_files.dart';
@@ -120,43 +119,6 @@ void main() {
       final bytes = buildCsvBytes(table([tx(TxType.expense, DateTime(2026, 11, 9), 100, note: 'Café ₱ 日本')]));
       expect(bytes.take(3), [0xEF, 0xBB, 0xBF]);
       expect(utf8.decode(bytes.skip(3).toList()), contains('Café ₱ 日本'));
-    });
-  });
-
-  group('xlsx', () {
-    test('round trip: sheet name, headers, text and numeric amounts', () {
-      final t = table([
-        tx(TxType.income, DateTime(2026, 11, 2), 3500050, cat: 20, note: 'Pay'),
-        tx(TxType.transfer, DateTime(2026, 11, 9), 200000, to: 2, fee: 1500),
-      ]);
-      final excel = Excel.decodeBytes(buildXlsx(t, sheetName: 'Transactions'));
-      expect(excel.sheets.keys.toList(), ['Transactions']);
-      final rows = excel['Transactions'].rows;
-      expect(rows.length, 3);
-      expect(rows[0].map((c) => c?.value.toString()).take(3), ['Date', 'Type', 'Category']);
-      expect(rows[1][0]!.value.toString(), '2026-11-02');
-      expect(rows[1][8]!.value.toString(), 'Pay');
-      // Amounts are real numbers, not text (a whole amount may come back as an integer).
-      num numberAt(int row, int col) => switch (rows[row][col]!.value) {
-            DoubleCellValue(:final value) => value,
-            IntCellValue(:final value) => value,
-            final other => fail('not a number: $other'),
-          };
-      expect(numberAt(1, 6), 35000.5);
-      expect(numberAt(2, 7), 15);
-      expect(rows[2][5]!.value.toString(), 'Bank');
-    });
-
-    test('text that looks like a formula stays text', () {
-      final t = table([tx(TxType.expense, DateTime(2026, 11, 9), 100, note: '=1+1')]);
-      final cell = Excel.decodeBytes(buildXlsx(t, sheetName: 'Transactions'))['Transactions'].rows[1][8]!;
-      expect(cell.value, isA<TextCellValue>());
-      expect(cell.value.toString(), '=1+1');
-    });
-
-    test('an empty export is still a valid workbook with the header row', () {
-      final rows = Excel.decodeBytes(buildXlsx(table(const []), sheetName: 'Transactions'))['Transactions'].rows;
-      expect(rows.length, 1);
     });
   });
 

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:excel/excel.dart';
-
 import '../db/repositories.dart';
 import '../db/tables.dart';
 
@@ -126,30 +124,3 @@ String buildCsv(ExportTable table) {
 
 /// UTF-8 bytes with a byte order mark, so Excel opens accented and non-Latin text correctly.
 List<int> buildCsvBytes(ExportTable table) => [0xEF, 0xBB, 0xBF, ...utf8.encode(buildCsv(table))];
-
-/// An .xlsx workbook with one sheet. Text is stored as text (never as a formula) and
-/// amounts as numbers with two decimals.
-List<int> buildXlsx(ExportTable table, {required String sheetName}) {
-  final excel = Excel.createExcel();
-  final first = excel.sheets.keys.first;
-  if (first != sheetName) excel.rename(first, sheetName);
-  final sheet = excel[sheetName];
-
-  sheet.appendRow([for (final h in table.headers) TextCellValue(h)]);
-  for (var c = 0; c < table.headers.length; c++) {
-    sheet.cell(CellIndex.indexByColumnRow(columnIndex: c, rowIndex: 0)).cellStyle = CellStyle(bold: true);
-  }
-  for (var r = 0; r < table.rows.length; r++) {
-    final row = table.rows[r];
-    sheet.appendRow([
-      for (final c in row)
-        switch (c) { TextCell(:final text) => TextCellValue(text), MoneyCell(:final minor) => DoubleCellValue(minor / 100) },
-    ]);
-    for (var c = 0; c < row.length; c++) {
-      if (row[c] is MoneyCell) {
-        sheet.cell(CellIndex.indexByColumnRow(columnIndex: c, rowIndex: r + 1)).cellStyle = CellStyle(numberFormat: NumFormat.standard_2);
-      }
-    }
-  }
-  return excel.encode()!;
-}

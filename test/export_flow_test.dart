@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:wais/core/db/database.dart';
 import 'package:wais/core/db/drift_repositories.dart';
 import 'package:wais/core/db/repositories.dart';
 import 'package:wais/core/db/tables.dart';
@@ -89,14 +90,43 @@ void main() {
     final f = h.sharer.shared.single;
     expect(f.name, 'wais-$monthStem.xlsx');
     expect(f.mimeType, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    final sheet = Excel.decodeBytes(f.bytes)['Transactions'];
-    expect(sheet.rows.length, 5);
-    final lunch = sheet.rows.firstWhere((r) => r[8]?.value.toString() == 'Lunch');
-    expect(lunch[2]!.value.toString(), 'Food');
-    expect(lunch[4]!.value.toString(), 'Wallet');
-    final amount = lunch[6]!.value;
+    final book = Excel.decodeBytes(f.bytes);
+    // A prepared workbook: the overview and the other sheets come before the full list.
+    expect(book.sheets.keys.toList(), ['Overview', 'Insights', 'Budget vs Actual', 'Spending by Month', 'Daily Map', 'Cash Flow', 'Accounts', 'Transactions', 'About']);
+    final sheet = book['Transactions'];
+    expect(sheet.rows.length, 6); // the line that follows the filter, the header, and four entries
+    // Columns: Date, Day, Month, Type, Category, Subcategory, Account, To account, Amount, Fee, Note (then two hidden helpers).
+    final header = [for (final c in sheet.rows[1]) c?.value.toString()];
+    expect(header.take(11), ['Date', 'Day', 'Month', 'Type', 'Category', 'Subcategory', 'Account', 'To account', 'Amount (PHP)', 'Fee (PHP)', 'Note']);
+    final lunch = sheet.rows.firstWhere((r) => r[10]?.value.toString() == 'Lunch');
+    expect(lunch[4]!.value.toString(), 'Food');
+    expect(lunch[6]!.value.toString(), 'Wallet');
+    final amount = lunch[8]!.value;
     expect(amount is IntCellValue || amount is DoubleCellValue, isTrue);
     expect(num.parse(amount.toString()), 350);
+    await finish(tester);
+  });
+
+  testWidgets('a long history exports as a workbook too (it is built away from the screen\'s thread)', (tester) async {
+    final h = await bootApp(tester);
+    final ids = await seedMonth(tester, h);
+    await real(tester, () => h.db.batch((b) {
+          for (var i = 0; i < 2100; i++) {
+            b.insert(
+              h.db.transactions,
+              TransactionsCompanion.insert(type: TxType.expense, date: DateTime(now.year - 1, 1, 1).add(Duration(days: i ~/ 6)), amount: 1000 + i, accountId: ids.wallet),
+            );
+          }
+        }));
+    await settle(tester);
+    await openExport(tester);
+    await tester.tap(find.text('All time'));
+    await settle(tester);
+    await tester.tap(find.text('Excel (.xlsx)'));
+    await settleUntil(tester, () => h.sharer.shared.isNotEmpty || find.text("Couldn't create the file. Please try again.").evaluate().isNotEmpty);
+    expect(find.text("Couldn't create the file. Please try again."), findsNothing);
+    final book = Excel.decodeBytes(h.sharer.shared.single.bytes);
+    expect(book['Transactions'].rows.length, 2100 + 4 + 2);
     await finish(tester);
   });
 
