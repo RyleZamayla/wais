@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_router.dart';
 import 'core/constants.dart';
+import 'core/db/database.dart';
+import 'core/db/perf_data.dart';
 import 'core/db/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_lifecycle_hooks.dart';
@@ -16,7 +18,15 @@ import 'core/widgets/tap_to_dismiss_keyboard.dart';
 import 'core/widgets/money_text_field.dart';
 import 'l10n/app_localizations.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (kPerfData) {
+    // A test build (see perf_data.dart): a separate database, filled with years of history.
+    final db = AppDatabase();
+    await seedPerfData(db);
+    runApp(ProviderScope(overrides: [databaseProvider.overrideWithValue(db)], child: const WaisApp()));
+    return;
+  }
   runApp(const ProviderScope(child: WaisApp()));
 }
 

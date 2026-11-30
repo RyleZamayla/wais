@@ -14,7 +14,7 @@ part 'database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
       // The file name stays 'cashcompass' (the app's first name) so existing data survives the rename.
-      : super(executor ?? driftDatabase(name: 'cashcompass'));
+      : super(executor ?? driftDatabase(name: const bool.fromEnvironment('PERF_DATA') ? 'cashcompass_perf' : 'cashcompass'));
 
   /// Bump when tables change, and add a step in [migration].
   @override
