@@ -1,10 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet is used for one thing only: looking up an exchange rate (two currency codes and a
+         date) for a foreign-currency transaction, in lib/core/services/fx_service.dart. Android cannot
+         limit the permission to one host, so test/network_usage_test.dart fails if any other code
+         touches the network. Keep the privacy policy (site/privacy.html and the in-app screen) in step. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="WAIS"
         android:name="${applicationName}"
+        android:usesCleartextTraffic="false"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
