@@ -446,7 +446,14 @@ class PhotoThumb extends ConsumerWidget {
           child: FutureBuilder<File>(
             future: files.resolve(relativePath),
             builder: (context, snap) => snap.hasData
-                ? Image.file(snap.data!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const _MissingPhoto())
+                // Decoded at thumbnail size: the stored photo can be 1600 px wide, and a full decode
+                // per thumbnail costs megabytes and a stutter when a transaction with photos opens.
+                ? Image.file(
+                    snap.data!,
+                    fit: BoxFit.cover,
+                    cacheWidth: (64 * MediaQuery.devicePixelRatioOf(context)).round(),
+                    errorBuilder: (_, _, _) => const _MissingPhoto(),
+                  )
                 : const _MissingPhoto(),
           ),
         ),

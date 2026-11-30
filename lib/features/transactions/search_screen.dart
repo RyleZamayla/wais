@@ -60,9 +60,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ? EmptyNote(l.searchPrompt)
           : results.isEmpty
               ? EmptyNote(l.noMatches)
-              : ListView(
+              : ListView.builder(
                   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  children: [for (final t in results) TransactionTile(tx: t, showDate: true, showDescription: true)],
+                  itemCount: results.length,
+                  itemBuilder: (_, i) => TransactionTile(tx: results[i], showDate: true, showDescription: true),
                 ),
     );
   }

@@ -49,27 +49,34 @@ class StatsDetailScreen extends ConsumerWidget {
       accent = type == TxType.income ? mc.income : mc.expense;
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-        Container(
-          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
-          child: Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(statsPeriodLabel(context, period.type, period.anchor, startDay: startDay, firstWeekday: ref.watchFirstWeekday(), custom: range), style: TextStyle(color: mc.muted, fontSize: 12)),
-                const SizedBox(height: 4),
-                Text(fmt.withSymbol(total), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: accent)),
-              ]),
-            ),
-            Text(l.transactionsCount(list.length), style: TextStyle(color: mc.muted)),
+    final header = Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(statsPeriodLabel(context, period.type, period.anchor, startDay: startDay, firstWeekday: ref.watchFirstWeekday(), custom: range), style: TextStyle(color: mc.muted, fontSize: 12)),
+            const SizedBox(height: 4),
+            Text(fmt.withSymbol(total), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: accent)),
           ]),
         ),
-        if (list.isEmpty) EmptyNote(l.noTransactionsPeriod),
-        for (final t in list) TransactionTile(tx: t, showDate: true, showChevron: true),
+        Text(l.transactionsCount(list.length), style: TextStyle(color: mc.muted)),
       ]),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: ListView.builder(
+        padding: const EdgeInsets.only(bottom: 32),
+        // The summary card, then the rows, built only as they scroll into view.
+        itemCount: 1 + (list.isEmpty ? 1 : list.length),
+        itemBuilder: (_, i) {
+          if (i == 0) return header;
+          if (list.isEmpty) return EmptyNote(l.noTransactionsPeriod);
+          return TransactionTile(tx: list[i - 1], showDate: true, showChevron: true);
+        },
+      ),
     );
   }
 }

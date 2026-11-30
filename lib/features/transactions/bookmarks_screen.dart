@@ -17,7 +17,10 @@ class BookmarksScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.bookmarksTitle)),
       body: marked.isEmpty
           ? EmptyNote(l.noBookmarks)
-          : ListView(children: [for (final t in marked) TransactionTile(tx: t, showDate: true, showDescription: true)]),
+          : ListView.builder(
+              itemCount: marked.length,
+              itemBuilder: (_, i) => TransactionTile(tx: marked[i], showDate: true, showDescription: true),
+            ),
     );
   }
 }

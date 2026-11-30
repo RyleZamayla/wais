@@ -39,6 +39,43 @@ class AccountDetailScreen extends ConsumerWidget {
       return cats[t.categoryId] ?? l.uncategorised;
     }
 
+    final header = Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.currentBalance, style: TextStyle(color: mc.muted, fontSize: 12)),
+        const SizedBox(height: 4),
+        Text(fmt.withSymbol(account.balance),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: account.balance < 0 ? mc.expense : mc.income)),
+        if (isCard) ...[
+          const SizedBox(height: 12),
+          CardBillingInfo(billing: computeCardBilling(account: account, txs: txs, today: DateTime.now())),
+        ],
+        if ((account.description ?? '').isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(account.description!, style: TextStyle(color: mc.muted)),
+        ],
+      ]),
+    );
+Widget txRow(int i) => ListTile(
+        onTap: () => context.push('/transactions/${txs[i].id}'), // open the transaction to edit it
+        title: Text(title(txs[i])),
+        subtitle: Text([df.format(txs[i].date), if ((txs[i].note ?? '').isNotEmpty) txs[i].note!].join(' · ')),
+        trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Text(
+            fmt.withSymbol(txEffect(txs[i], accountId)),
+            style: TextStyle(fontWeight: FontWeight.w600, color: txEffect(txs[i], accountId) < 0 ? mc.expense : mc.income),
+          ),
+          Text(fmt.withSymbol(running[i]), style: TextStyle(fontSize: 12, color: mc.muted)),
+        ]),
+      );
+final openingRow = ListTile(
+      title: Text(l.openingBalanceRow, style: TextStyle(color: mc.muted)),
+      trailing: Text(fmt.withSymbol(account.openingBalance), style: TextStyle(color: mc.muted)),
+    );
+final emptyNote = Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.noTransactions, style: TextStyle(color: mc.muted))));
+
     return Scaffold(
       appBar: AppBar(
         title: Text(account.name),
@@ -55,46 +92,20 @@ class AccountDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-        Container(
-          margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(16)),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.currentBalance, style: TextStyle(color: mc.muted, fontSize: 12)),
-            const SizedBox(height: 4),
-            Text(fmt.withSymbol(account.balance),
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: account.balance < 0 ? mc.expense : mc.income)),
-            if (isCard) ...[
-              const SizedBox(height: 12),
-              CardBillingInfo(billing: computeCardBilling(account: account, txs: txs, today: DateTime.now())),
-            ],
-            if ((account.description ?? '').isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(account.description!, style: TextStyle(color: mc.muted)),
-            ],
-          ]),
-        ),
-        for (var i = txs.length - 1; i >= 0; i--)
-          ListTile(
-            onTap: () => context.push('/transactions/${txs[i].id}'), // open the transaction to edit it
-            title: Text(title(txs[i])),
-            subtitle: Text([df.format(txs[i].date), if ((txs[i].note ?? '').isNotEmpty) txs[i].note!].join(' · ')),
-            trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(
-                fmt.withSymbol(txEffect(txs[i], accountId)),
-                style: TextStyle(fontWeight: FontWeight.w600, color: txEffect(txs[i], accountId) < 0 ? mc.expense : mc.income),
-              ),
-              Text(fmt.withSymbol(running[i]), style: TextStyle(fontSize: 12, color: mc.muted)),
-            ]),
-          ),
-        ListTile(
-          title: Text(l.openingBalanceRow, style: TextStyle(color: mc.muted)),
-          trailing: Text(fmt.withSymbol(account.openingBalance), style: TextStyle(color: mc.muted)),
-        ),
-        if (txs.isEmpty)
-          Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.noTransactions, style: TextStyle(color: mc.muted)))),
-      ]),
+      // Rows are built only as they scroll into view: a busy account can have tens of thousands.
+      body: ListView.builder(
+        padding: const EdgeInsets.only(bottom: 24),
+        itemCount: txs.length + (txs.isEmpty ? 3 : 2),
+        itemBuilder: (_, row) {
+          if (row == 0) return header;
+          if (row <= txs.length) {
+            final i = txs.length - row; // newest first
+            return txRow(i);
+          }
+          if (row == txs.length + 1) return openingRow;
+          return emptyNote;
+        },
+      ),
     );
   }
 }

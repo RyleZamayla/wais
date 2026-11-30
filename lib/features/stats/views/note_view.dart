@@ -27,10 +27,16 @@ class NoteView extends ConsumerWidget {
     final groups = sortNoteGroups(noteGroups(ref.watchTransactionsIn(range), kind), sort, descending: descending);
     final color = kind == TxType.income ? mc.income : mc.expense;
 
-    return ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-      if (groups.isEmpty) EmptyNote(l.noTransactionsPeriod),
-      for (final g in groups)
-        InkWell(
+    if (groups.isEmpty) {
+      return ListView(padding: const EdgeInsets.only(bottom: 32), children: [EmptyNote(l.noTransactionsPeriod)]);
+    }
+    // Built only as they scroll into view: a long period can hold thousands of different notes.
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 32),
+      itemCount: groups.length,
+      itemBuilder: (_, index) {
+        final g = groups[index];
+        return InkWell(
           onTap: () => context.push('/stats/note?type=${kind.name}&text=${Uri.encodeQueryComponent(g.key)}'),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -55,8 +61,9 @@ class NoteView extends ConsumerWidget {
               Icon(Icons.chevron_right, size: 20, color: mc.muted),
             ]),
           ),
-        ),
-    ]);
+        );
+      },
+    );
   }
 }
 
