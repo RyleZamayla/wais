@@ -48,6 +48,15 @@ class Tags extends Table {
 /// One logical transaction. For transfers, [accountId] is the source,
 /// [toAccountId] the destination, and [feeMinor] is part of the transfer
 /// (source is debited amount + fee; destination is credited amount).
+///
+/// Indexes keep the lookups the app does all the time fast once there are years of history: by
+/// date (a month, a week), by account (balances, an account's page, deleting an account), by
+/// category and by event.
+@TableIndex(name: 'idx_transactions_date', columns: {#date})
+@TableIndex(name: 'idx_transactions_account', columns: {#accountId})
+@TableIndex(name: 'idx_transactions_to_account', columns: {#toAccountId})
+@TableIndex(name: 'idx_transactions_category', columns: {#categoryId})
+@TableIndex(name: 'idx_transactions_event', columns: {#eventId})
 class Transactions extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get type => intEnum<TxType>()();
@@ -77,6 +86,7 @@ class Transactions extends Table {
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
+@TableIndex(name: 'idx_transaction_tags_tag', columns: {#tagId})
 class TransactionTags extends Table {
   IntColumn get transactionId => integer().references(Transactions, #id, onDelete: KeyAction.cascade)();
   IntColumn get tagId => integer().references(Tags, #id, onDelete: KeyAction.cascade)();
@@ -171,6 +181,7 @@ class RecurringRules extends Table {
   IntColumn get occurrences => integer().withDefault(const Constant(1))();
 }
 
+@TableIndex(name: 'idx_attachments_transaction', columns: {#transactionId})
 class Attachments extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get transactionId => integer().references(Transactions, #id, onDelete: KeyAction.cascade)();

@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -68,6 +68,16 @@ class AppDatabase extends _$AppDatabase {
           }
           // v11: an event can be marked finished, which hides it from the event picker.
           if (from < 11) await m.addColumn(events, events.finished);
+          // v12: indexes, so lookups by date, account, category and event do not scan every row.
+          if (from < 12) {
+            await m.createIndex(idxTransactionsDate);
+            await m.createIndex(idxTransactionsAccount);
+            await m.createIndex(idxTransactionsToAccount);
+            await m.createIndex(idxTransactionsCategory);
+            await m.createIndex(idxTransactionsEvent);
+            await m.createIndex(idxTransactionTagsTag);
+            await m.createIndex(idxAttachmentsTransaction);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

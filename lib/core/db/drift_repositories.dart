@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 
 import '../services/attachment_files.dart';
-import '../utils/balance.dart';
 import '../utils/recurrence.dart';
 import 'database.dart';
 import 'repositories.dart';
@@ -31,8 +30,7 @@ class DriftAccountRepository implements AccountRepository {
           final c = (groupOrder[a.groupId] ?? 0).compareTo(groupOrder[b.groupId] ?? 0);
           return c != 0 ? c : (a.sortOrder != b.sortOrder ? a.sortOrder.compareTo(b.sortOrder) : a.id.compareTo(b.id));
         });
-      final all = await db.select(db.transactions).get();
-      final changes = balanceChanges(all.map((t) => (type: t.type, amount: t.amount, accountId: t.accountId, toAccountId: t.toAccountId, fee: t.feeMinor)));
+      final changes = await _balanceChanges();
       return [
         for (final a in accs)
           AccountInfo(
@@ -44,6 +42,43 @@ class DriftAccountRepository implements AccountRepository {
           ),
       ];
     });
+  }
+
+  /// What every transaction does to every account (account id -> change), summed by the database so
+  /// the whole history is never loaded into the app just to work out balances. Same rules as
+  /// [balanceChanges]: income adds, expense takes away, a transfer takes amount + fee from the
+  /// source and adds the amount to the destination.
+  Future<Map<int, int>> _balanceChanges() async {
+    final t = db.transactions;
+    final amount = t.amount.sum(), fee = t.feeMinor.sum();
+    final out = <int, int>{};
+    void add(int id, int v) => out[id] = (out[id] ?? 0) + v;
+
+    final bySource = await (db.selectOnly(t)
+          ..addColumns([t.accountId, t.type, amount, fee])
+          ..groupBy([t.accountId, t.type]))
+        .get();
+    for (final r in bySource) {
+      final id = r.read(t.accountId)!;
+      final a = (r.read(amount) ?? 0).toInt();
+      switch (r.readWithConverter(t.type)!) {
+        case TxType.income:
+          add(id, a);
+        case TxType.expense:
+          add(id, -a);
+        case TxType.transfer:
+          add(id, -(a + (r.read(fee) ?? 0).toInt()));
+      }
+    }
+    final toAccount = await (db.selectOnly(t)
+          ..addColumns([t.toAccountId, amount])
+          ..where(t.type.equalsValue(TxType.transfer) & t.toAccountId.isNotNull())
+          ..groupBy([t.toAccountId]))
+        .get();
+    for (final r in toAccount) {
+      add(r.read(t.toAccountId)!, (r.read(amount) ?? 0).toInt());
+    }
+    return out;
   }
 
   @override

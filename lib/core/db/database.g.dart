@@ -6419,6 +6419,34 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RecurringRulesTable recurringRules = $RecurringRulesTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final Index idxTransactionsDate = Index(
+    'idx_transactions_date',
+    'CREATE INDEX idx_transactions_date ON transactions (date)',
+  );
+  late final Index idxTransactionsAccount = Index(
+    'idx_transactions_account',
+    'CREATE INDEX idx_transactions_account ON transactions (account_id)',
+  );
+  late final Index idxTransactionsToAccount = Index(
+    'idx_transactions_to_account',
+    'CREATE INDEX idx_transactions_to_account ON transactions (to_account_id)',
+  );
+  late final Index idxTransactionsCategory = Index(
+    'idx_transactions_category',
+    'CREATE INDEX idx_transactions_category ON transactions (category_id)',
+  );
+  late final Index idxTransactionsEvent = Index(
+    'idx_transactions_event',
+    'CREATE INDEX idx_transactions_event ON transactions (event_id)',
+  );
+  late final Index idxTransactionTagsTag = Index(
+    'idx_transaction_tags_tag',
+    'CREATE INDEX idx_transaction_tags_tag ON transaction_tags (tag_id)',
+  );
+  late final Index idxAttachmentsTransaction = Index(
+    'idx_attachments_transaction',
+    'CREATE INDEX idx_attachments_transaction ON attachments (transaction_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6438,6 +6466,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     recurringRules,
     attachments,
     appSettings,
+    idxTransactionsDate,
+    idxTransactionsAccount,
+    idxTransactionsToAccount,
+    idxTransactionsCategory,
+    idxTransactionsEvent,
+    idxTransactionTagsTag,
+    idxAttachmentsTransaction,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
