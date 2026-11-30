@@ -2173,7 +2173,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutPrivate.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on this phone. Nothing is sent anywhere.'**
+  /// **'Everything you record stays on this phone.'**
   String get aboutPrivate;
 
   /// No description provided for @aboutSetting.
@@ -2181,6 +2181,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About WAIS'**
   String get aboutSetting;
+
+  /// No description provided for @privacySetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacySetting;
+
+  /// No description provided for @privacySettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What WAIS keeps, and where it stays'**
+  String get privacySettingSubtitle;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective 30 November 2026'**
+  String get privacyEffective;
+
+  /// No description provided for @privacySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'WAIS keeps everything you enter on this phone. There are no accounts and no servers, and nothing is collected, sold or shared. Data leaves only when you export or back up, and for one optional exchange-rate lookup that sends two currency codes and a date.'**
+  String get privacySummary;
+
+  /// No description provided for @privacyHandlesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What WAIS keeps'**
+  String get privacyHandlesTitle;
+
+  /// No description provided for @privacyHandlesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stored on this phone and is never sent to us:\n• Your accounts, transactions, budgets, goals and event budgets\n• Your settings, such as currency, language and reminder times\n• Your passcode, kept in the phone\'s secure storage\n• Photos or files you choose to attach or restore\n\nWAIS never asks for your name, email, phone number, location or contacts.'**
+  String get privacyHandlesBody;
+
+  /// No description provided for @privacyOnlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The one online lookup'**
+  String get privacyOnlineTitle;
+
+  /// No description provided for @privacyOnlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you record a transaction in a currency other than your main one, WAIS can fetch that day\'s exchange rate from Frankfurter (frankfurter.dev), which publishes European Central Bank rates. Only the two currency codes and the date are sent, never amounts, records or anything that identifies you. Like any internet request, the service can see your IP address. If it fails, you type the rate yourself.'**
+  String get privacyOnlineBody;
+
+  /// No description provided for @privacyNeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What WAIS never does'**
+  String get privacyNeverTitle;
+
+  /// No description provided for @privacyNeverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank'**
+  String get privacyNeverBody;
+
+  /// No description provided for @privacyPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get privacyPermissionsTitle;
+
+  /// No description provided for @privacyPermissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'• Biometrics: optional unlock. Android does the check and WAIS only learns yes or no.\n• Notifications and restart: your reminders, scheduled on the phone.\n• Camera or photos: only the picture you choose to attach.\n• Files and sharing: only when you restore, export or share, to a place you pick.\n• Internet: only for the exchange-rate lookup.\n• Widgets: show figures from your phone. Anyone who can see your home screen can see them.'**
+  String get privacyPermissionsBody;
+
+  /// No description provided for @privacyBackupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and exports'**
+  String get privacyBackupsTitle;
+
+  /// No description provided for @privacyBackupsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and export files are not encrypted, so anyone with the file can read it. Once you send one to email, cloud storage or another app, that place\'s own policy applies and WAIS has no access. Android\'s own device backup may also copy app data to your Google account, depending on your phone\'s settings.'**
+  String get privacyBackupsBody;
+
+  /// No description provided for @privacyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping and deleting your data'**
+  String get privacyDeleteTitle;
+
+  /// No description provided for @privacyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide how long data is kept. Delete records in the app, or clear WAIS\'s storage or uninstall it in Android settings to remove everything. Files you exported and any Google backup copies are separate and are yours to delete.'**
+  String get privacyDeleteBody;
+
+  /// No description provided for @privacyChildrenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get privacyChildrenTitle;
+
+  /// No description provided for @privacyChildrenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'WAIS is a general finance tool, not aimed at children under 13, and it collects no data from anyone.'**
+  String get privacyChildrenBody;
+
+  /// No description provided for @privacyChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get privacyChangesTitle;
+
+  /// No description provided for @privacyChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If WAIS changes in a way that affects your privacy, this policy and its date will be updated first.'**
+  String get privacyChangesBody;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Published by RLX Forge. Questions: rylezamayla@rlx-dev.com'**
+  String get privacyContactBody;
 
   /// No description provided for @backupNotEncrypted.
   ///

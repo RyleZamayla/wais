@@ -21,6 +21,7 @@ import 'features/accounts/account_form_screen.dart';
 import 'features/accounts/account_groups_screen.dart';
 import 'features/accounts/accounts_screen.dart';
 import 'features/settings/about_screen.dart';
+import 'features/settings/privacy_screen.dart';
 import 'features/settings/widgets_screen.dart';
 import 'features/settings/alarm_screen.dart';
 import 'features/settings/inactivity_screen.dart';
@@ -105,6 +106,7 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/more/style', builder: (c, s) => const StyleScreen()),
     GoRoute(path: '/more/widgets', builder: (c, s) => const WidgetsScreen()),
     GoRoute(path: '/more/about', builder: (c, s) => const AboutScreen()),
+    GoRoute(path: '/more/privacy', builder: (c, s) => const PrivacyScreen()),
     GoRoute(path: '/more/language', builder: (c, s) => const LanguageScreen()),
     GoRoute(path: '/more/alarm', builder: (c, s) => const AlarmScreen()),
     GoRoute(path: '/more/inactivity', builder: (c, s) => const InactivityScreen()),

@@ -1197,11 +1197,89 @@ class AppLocalizationsEn extends AppLocalizations {
       'Money going out, transfer fees included, measured against your budgets.';
 
   @override
-  String get aboutPrivate =>
-      'Everything stays on this phone. Nothing is sent anywhere.';
+  String get aboutPrivate => 'Everything you record stays on this phone.';
 
   @override
   String get aboutSetting => 'About WAIS';
+
+  @override
+  String get privacySetting => 'Privacy policy';
+
+  @override
+  String get privacySettingSubtitle => 'What WAIS keeps, and where it stays';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacyEffective => 'Effective 30 November 2026';
+
+  @override
+  String get privacySummary =>
+      'WAIS keeps everything you enter on this phone. There are no accounts and no servers, and nothing is collected, sold or shared. Data leaves only when you export or back up, and for one optional exchange-rate lookup that sends two currency codes and a date.';
+
+  @override
+  String get privacyHandlesTitle => 'What WAIS keeps';
+
+  @override
+  String get privacyHandlesBody =>
+      'Everything is stored on this phone and is never sent to us:\n• Your accounts, transactions, budgets, goals and event budgets\n• Your settings, such as currency, language and reminder times\n• Your passcode, kept in the phone\'s secure storage\n• Photos or files you choose to attach or restore\n\nWAIS never asks for your name, email, phone number, location or contacts.';
+
+  @override
+  String get privacyOnlineTitle => 'The one online lookup';
+
+  @override
+  String get privacyOnlineBody =>
+      'When you record a transaction in a currency other than your main one, WAIS can fetch that day\'s exchange rate from Frankfurter (frankfurter.dev), which publishes European Central Bank rates. Only the two currency codes and the date are sent, never amounts, records or anything that identifies you. Like any internet request, the service can see your IP address. If it fails, you type the rate yourself.';
+
+  @override
+  String get privacyNeverTitle => 'What WAIS never does';
+
+  @override
+  String get privacyNeverBody =>
+      '• No advertising, analytics, crash reporting or tracking\n• No selling, renting or sharing your data\n• No connection to your bank';
+
+  @override
+  String get privacyPermissionsTitle => 'Permissions';
+
+  @override
+  String get privacyPermissionsBody =>
+      '• Biometrics: optional unlock. Android does the check and WAIS only learns yes or no.\n• Notifications and restart: your reminders, scheduled on the phone.\n• Camera or photos: only the picture you choose to attach.\n• Files and sharing: only when you restore, export or share, to a place you pick.\n• Internet: only for the exchange-rate lookup.\n• Widgets: show figures from your phone. Anyone who can see your home screen can see them.';
+
+  @override
+  String get privacyBackupsTitle => 'Backups and exports';
+
+  @override
+  String get privacyBackupsBody =>
+      'Backup and export files are not encrypted, so anyone with the file can read it. Once you send one to email, cloud storage or another app, that place\'s own policy applies and WAIS has no access. Android\'s own device backup may also copy app data to your Google account, depending on your phone\'s settings.';
+
+  @override
+  String get privacyDeleteTitle => 'Keeping and deleting your data';
+
+  @override
+  String get privacyDeleteBody =>
+      'You decide how long data is kept. Delete records in the app, or clear WAIS\'s storage or uninstall it in Android settings to remove everything. Files you exported and any Google backup copies are separate and are yours to delete.';
+
+  @override
+  String get privacyChildrenTitle => 'Children';
+
+  @override
+  String get privacyChildrenBody =>
+      'WAIS is a general finance tool, not aimed at children under 13, and it collects no data from anyone.';
+
+  @override
+  String get privacyChangesTitle => 'Changes';
+
+  @override
+  String get privacyChangesBody =>
+      'If WAIS changes in a way that affects your privacy, this policy and its date will be updated first.';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String get privacyContactBody =>
+      'Published by RLX Forge. Questions: rylezamayla@rlx-dev.com';
 
   @override
   String get backupNotEncrypted =>

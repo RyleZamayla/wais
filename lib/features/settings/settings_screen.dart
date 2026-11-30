@@ -95,6 +95,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.widgets_outlined, l.widgetsTitle, '/more/widgets', subtitle: l.widgetsSubtitle),
         tile(Icons.language, l.languageSetting, '/more/language'),
         tile(Icons.info_outline, l.aboutSetting, '/more/about'),
+        tile(Icons.verified_user_outlined, l.privacySetting, '/more/privacy', subtitle: l.privacySettingSubtitle),
         if (kDebugMode)
           ListTile(
             leading: const Icon(Icons.bug_report_outlined),
