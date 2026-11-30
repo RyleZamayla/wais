@@ -83,7 +83,7 @@ WeeklyRecap? computeWeeklyRecap({
   if (total > 0) {
     final m = monthOf(today, startDay: monthStartDay);
     final range = monthRange(m.year, m.month, startDay: monthStartDay);
-    final monthSpent = totalsOf(transactions.where((t) => range.contains(dateOnly(t.date)))).expense;
+    final monthSpent = totalsOf(transactions.where((t) => range.contains(t.date))).expense;
     progress = computeBudget(budget: total, spent: monthSpent, range: range, today: today);
   }
 

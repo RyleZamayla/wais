@@ -8,7 +8,6 @@ import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/money.dart';
-import '../../core/utils/period.dart';
 import '../../core/utils/tx_aggregates.dart';
 import '../../core/utils/tx_filter.dart';
 import '../../l10n/app_localizations.dart';
@@ -79,7 +78,7 @@ class _FilterScreenState extends ConsumerState<FilterScreen> with SingleTickerPr
     final month = ref.watch(selectedMonthProvider);
     final range = ref.watchMonthRange();
     final all = ref.watch(allTransactionsProvider).value ?? const <TxRecord>[];
-    final monthAll = all.where((t) => range.contains(dateOnly(t.date))).toList();
+    final monthAll = txsInRange(all, range);
     final draft = TxFilter(incomeCategoryIds: _income, expenseCategoryIds: _expense, accountIds: _accounts);
     final draftTotals = totalsOf(monthAll.where(draft.matches));
     final allTotals = totalsOf(monthAll);

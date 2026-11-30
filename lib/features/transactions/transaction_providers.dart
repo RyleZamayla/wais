@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/utils/period.dart';
+import '../../core/utils/tx_aggregates.dart';
 import '../../core/utils/tx_filter.dart';
 
 /// The month (or year, in the Monthly tab) being looked at. Holds the first day of the
@@ -45,6 +46,8 @@ class TxLookup {
   String accountName(int? id) => accounts[id]?.name ?? '?';
 }
 
+({List<CategoryInfo> categoriesSource, List<AccountInfo> accountsSource, TxLookup lookup})? _lookupCache;
+
 /// Derived values for the Trans views. These are WidgetRef helpers rather than providers built
 /// from other providers; see the note in core/db/providers.dart.
 extension TransWatchers on WidgetRef {
@@ -63,17 +66,25 @@ extension TransWatchers on WidgetRef {
   /// Filtered transactions of the selected month, newest first.
   List<TxRecord> watchMonthTransactions() {
     final range = watchMonthRange();
-    return watchFilteredTransactions()
-        .where((t) => range.contains(DateTime(t.date.year, t.date.month, t.date.day)))
-        .toList()
-        .reversed
-        .toList();
+    // The month is cut out of the (date-ordered) history first, then the filter is applied to it.
+    final month = txsInRange(watch(allTransactionsProvider).value ?? const <TxRecord>[], range);
+    final filter = watch(txFilterProvider);
+    return (filter.isActive ? month.where(filter.matches) : month).toList().reversed.toList();
   }
 
-  TxLookup watchTxLookup() => TxLookup(
-        {for (final c in watch(allCategoriesProvider).value ?? const <CategoryInfo>[]) c.id: c},
-        {for (final a in watch(accountsProvider).value ?? const <AccountInfo>[]) a.id: a},
-      );
+  /// Every transaction row asks for this, so it is built once per change of categories or accounts
+  /// and handed to all rows, instead of once per row.
+  TxLookup watchTxLookup() {
+    final categories = watch(allCategoriesProvider).value ?? const <CategoryInfo>[];
+    final accounts = watch(accountsProvider).value ?? const <AccountInfo>[];
+    final cached = _lookupCache;
+    if (cached != null && identical(cached.categoriesSource, categories) && identical(cached.accountsSource, accounts)) {
+      return cached.lookup;
+    }
+    final lookup = TxLookup({for (final c in categories) c.id: c}, {for (final a in accounts) a.id: a});
+    _lookupCache = (categoriesSource: categories, accountsSource: accounts, lookup: lookup);
+    return lookup;
+  }
 }
 
 /// Counts double taps on the Journal button in the bottom bar. The Journal listens and goes back to

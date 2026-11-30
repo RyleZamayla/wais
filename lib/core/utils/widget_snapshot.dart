@@ -1,9 +1,9 @@
 import '../db/repositories.dart';
+import '../db/tables.dart';
 import 'budget.dart';
 import 'goals.dart';
 import 'period.dart';
 import 'streak.dart';
-import 'tx_aggregates.dart';
 
 /// What the home screen widgets show, worked out from the same data and rules as the app's own
 /// screens. Plain numbers only: [widgetPayload] turns them into text.
@@ -104,33 +104,39 @@ WidgetSnapshot buildWidgetSnapshot({
   );
   final month = monthOf(now, startDay: monthStartDay);
   final range = monthRange(month.year, month.month, startDay: monthStartDay);
-  final spentToday = totalsOf(
-    transactions.where((t) => dateOnly(t.date) == now),
-  ).expense;
-  final spentMonth = totalsOf(
-    transactions.where((t) => range.contains(dateOnly(t.date))),
-  ).expense;
+  // One pass for today, this month and the last seven days (it used to be ten scans of the history).
+  final todayKey = dayKey(now);
+  final weekKeys = [
+    for (var back = 6; back >= 0; back--) dayKey(DateTime(now.year, now.month, now.day - back)),
+  ];
+  final weekSpent = List<int>.filled(7, 0);
+  var spentToday = 0, spentMonth = 0;
+  var todayLogged = false;
+  for (final t in transactions) {
+    final k = dayKey(t.date);
+    final spent = switch (t.type) { TxType.expense => t.amount, TxType.transfer => t.feeMinor, TxType.income => 0 };
+    if (k == todayKey) {
+      todayLogged = true;
+      spentToday += spent;
+    }
+    if (spent != 0 && range.contains(t.date)) spentMonth += spent;
+    if (spent != 0) {
+      final i = weekKeys.indexOf(k);
+      if (i >= 0) weekSpent[i] += spent;
+    }
+  }
   final goal = featuredGoal(goals, contributions, accounts, now);
   return WidgetSnapshot(
     day: now,
     monthStart: range.start,
     todaySpent: spentToday,
-    todayLogged: transactions.any((t) => dateOnly(t.date) == now),
+    todayLogged: todayLogged,
     streak: streak.current,
     streakDone: streak.todayDone,
     budgetTotal: totalBudget(budgets),
     monthSpent: spentMonth,
     daysLeftInMonth: daysBetween(now, range.end),
-    last7: [
-      for (var back = 6; back >= 0; back--)
-        totalsOf(
-          transactions.where(
-            (t) =>
-                dateOnly(t.date) ==
-                DateTime(now.year, now.month, now.day - back),
-          ),
-        ).expense,
-    ],
+    last7: weekSpent,
     goal: goal,
     goalProgress: goal == null
         ? null

@@ -6,7 +6,6 @@ import '../../../core/db/providers.dart';
 import '../../../core/db/repositories.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/budget.dart';
-import '../../../core/utils/period.dart';
 import '../../../core/utils/tx_aggregates.dart';
 import '../../../l10n/app_localizations.dart';
 import '../transaction_providers.dart';
@@ -31,7 +30,7 @@ class SummaryView extends ConsumerWidget {
     // The budget always looks at every expense, whatever the filter says.
     final range = ref.watchMonthRange();
     final all = ref.watch(allTransactionsProvider).value ?? const [];
-    final spent = totalsOf(all.where((t) => range.contains(dateOnly(t.date)))).expense;
+    final spent = totalsOf(txsInRange(all, range)).expense;
     final budget = totalBudget(ref.watch(budgetsProvider).value ?? const []);
 
     Widget card(String title, IconData icon, Widget child) => Container(

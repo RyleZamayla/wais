@@ -41,17 +41,27 @@ String encodeRestDays(Iterable<DateTime> days) {
 /// Repeat rules that run by themselves, and days after [today], do not count.
 Set<DateTime> countedDays({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) {
   final end = dateOnly(today);
-  return {
-    for (final t in transactions)
-      if (t.recurringRuleId == null && !dateOnly(t.date).isAfter(end)) dateOnly(t.date),
-    for (final d in restDays)
-      if (!d.isAfter(end)) dateOnly(d),
-  };
+  final endKey = dayKey(end);
+  // One pass, and a new date object only for each new day (not for each transaction).
+  final seen = <int>{};
+  final out = <DateTime>{};
+  for (final t in transactions) {
+    if (t.recurringRuleId != null) continue;
+    final k = dayKey(t.date);
+    if (k <= endKey && seen.add(k)) out.add(DateTime(t.date.year, t.date.month, t.date.day));
+  }
+  for (final d in restDays) {
+    if (!d.isAfter(end)) out.add(dateOnly(d));
+  }
+  return out;
 }
 
-Streak computeStreak({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) {
+Streak computeStreak({required Iterable<TxRecord> transactions, required Set<DateTime> restDays, required DateTime today}) =>
+    streakOfDays(countedDays(transactions: transactions, restDays: restDays, today: today), today);
+
+/// The streak for days already known to count (see [countedDays]).
+Streak streakOfDays(Set<DateTime> counted, DateTime today) {
   final end = dateOnly(today);
-  final counted = countedDays(transactions: transactions, restDays: restDays, today: today);
   if (counted.isEmpty) return Streak.none;
 
   // Longest run anywhere in the history.

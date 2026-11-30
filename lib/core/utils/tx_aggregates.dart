@@ -107,14 +107,42 @@ class MonthRow {
 
 /// The 12 months of [year] (January first), honouring a custom month start day.
 List<MonthRow> yearMonths(int year, Iterable<TxRecord> txs, {int startDay = 1}) {
-  return [
-    for (var m = 1; m <= 12; m++)
-      () {
-        final r = monthRange(year, m, startDay: startDay);
-        final inMonth = txs.where((t) => r.contains(dateOnly(t.date))).toList();
-        return MonthRow(m, r, totalsOf(inMonth), inMonth);
-      }(),
-  ];
+  final ranges = [for (var m = 1; m <= 12; m++) monthRange(year, m, startDay: startDay)];
+  final buckets = [for (var m = 0; m < 12; m++) <TxRecord>[]];
+  // One pass: each transaction goes to its month (it used to be twelve scans of the history).
+  // The months run on from each other, so anything outside the first start and last end is skipped.
+  final from = ranges.first.start, to = ranges.last.end;
+  for (final t in txs) {
+    if (t.date.isBefore(from) || !t.date.isBefore(to)) continue;
+    for (var i = 0; i < 12; i++) {
+      if (ranges[i].contains(t.date)) {
+        buckets[i].add(t);
+        break;
+      }
+    }
+  }
+  return [for (var i = 0; i < 12; i++) MonthRow(i + 1, ranges[i], totalsOf(buckets[i]), buckets[i])];
+}
+
+/// The transactions of [sortedOldestFirst] dated inside [range], found by binary search instead of
+/// looking at every one. The list must be in date order (the repository gives it that way).
+List<TxRecord> txsInRange(List<TxRecord> sortedOldestFirst, DateRange range) {
+  int firstNotBefore(DateTime when) {
+    var lo = 0, hi = sortedOldestFirst.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (sortedOldestFirst[mid].date.isBefore(when)) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo;
+  }
+
+  final start = firstNotBefore(range.start);
+  final end = firstNotBefore(range.end);
+  return end <= start ? const [] : sortedOldestFirst.sublist(start, end);
 }
 
 /// Sum of expenses per account group, in group order, leaving out groups with none.

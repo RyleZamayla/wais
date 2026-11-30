@@ -11,6 +11,10 @@ class DateRange {
 
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
+/// A whole number that identifies the calendar day of [d] (20261129), cheap to compare and hash. Hot
+/// loops over every transaction use this instead of [dateOnly], which creates a new object each call.
+int dayKey(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+
 int _clampDay(int year, int month, int day) {
   final last = DateTime(year, month + 1, 0).day;
   return day > last ? last : day;

@@ -4,7 +4,6 @@ import 'budget.dart';
 import 'goals.dart';
 import 'period.dart';
 import 'streak.dart';
-import 'tx_aggregates.dart';
 
 /// Every milestone, in the order they are shown. Ids are stored in settings, so never rename one.
 enum MilestoneId {
@@ -49,9 +48,18 @@ List<Milestone> computeMilestones({
   int monthStartDay = 1,
 }) {
   final now = dateOnly(today);
-  final manual = transactions.where((t) => t.recurringRuleId == null && !dateOnly(t.date).isAfter(now)).length;
+  final nowKey = dayKey(now);
+  // One pass over the history for everything that needs it (it used to be one scan per question).
+  var manual = 0;
+  var hasIncome = false, hasTransfer = false;
+  for (final t in transactions) {
+    if (t.recurringRuleId != null || dayKey(t.date) > nowKey) continue;
+    manual++;
+    if (t.type == TxType.income) hasIncome = true;
+    if (t.type == TxType.transfer) hasTransfer = true;
+  }
   final counted = countedDays(transactions: transactions, restDays: restDays, today: now);
-  final longest = computeStreak(transactions: transactions, restDays: restDays, today: now).longest;
+  final longest = streakOfDays(counted, now).longest;
 
   Milestone counting(MilestoneId id, int value, int target) => Milestone(id: id, earned: value >= target, current: value > target ? target : value, target: target);
 
@@ -60,8 +68,8 @@ List<Milestone> computeMilestones({
     counting(MilestoneId.entries100, manual, 100),
     counting(MilestoneId.entries500, manual, 500),
     counting(MilestoneId.entries1000, manual, 1000),
-    Milestone(id: MilestoneId.firstIncome, earned: _has(transactions, TxType.income, now)),
-    Milestone(id: MilestoneId.firstTransfer, earned: _has(transactions, TxType.transfer, now)),
+    Milestone(id: MilestoneId.firstIncome, earned: hasIncome),
+    Milestone(id: MilestoneId.firstTransfer, earned: hasTransfer),
     counting(MilestoneId.streak7, longest, 7),
     counting(MilestoneId.streak30, longest, 30),
     counting(MilestoneId.streak100, longest, 100),
@@ -76,10 +84,6 @@ List<Milestone> computeMilestones({
     ),
   ];
 }
-
-/// Any hand-made transaction of [type] dated today or earlier.
-bool _has(Iterable<TxRecord> transactions, TxType type, DateTime today) =>
-    transactions.any((t) => t.type == type && t.recurringRuleId == null && !dateOnly(t.date).isAfter(today));
 
 /// A calendar month that is over and in which every single day counted.
 bool _hasFullMonth(Set<DateTime> counted, DateTime today) {
@@ -105,13 +109,27 @@ bool _hasMonthWithinBudget(Iterable<TxRecord> transactions, Iterable<BudgetInfo>
   final total = totalBudget(budgets);
   if (total <= 0) return false;
   final current = monthOf(today, startDay: startDay);
+  final ranges = <DateRange>[];
   for (var back = 1; back <= 24; back++) {
     final range = monthRange(current.year, current.month - back, startDay: startDay);
-    if (range.end.isAfter(today)) continue;
-    final spent = totalsOf(transactions.where((t) => range.contains(dateOnly(t.date)))).expense;
-    if (spent > 0 && spent <= total) return true;
+    if (!range.end.isAfter(today)) ranges.add(range);
   }
-  return false;
+  if (ranges.isEmpty) return false;
+  // Months run back from today and do not overlap, so ranges[0] is the latest and ranges.last the
+  // earliest. One pass over the history adds each expense to its month (it used to scan 24 times).
+  final spent = List<int>.filled(ranges.length, 0);
+  final earliest = ranges.last.start, latest = ranges.first.end;
+  for (final t in transactions) {
+    final amount = switch (t.type) { TxType.expense => t.amount, TxType.transfer => t.feeMinor, TxType.income => 0 };
+    if (amount == 0 || t.date.isBefore(earliest) || !t.date.isBefore(latest)) continue;
+    for (var i = 0; i < ranges.length; i++) {
+      if (ranges[i].contains(t.date)) {
+        spent[i] += amount;
+        break;
+      }
+    }
+  }
+  return spent.any((s) => s > 0 && s <= total);
 }
 
 /// The milestone ids saved in settings (see `SettingKeys.milestonesSeen`).

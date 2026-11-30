@@ -4,6 +4,7 @@ import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/utils/period.dart';
 import '../../core/utils/stats.dart';
+import '../../core/utils/tx_aggregates.dart';
 
 /// The period the Stats tab (and its detail screens) are looking at.
 class StatsPeriodNotifier extends Notifier<StatsPeriod> {
@@ -53,7 +54,7 @@ extension StatsWatchers on WidgetRef {
   /// Every transaction in [range]. The Trans filter does not apply to Stats.
   List<TxRecord> watchTransactionsIn(DateRange range) {
     final all = watch(allTransactionsProvider).value ?? const <TxRecord>[];
-    return all.where((t) => range.contains(dateOnly(t.date))).toList();
+    return txsInRange(all, range);
   }
 
   Map<int, CategoryInfo> watchCategoryMap() => {
