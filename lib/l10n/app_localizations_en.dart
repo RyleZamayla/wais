@@ -2353,4 +2353,520 @@ class AppLocalizationsEn extends AppLocalizations {
   String inactivityNotifBody(int n) {
     return 'Nothing logged for $n days or more. Make a small transaction so it isn\'t frozen or closed.';
   }
+
+  @override
+  String get xl_sheetOverview => 'Overview';
+
+  @override
+  String get xl_sheetBudget => 'Budget vs Actual';
+
+  @override
+  String get xl_sheetByMonth => 'Spending by Month';
+
+  @override
+  String get xl_sheetCashFlow => 'Cash Flow';
+
+  @override
+  String get xl_sheetAccounts => 'Accounts';
+
+  @override
+  String get xl_sheetEvents => 'Events';
+
+  @override
+  String get xl_sheetGoals => 'Goals';
+
+  @override
+  String get xl_sheetTransactions => 'Transactions';
+
+  @override
+  String get xl_sheetAbout => 'About';
+
+  @override
+  String get xl_income => 'Income';
+
+  @override
+  String get xl_expense => 'Expense';
+
+  @override
+  String get xl_transfer => 'Transfer';
+
+  @override
+  String get xl_spent => 'Spent';
+
+  @override
+  String get xl_uncategorised => 'Uncategorised';
+
+  @override
+  String get xl_total => 'Total';
+
+  @override
+  String get xl_month => 'Month';
+
+  @override
+  String get xl_year => 'Year';
+
+  @override
+  String get xl_category => 'Category';
+
+  @override
+  String get xl_subcategory => 'Subcategory';
+
+  @override
+  String get xl_account => 'Account';
+
+  @override
+  String get xl_toAccount => 'To account';
+
+  @override
+  String get xl_group => 'Group';
+
+  @override
+  String get xl_amount => 'Amount';
+
+  @override
+  String get xl_fee => 'Fee';
+
+  @override
+  String get xl_date => 'Date';
+
+  @override
+  String get xl_type => 'Type';
+
+  @override
+  String get xl_note => 'Note';
+
+  @override
+  String get xl_description => 'Description';
+
+  @override
+  String get xl_tags => 'Tags';
+
+  @override
+  String get xl_starred => 'Starred';
+
+  @override
+  String get xl_transferFees => 'Transfer fees';
+
+  @override
+  String get xl_net => 'Net';
+
+  @override
+  String get xl_savingsRate => 'Savings rate';
+
+  @override
+  String get xl_status => 'Status';
+
+  @override
+  String get xl_ovTitle => 'Financial overview';
+
+  @override
+  String get xl_kpiIncome => 'Total income';
+
+  @override
+  String get xl_kpiSpent => 'Total spent';
+
+  @override
+  String get xl_kpiNet => 'Net saved';
+
+  @override
+  String get xl_kpiRate => 'Savings rate';
+
+  @override
+  String get xl_kpiEntries => 'Entries';
+
+  @override
+  String get xl_kpiAvgMonth => 'Average month';
+
+  @override
+  String get xl_kpiBiggest => 'Biggest spending month';
+
+  @override
+  String get xl_kpiTopCategory => 'Top category';
+
+  @override
+  String get xl_kpiNetWorth => 'Net worth today';
+
+  @override
+  String get xl_subIncome => 'money in';
+
+  @override
+  String get xl_subSpent => 'money out, transfer fees included';
+
+  @override
+  String get xl_subNet => 'income minus spending';
+
+  @override
+  String get xl_subRate => 'of income kept';
+
+  @override
+  String get xl_subAvgMonth => 'spent per month';
+
+  @override
+  String get xl_subNetWorth => 'accounts counted in totals';
+
+  @override
+  String get xl_subOfSpending => 'of spending';
+
+  @override
+  String get xl_chartFlow => 'Income and spending by month';
+
+  @override
+  String get xl_chartTop => 'Where the money went';
+
+  @override
+  String get xl_topTable => 'Top categories';
+
+  @override
+  String get xl_share => 'Share';
+
+  @override
+  String get xl_jumpTo => 'Jump to';
+
+  @override
+  String get xl_dOverview => 'The headline numbers and charts.';
+
+  @override
+  String get xl_dBudget =>
+      'Pick a month and compare spending with your budgets.';
+
+  @override
+  String get xl_dByMonth =>
+      'Pick a year and see every category month by month.';
+
+  @override
+  String get xl_dCashFlow => 'Income, spending and savings for every month.';
+
+  @override
+  String get xl_dAccounts =>
+      'Money in and out of each account, and balances today.';
+
+  @override
+  String get xl_dEvents => 'Planned events: budget, spent and what is left.';
+
+  @override
+  String get xl_dGoals => 'Savings goals and how far along each one is.';
+
+  @override
+  String get xl_dTransactions => 'Every entry, ready to filter and sort.';
+
+  @override
+  String get xl_bvaTitle => 'Budget vs actual';
+
+  @override
+  String get xl_bvaPick => 'Pick a month';
+
+  @override
+  String get xl_overallBudget => 'Overall monthly budget';
+
+  @override
+  String get xl_overallHint => 'Leave empty to add up the category budgets.';
+
+  @override
+  String get xl_budgeted => 'Budgeted';
+
+  @override
+  String get xl_left => 'Left';
+
+  @override
+  String get xl_used => 'Used';
+
+  @override
+  String get xl_onTrack => 'On track';
+
+  @override
+  String get xl_nearLimit => 'Near limit';
+
+  @override
+  String get xl_overBudget => 'Over budget';
+
+  @override
+  String get xl_noBudget => 'No budget';
+
+  @override
+  String get xl_bvaHelp =>
+      'Amber cells are yours to change. Budgets come from the app; try other numbers here to see what happens.';
+
+  @override
+  String get xl_bmTitle => 'Spending by month';
+
+  @override
+  String get xl_bmPick => 'Pick a year';
+
+  @override
+  String get xl_avgActive => 'Average per active month';
+
+  @override
+  String get xl_bmHelp => 'Darker cells mean more spending.';
+
+  @override
+  String get xl_cfTitle => 'Cash flow';
+
+  @override
+  String get xl_runningNet => 'Running net';
+
+  @override
+  String get xl_cfHelp =>
+      'One row for every month from the first entry to the last, including quiet ones.';
+
+  @override
+  String get xl_acTitle => 'Accounts';
+
+  @override
+  String get xl_opening => 'Opening balance';
+
+  @override
+  String get xl_transfersIn => 'Transfers in';
+
+  @override
+  String get xl_transfersOut => 'Transfers out';
+
+  @override
+  String get xl_balanceToday => 'Balance today';
+
+  @override
+  String get xl_hiddenTag => 'hidden';
+
+  @override
+  String get xl_acTotal => 'Total (accounts counted in totals)';
+
+  @override
+  String get xl_acHelp =>
+      'Income, spending and transfers cover the exported period. Balance today is the real balance now.';
+
+  @override
+  String get xl_evTitle => 'Events';
+
+  @override
+  String get xl_eventName => 'Event';
+
+  @override
+  String get xl_dates => 'Dates';
+
+  @override
+  String get xl_budgetCol => 'Budget';
+
+  @override
+  String get xl_finished => 'Finished';
+
+  @override
+  String get xl_evHelp =>
+      'Budget and spending for each planned event, all time.';
+
+  @override
+  String get xl_glTitle => 'Savings goals';
+
+  @override
+  String get xl_goalName => 'Goal';
+
+  @override
+  String get xl_target => 'Target';
+
+  @override
+  String get xl_saved => 'Saved';
+
+  @override
+  String get xl_remaining => 'Remaining';
+
+  @override
+  String get xl_progress => 'Progress';
+
+  @override
+  String get xl_targetDate => 'Target date';
+
+  @override
+  String get xl_needPerMonth => 'Needed per month';
+
+  @override
+  String get xl_reached => 'Reached';
+
+  @override
+  String get xl_txTitle => 'All entries';
+
+  @override
+  String get xl_abTitle => 'About this workbook';
+
+  @override
+  String get xl_abMade => 'Made with';
+
+  @override
+  String get xl_abSheets => 'What is where';
+
+  @override
+  String get xl_abColours => 'Colour guide';
+
+  @override
+  String get xl_abAmber => 'Amber cells are numbers you can change.';
+
+  @override
+  String get xl_abLive =>
+      'Totals, charts and statuses are formulas, so they update when you change a budget or a number.';
+
+  @override
+  String get xl_abTx =>
+      'The other sheets read the Transactions sheet. Add rows there and keep the Month column in the form 2026-11.';
+
+  @override
+  String get xl_abPickers =>
+      'Budget vs Actual and Spending by Month have pickers: choose a month or year from the drop-down.';
+
+  @override
+  String get xl_abMonthStart =>
+      'Months follow the month start day set in the app.';
+
+  @override
+  String get xl_sheetInsights => 'Insights';
+
+  @override
+  String get xl_sheetDaily => 'Daily Map';
+
+  @override
+  String get xl_dInsights =>
+      'Highlights, weekday habits, biggest expenses and bills that repeat.';
+
+  @override
+  String get xl_dDaily =>
+      'A calendar heat map of a whole year, darker when you spent more.';
+
+  @override
+  String get xl_day => 'Day';
+
+  @override
+  String get xl_showing => 'Showing';
+
+  @override
+  String get xl_entriesWord => 'entries';
+
+  @override
+  String get xl_avg3 => '3-month average';
+
+  @override
+  String get xl_change => 'Change';
+
+  @override
+  String get xl_inTitle => 'Insights';
+
+  @override
+  String get xl_inHighlights => 'Highlights';
+
+  @override
+  String get xl_inInsight => 'Insight';
+
+  @override
+  String get xl_inValue => 'Value';
+
+  @override
+  String get xl_inDetail => 'Detail';
+
+  @override
+  String get xl_inAvgDaily => 'Average daily spending';
+
+  @override
+  String get xl_inOver => 'over';
+
+  @override
+  String get xl_inDays => 'days';
+
+  @override
+  String get xl_inBiggest => 'Biggest single expense';
+
+  @override
+  String get xl_inBusiest => 'Busiest weekday';
+
+  @override
+  String get xl_inQuietest => 'Quietest weekday';
+
+  @override
+  String get xl_inNoSpend => 'Days with no spending';
+
+  @override
+  String get xl_inBestMonth => 'Best month for saving';
+
+  @override
+  String get xl_inWorstMonth => 'Toughest month';
+
+  @override
+  String get xl_inRecent => 'Latest month vs recent average';
+
+  @override
+  String get xl_inVs => 'vs';
+
+  @override
+  String get xl_inPrev3 => 'the 3 months before';
+
+  @override
+  String get xl_inRise => 'Biggest rise by category';
+
+  @override
+  String get xl_inRepeating => 'Repeating bills and subscriptions';
+
+  @override
+  String get xl_inPerMonth => 'a month';
+
+  @override
+  String get xl_inWeekday => 'Spending by weekday';
+
+  @override
+  String get xl_entriesCol => 'Entries';
+
+  @override
+  String get xl_avgEntry => 'Per entry';
+
+  @override
+  String get xl_inLargest => 'Largest expenses';
+
+  @override
+  String get xl_inRepeatTitle => 'Likely repeating bills and subscriptions';
+
+  @override
+  String get xl_inRepeatHelp =>
+      'The same note with a similar amount, in at least three different months.';
+
+  @override
+  String get xl_inMonths => 'Months';
+
+  @override
+  String get xl_inTypical => 'Typical amount';
+
+  @override
+  String get xl_inLast => 'Last seen';
+
+  @override
+  String get xl_noRepeating => 'Nothing repeating found yet.';
+
+  @override
+  String get xl_inTopNotes => 'Where it keeps going';
+
+  @override
+  String get xl_inTopNotesHelp => 'The notes you use most, by total spent.';
+
+  @override
+  String get xl_inTimes => 'Times';
+
+  @override
+  String get xl_inAverage => 'Average';
+
+  @override
+  String get xl_dmTitle => 'Daily map';
+
+  @override
+  String get xl_dmHelp => 'Each square is a day. Darker means more spent.';
+
+  @override
+  String get xl_dmSpentYear => 'Spent this year';
+
+  @override
+  String get xl_dmAvgDay => 'Average per day';
+
+  @override
+  String get xl_dmBusiest => 'Busiest day';
+
+  @override
+  String get xl_bmAgainst => 'Against budget';
+
+  @override
+  String get xl_bmAgainstHelp =>
+      'How much of each category\'s monthly budget was used. Over 100% is red, over 80% amber.';
+
+  @override
+  String get xl_inFoundPerMonth => 'found, added up per month';
 }

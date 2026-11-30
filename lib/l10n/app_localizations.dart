@@ -4053,6 +4053,1008 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing logged for {n} days or more. Make a small transaction so it isn\'t frozen or closed.'**
   String inactivityNotifBody(int n);
+
+  /// No description provided for @xl_sheetOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get xl_sheetOverview;
+
+  /// No description provided for @xl_sheetBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs Actual'**
+  String get xl_sheetBudget;
+
+  /// No description provided for @xl_sheetByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by Month'**
+  String get xl_sheetByMonth;
+
+  /// No description provided for @xl_sheetCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Flow'**
+  String get xl_sheetCashFlow;
+
+  /// No description provided for @xl_sheetAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get xl_sheetAccounts;
+
+  /// No description provided for @xl_sheetEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get xl_sheetEvents;
+
+  /// No description provided for @xl_sheetGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get xl_sheetGoals;
+
+  /// No description provided for @xl_sheetTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get xl_sheetTransactions;
+
+  /// No description provided for @xl_sheetAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get xl_sheetAbout;
+
+  /// No description provided for @xl_income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get xl_income;
+
+  /// No description provided for @xl_expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get xl_expense;
+
+  /// No description provided for @xl_transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get xl_transfer;
+
+  /// No description provided for @xl_spent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get xl_spent;
+
+  /// No description provided for @xl_uncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorised'**
+  String get xl_uncategorised;
+
+  /// No description provided for @xl_total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get xl_total;
+
+  /// No description provided for @xl_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get xl_month;
+
+  /// No description provided for @xl_year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get xl_year;
+
+  /// No description provided for @xl_category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get xl_category;
+
+  /// No description provided for @xl_subcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get xl_subcategory;
+
+  /// No description provided for @xl_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get xl_account;
+
+  /// No description provided for @xl_toAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get xl_toAccount;
+
+  /// No description provided for @xl_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get xl_group;
+
+  /// No description provided for @xl_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get xl_amount;
+
+  /// No description provided for @xl_fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get xl_fee;
+
+  /// No description provided for @xl_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get xl_date;
+
+  /// No description provided for @xl_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get xl_type;
+
+  /// No description provided for @xl_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get xl_note;
+
+  /// No description provided for @xl_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get xl_description;
+
+  /// No description provided for @xl_tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get xl_tags;
+
+  /// No description provided for @xl_starred.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred'**
+  String get xl_starred;
+
+  /// No description provided for @xl_transferFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer fees'**
+  String get xl_transferFees;
+
+  /// No description provided for @xl_net.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get xl_net;
+
+  /// No description provided for @xl_savingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get xl_savingsRate;
+
+  /// No description provided for @xl_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get xl_status;
+
+  /// No description provided for @xl_ovTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial overview'**
+  String get xl_ovTitle;
+
+  /// No description provided for @xl_kpiIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get xl_kpiIncome;
+
+  /// No description provided for @xl_kpiSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get xl_kpiSpent;
+
+  /// No description provided for @xl_kpiNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net saved'**
+  String get xl_kpiNet;
+
+  /// No description provided for @xl_kpiRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get xl_kpiRate;
+
+  /// No description provided for @xl_kpiEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get xl_kpiEntries;
+
+  /// No description provided for @xl_kpiAvgMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Average month'**
+  String get xl_kpiAvgMonth;
+
+  /// No description provided for @xl_kpiBiggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest spending month'**
+  String get xl_kpiBiggest;
+
+  /// No description provided for @xl_kpiTopCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Top category'**
+  String get xl_kpiTopCategory;
+
+  /// No description provided for @xl_kpiNetWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth today'**
+  String get xl_kpiNetWorth;
+
+  /// No description provided for @xl_subIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'money in'**
+  String get xl_subIncome;
+
+  /// No description provided for @xl_subSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'money out, transfer fees included'**
+  String get xl_subSpent;
+
+  /// No description provided for @xl_subNet.
+  ///
+  /// In en, this message translates to:
+  /// **'income minus spending'**
+  String get xl_subNet;
+
+  /// No description provided for @xl_subRate.
+  ///
+  /// In en, this message translates to:
+  /// **'of income kept'**
+  String get xl_subRate;
+
+  /// No description provided for @xl_subAvgMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'spent per month'**
+  String get xl_subAvgMonth;
+
+  /// No description provided for @xl_subNetWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'accounts counted in totals'**
+  String get xl_subNetWorth;
+
+  /// No description provided for @xl_subOfSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'of spending'**
+  String get xl_subOfSpending;
+
+  /// No description provided for @xl_chartFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and spending by month'**
+  String get xl_chartFlow;
+
+  /// No description provided for @xl_chartTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money went'**
+  String get xl_chartTop;
+
+  /// No description provided for @xl_topTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Top categories'**
+  String get xl_topTable;
+
+  /// No description provided for @xl_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get xl_share;
+
+  /// No description provided for @xl_jumpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to'**
+  String get xl_jumpTo;
+
+  /// No description provided for @xl_dOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'The headline numbers and charts.'**
+  String get xl_dOverview;
+
+  /// No description provided for @xl_dBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month and compare spending with your budgets.'**
+  String get xl_dBudget;
+
+  /// No description provided for @xl_dByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a year and see every category month by month.'**
+  String get xl_dByMonth;
+
+  /// No description provided for @xl_dCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, spending and savings for every month.'**
+  String get xl_dCashFlow;
+
+  /// No description provided for @xl_dAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in and out of each account, and balances today.'**
+  String get xl_dAccounts;
+
+  /// No description provided for @xl_dEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned events: budget, spent and what is left.'**
+  String get xl_dEvents;
+
+  /// No description provided for @xl_dGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals and how far along each one is.'**
+  String get xl_dGoals;
+
+  /// No description provided for @xl_dTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry, ready to filter and sort.'**
+  String get xl_dTransactions;
+
+  /// No description provided for @xl_bvaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs actual'**
+  String get xl_bvaTitle;
+
+  /// No description provided for @xl_bvaPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month'**
+  String get xl_bvaPick;
+
+  /// No description provided for @xl_overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall monthly budget'**
+  String get xl_overallBudget;
+
+  /// No description provided for @xl_overallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to add up the category budgets.'**
+  String get xl_overallHint;
+
+  /// No description provided for @xl_budgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgeted'**
+  String get xl_budgeted;
+
+  /// No description provided for @xl_left.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get xl_left;
+
+  /// No description provided for @xl_used.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get xl_used;
+
+  /// No description provided for @xl_onTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get xl_onTrack;
+
+  /// No description provided for @xl_nearLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Near limit'**
+  String get xl_nearLimit;
+
+  /// No description provided for @xl_overBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get xl_overBudget;
+
+  /// No description provided for @xl_noBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget'**
+  String get xl_noBudget;
+
+  /// No description provided for @xl_bvaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber cells are yours to change. Budgets come from the app; try other numbers here to see what happens.'**
+  String get xl_bvaHelp;
+
+  /// No description provided for @xl_bmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by month'**
+  String get xl_bmTitle;
+
+  /// No description provided for @xl_bmPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a year'**
+  String get xl_bmPick;
+
+  /// No description provided for @xl_avgActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per active month'**
+  String get xl_avgActive;
+
+  /// No description provided for @xl_bmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Darker cells mean more spending.'**
+  String get xl_bmHelp;
+
+  /// No description provided for @xl_cfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get xl_cfTitle;
+
+  /// No description provided for @xl_runningNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Running net'**
+  String get xl_runningNet;
+
+  /// No description provided for @xl_cfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One row for every month from the first entry to the last, including quiet ones.'**
+  String get xl_cfHelp;
+
+  /// No description provided for @xl_acTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get xl_acTitle;
+
+  /// No description provided for @xl_opening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get xl_opening;
+
+  /// No description provided for @xl_transfersIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers in'**
+  String get xl_transfersIn;
+
+  /// No description provided for @xl_transfersOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers out'**
+  String get xl_transfersOut;
+
+  /// No description provided for @xl_balanceToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance today'**
+  String get xl_balanceToday;
+
+  /// No description provided for @xl_hiddenTag.
+  ///
+  /// In en, this message translates to:
+  /// **'hidden'**
+  String get xl_hiddenTag;
+
+  /// No description provided for @xl_acTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total (accounts counted in totals)'**
+  String get xl_acTotal;
+
+  /// No description provided for @xl_acHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, spending and transfers cover the exported period. Balance today is the real balance now.'**
+  String get xl_acHelp;
+
+  /// No description provided for @xl_evTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get xl_evTitle;
+
+  /// No description provided for @xl_eventName.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get xl_eventName;
+
+  /// No description provided for @xl_dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get xl_dates;
+
+  /// No description provided for @xl_budgetCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get xl_budgetCol;
+
+  /// No description provided for @xl_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get xl_finished;
+
+  /// No description provided for @xl_evHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget and spending for each planned event, all time.'**
+  String get xl_evHelp;
+
+  /// No description provided for @xl_glTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get xl_glTitle;
+
+  /// No description provided for @xl_goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get xl_goalName;
+
+  /// No description provided for @xl_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get xl_target;
+
+  /// No description provided for @xl_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get xl_saved;
+
+  /// No description provided for @xl_remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get xl_remaining;
+
+  /// No description provided for @xl_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get xl_progress;
+
+  /// No description provided for @xl_targetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get xl_targetDate;
+
+  /// No description provided for @xl_needPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed per month'**
+  String get xl_needPerMonth;
+
+  /// No description provided for @xl_reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get xl_reached;
+
+  /// No description provided for @xl_txTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All entries'**
+  String get xl_txTitle;
+
+  /// No description provided for @xl_abTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this workbook'**
+  String get xl_abTitle;
+
+  /// No description provided for @xl_abMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with'**
+  String get xl_abMade;
+
+  /// No description provided for @xl_abSheets.
+  ///
+  /// In en, this message translates to:
+  /// **'What is where'**
+  String get xl_abSheets;
+
+  /// No description provided for @xl_abColours.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour guide'**
+  String get xl_abColours;
+
+  /// No description provided for @xl_abAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber cells are numbers you can change.'**
+  String get xl_abAmber;
+
+  /// No description provided for @xl_abLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals, charts and statuses are formulas, so they update when you change a budget or a number.'**
+  String get xl_abLive;
+
+  /// No description provided for @xl_abTx.
+  ///
+  /// In en, this message translates to:
+  /// **'The other sheets read the Transactions sheet. Add rows there and keep the Month column in the form 2026-11.'**
+  String get xl_abTx;
+
+  /// No description provided for @xl_abPickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs Actual and Spending by Month have pickers: choose a month or year from the drop-down.'**
+  String get xl_abPickers;
+
+  /// No description provided for @xl_abMonthStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Months follow the month start day set in the app.'**
+  String get xl_abMonthStart;
+
+  /// No description provided for @xl_sheetInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get xl_sheetInsights;
+
+  /// No description provided for @xl_sheetDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Map'**
+  String get xl_sheetDaily;
+
+  /// No description provided for @xl_dInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights, weekday habits, biggest expenses and bills that repeat.'**
+  String get xl_dInsights;
+
+  /// No description provided for @xl_dDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'A calendar heat map of a whole year, darker when you spent more.'**
+  String get xl_dDaily;
+
+  /// No description provided for @xl_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get xl_day;
+
+  /// No description provided for @xl_showing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing'**
+  String get xl_showing;
+
+  /// No description provided for @xl_entriesWord.
+  ///
+  /// In en, this message translates to:
+  /// **'entries'**
+  String get xl_entriesWord;
+
+  /// No description provided for @xl_avg3.
+  ///
+  /// In en, this message translates to:
+  /// **'3-month average'**
+  String get xl_avg3;
+
+  /// No description provided for @xl_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get xl_change;
+
+  /// No description provided for @xl_inTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get xl_inTitle;
+
+  /// No description provided for @xl_inHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get xl_inHighlights;
+
+  /// No description provided for @xl_inInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight'**
+  String get xl_inInsight;
+
+  /// No description provided for @xl_inValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get xl_inValue;
+
+  /// No description provided for @xl_inDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail'**
+  String get xl_inDetail;
+
+  /// No description provided for @xl_inAvgDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Average daily spending'**
+  String get xl_inAvgDaily;
+
+  /// No description provided for @xl_inOver.
+  ///
+  /// In en, this message translates to:
+  /// **'over'**
+  String get xl_inOver;
+
+  /// No description provided for @xl_inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get xl_inDays;
+
+  /// No description provided for @xl_inBiggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest single expense'**
+  String get xl_inBiggest;
+
+  /// No description provided for @xl_inBusiest.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest weekday'**
+  String get xl_inBusiest;
+
+  /// No description provided for @xl_inQuietest.
+  ///
+  /// In en, this message translates to:
+  /// **'Quietest weekday'**
+  String get xl_inQuietest;
+
+  /// No description provided for @xl_inNoSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with no spending'**
+  String get xl_inNoSpend;
+
+  /// No description provided for @xl_inBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month for saving'**
+  String get xl_inBestMonth;
+
+  /// No description provided for @xl_inWorstMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Toughest month'**
+  String get xl_inWorstMonth;
+
+  /// No description provided for @xl_inRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest month vs recent average'**
+  String get xl_inRecent;
+
+  /// No description provided for @xl_inVs.
+  ///
+  /// In en, this message translates to:
+  /// **'vs'**
+  String get xl_inVs;
+
+  /// No description provided for @xl_inPrev3.
+  ///
+  /// In en, this message translates to:
+  /// **'the 3 months before'**
+  String get xl_inPrev3;
+
+  /// No description provided for @xl_inRise.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest rise by category'**
+  String get xl_inRise;
+
+  /// No description provided for @xl_inRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating bills and subscriptions'**
+  String get xl_inRepeating;
+
+  /// No description provided for @xl_inPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get xl_inPerMonth;
+
+  /// No description provided for @xl_inWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by weekday'**
+  String get xl_inWeekday;
+
+  /// No description provided for @xl_entriesCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get xl_entriesCol;
+
+  /// No description provided for @xl_avgEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Per entry'**
+  String get xl_avgEntry;
+
+  /// No description provided for @xl_inLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest expenses'**
+  String get xl_inLargest;
+
+  /// No description provided for @xl_inRepeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely repeating bills and subscriptions'**
+  String get xl_inRepeatTitle;
+
+  /// No description provided for @xl_inRepeatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The same note with a similar amount, in at least three different months.'**
+  String get xl_inRepeatHelp;
+
+  /// No description provided for @xl_inMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get xl_inMonths;
+
+  /// No description provided for @xl_inTypical.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical amount'**
+  String get xl_inTypical;
+
+  /// No description provided for @xl_inLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get xl_inLast;
+
+  /// No description provided for @xl_noRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing repeating found yet.'**
+  String get xl_noRepeating;
+
+  /// No description provided for @xl_inTopNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it keeps going'**
+  String get xl_inTopNotes;
+
+  /// No description provided for @xl_inTopNotesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes you use most, by total spent.'**
+  String get xl_inTopNotesHelp;
+
+  /// No description provided for @xl_inTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get xl_inTimes;
+
+  /// No description provided for @xl_inAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get xl_inAverage;
+
+  /// No description provided for @xl_dmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily map'**
+  String get xl_dmTitle;
+
+  /// No description provided for @xl_dmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each square is a day. Darker means more spent.'**
+  String get xl_dmHelp;
+
+  /// No description provided for @xl_dmSpentYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this year'**
+  String get xl_dmSpentYear;
+
+  /// No description provided for @xl_dmAvgDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per day'**
+  String get xl_dmAvgDay;
+
+  /// No description provided for @xl_dmBusiest.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest day'**
+  String get xl_dmBusiest;
+
+  /// No description provided for @xl_bmAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Against budget'**
+  String get xl_bmAgainst;
+
+  /// No description provided for @xl_bmAgainstHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of each category\'s monthly budget was used. Over 100% is red, over 80% amber.'**
+  String get xl_bmAgainstHelp;
+
+  /// No description provided for @xl_inFoundPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'found, added up per month'**
+  String get xl_inFoundPerMonth;
 }
 
 class _AppLocalizationsDelegate
