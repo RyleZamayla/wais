@@ -18,7 +18,8 @@ flutter run -d <device-id>        # e.g. the connected iPhone (unlock it, enable
 ```
 In debug builds, More > "Load sample data (debug)" replaces the app's data with a full year of made-up history, from 1 January to today (about 1,500 entries, several on most days, as if everything were tracked diligently). It covers every feature: subcategories, tags, planned events, foreign-currency payments, repeats and instalments, card billing and budgets. See `docs/sample-data.md`.
 
-Android: `flutter build apk --debug` (needs a JDK 17 and the Android SDK). iOS: open `ios/Runner.xcworkspace` once to pick your signing team; the minimum iOS version is 14.0.
+Android: `flutter build apk --debug` (needs a JDK 17 and the Android SDK).
+Release: `flutter build apk --release` gives an APK that can be installed directly on a phone without Google Play (for a tester on a Huawei device, say); `flutter build appbundle --release` gives the bundle for Play Console. Both are signed with the upload key from `android/key.properties` (never committed), or with the debug key when that file is missing, which is fine for a local test build only. iOS: open `ios/Runner.xcworkspace` once to pick your signing team; the minimum iOS version is 14.0.
 
 ## Quality
 ```
@@ -27,7 +28,7 @@ flutter test
 ```
 
 ## Layout
-`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,events,goals,streak,recap,milestones,setup,tour,lock,settings}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language).
+`lib/core` (theme, db, utils, widgets), `lib/features/{transactions,stats,accounts,events,goals,streak,recap,milestones,setup,tour,lock,settings}`, `lib/l10n` (ARB files: add `app_<locale>.arb` to add a language). `site/` (landing page and privacy policy), `tool/` (icons, screenshots, posters).
 Money is integer minor units. The app name lives in `lib/core/constants.dart`.
 
 ## The name and mark
@@ -47,8 +48,13 @@ The Dart package is `wais`. The bundle ID (`com.engagis.cashcompass`) and the da
   iOS needs the App Group `group.com.ryle.cashcompass` on both `com.ryle.cashcompass` and `com.ryle.cashcompass.WaisWidgets` for the signing team (Xcode's automatic signing registers it). The extension takes its version from Flutter through `ios/WaisWidgets/Widgets.xcconfig`.
 - More: main currency, transaction/period settings, repeats and installments (including "first Monday"-style monthly repeats), event budgets, savings goals, milestones, backup/restore/reset, passcode and Face ID, daily reminder, style (dark/light/auto and accent colour), language.
 
+## Website and privacy policy
+`site/` is the public website, served at https://wais.rlx-dev.com by GitHub Pages: `index.html` is the landing page and `privacy.html` is the privacy policy that the Play listing links to. `.github/workflows/pages.yml` deploys only `site/` whenever it changes on `main` (`docs/` holds the reference app's screenshots and is deliberately never published). Page images are in `site/img/`: `p_*.webp` are transparent phone cutouts made from `store_screenshots/android/raw` with `tool/frame_shots.py`, and `og.png` is the social-preview image.
+The policy text exists twice and must be changed together: `site/privacy.html` and the in-app screen `lib/features/settings/privacy_screen.dart` (strings `privacy*` in `lib/l10n/app_en.arb`). It says WAIS is a paid app bought through Google Play, with no in-app purchases, ads, analytics or accounts, and discloses the exchange-rate lookup. Update it, and the Play Data safety form, before adding anything that collects or sends data.
+After a UI change, retake the store images with `tool/screenshots.sh android` (boots nothing for you: start the emulator first), then `python3 tool/make_posters.py android`, and rebuild the `site/img/p_*.webp` cutouts; the workbook picture on the landing page uses the same sample figures, so update it too.
+
 ## Things to know
-- Almost everything stays on the device. The one exception: looking up an exchange rate for a foreign-currency transaction asks the free Frankfurter service (`api.frankfurter.dev`), sending only the two currency codes and the date. If it cannot be reached, you type the rate yourself.
+- Almost everything stays on the device. The one exception: looking up an exchange rate for a foreign-currency transaction asks the free Frankfurter service (`api.frankfurter.dev`), sending only the two currency codes and the date. If it cannot be reached, you type the rate yourself. Android declares the `INTERNET` permission for that alone (HTTPS only), and `test/network_usage_test.dart` fails if any other code uses the network or a networking, ads or analytics package is added. Android cannot limit the permission to one host, so keep the privacy policy true if that ever changes.
 - Widgets show what the app last knew, so a figure for an earlier day or month shows a dash until the app is opened. Amounts turn to dots while the app passcode is on, or when the user switches Hide amounts on.
 - Backups are plain zip files and are **not encrypted**; keep them somewhere safe.
 - Changing the main currency only changes the label; stored amounts are not converted.
