@@ -137,7 +137,8 @@
   .xlbarbg b { display:block; height:100%; border-radius:3px; background:#2ec4b6; }
   .xlrow em { font-style:normal; text-align:right; font-variant-numeric:tabular-nums; }
   .xlpick { display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; padding:5px 10px; border:1px solid #ffb454; background:#fff3dc; color:#7a4e00; border-radius:6px; font-weight:700; font-size:12px; }
-  .xltabs { display:flex; gap:2px; padding:8px 10px 0; background:#e6ecf1; border-top:1px solid #dde5ec; overflow:hidden;  -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent); }
+  .xltabs { display:flex; gap:2px; padding:8px 10px 0; background:#e6ecf1; border-top:1px solid #dde5ec; overflow:hidden;  position:relative; }
+  .xltabs::after { content:""; position:absolute; right:0; top:0; bottom:0; width:70px; background:linear-gradient(90deg,rgba(230,236,241,0),#e6ecf1); pointer-events:none; }
   .xltabs span { flex:0 0 auto; padding:6px 11px 7px; font-size:11.5px; font-weight:600; color:#4a5b6a; background:#f4f7f9; border-top:3px solid var(--t); border-radius:0 0 6px 6px; white-space:nowrap; }
   .xltabs span.on { background:#fff; color:#16242f; }
   .xlnote { margin:12px 0 0; color:var(--muted); font-size:.85rem; text-align:center; }
@@ -352,17 +353,17 @@
             <div class="xlban"><h4>Financial overview</h4><p>Nov 2026</p></div>
             <div class="xlbody">
               <div class="xltiles">
-                <div class="xltile in"><small>Income</small><strong>₱91,755.00</strong></div>
-                <div class="xltile out"><small>Expense</small><strong>₱60,999.64</strong></div>
-                <div class="xltile net"><small>Net</small><strong>₱30,755.36</strong></div>
+                <div class="xltile in"><small>Income</small><strong>₱93,065.00</strong></div>
+                <div class="xltile out"><small>Expense</small><strong>₱66,219.64</strong></div>
+                <div class="xltile net"><small>Net</small><strong>₱26,845.36</strong></div>
               </div>
               <div class="xlpick">Month &#9662; 2026-11</div>
               <p class="xlh">Top spending categories</p>
-              <div class="xlrow"><span>Food</span><div class="xlbarbg"><b style="width:100%"></b></div><em>₱21,780.00</em></div>
-              <div class="xlrow"><span>Home</span><div class="xlbarbg"><b style="width:70%"></b></div><em>₱15,150.00</em></div>
-              <div class="xlrow"><span>Bills</span><div class="xlbarbg"><b style="width:35%"></b></div><em>₱7,627.64</em></div>
-              <div class="xlrow"><span>Transport</span><div class="xlbarbg"><b style="width:34%"></b></div><em>₱7,445.00</em></div>
-              <div class="xlrow"><span>Shopping</span><div class="xlbarbg"><b style="width:23%"></b></div><em>₱5,010.00</em></div>
+              <div class="xlrow"><span>Food</span><div class="xlbarbg"><b style="width:100%"></b></div><em>₱25,385.00</em></div>
+              <div class="xlrow"><span>Home</span><div class="xlbarbg"><b style="width:60%"></b></div><em>₱15,150.00</em></div>
+              <div class="xlrow"><span>Transport</span><div class="xlbarbg"><b style="width:32%"></b></div><em>₱8,125.00</em></div>
+              <div class="xlrow"><span>Bills</span><div class="xlbarbg"><b style="width:30%"></b></div><em>₱7,627.64</em></div>
+              <div class="xlrow"><span>Shopping</span><div class="xlbarbg"><b style="width:20%"></b></div><em>₱5,010.00</em></div>
             </div>
             <div class="xltabs">
               <span class="on" style="--t:#2ec4b6">Overview</span><span style="--t:#2ec4b6">Insights</span><span style="--t:#2ec4b6">Budget vs Actual</span><span style="--t:#2ec4b6">Spending by Month</span><span style="--t:#2ec4b6">Daily Map</span><span style="--t:#16242f">Cash Flow</span><span style="--t:#16242f">Accounts</span><span style="--t:#a9b6c2">Transactions</span>
