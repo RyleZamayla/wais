@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAIS Privacy Policy</title>
+<style>
+  :root { --bg:#fff; --fg:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#1f6f5c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12161d; --fg:#e8ebf1; --muted:#9aa3b2; --line:#272d38; --accent:#5cc2a7; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:2.2rem 0 .4rem; padding-top:1rem; border-top:1px solid var(--line); }
+  p, li { margin:.5rem 0; }
+  .meta { color:var(--muted); margin:0 0 1.5rem; }
+  .summary { border-left:4px solid var(--accent); padding:.4rem 1rem; background:rgba(31,111,92,.07); }
+  table { border-collapse:collapse; width:100%; margin:.8rem 0; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>WAIS Privacy Policy</h1>
+<p class="meta">Effective 30 November 2026 · Applies to the WAIS app for Android (package <code>com.rlxforge.wais</code>)</p>
+
+<div class="summary">
+  <p><strong>The short version:</strong> WAIS keeps everything you enter on your own device. We don't run servers for the app, we don't have accounts, and we don't collect, receive, sell or share your data. Data leaves your device only when you choose to export, back up or share it, and for one optional exchange-rate lookup that sends just two currency codes and a date.</p>
+</div>
+
+<h2>1. Who we are</h2>
+<p>WAIS is a personal money-tracking app published by RLX Forge ("we", "us"). If you have questions about this policy, contact us at <a href="mailto:rylezamayla@rlx-dev.com">rylezamayla@rlx-dev.com</a>.</p>
+
+<h2>2. What data WAIS handles</h2>
+<p>WAIS is a money manager, so the information you type in can be financial in nature. It is all stored in a database on your device and is never sent to us. It includes:</p>
+<ul>
+  <li><strong>Financial records you enter:</strong> accounts and account groups, transactions (amounts, dates, notes, categories, tags), budgets, savings goals, and event or trip budgets with their items.</li>
+  <li><strong>Settings and preferences:</strong> currency, language, appearance, reminder times and similar options.</li>
+  <li><strong>Your passcode:</strong> if you turn on the app lock, the passcode is kept in your device's secure storage (Android Keystore), not in the main database.</li>
+  <li><strong>Photos and files you choose:</strong> if you attach a photo to a record, or pick a backup file to restore, WAIS reads only the item you select.</li>
+</ul>
+<p>WAIS does not ask for your name, email address, phone number, location, contacts or any account sign-in.</p>
+
+<h2>3. The one thing WAIS looks up online</h2>
+<p>When you record a transaction in a currency other than your main one, WAIS can look up that day's exchange rate from Frankfurter (<a href="https://frankfurter.dev">frankfurter.dev</a>), a free service that publishes European Central Bank reference rates. The request contains <strong>only the two currency codes and the date</strong>, for example "USD to PHP on 2026-11-06". It contains no amounts, no records and nothing that identifies you or your device. As with any internet request, the service can see your device's IP address. If the lookup fails or you are offline, WAIS simply asks you to type the rate yourself. See Frankfurter's own policy for how it handles requests.</p>
+
+<h2>4. What we do not do</h2>
+<ul>
+  <li>We do not collect your data or transmit it to our servers (we have none for this app).</li>
+  <li>The app contains no advertising, no analytics and no crash-reporting or tracking services.</li>
+  <li>We do not sell, rent or share your data with anyone.</li>
+  <li>The app does not connect to your bank or any financial institution.</li>
+</ul>
+
+<h2>5. Permissions WAIS uses</h2>
+<table>
+  <tr><th>Permission / feature</th><th>Why</th></tr>
+  <tr><td>Internet</td><td>Only for the exchange-rate lookup described in section 3. Nothing else in the app uses the network.</td></tr>
+  <tr><td>Biometric (fingerprint or face)</td><td>Optional. Lets you unlock the app with your device's biometrics. The check is done by Android itself; WAIS only receives a yes or no and never sees or stores biometric data.</td></tr>
+  <tr><td>Notifications</td><td>Optional. Shows reminders you set up. They are scheduled on your device.</td></tr>
+  <tr><td>Receive boot completed</td><td>Re-schedules your reminders after the phone restarts.</td></tr>
+  <tr><td>Camera / photo picker</td><td>Only when you choose to attach a photo. WAIS uses the system camera or picker and can see just the photo you select.</td></tr>
+  <tr><td>File picker and share sheet</td><td>Only when you restore a backup or export or share a file. You choose the file or the destination each time.</td></tr>
+  <tr><td>Home-screen widgets</td><td>Optional. Widgets show figures such as your budget or goal progress. They are drawn from data on your device. Anyone who can see your home screen can see what a widget shows.</td></tr>
+</table>
+
+<h2>6. Backups, exports and sharing</h2>
+<p>WAIS can create a backup file (a .zip) and export your records, for example as a spreadsheet. <strong>These files are not encrypted</strong>, so anyone who has the file can read it. When you share or save a file, it goes to the app or location you pick, such as email, cloud storage or another app. That destination's own privacy policy applies, and we have no access to the file or the destination.</p>
+<p>Android's built-in device backup may also copy app data to your Google account, depending on your device and Google settings. That is controlled by Android and Google, not by WAIS. You can manage it in your device's system settings.</p>
+
+<h2>7. Security</h2>
+<p>Your data stays in the app's private storage, which other apps can't normally read. The optional passcode and biometric lock add a further barrier inside the app. No method is perfect, so we also recommend a screen lock on your device and keeping backup files somewhere safe.</p>
+
+<h2>8. How long we keep your data and how to delete it</h2>
+<p>Because the data lives only on your device, you control how long it is kept. You can delete individual records inside the app. To remove everything, clear WAIS's storage in Android settings or uninstall the app. Backup or export files you created, and any copies in Google's backup, are separate and must be deleted by you.</p>
+
+<h2>9. Children</h2>
+<p>WAIS is a general-purpose finance tool and is not directed at children under 13. We do not knowingly collect any data from anyone, including children.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>If WAIS changes in a way that affects your privacy, for example by adding cloud sync or analytics, we will update this page and the effective date above before the change reaches you.</p>
+
+<h2>11. Contact</h2>
+<p>Questions or requests about privacy: <a href="mailto:rylezamayla@rlx-dev.com">rylezamayla@rlx-dev.com</a>.</p>
+</main>
+</body>
+</html>
