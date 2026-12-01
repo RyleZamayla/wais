@@ -24,8 +24,8 @@
     --teal-rgb:46,196,182; --amber-rgb:255,180,84; --mint-rgb:61,220,151; --rose-rgb:240,100,126;
   }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; overflow-x:hidden; }
-  body { margin:0; background:var(--bg); color:var(--fg); overflow-x:hidden;
+  html { scroll-behavior:smooth; overflow-x:hidden; overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--fg); overflow-x:clip;
          font:17px/1.6 -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", Roboto, sans-serif; }
   a { color:var(--teal); }
   img { max-width:100%; height:auto; display:block; }
@@ -239,6 +239,9 @@
     nav a[href="#look"], nav a[href="#spreadsheet"] { display:none; }
     nav a { margin-left:16px; }
   }
+  @media (max-width:520px) {
+    nav a[href="#features"] { display:none; }
+  }
   @media (max-width:480px) {
     .chip { font-size:.78rem; padding:6px 11px; }
   }
@@ -255,6 +258,7 @@
       <a href="#look">Take a look</a>
       <a href="#contact">Contact</a>
       <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
     </nav>
   </div>
 </header>
