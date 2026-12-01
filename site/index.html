@@ -191,6 +191,13 @@
   .contact input, .contact select, .contact textarea { width:100%; font:inherit; font-size:1rem; color:var(--fg); background:var(--bg);
        border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
   .contact textarea { min-height:130px; resize:vertical; }
+  .contact select { -webkit-appearance:none; appearance:none; padding-right:48px; cursor:pointer;
+       background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%2392a3b5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 18px center; }
+  .contact .bad { border-color:var(--rose); }
+  .contact .msg { margin:0; min-height:1.4em; font-size:.92rem; font-weight:600; }
+  .contact .msg.err { color:var(--rose); }
+  .contact .msg.ok { color:var(--mint); }
+  .contact .msg a { color:inherit; }
   .contact input:focus, .contact select:focus, .contact textarea:focus { outline:2px solid rgba(var(--teal-rgb),.7); outline-offset:1px; border-color:transparent; }
   .contact button { justify-self:start; border:0; cursor:pointer; font:inherit; font-weight:800; }
   .contact .fine { margin:0; color:var(--muted); font-size:.88rem; }
@@ -454,7 +461,7 @@
             <p>Prefer your own email app? <a href="mailto:rylezamayla@rlx-dev.com">rylezamayla@rlx-dev.com</a></p>
             <div class="maker">WAIS is made by <strong>RLX Forge</strong>, a small studio building calm, careful apps. See more of our work at <a href="https://rlx-dev.com" rel="noopener">rlx-dev.com</a>.</div>
           </div>
-          <form id="contact-form" autocomplete="off">
+          <form id="contact-form" autocomplete="off" novalidate>
             <label>What is it about?
               <select id="c-topic">
                 <option>A question</option>
@@ -467,8 +474,9 @@
               <input id="c-name" type="text" maxlength="80" placeholder="How should we address you?">
             </label>
             <label>Message
-              <textarea id="c-msg" required maxlength="2000" placeholder="Tell us what is on your mind. Please do not include passwords or financial details."></textarea>
+              <textarea id="c-msg" maxlength="2000" aria-describedby="c-status" placeholder="Tell us what is on your mind. Please do not include passwords or financial details."></textarea>
             </label>
+            <p id="c-status" class="msg" role="status" aria-live="polite"></p>
             <button class="btn" type="submit">Write the email</button>
             <p class="fine">This opens your email app with the message ready to send. Nothing is sent from this page, and we only see what you choose to send.</p>
           </form>
@@ -502,10 +510,25 @@
       e.preventDefault();
       var topic = document.getElementById('c-topic').value;
       var name = document.getElementById('c-name').value.trim();
-      var msg = document.getElementById('c-msg').value.trim();
-      if (!msg) return;
+      var box = document.getElementById('c-msg');
+      var status = document.getElementById('c-status');
+      var msg = box.value.trim();
+      if (!msg) {
+        box.classList.add('bad'); box.focus();
+        status.className = 'msg err'; status.textContent = 'Add a short message first, then we can open your email.';
+        return;
+      }
+      box.classList.remove('bad');
       var body = msg + (name ? '\n\n' + name : '');
-      window.location.href = 'mailto:rylezamayla@rlx-dev.com?subject=' + encodeURIComponent('WAIS: ' + topic) + '&body=' + encodeURIComponent(body);
+      var url = 'mailto:rylezamayla@rlx-dev.com?subject=' + encodeURIComponent('WAIS: ' + topic) + '&body=' + encodeURIComponent(body);
+      status.className = 'msg ok';
+      status.innerHTML = 'Opening your email app. Nothing happened? Write to <a href="mailto:rylezamayla@rlx-dev.com">rylezamayla@rlx-dev.com</a>.';
+      window.location.href = url;
+    });
+    document.getElementById('c-msg').addEventListener('input', function () {
+      this.classList.remove('bad');
+      var st = document.getElementById('c-status');
+      if (st.classList.contains('err')) { st.className = 'msg'; st.textContent = ''; }
     });
   })();
   (function () {
