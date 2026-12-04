@@ -13,6 +13,7 @@ import 'package:wais/core/db/seed.dart';
 import 'package:wais/core/db/tables.dart';
 import 'package:wais/core/export/workbook_export.dart';
 import 'package:wais/core/export/workbook_labels.dart';
+import 'package:wais/core/utils/period.dart';
 import 'package:wais/core/utils/tx_aggregates.dart';
 import 'package:wais/l10n/app_localizations_en.dart';
 
@@ -22,9 +23,15 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /// Builds the workbook input from a database the way the export screen does.
-Future<WorkbookInput> inputFrom(AppDatabase db, {required String scope, int startDay = 1, bool onlyYear = false, DateTime? now}) async {
+Future<WorkbookInput> inputFrom(AppDatabase db, {required String scope, int startDay = 1, bool onlyYear = false, DateTime? now, int? month}) async {
   final txs = await DriftTransactionRepository(db, FakeAttachmentFiles()).watchAll().first;
-  final selected = onlyYear ? txs.where((t) => t.date.year == (now ?? DateTime(2026, 11, 12)).year).toList() : txs;
+  final year = (now ?? DateTime(2026, 11, 12)).year;
+  final range = month == null ? null : monthRange(year, month, startDay: startDay);
+  final selected = range != null
+      ? txs.where((t) => range.contains(dateOnly(t.date))).toList()
+      : onlyYear
+          ? txs.where((t) => t.date.year == year).toList()
+          : txs;
   final accounts = DriftAccountRepository(db);
   return WorkbookInput(
     txs: selected,
@@ -37,6 +44,8 @@ Future<WorkbookInput> inputFrom(AppDatabase db, {required String scope, int star
     eventItems: await DriftEventRepository(db, FakeAttachmentFiles()).watchAllItems().first,
     goals: await DriftGoalRepository(db).watchAll().first,
     contributions: await DriftGoalRepository(db).watchContributions().first,
+    plans: await DriftPlanRepository(db).watchAll().first,
+    planEntries: await DriftPlanRepository(db).watchEntries().first,
     tagNames: await DriftTagRepository(db).tagNamesByTransaction(),
     currencyCode: 'PHP',
     currencySymbol: '₱',
@@ -47,6 +56,8 @@ Future<WorkbookInput> inputFrom(AppDatabase db, {required String scope, int star
     monthNames: months,
     weekdayNames: weekdays,
     labels: WorkbookLabels.from(AppLocalizationsEn()),
+    periodYear: month == null ? null : year,
+    periodMonth: month,
   );
 }
 
@@ -65,9 +76,13 @@ void main() {
 
     final parts = unzip(bytes);
     final book = parts['xl/workbook.xml']!;
-    for (final name in ['Overview', 'Insights', 'Budget vs Actual', 'Spending by Month', 'Daily Map', 'Cash Flow', 'Accounts', 'Events', 'Goals', 'Transactions', 'About']) {
+    for (final name in ['Overview', 'Insights', 'Budget vs Actual', 'Spending by Month', 'Daily Map', 'Cash Flow', 'Accounts', 'Events', 'Goals', 'Plans', 'Transactions', 'About']) {
       expect(book.contains('name="$name"'), isTrue, reason: name);
     }
+    // The accounts sheet marks the old-style loan, and names the plan that runs each plan account.
+    final strings0 = parts['xl/sharedStrings.xml']!;
+    expect(strings0.contains('Plan in need to setup'), isTrue);
+    expect(strings0.contains('Phone loan'), isTrue);
     // Charts: two on the overview, the running-net line on Cash Flow, the weekday chart on Insights.
     expect(parts.keys.where((k) => k.startsWith('xl/charts/')).length, 4);
     expect(parts['xl/charts/chart1.xml']!.contains("'Cash Flow'!"), isTrue);
@@ -78,7 +93,7 @@ void main() {
     expect(overview.contains('<v>${num(totals.income)}</v>'), isTrue, reason: 'total income');
     expect(overview.contains('<v>${num(totals.expense)}</v>'), isTrue, reason: 'total spent');
     // One row per entry plus the header, with a filter on it.
-    final tx = parts['xl/worksheets/sheet10.xml']!;
+    final tx = parts['xl/worksheets/sheet11.xml']!;
     expect(RegExp('<row ').allMatches(tx).length, input.txs.length + 2); // the filter line, the header, then one row per entry
     expect(tx.contains('<autoFilter'), isTrue);
     // Nothing the file format cannot hold.
@@ -88,6 +103,87 @@ void main() {
 
     final out = Platform.environment['XLSX_OUT'];
     if (out != null) File(out).writeAsBytesSync(bytes);
+  });
+
+  group('a one-month export', () {
+    Future<(WorkbookInput, Map<String, String>)> monthly({int month = 10, int startDay = 1}) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await seedSampleData(db, today: DateTime(2026, 11, 12));
+      final input = await inputFrom(db, scope: 'Oct 2026', month: month, startDay: startDay);
+      return (input, unzip(buildWorkbook(input)));
+    }
+
+    String sheetXml(Map<String, String> parts, String name) {
+      final book = parts['xl/workbook.xml']!;
+      final idx = RegExp('<sheet [^>]*name="[^"]*"').allMatches(book).map((m) => m.group(0)!).toList().indexWhere((x) => x.contains('name="$name"'));
+      expect(idx, greaterThanOrEqualTo(0), reason: name);
+      return parts['xl/worksheets/sheet${idx + 1}.xml']!;
+    }
+
+    test('has the sheets that make sense for one month, and none of the multi-month ones', () async {
+      final (input, parts) = await monthly();
+      final book = parts['xl/workbook.xml']!;
+      for (final name in ['Overview', 'Budget vs Actual', 'Spending by Category', 'Day by Day', 'Accounts', 'Goals', 'Plans', 'Transactions', 'About']) {
+        expect(book.contains('name="$name"'), isTrue, reason: name);
+      }
+      for (final name in ['Insights', 'Spending by Month', 'Daily Map', 'Cash Flow']) {
+        expect(book.contains('name="$name"'), isFalse, reason: name);
+      }
+      expect(parts.keys.where((k) => k.startsWith('xl/charts/')).length, 4); // the day chart, the category chart, and one of each on the overview
+      expect(input.txs.every((t) => t.date.month == 10), isTrue);
+      for (final e in parts.entries) {
+        expect(e.value.contains('NaN') || e.value.contains('Infinity'), isFalse, reason: e.key); // nothing the file format cannot hold
+      }
+    });
+
+    test('the numbers are the month\'s, and the overview carries last month beside them and the plans', () async {
+      final (input, parts) = await monthly();
+      final totals = totalsOf(input.txs);
+      final overview = sheetXml(parts, 'Overview');
+      String num(int minor) => (minor / 100).toString().replaceFirst(RegExp(r'\.0$'), '');
+      expect(overview.contains('<v>${num(totals.income)}</v>'), isTrue, reason: 'income');
+      expect(overview.contains('<v>${num(totals.expense)}</v>'), isTrue, reason: 'spent');
+      final strings = parts['xl/sharedStrings.xml']!;
+      expect(RegExp('vs Sep 2026: [+-]?\\d+%').hasMatch(strings), isTrue, reason: 'compared with last month');
+      expect(strings.contains('Phone loan'), isTrue); // the plans section
+      expect(strings.contains('You owe'), isTrue);
+    });
+
+    test('Day by Day has a row for every day of the month; categories add up to the month', () async {
+      final (input, parts) = await monthly();
+      final day = sheetXml(parts, 'Day by Day');
+      // header + 31 days of October + the total row, and the banner rows above them
+      expect(RegExp('<row ').allMatches(day).length, greaterThanOrEqualTo(31 + 2));
+      expect(day.contains('Thu 1'), isFalse); // labels live in the shared strings
+      expect(parts['xl/sharedStrings.xml']!.contains('Thu 1'), isTrue);
+      final cat = sheetXml(parts, 'Spending by Category');
+      final totals = totalsOf(input.txs);
+      String num(int minor) => (minor / 100).toString().replaceFirst(RegExp(r'\.0$'), '');
+      expect(cat.contains('<v>${num(totals.expense)}</v>'), isTrue, reason: 'category total = spent');
+    });
+
+    test('a month that starts on the 25th covers 25th to 24th', () async {
+      final (input, parts) = await monthly(month: 10, startDay: 25);
+      final r = monthRange(2026, 10, startDay: 25);
+      expect(input.txs.every((t) => r.contains(dateOnly(t.date))), isTrue);
+      expect(input.txs, isNotEmpty);
+      final strings = parts['xl/sharedStrings.xml']!;
+      expect(strings.contains('Fri 25'), isTrue); // 25 Sep 2026 is a Friday, the first day
+    });
+
+    test('a year or all-time export keeps the multi-month sheets and gains the plans section', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await seedSampleData(db, today: DateTime(2026, 11, 12));
+      final parts = unzip(buildWorkbook(await inputFrom(db, scope: 'All time')));
+      final book = parts['xl/workbook.xml']!;
+      for (final name in ['Insights', 'Spending by Month', 'Daily Map', 'Cash Flow']) {
+        expect(book.contains('name="$name"'), isTrue, reason: name);
+      }
+      expect(book.contains('name="Day by Day"'), isFalse);
+      expect(parts['xl/sharedStrings.xml']!.contains('You owe'), isTrue);
+    });
   });
 
   test('empty columns and sheets are left out', () async {
@@ -121,7 +217,7 @@ void main() {
     );
     final parts = unzip(buildWorkbook(stripped));
     final book = parts['xl/workbook.xml']!;
-    expect(book.contains('name="Events"') || book.contains('name="Goals"'), isFalse);
+    expect(book.contains('name="Events"') || book.contains('name="Goals"') || book.contains('name="Plans"'), isFalse);
     final strings = parts['xl/sharedStrings.xml']!;
     for (final gone in ['>Description<', '>Fee (PHP)<', '>Starred<', '>Tags<', '>To account<']) {
       expect(strings.contains(gone), isFalse, reason: gone);

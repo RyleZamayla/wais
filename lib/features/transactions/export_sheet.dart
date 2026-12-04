@@ -140,6 +140,8 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
       eventItems: ref.read(eventItemsProvider).value ?? const [],
       goals: ref.read(goalsProvider).value ?? const [],
       contributions: ref.read(goalContributionsProvider).value ?? const [],
+      plans: ref.read(plansProvider).value ?? const [],
+      planEntries: ref.read(planEntriesProvider).value ?? const [],
       tagNames: tagNames,
       currencyCode: currency.code,
       currencySymbol: currency.symbol,
@@ -155,6 +157,10 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
       // 2026-11-02 is a Monday.
       weekdayNames: [for (var d = 0; d < 7; d++) DateFormat.E(locale).format(DateTime(2026, 11, 2 + d))],
       labels: WorkbookLabels.from(l),
+      // One month gets a workbook laid out for that month; a year or all time keeps the comparisons.
+      periodYear: _scope == ExportScope.month ? month.year : null,
+      periodMonth: _scope == ExportScope.month ? month.month : null,
+      filtered: ref.read(txFilterProvider).isActive,
     );
   }
 

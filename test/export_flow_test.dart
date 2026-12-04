@@ -91,8 +91,9 @@ void main() {
     expect(f.name, 'wais-$monthStem.xlsx');
     expect(f.mimeType, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     final book = Excel.decodeBytes(f.bytes);
-    // A prepared workbook: the overview and the other sheets come before the full list.
-    expect(book.sheets.keys.toList(), ['Overview', 'Insights', 'Budget vs Actual', 'Spending by Month', 'Daily Map', 'Cash Flow', 'Accounts', 'Transactions', 'About']);
+    // One month: the overview and the sheets that suit a month come before the full list. The multi-month
+    // sheets (Insights, Spending by Month, Daily Map, Cash Flow) are for a year or all time.
+    expect(book.sheets.keys.toList(), ['Overview', 'Budget vs Actual', 'Spending by Category', 'Day by Day', 'Accounts', 'Transactions', 'About']);
     final sheet = book['Transactions'];
     expect(sheet.rows.length, 6); // the line that follows the filter, the header, and four entries
     // Columns: Date, Day, Month, Type, Category, Subcategory, Account, To account, Amount, Fee, Note (then two hidden helpers).

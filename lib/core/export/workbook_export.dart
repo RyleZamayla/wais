@@ -1,8 +1,11 @@
 import '../db/repositories.dart';
 import '../db/tables.dart';
+import '../utils/plan_accounts.dart';
 import '../utils/event_budget.dart';
+import '../utils/coop.dart';
 import '../utils/goals.dart';
 import '../utils/period.dart';
+import '../utils/plans.dart';
 import 'workbook_labels.dart';
 import 'xlsx_writer.dart';
 
@@ -19,6 +22,8 @@ class WorkbookInput {
     required this.eventItems,
     required this.goals,
     required this.contributions,
+    this.plans = const [],
+    this.planEntries = const [],
     required this.tagNames,
     required this.currencyCode,
     required this.currencySymbol,
@@ -29,6 +34,9 @@ class WorkbookInput {
     required this.monthNames,
     required this.weekdayNames,
     required this.labels,
+    this.periodYear,
+    this.periodMonth,
+    this.filtered = false,
   });
 
   /// The transactions being exported (oldest first).
@@ -44,6 +52,8 @@ class WorkbookInput {
   final List<EventItemInfo> eventItems;
   final List<GoalInfo> goals;
   final List<GoalContributionInfo> contributions;
+  final List<PlanInfo> plans;
+  final List<PlanEntryInfo> planEntries;
   final Map<int, List<String>> tagNames;
   final String currencyCode, currencySymbol, appName;
   final DateTime generatedAt;
@@ -58,6 +68,14 @@ class WorkbookInput {
   /// Short weekday names, Monday first, in the app language.
   final List<String> weekdayNames;
   final WorkbookLabels labels;
+
+  /// Set when the export is one labelled month: the workbook is then laid out for that month (days,
+  /// categories, last month beside it) instead of for comparing months and years.
+  final int? periodYear, periodMonth;
+
+  /// A filter was on when exporting, so [allTxs] is not a fair comparison for the month.
+  final bool filtered;
+  bool get monthly => periodYear != null && periodMonth != null;
 }
 
 /// The finished .xlsx file for [input]. Must have at least one transaction.
@@ -114,10 +132,13 @@ class _WorkbookBuilder {
   String get nAccounts => L['sheetAccounts'];
   String get nEvents => L['sheetEvents'];
   String get nGoals => L['sheetGoals'];
+  String get nPlans => L['sheetPlans'];
   String get nTx => L['sheetTransactions'];
   String get nAbout => L['sheetAbout'];
   String get nInsights => L['sheetInsights'];
   String get nDaily => L['sheetDaily'];
+  String get nByCategory => L['sheetByCategory'];
+  String get nDayByDay => L['sheetDayByDay'];
 
   static String q(String sheet) => "'${sheet.replaceAll("'", "''")}'";
 
@@ -299,6 +320,7 @@ class _WorkbookBuilder {
 
   List<int> build() {
     _aggregate();
+    if (i.monthly) return _buildMonthly();
     // Sheets are added in the order they appear, but filled in the order their layouts depend on each other.
     final overview = wb.addSheet(nOverview, tabColor: _teal, showGridLines: false);
     final insights = wb.addSheet(nInsights, tabColor: _teal, showGridLines: false);
@@ -309,8 +331,10 @@ class _WorkbookBuilder {
     final accounts = wb.addSheet(nAccounts, tabColor: _navy, showGridLines: false);
     final hasEvents = i.events.isNotEmpty;
     final hasGoals = i.goals.isNotEmpty;
+    final hasPlans = i.plans.isNotEmpty;
     final events = hasEvents ? wb.addSheet(nEvents, tabColor: _navy, showGridLines: false) : null;
     final goals = hasGoals ? wb.addSheet(nGoals, tabColor: _navy, showGridLines: false) : null;
+    final plans = hasPlans ? wb.addSheet(nPlans, tabColor: _navy, showGridLines: false) : null;
     final tx = wb.addSheet(nTx, tabColor: _faint);
     final about = wb.addSheet(nAbout, tabColor: _faint, showGridLines: false);
 
@@ -323,8 +347,9 @@ class _WorkbookBuilder {
     _accountsSheet(accounts);
     if (events != null) _eventsSheet(events);
     if (goals != null) _goalsSheet(goals);
-    _overviewSheet(overview, cashInfo, hasEvents: hasEvents, hasGoals: hasGoals);
-    _aboutSheet(about, hasEvents: hasEvents, hasGoals: hasGoals);
+    if (plans != null) _plansSheet(plans);
+    _overviewSheet(overview, cashInfo, hasEvents: hasEvents, hasGoals: hasGoals, hasPlans: hasPlans);
+    _aboutSheet(about, hasEvents: hasEvents, hasGoals: hasGoals, hasPlans: hasPlans);
     return wb.build();
   }
 
@@ -553,27 +578,34 @@ class _WorkbookBuilder {
   // =============================================================================================
   // Budget vs actual
   // =============================================================================================
-  void _budgetSheet(XSheet s, _Cash c) {
+  void _budgetSheet(XSheet s, _Cash? c) {
     s.columnWidths.addAll({0: 2.5, 1: 28, 2: 16, 3: 16, 4: 16, 5: 22, 6: 14, 7: 3, 8: 12});
     _band(s, L['bvaTitle'], _subtitle, 6);
 
-    // Month picker and overall budget.
+    // Month picker and overall budget. A one-month workbook has nothing to pick: the month is fixed.
     final latest = months.last;
     s.rowHeights[3] = 24;
     s.rowHeights[4] = 24;
-    s.set(3, 1, XText(L['bvaPick'], _st(bold: true)));
-    s.set(3, 2, XText(latest.label, input('General').copyWith(h: 'center')));
-    s.merge(3, 2, 3, 3);
-    s.set(3, 3, XBlank(input('General')));
-    final pickerRef = '\$C\$4';
-    final keyRef = '\$I\$4';
-    s.hiddenColumns.add(8);
-    s.set(3, 8, XFormula(
-      'INDEX(${xlsxRange(nCash, c.firstRow, c.keyCol, c.lastRow, c.keyCol)},MATCH($pickerRef,${xlsxRange(nCash, c.firstRow, c.labelCol, c.lastRow, c.labelCol)},0))',
-      latest.key,
-      keyStyle,
-    ));
-    s.validations.add(XListValidation('C4', xlsxRange(nCash, c.firstRow, c.labelCol, c.lastRow, c.labelCol), prompt: L['bvaPick']));
+    final String keyRef;
+    if (c == null) {
+      keyRef = '"${latest.key}"';
+      s.set(3, 1, XText(L['month'], _st(bold: true)));
+      s.set(3, 2, XText(latest.label, _st(bold: true, color: _tealDark, h: 'left')));
+    } else {
+      s.set(3, 1, XText(L['bvaPick'], _st(bold: true)));
+      s.set(3, 2, XText(latest.label, input('General').copyWith(h: 'center')));
+      s.merge(3, 2, 3, 3);
+      s.set(3, 3, XBlank(input('General')));
+      const pickerRef = '\$C\$4';
+      keyRef = '\$I\$4';
+      s.hiddenColumns.add(8);
+      s.set(3, 8, XFormula(
+        'INDEX(${xlsxRange(nCash, c.firstRow, c.keyCol, c.lastRow, c.keyCol)},MATCH($pickerRef,${xlsxRange(nCash, c.firstRow, c.labelCol, c.lastRow, c.labelCol)},0))',
+        latest.key,
+        keyStyle,
+      ));
+      s.validations.add(XListValidation('C4', xlsxRange(nCash, c.firstRow, c.labelCol, c.lastRow, c.labelCol), prompt: L['bvaPick']));
+    }
     s.set(4, 1, XText(L['overallBudget'], _st(bold: true)));
     final overall = i.budgets.where((b) => b.categoryId == null).firstOrNull?.amount ?? 0;
     s.set(4, 2, overall > 0 ? XNum(_m(overall), input(sym0)) : XBlank(input(sym0)));
@@ -865,8 +897,12 @@ class _WorkbookBuilder {
   // Accounts
   // =============================================================================================
   void _accountsSheet(XSheet s) {
-    s.columnWidths.addAll({0: 2.5, 1: 26, 2: 18, 3: 16, 4: 15, 5: 15, 6: 15, 7: 15, 8: 17});
-    _band(s, L['acTitle'], _subtitle, 8);
+    // A plan column appears only when some account is run by a plan or still set up the old way.
+    final planOf = planByAccount(i.plans);
+    String planStatus(AccountInfo a) => planOf[a.id]?.name ?? (needsPlanSetup(a, i.groups, planOf) ? L['acPlanNeedsSetup'] : '');
+    final hasPlanCol = i.accounts.any((a) => planStatus(a).isNotEmpty);
+    s.columnWidths.addAll({0: 2.5, 1: 26, 2: 18, 3: 16, 4: 15, 5: 15, 6: 15, 7: 15, 8: 17, if (hasPlanCol) 9: 24});
+    _band(s, L['acTitle'], _subtitle, hasPlanCol ? 9 : 8);
     s.set(3, 1, XText(L['acHelp'], hint));
     const headRow = 4;
     s.rowHeights[headRow] = 24;
@@ -874,6 +910,7 @@ class _WorkbookBuilder {
     for (var k = 0; k < heads.length; k++) {
       s.set(headRow, 1 + k, XText(L[heads[k]], k < 2 ? thHead : thHeadRight));
     }
+    if (hasPlanCol) s.set(headRow, 9, XText(L['acPlanStatus'], thHead));
     final groupOf = {for (final g in i.groups) g.id: g};
     final sorted = [...i.accounts]
       ..sort((a, b) {
@@ -900,6 +937,7 @@ class _WorkbookBuilder {
           : XNum(0, body(fmt: plain2, zebra: z)));
       s.set(r, 7, XFormula(sumAmount(['$acct,$crit', '${tcol('type')},"${esc(L['transfer'])}"']), _m(accOut[a.id] ?? 0), body(fmt: plain2, zebra: z)));
       s.set(r, 8, XNum(_m(a.balance), body(fmt: plain2, zebra: z, bold: true)));
+      if (hasPlanCol) s.set(r, 9, XText(planStatus(a), body(zebra: z, color: _muted)));
       if (a.includeInTotals) totalBalance += a.balance;
       r++;
     }
@@ -1009,10 +1047,167 @@ class _WorkbookBuilder {
     s.landscape = true;
   }
 
+  /// What the Plans sheet (and the overview) say about one plan, in minor units.
+  ({String type, int amount, int paid, int toPay, PlanEntryInfo? next}) _planFigures(PlanInfo p) {
+    final entries = i.planEntries.where((e) => e.planId == p.id).toList()
+      ..sort((a, b) {
+        final c = a.dueDate.compareTo(b.dueDate);
+        return c != 0 ? c : a.seq.compareTo(b.seq);
+      });
+    int sum(Iterable<PlanEntryInfo> es) => es.fold(0, (t, e) => t + e.amount);
+    final bool Function(PlanEntryInfo) isRegular = switch (p.kind) {
+      PlanKind.loanBorrowed || PlanKind.loanLent => (e) => e.kind == PlanEntryKind.instalment,
+      _ => (e) => e.kind == PlanEntryKind.contribution,
+    };
+    final next = entries.where((e) => !e.paid && (isRegular(e) || e.kind == PlanEntryKind.payout)).firstOrNull;
+    switch (p.kind) {
+      case PlanKind.loanBorrowed:
+      case PlanKind.loanLent:
+        return (
+          type: p.kind == PlanKind.loanBorrowed ? L['planTypeBorrowed'] : L['planTypeLent'],
+          amount: p.principal,
+          // Interest the lender waived (a rebate) was never paid.
+          paid: sum(entries.where((e) => e.paid && (e.kind == PlanEntryKind.instalment || e.kind == PlanEntryKind.extra))) - sum(entries.where((e) => e.kind == PlanEntryKind.rebate)),
+          toPay: sum(entries.where((e) => !e.paid && e.kind == PlanEntryKind.instalment)),
+          next: next,
+        );
+      case PlanKind.circle:
+        return (
+          type: L['planTypeCircle'],
+          amount: entries.where((e) => e.kind == PlanEntryKind.payout).firstOrNull?.amount ?? 0,
+          paid: sum(entries.where((e) => e.paid && e.kind == PlanEntryKind.contribution)),
+          toPay: sum(entries.where((e) => !e.paid && e.kind == PlanEntryKind.contribution)),
+          next: next,
+        );
+      case PlanKind.coop:
+        return (
+          type: L['planTypeCoop'],
+          amount: coopBalances(entries).total,
+          paid: sum(entries.where((e) => e.paid && (e.kind == PlanEntryKind.contribution || e.kind == PlanEntryKind.deposit))),
+          toPay: 0,
+          next: next,
+        );
+    }
+  }
+
+  // =============================================================================================
+  // Plans
+  // =============================================================================================
+  void _plansSheet(XSheet s) {
+    s.columnWidths.addAll({0: 2.5, 1: 26, 2: 30, 3: 20, 4: 15, 5: 15, 6: 15, 7: 14, 8: 14});
+    _band(s, L['plTitle'], _subtitle, 8);
+    const headRow = 3;
+    s.rowHeights[headRow] = 24;
+    final heads = ['planName', 'planType', 'planWith', 'planAmount', 'planPaid', 'planToPay', 'planNextDue', 'planNextAmount'];
+    for (var k = 0; k < heads.length; k++) {
+      final head = k <= 2 ? thHead : (k == 6 ? thHeadCenter : thHeadRight);
+      s.set(headRow, 1 + k, XText(L[heads[k]], head));
+    }
+    var r = headRow + 1;
+    for (final p in i.plans) {
+      final z = (r - headRow - 1).isOdd;
+      final (:type, :amount, :paid, :toPay, :next) = _planFigures(p);
+      s.set(r, 1, XText(p.name, body(zebra: z)));
+      s.set(r, 2, XText(type, body(zebra: z)));
+      s.set(r, 3, XText(p.counterparty ?? '', body(zebra: z)));
+      s.set(r, 4, XNum(_m(amount), body(fmt: plain2, zebra: z)));
+      s.set(r, 5, XNum(_m(paid), body(fmt: plain2, zebra: z, color: _green)));
+      s.set(r, 6, XNum(_m(toPay), body(fmt: plain2, zebra: z)));
+      s.set(r, 7, next == null ? XBlank(body(zebra: z)) : XDate(next.dueDate, body(fmt: 'yyyy-mm-dd', zebra: z, h: 'center')));
+      s.set(r, 8, next == null ? XBlank(body(zebra: z)) : XNum(_m(next.amount), body(fmt: plain2, zebra: z)));
+      r++;
+    }
+    s.freezeRows = headRow + 1;
+    s.landscape = true;
+  }
+
+  // =============================================================================================
+  // Plans on the overview (shared by the all-time/yearly and the monthly overview)
+  // =============================================================================================
+  /// A small "Plans" section at [row], [col] .. [col]+5: what you owe, are owed and hold, what falls due
+  /// soon, and each plan with its next payment. Returns the first free row below it.
+  int _plansBlock(XSheet s, int row, int col) {
+    final today = dateOnly(i.generatedAt);
+    final soon = today.add(const Duration(days: 30));
+    var owe = 0, owed = 0, held = 0, dueCount = 0, dueAmount = 0;
+    for (final p in i.plans) {
+      final entries = i.planEntries.where((e) => e.planId == p.id).toList();
+      final sum = summarisePlan(plan: p, entries: entries, accounts: i.accounts, today: today);
+      switch (p.kind) {
+        case PlanKind.loanBorrowed:
+          owe += sum.outstanding;
+        case PlanKind.loanLent:
+          owed += sum.outstanding;
+        case PlanKind.coop:
+          held += sum.outstanding;
+        case PlanKind.circle:
+          break;
+      }
+      // Money you will pay out: instalments of what you borrowed, and circle and coop contributions.
+      for (final e in entries) {
+        if (e.paid || dateOnly(e.dueDate).isAfter(soon)) continue;
+        final pays = switch (p.kind) {
+          PlanKind.loanBorrowed => e.kind == PlanEntryKind.instalment,
+          PlanKind.circle || PlanKind.coop => e.kind == PlanEntryKind.contribution,
+          PlanKind.loanLent => false,
+        };
+        if (!pays) continue;
+        dueCount++;
+        dueAmount += e.amount;
+      }
+    }
+    s.set(row, col, XText(L['ovPlans'], sectionHead));
+    s.fill(row, col, col + 5, sectionFill);
+    s.links.add(XLink(xlsxRef(row, col), nPlans, nPlans));
+    s.rowHeights[row] = 26;
+    var r = row + 1;
+    void line(String label, XCell value, {bool bold = false}) {
+      s.set(r, col, XText(label, _st(h: 'left', indent: 1, bold: bold, bottom: _hairLine)));
+      s.fill(r, col + 1, col + 3, _st(bottom: _hairLine));
+      s.merge(r, col, r, col + 3);
+      s.set(r, col + 4, value);
+      s.merge(r, col + 4, r, col + 5);
+      s.set(r, col + 5, XBlank(_st(bottom: _hairLine)));
+      r++;
+    }
+
+    XStyle num(String color) => _st(bold: true, fmt: sym0, h: 'right', color: color, bottom: _hairLine);
+    line(L['ovPlanOwe'], XNum(_m(owe), num(owe > 0 ? _rose : _ink)));
+    line(L['ovPlanOwed'], XNum(_m(owed), num(owed > 0 ? _green : _ink)));
+    line(L['ovPlanCoop'], XNum(_m(held), num(_ink)));
+    line('${L['ovPlanDue']}${dueCount == 0 ? '' : '  ($dueCount)'}', XNum(_m(dueAmount), num(dueAmount > 0 ? _rose : _ink)), bold: true);
+
+    // Each plan, read from the Plans sheet so the two never disagree.
+    r++;
+    final heads = [(0, L['planName']), (2, L['planType']), (3, L['planToPay']), (4, L['planNextDue']), (5, L['planNextAmount'])];
+    for (final (k, text) in heads) {
+      s.set(r, col + k, XText(text, k == 0 || k == 2 ? thHead : (k == 4 ? thHeadCenter : thHeadRight)));
+    }
+    s.set(r, col + 1, XBlank(thHead));
+    s.merge(r, col, r, col + 1);
+    r++;
+    final shown = i.plans.length > 8 ? i.plans.take(8).toList() : i.plans;
+    for (var n = 0; n < shown.length; n++) {
+      final f = _planFigures(shown[n]);
+      final z = n.isOdd;
+      final sheetRow = 4 + n; // the Plans sheet lists them in the same order, from its fifth row
+      String ref(int c) => "${q(nPlans)}!${xlsxRef(sheetRow, c, absolute: true)}";
+      s.set(r, col, XFormula(ref(1), shown[n].name, body(zebra: z)));
+      s.set(r, col + 1, XBlank(body(zebra: z)));
+      s.merge(r, col, r, col + 1);
+      s.set(r, col + 2, XFormula(ref(2), f.type, body(zebra: z)));
+      s.set(r, col + 3, XFormula(ref(6), _m(f.toPay), body(fmt: plain2, zebra: z)));
+      s.set(r, col + 4, f.next == null ? XBlank(body(zebra: z)) : XFormula(ref(7), _serialOf(f.next!.dueDate), body(fmt: 'yyyy-mm-dd', zebra: z, h: 'center')));
+      s.set(r, col + 5, f.next == null ? XBlank(body(zebra: z)) : XFormula(ref(8), _m(f.next!.amount), body(fmt: plain2, zebra: z)));
+      r++;
+    }
+    return r;
+  }
+
   // =============================================================================================
   // Overview
   // =============================================================================================
-  void _overviewSheet(XSheet s, _Cash c, {required bool hasEvents, required bool hasGoals}) {
+  void _overviewSheet(XSheet s, _Cash c, {required bool hasEvents, required bool hasGoals, bool hasPlans = false}) {
     s.columnWidths[0] = 2.5;
     for (var k = 1; k <= 12; k++) {
       s.columnWidths[k] = 12.5;
@@ -1190,6 +1385,7 @@ class _WorkbookBuilder {
       (nAccounts, L['dAccounts']),
       if (hasEvents) (nEvents, L['dEvents']),
       if (hasGoals) (nGoals, L['dGoals']),
+      if (hasPlans) (nPlans, L['dPlans']),
       (nTx, L['dTransactions']),
       (nAbout, L['abTitle']),
     ];
@@ -1201,8 +1397,13 @@ class _WorkbookBuilder {
       s.set(lr_, 9, XText(desc, _st(size: 9, color: _muted, h: 'left')));
       lr_++;
     }
-    // Footer.
-    s.set(lr_ + 1, 1, XText('${L['abMade']} ${i.appName}  ·  ${ymd(i.generatedAt)}', hint));
+    // Plans, under the top-categories table.
+    var footerRow = lr_ + 1;
+    if (hasPlans) {
+      final end = _plansBlock(s, restRow + 3, 1);
+      if (end + 1 > footerRow) footerRow = end + 1;
+    }
+    s.set(footerRow, 1, XText('${L['abMade']} ${i.appName}  ·  ${ymd(i.generatedAt)}', hint));
     s.landscape = true;
     s.zoom = 100;
   }
@@ -1612,10 +1813,454 @@ class _WorkbookBuilder {
     s.landscape = true;
   }
 
+
+  // =============================================================================================
+  // One month: the workbook laid out for a single month instead of for comparing months and years
+  // =============================================================================================
+  late final DateRange? period = i.monthly ? monthRange(i.periodYear!, i.periodMonth!, startDay: i.monthStartDay) : null;
+
+  /// Every day of the month, first to last (capped, as a safety net).
+  late final List<DateTime> days = () {
+    final r = period;
+    if (r == null) return <DateTime>[];
+    final out = <DateTime>[];
+    for (var d = r.start; d.isBefore(r.end) && out.length < 62; d = DateTime(d.year, d.month, d.day + 1)) {
+      out.add(d);
+    }
+    return out;
+  }();
+
+  /// The days that count towards an average: all of them, or those so far if the month is not over.
+  int get daysCounted {
+    final today = dateOnly(i.generatedAt);
+    final n = days.where((d) => !d.isAfter(today)).length;
+    return n == 0 ? days.length : n;
+  }
+
+  String _topName(int? id) {
+    final c = cats[id];
+    if (c == null) return L['uncategorised'];
+    final p = c.parentId == null ? null : cats[c.parentId];
+    return (p ?? c).name;
+  }
+
+  /// Last month's totals, from the full history. Null when there is nothing fair to compare with.
+  late final ({String label, int income, int spent, Map<String, int> byCat})? prev = () {
+    if (!i.monthly || i.filtered) return null;
+    var y = i.periodYear!, m = i.periodMonth! - 1;
+    if (m < 1) {
+      m = 12;
+      y--;
+    }
+    final r = monthRange(y, m, startDay: i.monthStartDay);
+    var income = 0, spent = 0, any = false;
+    final byCat = <String, int>{};
+    for (final t in i.allTxs) {
+      if (!r.contains(dateOnly(t.date))) continue;
+      any = true;
+      switch (t.type) {
+        case TxType.income:
+          income += t.amount;
+        case TxType.expense:
+          spent += t.amount;
+          final name = _topName(t.categoryId);
+          byCat[name] = (byCat[name] ?? 0) + t.amount;
+        case TxType.transfer:
+          spent += t.feeMinor;
+      }
+    }
+    return any ? (label: _monthLabel(y, m), income: income, spent: spent, byCat: byCat) : null;
+  }();
+
+  /// "vs Oct 2026: +12%", or null when there is no last month to compare with.
+  String? _versus(int now, int before) {
+    final p = prev;
+    if (p == null || before <= 0) return null;
+    final pct = ((now / before - 1) * 100).round();
+    return '${L['vs']} ${p.label}: ${pct > 0 ? '+' : ''}$pct%';
+  }
+
+  List<int> _buildMonthly() {
+    final overview = wb.addSheet(nOverview, tabColor: _teal, showGridLines: false);
+    final budget = wb.addSheet(nBudget, tabColor: _teal, showGridLines: false);
+    final byCat = wb.addSheet(nByCategory, tabColor: _teal, showGridLines: false);
+    final byDay = wb.addSheet(nDayByDay, tabColor: _teal, showGridLines: false);
+    final accounts = wb.addSheet(nAccounts, tabColor: _navy, showGridLines: false);
+    final hasEvents = i.events.isNotEmpty;
+    final hasGoals = i.goals.isNotEmpty;
+    final hasPlans = i.plans.isNotEmpty;
+    final events = hasEvents ? wb.addSheet(nEvents, tabColor: _navy, showGridLines: false) : null;
+    final goals = hasGoals ? wb.addSheet(nGoals, tabColor: _navy, showGridLines: false) : null;
+    final plans = hasPlans ? wb.addSheet(nPlans, tabColor: _navy, showGridLines: false) : null;
+    final tx = wb.addSheet(nTx, tabColor: _faint);
+    final about = wb.addSheet(nAbout, tabColor: _faint, showGridLines: false);
+
+    _transactionsSheet(tx);
+    _budgetSheet(budget, null);
+    final day = _dayByDaySheet(byDay);
+    final cat = _categorySheet(byCat);
+    _accountsSheet(accounts);
+    if (events != null) _eventsSheet(events);
+    if (goals != null) _goalsSheet(goals);
+    if (plans != null) _plansSheet(plans);
+    _monthOverviewSheet(overview, day, cat, hasEvents: hasEvents, hasGoals: hasGoals, hasPlans: hasPlans);
+    _aboutSheet(about, hasEvents: hasEvents, hasGoals: hasGoals, hasPlans: hasPlans);
+    return wb.build();
+  }
+
+  // ---- Day by Day -----------------------------------------------------------------------------
+  ({int first, int last, int labelCol, int spentCol}) _dayByDaySheet(XSheet s) {
+    const dateCol = 1, labelCol = 2, incomeCol = 3, spentCol = 4, netCol = 5, runCol = 6;
+    s.columnWidths.addAll({0: 2.5, 1: 13, 2: 11, 3: 16, 4: 16, 5: 16, 6: 16, 7: 3});
+    _band(s, L['dayTitle'], _subtitle, 6);
+    s.set(3, 1, XText(L['dayHelp'], hint));
+    const headRow = 4;
+    s.rowHeights[headRow] = 24;
+    for (final (c, key) in [(dateCol, 'date'), (labelCol, 'day'), (incomeCol, 'income'), (spentCol, 'spent'), (netCol, 'net'), (runCol, 'runningNet')]) {
+      s.set(headRow, c, XText(L[key], c <= labelCol ? thHead : thHeadRight));
+    }
+    final incomeBy = <int, int>{}, spentBy = <int, int>{};
+    for (final r in rows) {
+      final k = dayKey(r.tx.date);
+      switch (r.tx.type) {
+        case TxType.income:
+          incomeBy[k] = (incomeBy[k] ?? 0) + r.tx.amount;
+        case TxType.expense:
+          spentBy[k] = (spentBy[k] ?? 0) + r.tx.amount;
+        case TxType.transfer:
+          spentBy[k] = (spentBy[k] ?? 0) + r.tx.feeMinor;
+      }
+    }
+    final first = headRow + 1;
+    var run = 0;
+    final spentValues = <num>[];
+    final labels = <String>[];
+    for (var n = 0; n < days.length; n++) {
+      final d = days[n];
+      final r = first + n, z = n.isOdd;
+      final inc = incomeBy[dayKey(d)] ?? 0, sp = spentBy[dayKey(d)] ?? 0;
+      run += inc - sp;
+      spentValues.add(_m(sp));
+      final label = '${i.weekdayNames[d.weekday - 1]} ${d.day}';
+      labels.add(label);
+      final dRef = xlsxRef(r, dateCol);
+      s.set(r, dateCol, XDate(d, body(fmt: 'yyyy-mm-dd', zebra: z, h: 'left', indent: 1)));
+      s.set(r, labelCol, XText(label, body(zebra: z, color: _muted)));
+      s.set(r, incomeCol, XFormula(sumAmount(['${tcol('date')},$dRef', '${tcol('type')},"$typeIncome"']), _m(inc), body(fmt: plain2, zebra: z, color: _green)));
+      final fee = hasFees ? '+SUMIFS(${tcol('fee')},${tcol('date')},$dRef)' : '';
+      s.set(r, spentCol, XFormula('${sumAmount(['${tcol('date')},$dRef', '${tcol('type')},"$typeExpense"'])}$fee', _m(sp), body(fmt: plain2, zebra: z, color: _rose)));
+      s.set(r, netCol, XFormula('${xlsxRef(r, incomeCol)}-${xlsxRef(r, spentCol)}', _m(inc - sp), body(fmt: plain2, zebra: z, bold: true)));
+      s.set(r, runCol, XFormula(n == 0 ? xlsxRef(r, netCol) : '${xlsxRef(r - 1, runCol)}+${xlsxRef(r, netCol)}', _m(run), body(fmt: plain2, zebra: z, color: _muted)));
+    }
+    final last = first + days.length - 1;
+    final totalRow = last + 1;
+    String sum(int c) => 'SUM(${xlsxRef(first, c)}:${xlsxRef(last, c)})';
+    s.set(totalRow, dateCol, XText(L['total'], totalStyle()));
+    s.set(totalRow, labelCol, XBlank(totalStyle()));
+    s.set(totalRow, incomeCol, XFormula(sum(incomeCol), _m(totalIncome), totalStyle(fmt: plain2)));
+    s.set(totalRow, spentCol, XFormula(sum(spentCol), _m(totalSpent), totalStyle(fmt: plain2)));
+    s.set(totalRow, netCol, XFormula(sum(netCol), _m(totalIncome - totalSpent), totalStyle(fmt: plain2)));
+    s.set(totalRow, runCol, XBlank(totalStyle()));
+    s.conditionals
+      ..add(XConditional('${xlsxRef(first, spentCol)}:${xlsxRef(last, spentCol)}', const [XDataBar(_rose)]))
+      ..add(XConditional('${xlsxRef(first, netCol)}:${xlsxRef(totalRow, netCol)}', const [XWhenNegative(fontColor: _rose)]))
+      ..add(XConditional('${xlsxRef(first, runCol)}:${xlsxRef(last, runCol)}', const [XWhenNegative(fontColor: _rose)]));
+    s.charts.add(XChart(
+      kind: XChartKind.column,
+      title: L['chartDaily'],
+      categoriesRef: xlsxRange(nDayByDay, first, labelCol, last, labelCol),
+      categories: labels,
+      series: [
+        XSeries(name: L['spent'], nameRef: xlsxRange(nDayByDay, headRow, spentCol, headRow, spentCol), valuesRef: xlsxRange(nDayByDay, first, spentCol, last, spentCol), values: spentValues, color: 'F0647E'),
+      ],
+      legend: false,
+      fromRow: 4, fromCol: 8, toRow: 24, toCol: 18,
+    ));
+    s.freezeRows = headRow + 1;
+    s.landscape = true;
+    return (first: first, last: last, labelCol: labelCol, spentCol: spentCol);
+  }
+
+  // ---- Spending by Category -------------------------------------------------------------------
+  ({int first, int count, int nameCol, int spentCol, int shareCol}) _categorySheet(XSheet s) {
+    const nameCol = 1, spentCol = 2, shareCol = 3, prevCol = 4, changeCol = 5;
+    s.columnWidths.addAll({0: 2.5, 1: 28, 2: 16, 3: 12, 4: 16, 5: 12, 6: 3});
+    _band(s, L['catTitle'], _subtitle, 5);
+    s.set(3, 1, XText(L['catHelp'], hint));
+    final p = prev;
+
+    // Spending: this month's categories, then any that had spending last month and none now.
+    final nowBy = spentByCat;
+    final names = [
+      ...(nowBy.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).map((e) => e.key),
+      if (p != null) ...(p.byCat.entries.where((e) => !nowBy.containsKey(e.key)).toList()..sort((a, b) => b.value.compareTo(a.value))).map((e) => e.key),
+    ];
+    const headRow = 5;
+    s.set(headRow - 1, 1, XText(L['catSpendTitle'], sectionHead));
+    s.fill(headRow - 1, 1, 5, sectionFill);
+    s.rowHeights[headRow - 1] = 26;
+    s.rowHeights[headRow] = 24;
+    s.set(headRow, nameCol, XText(L['category'], thHead));
+    s.set(headRow, spentCol, XText(L['spent'], thHeadRight));
+    s.set(headRow, shareCol, XText(L['share'], thHeadCenter));
+    s.set(headRow, prevCol, XText(L['prevMonth'], thHeadRight));
+    s.set(headRow, changeCol, XText(L['change'], thHeadRight));
+    final first = headRow + 1;
+    var r = first;
+    final fees = hasFees ? rows.fold<int>(0, (t, x) => t + (x.tx.type == TxType.transfer ? x.tx.feeMinor : 0)) : 0;
+    final totalRow = first + names.length + (hasFees ? 1 : 0);
+    final totalRef = xlsxRef(totalRow, spentCol, absolute: true);
+    void shareAndPrev(int row, int now, int? before, bool z) {
+      s.set(row, shareCol, XFormula('IF($totalRef=0,0,${xlsxRef(row, spentCol)}/$totalRef)', totalSpent == 0 ? 0 : now / totalSpent, body(fmt: '0%', zebra: z, h: 'center')));
+      s.set(row, prevCol, before == null ? XBlank(body(fmt: plain2, zebra: z)) : XNum(_m(before), body(fmt: plain2, zebra: z, color: _muted)));
+      s.set(row, changeCol, before == null || before == 0
+          ? XBlank(body(fmt: '0%', zebra: z))
+          : XFormula('${xlsxRef(row, spentCol)}/${xlsxRef(row, prevCol)}-1', now / before - 1, body(fmt: '0%', zebra: z)));
+    }
+
+    for (var n = 0; n < names.length; n++, r++) {
+      final z = n.isOdd, name = names[n];
+      final now = nowBy[name] ?? 0;
+      s.set(r, nameCol, XText(name, body(zebra: z)));
+      s.set(r, spentCol, XFormula(sumAmount(['${tcol('type')},"$typeExpense"', '${tcol('category')},${xlsxRef(r, nameCol, absolute: true)}']), _m(now), body(fmt: plain2, zebra: z)));
+      shareAndPrev(r, now, p == null ? null : (p.byCat[name] ?? 0), z);
+    }
+    if (hasFees) {
+      final z = names.length.isOdd;
+      s.set(r, nameCol, XText(L['transferFees'], body(zebra: z)));
+      s.set(r, spentCol, XFormula('SUM(${tcol('fee')})', _m(fees), body(fmt: plain2, zebra: z)));
+      shareAndPrev(r, fees, null, z);
+      r++;
+    }
+    s.set(totalRow, nameCol, XText(L['total'], totalStyle()));
+    s.set(totalRow, spentCol, XFormula(r > first ? 'SUM(${xlsxRef(first, spentCol)}:${xlsxRef(totalRow - 1, spentCol)})' : '0', _m(totalSpent), totalStyle(fmt: plain2)));
+    s.set(totalRow, shareCol, XBlank(totalStyle()));
+    s.set(totalRow, prevCol, p == null ? XBlank(totalStyle()) : XNum(_m(p.spent), totalStyle(fmt: plain2)));
+    s.set(totalRow, changeCol, p == null || p.spent == 0 ? XBlank(totalStyle()) : XFormula('${xlsxRef(totalRow, spentCol)}/${xlsxRef(totalRow, prevCol)}-1', totalSpent / p.spent - 1, totalStyle(fmt: '0%')));
+    if (names.isNotEmpty) {
+      s.conditionals
+        ..add(XConditional('${xlsxRef(first, shareCol)}:${xlsxRef(first + names.length - 1, shareCol)}', const [XDataBar(_teal)]))
+        // Spending that went up by a quarter or more is red; spending that fell is green.
+        ..add(XConditional('${xlsxRef(first, changeCol)}:${xlsxRef(totalRow, changeCol)}', const [XWhenGreater(0.25, fontColor: _rose), XWhenNegative(fontColor: _green)]));
+      final shown = names.where((n) => (nowBy[n] ?? 0) > 0).take(10).toList();
+      if (shown.isNotEmpty) {
+        s.charts.add(XChart(
+          kind: XChartKind.bar,
+          title: L['catSpendTitle'],
+          categoriesRef: xlsxRange(nByCategory, first, nameCol, first + shown.length - 1, nameCol),
+          categories: shown,
+          series: [
+            XSeries(name: L['spent'], nameRef: xlsxRange(nByCategory, headRow, spentCol, headRow, spentCol), valuesRef: xlsxRange(nByCategory, first, spentCol, first + shown.length - 1, spentCol), values: [for (final n in shown) _m(nowBy[n]!)], color: '2EC4B6'),
+          ],
+          legend: false,
+          dataLabels: true,
+          fromRow: 4, fromCol: 7, toRow: 24, toCol: 15,
+        ));
+      }
+    }
+
+    // Income, below.
+    final incomeBy = <String, int>{};
+    for (final x in rows) {
+      if (x.tx.type == TxType.income) incomeBy[x.category] = (incomeBy[x.category] ?? 0) + x.tx.amount;
+    }
+    if (incomeBy.isNotEmpty) {
+      final entries = incomeBy.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+      final head = totalRow + 3;
+      s.set(head - 1, 1, XText(L['catIncomeTitle'], sectionHead));
+      s.fill(head - 1, 1, 5, sectionFill);
+      s.rowHeights[head - 1] = 26;
+      s.rowHeights[head] = 24;
+      s.set(head, nameCol, XText(L['category'], thHead));
+      s.set(head, spentCol, XText(L['income'], thHeadRight));
+      s.set(head, shareCol, XText(L['share'], thHeadCenter));
+      final f = head + 1;
+      final incTotalRow = f + entries.length;
+      final incTotal = xlsxRef(incTotalRow, spentCol, absolute: true);
+      for (var n = 0; n < entries.length; n++) {
+        final rr = f + n, z = n.isOdd, e = entries[n];
+        s.set(rr, nameCol, XText(e.key, body(zebra: z)));
+        s.set(rr, spentCol, XFormula(sumAmount(['${tcol('type')},"$typeIncome"', '${tcol('category')},${xlsxRef(rr, nameCol, absolute: true)}']), _m(e.value), body(fmt: plain2, zebra: z, color: _green)));
+        s.set(rr, shareCol, XFormula('IF($incTotal=0,0,${xlsxRef(rr, spentCol)}/$incTotal)', totalIncome == 0 ? 0 : e.value / totalIncome, body(fmt: '0%', zebra: z, h: 'center')));
+      }
+      s.set(incTotalRow, nameCol, XText(L['total'], totalStyle()));
+      s.set(incTotalRow, spentCol, XFormula('SUM(${xlsxRef(f, spentCol)}:${xlsxRef(incTotalRow - 1, spentCol)})', _m(totalIncome), totalStyle(fmt: plain2)));
+      s.set(incTotalRow, shareCol, XBlank(totalStyle()));
+      s.conditionals.add(XConditional('${xlsxRef(f, shareCol)}:${xlsxRef(incTotalRow - 1, shareCol)}', const [XDataBar(_green)]));
+    }
+    s.freezeRows = headRow + 1;
+    s.landscape = true;
+    return (first: first, count: names.length, nameCol: nameCol, spentCol: spentCol, shareCol: shareCol);
+  }
+
+  // ---- Overview of one month ------------------------------------------------------------------
+  void _monthOverviewSheet(
+    XSheet s,
+    ({int first, int last, int labelCol, int spentCol}) day,
+    ({int first, int count, int nameCol, int spentCol, int shareCol}) cat, {
+    required bool hasEvents,
+    required bool hasGoals,
+    required bool hasPlans,
+  }) {
+    s.columnWidths[0] = 2.5;
+    for (var k = 1; k <= 12; k++) {
+      s.columnWidths[k] = 12.5;
+    }
+    s.columnWidths[13] = 2.5;
+    final range = period!;
+    String ymd(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    s.rowHeights[0] = 40;
+    s.rowHeights[1] = 22;
+    s.rowHeights[2] = 8;
+    s.fill(0, 0, 13, bandFill);
+    s.fill(1, 0, 13, bandFill);
+    s.set(0, 1, XText('${i.appName}  ·  ${L['ovTitle']}', bandTitle));
+    s.merge(0, 1, 0, 12);
+    s.set(1, 1, XText('${i.scopeLabel}  ·  ${ymd(range.start)} → ${ymd(range.end.subtract(const Duration(days: 1)))}  ·  ${i.currencyCode}', bandSub));
+    s.merge(1, 1, 1, 12);
+
+    void tile(int row, int colStart, String label, XCell value, XCell sub, {String accent = _teal}) {
+      final lab = _st(size: 9, bold: true, color: _muted, fill: _tealTint, top: XEdge('thick', accent), indent: 1);
+      s.rowHeights[row] = 20;
+      s.rowHeights[row + 1] = 34;
+      s.rowHeights[row + 2] = 20;
+      s.set(row, colStart, XText(label.toUpperCase(), lab));
+      s.fill(row, colStart, colStart + 2, _st(fill: _tealTint, top: XEdge('thick', accent)));
+      s.merge(row, colStart, row, colStart + 2);
+      s.set(row + 1, colStart, value);
+      s.fill(row + 1, colStart, colStart + 2, _st(fill: _tealTint));
+      s.merge(row + 1, colStart, row + 1, colStart + 2);
+      s.set(row + 2, colStart, sub);
+      s.fill(row + 2, colStart, colStart + 2, _st(fill: _tealTint));
+      s.merge(row + 2, colStart, row + 2, colStart + 2);
+    }
+
+    XStyle big(String fmt, {String color = _ink}) => _st(size: 22, bold: true, color: color, fill: _tealTint, fmt: fmt, h: 'left', indent: 1);
+    XStyle bigText() => _st(size: 22, bold: true, fill: _tealTint, h: 'left', indent: 1);
+    XStyle subStyle() => _st(size: 9, color: _muted, fill: _tealTint, indent: 1, h: 'left');
+    XStyle subNum(String fmt) => _st(size: 9, color: _muted, fill: _tealTint, fmt: fmt, h: 'left', indent: 1);
+
+    final totalNet = totalIncome - totalSpent;
+    final incomeF = sumAmount(['${tcol('type')},"$typeIncome"']);
+    final spentF = '${sumAmount(['${tcol('type')},"$typeExpense"'])}${hasFees ? '+SUM(${tcol('fee')})' : ''}';
+    const r1 = 3, r2 = 7;
+    final incomeRef = xlsxRef(r1 + 1, 1), spentRef = xlsxRef(r1 + 1, 4), netRef = xlsxRef(r1 + 1, 7);
+    final p = prev;
+    tile(r1, 1, L['kpiIncome'], XFormula(incomeF, _m(totalIncome), big(sym0, color: _green)), XText(_versus(totalIncome, p?.income ?? 0) ?? L['subIncome'], subStyle()), accent: _green);
+    tile(r1, 4, L['kpiSpent'], XFormula(spentF, _m(totalSpent), big(sym0, color: _rose)), XText(_versus(totalSpent, p?.spent ?? 0) ?? L['subSpent'], subStyle()), accent: _rose);
+    tile(r1, 7, L['kpiNet'], XFormula('$incomeRef-$spentRef', _m(totalNet), big(sym0, color: totalNet < 0 ? _rose : _ink)), XText(L['subNet'], subStyle()));
+    final rate = totalIncome == 0 ? 0.0 : totalNet / totalIncome;
+    tile(r1, 10, L['kpiRate'], XFormula('IF($incomeRef=0,0,$netRef/$incomeRef)', rate, big('0.0%')), XText(L['subRate'], subStyle()));
+
+    final spentRange = xlsxRange(nDayByDay, day.first, day.spentCol, day.last, day.spentCol);
+    final labelRange = xlsxRange(nDayByDay, day.first, day.labelCol, day.last, day.labelCol);
+    var bigDay = days.first;
+    var bigSpent = -1;
+    final byDay = <int, int>{};
+    for (final x in rows) {
+      final amt = x.tx.type == TxType.expense ? x.tx.amount : (x.tx.type == TxType.transfer ? x.tx.feeMinor : 0);
+      if (amt > 0) byDay[dayKey(x.tx.date)] = (byDay[dayKey(x.tx.date)] ?? 0) + amt;
+    }
+    for (final d in days) {
+      final v = byDay[dayKey(d)] ?? 0;
+      if (v > bigSpent) {
+        bigSpent = v;
+        bigDay = d;
+      }
+    }
+    final topFirst = cat.first;
+    final hasTop = cat.count > 0 && spentByCat.isNotEmpty;
+    final topCats = spentByCat.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    String catSheetRef(int c) => "${q(nByCategory)}!${xlsxRef(topFirst, c, absolute: true)}";
+    tile(r2, 1, L['kpiEntries'], XFormula('COUNT(${tcol('date')})', rows.length, big('#,##0')), XText('${ymd(range.start)} → ${ymd(range.end.subtract(const Duration(days: 1)))}', subStyle()));
+    tile(r2, 4, L['kpiAvgDay'], XFormula('IFERROR($spentRef/$daysCounted,0)', _m((totalSpent / daysCounted).round()), big(sym0)), XText(L['subAvgDay'], subStyle()));
+    tile(r2, 7, L['kpiBiggestDay'], XFormula('INDEX($labelRange,MATCH(MAX($spentRange),$spentRange,0))', '${i.weekdayNames[bigDay.weekday - 1]} ${bigDay.day}', bigText()),
+        XFormula('MAX($spentRange)', _m(bigSpent < 0 ? 0 : bigSpent), subNum(sym0)));
+    tile(r2, 10, L['kpiTopCategory'], hasTop ? XFormula(catSheetRef(cat.nameCol), topCats.first.key, bigText()) : XText('—', bigText()),
+        hasTop
+            ? XFormula('TEXT(${catSheetRef(cat.shareCol)},"0%")&" ${esc(L['subOfSpending'])}"', '${(totalSpent == 0 ? 0 : topCats.first.value / totalSpent * 100).round()}% ${L['subOfSpending']}', subStyle())
+            : XBlank(subStyle()));
+    s.rowHeights[6] = 12;
+    s.rowHeights[10] = 12;
+
+    // ---- charts (read from the Day by Day and Spending by Category sheets) ----
+    s.set(11, 1, XText(L['chartDaily'], sectionHead));
+    s.fill(11, 1, 6, sectionFill);
+    s.set(11, 7, XText(L['chartTop'], sectionHead));
+    s.fill(11, 7, 12, sectionFill);
+    s.rowHeights[11] = 26;
+    s.charts.add(XChart(
+      kind: XChartKind.column,
+      title: '',
+      categoriesRef: labelRange,
+      categories: [for (final d in days) '${i.weekdayNames[d.weekday - 1]} ${d.day}'],
+      series: [
+        XSeries(name: L['spent'], nameRef: xlsxRange(nDayByDay, 4, day.spentCol, 4, day.spentCol), valuesRef: spentRange, values: [for (final d in days) _m(byDay[dayKey(d)] ?? 0)], color: 'F0647E'),
+      ],
+      legend: false,
+      fromRow: 12, fromCol: 1, toRow: 29, toCol: 7,
+    ));
+    final shown = topCats.take(8).toList();
+    if (shown.isNotEmpty) {
+      s.charts.add(XChart(
+        kind: XChartKind.bar,
+        title: '',
+        categoriesRef: xlsxRange(nByCategory, topFirst, cat.nameCol, topFirst + shown.length - 1, cat.nameCol),
+        categories: [for (final e in shown) e.key],
+        series: [
+          XSeries(name: L['spent'], nameRef: xlsxRange(nByCategory, 5, cat.spentCol, 5, cat.spentCol), valuesRef: xlsxRange(nByCategory, topFirst, cat.spentCol, topFirst + shown.length - 1, cat.spentCol), values: [for (final e in shown) _m(e.value)], color: '2EC4B6'),
+        ],
+        legend: false,
+        dataLabels: true,
+        fromRow: 12, fromCol: 7, toRow: 29, toCol: 13,
+      ));
+    }
+
+    // ---- net worth and jump links, on the right; plans on the left ----
+    const head = 31;
+    s.set(head - 1, 7, XText(L['kpiNetWorth'], sectionHead));
+    s.fill(head - 1, 7, 12, sectionFill);
+    s.rowHeights[head - 1] = 26;
+    s.set(head, 7, XFormula("${q(nAccounts)}!${xlsxRef(5 + i.accounts.length, 8, absolute: true)}", _m(_netWorth), _st(size: 22, bold: true, fmt: sym0, h: 'left', indent: 1, color: _netWorth < 0 ? _rose : _ink)));
+    s.merge(head, 7, head, 9);
+    s.rowHeights[head] = 34;
+    s.set(head + 1, 7, XText(L['subNetWorth'], _st(size: 9, color: _muted, h: 'left', indent: 1)));
+    final jumpHead = head + 3;
+    s.set(jumpHead, 7, XText(L['jumpTo'], _st(bold: true, size: 11, bottom: const XEdge('thin', _line))));
+    s.fill(jumpHead, 7, 12, _st(bottom: const XEdge('thin', _line)));
+    final links = <(String, String)>[
+      (nBudget, L['dBudgetMonth']),
+      (nByCategory, L['dByCategory']),
+      (nDayByDay, L['dDayByDay']),
+      (nAccounts, L['dAccounts']),
+      if (hasEvents) (nEvents, L['dEvents']),
+      if (hasGoals) (nGoals, L['dGoals']),
+      if (hasPlans) (nPlans, L['dPlans']),
+      (nTx, L['dTransactions']),
+      (nAbout, L['abTitle']),
+    ];
+    var lr = jumpHead + 1;
+    for (final (sheet, desc) in links) {
+      s.set(lr, 7, XText(sheet, _st(bold: true, color: _tealDark, size: 10, h: 'left', indent: 1)));
+      s.merge(lr, 7, lr, 8);
+      s.links.add(XLink(xlsxRef(lr, 7), sheet, sheet));
+      s.set(lr, 9, XText(desc, _st(size: 9, color: _muted, h: 'left')));
+      lr++;
+    }
+    var footer = lr + 1;
+    if (hasPlans) {
+      final end = _plansBlock(s, head - 1, 1);
+      if (end + 1 > footer) footer = end + 1;
+    }
+    s.set(footer, 1, XText('${L['abMade']} ${i.appName}  ·  ${ymd(i.generatedAt)}', hint));
+    s.landscape = true;
+    s.zoom = 100;
+  }
+
   // =============================================================================================
   // About
   // =============================================================================================
-  void _aboutSheet(XSheet s, {required bool hasEvents, required bool hasGoals}) {
+  void _aboutSheet(XSheet s, {required bool hasEvents, required bool hasGoals, bool hasPlans = false}) {
     s.columnWidths.addAll({0: 2.5, 1: 30, 2: 90});
     _band(s, L['abTitle'], '${L['abMade']} ${i.appName}  ·  ${i.generatedAt.year}-${i.generatedAt.month.toString().padLeft(2, '0')}-${i.generatedAt.day.toString().padLeft(2, '0')}', 2);
     var r = 3;
@@ -1623,7 +2268,19 @@ class _WorkbookBuilder {
     s.fill(r, 1, 2, sectionFill);
     s.rowHeights[r] = 26;
     r++;
-    final list = <(String, String)>[
+    final list = i.monthly
+        ? <(String, String)>[
+            (nOverview, L['dOverview']),
+            (nBudget, L['dBudgetMonth']),
+            (nByCategory, L['dByCategory']),
+            (nDayByDay, L['dDayByDay']),
+            (nAccounts, L['dAccounts']),
+            if (hasEvents) (nEvents, L['dEvents']),
+            if (hasGoals) (nGoals, L['dGoals']),
+            if (hasPlans) (nPlans, L['dPlans']),
+            (nTx, L['dTransactions']),
+          ]
+        : <(String, String)>[
       (nOverview, L['dOverview']),
       (nInsights, L['dInsights']),
       (nBudget, L['dBudget']),
@@ -1633,6 +2290,7 @@ class _WorkbookBuilder {
       (nAccounts, L['dAccounts']),
       if (hasEvents) (nEvents, L['dEvents']),
       if (hasGoals) (nGoals, L['dGoals']),
+      if (hasPlans) (nPlans, L['dPlans']),
       (nTx, L['dTransactions']),
     ];
     for (final (sheet, desc) in list) {
@@ -1649,7 +2307,7 @@ class _WorkbookBuilder {
     s.set(r, 1, XText('1,500.00', input(plain2).copyWith(h: 'center')));
     s.set(r, 2, XText(L['abAmber'], _st(h: 'left')));
     r += 2;
-    for (final line in [L['abLive'], L['abTx'], L['abPickers'], L['abMonthStart']]) {
+    for (final line in [L['abLive'], L['abTx'], if (i.monthly) L['abMonthOnly'] else L['abPickers'], L['abMonthStart']]) {
       s.set(r, 1, XText('•', _st(h: 'right', color: _teal, bold: true)));
       s.set(r, 2, XText(line, _st(h: 'left')));
       s.rowHeights[r] = 24;
