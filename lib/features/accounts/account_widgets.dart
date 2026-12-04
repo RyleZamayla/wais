@@ -32,11 +32,15 @@ class GroupCard extends StatelessWidget {
 }
 
 class AccountRow extends ConsumerWidget {
-  const AccountRow({super.key, required this.account, required this.isCard, this.billing, required this.onTap});
+  const AccountRow({super.key, required this.account, required this.isCard, this.billing, required this.onTap, this.tag, this.warn = false});
   final AccountInfo account;
   final bool isCard;
   final CardBilling? billing;
   final VoidCallback onTap;
+
+  /// A small label under the name (a plan's type, or "Plan in need to setup"); [warn] colours it as a to-do.
+  final String? tag;
+  final bool warn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,6 +59,18 @@ class AccountRow extends ConsumerWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: account.balance < 0 ? mc.expense : mc.income),
             ),
           ]),
+          if (tag != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: (warn ? mc.expense : Theme.of(context).colorScheme.primary).withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(tag!, style: TextStyle(fontSize: 11, color: warn ? mc.expense : Theme.of(context).colorScheme.primary)),
+              ),
+            ),
           if (isCard && b != null) ...[
             const SizedBox(height: 8),
             CardBillingInfo(billing: b, compact: true),

@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/db/providers.dart';
 import '../../core/db/repositories.dart';
 import '../../core/db/tables.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/money.dart';
 import '../../core/widgets/money_text_field.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/utils/plan_accounts.dart';
+import '../plans/plans_screen.dart' show chooseNewPlan;
 import 'group_dialog.dart';
 
 /// Add (accountId == null) or edit an account. Card groups get billing-cycle fields.
@@ -119,6 +122,18 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.all(16),
           children: [
+            if (widget.accountId == null) ...[
+              Container(
+                key: const Key('account-plan-hint'),
+                padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+                decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+                child: Row(children: [
+                  Expanded(child: Text(l.accountPlanHint, style: TextStyle(color: context.mc.muted, fontSize: 12))),
+                  TextButton(key: const Key('account-plan-hint-button'), onPressed: () => chooseNewPlan(context), child: Text(l.newPlan)),
+                ]),
+              ),
+              const SizedBox(height: 12),
+            ],
             DropdownButtonFormField<int>(
               key: ValueKey(
                 '$_groupId/$_groupFieldVersion',
@@ -126,8 +141,11 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
               initialValue: _groupId,
               decoration: InputDecoration(labelText: l.group),
               items: [
+                // Loans and the like are set up as plans now: the retired loan group and the plans group are
+                // not offered, except for an account already in one.
                 for (final g in groups)
-                  DropdownMenuItem(value: g.id, child: Text(g.name)),
+                  if (g.id == _groupId || !(isLegacyLoanGroup(g) || g.name.trim().toLowerCase() == kPlansGroupName.toLowerCase()))
+                    DropdownMenuItem(value: g.id, child: Text(g.name)),
                 DropdownMenuItem(
                   value: _newGroupValue,
                   child: Row(

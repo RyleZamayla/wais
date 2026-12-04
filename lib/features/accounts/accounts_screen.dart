@@ -9,6 +9,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/account_summary.dart';
 import '../../core/utils/card_billing.dart';
 import '../../core/utils/list_utils.dart';
+import '../../core/utils/plan_accounts.dart';
+import '../plans/plan_widgets.dart' show planTagLabel;
 import '../../l10n/app_localizations.dart';
 import 'account_widgets.dart';
 import '../tour/tour_targets.dart';
@@ -116,27 +118,50 @@ class _ViewList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final fmt = ref.watchMoney();
     final mc = Theme.of(context).extension<MoneyColors>()!;
     final today = DateTime.now();
-    final shown = groups.where((g) => accounts.any((a) => a.groupId == g.id && !a.hidden)).toList();
+    final planOf = planByAccount(ref.watch(plansProvider).value ?? const <PlanInfo>[]);
+    // Plan accounts are shown together under "Plans", whichever group they were saved in, and open the plan.
+    final regular = [for (final a in accounts) if (!a.hidden && !planOf.containsKey(a.id)) a];
+    final planAccounts = [for (final a in accounts) if (!a.hidden && planOf.containsKey(a.id)) a];
+    final shown = groups.where((g) => regular.any((a) => a.groupId == g.id)).toList();
+    Widget total(Iterable<AccountInfo> list) => Text(
+          fmt.withSymbol(list.where((a) => a.includeInTotals).fold<int>(0, (s, a) => s + a.balance)),
+          style: TextStyle(color: mc.muted, fontWeight: FontWeight.w600),
+        );
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: [
         for (final g in shown)
           GroupCard(
             title: g.name,
-            trailing: Text(
-              fmt.withSymbol(accounts.where((a) => a.groupId == g.id && !a.hidden && a.includeInTotals).fold<int>(0, (s, a) => s + a.balance)),
-              style: TextStyle(color: mc.muted, fontWeight: FontWeight.w600),
-            ),
+            trailing: total(regular.where((a) => a.groupId == g.id)),
             children: [
-              for (final a in accounts.where((a) => a.groupId == g.id && !a.hidden))
+              for (final a in regular.where((a) => a.groupId == g.id))
                 AccountRow(
                   account: a,
                   isCard: g.kind == AccountKind.card,
                   billing: g.kind == AccountKind.card ? computeCardBilling(account: a, txs: txs, today: today) : null,
+                  tag: needsPlanSetup(a, groups, planOf) ? l.accountPlanSetup : null,
+                  warn: true,
                   onTap: () => context.push('/accounts/${a.id}'),
+                ),
+            ],
+          ),
+        if (planAccounts.isNotEmpty)
+          GroupCard(
+            key: const Key('accounts-plans'),
+            title: l.plansGroup,
+            trailing: total(planAccounts),
+            children: [
+              for (final a in planAccounts)
+                AccountRow(
+                  account: a,
+                  isCard: false,
+                  tag: planTagLabel(l, planOf[a.id]!.kind),
+                  onTap: () => context.push('/plans/${planOf[a.id]!.id}'),
                 ),
             ],
           ),
@@ -188,6 +213,7 @@ class _EditAccounts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final repo = ref.read(accountRepoProvider);
+    final planOf = planByAccount(ref.watch(plansProvider).value ?? const <PlanInfo>[]);
     return ReorderableListView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -197,13 +223,19 @@ class _EditAccounts extends ConsumerWidget {
         for (var i = 0; i < accounts.length; i++)
           ListTile(
             key: ValueKey('a${accounts[i].id}'),
-            leading: IconButton(
-              tooltip: l.delete,
-              icon: Icon(Icons.remove_circle, color: context.mc.expense),
-              onPressed: () => confirmDeleteAccount(context, ref, accounts[i]),
-            ),
+            leading: planOf.containsKey(accounts[i].id)
+                ? IconButton(
+                    tooltip: l.accountPlanManaged,
+                    icon: Icon(Icons.lock_outline, color: context.mc.muted),
+                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.accountPlanManaged))),
+                  )
+                : IconButton(
+                    tooltip: l.delete,
+                    icon: Icon(Icons.remove_circle, color: context.mc.expense),
+                    onPressed: () => confirmDeleteAccount(context, ref, accounts[i]),
+                  ),
             title: Text(accounts[i].name, style: TextStyle(color: accounts[i].hidden ? context.mc.muted : null)),
-            onTap: () => context.push('/accounts/${accounts[i].id}/edit'),
+            onTap: () => context.push(planOf.containsKey(accounts[i].id) ? '/plans/${planOf[accounts[i].id]!.id}' : '/accounts/${accounts[i].id}/edit'),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               IconButton(
                 tooltip: accounts[i].hidden ? l.showAccount : l.hideAccount,

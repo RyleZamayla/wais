@@ -76,13 +76,27 @@ void main() {
     final first = (await allTx(db)).length;
     await seedSampleData(db, today: today);
     expect((await allTx(db)).length, first);
-    expect((await db.select(db.accounts).get()).length, 6);
+    expect((await db.select(db.accounts).get()).length, 6 + 4); // plus one account for each plan
     expect((await db.select(db.budgets).get()).length, 8);
     expect((await db.select(db.recurringRules).get()).length, 4);
     expect((await db.select(db.tags).get()).length, 6);
     expect((await db.select(db.events).get()).length, 4);
     expect((await db.select(db.eventItems).get()).length, 7 + 5 + 5 + 4);
     expect((await db.select(db.goals).get()).length, 2);
+    expect((await db.select(db.plans).get()).map((p) => p.kind).toSet(), {PlanKind.loanBorrowed, PlanKind.loanLent, PlanKind.circle, PlanKind.coop});
+  });
+
+  test('the sample plans include a rebate on a loan paid ahead, and a loan you gave', () async {
+    final db = await seeded();
+    final entries = await db.select(db.planEntries).get();
+    final rebates = entries.where((e) => e.kind == PlanEntryKind.rebate);
+    expect(rebates.fold<int>(0, (s, e) => s + e.amount), 30000);
+    expect(rebates, hasLength(2));
+    final lent = (await db.select(db.plans).get()).firstWhere((p) => p.kind == PlanKind.loanLent);
+    expect(entries.where((e) => e.planId == lent.id && e.paid), hasLength(2));
+    // The old-style loan is left for the user to move onto a plan.
+    final groups = await db.select(db.accountGroups).get();
+    expect(groups.map((g) => g.name), contains('Loan and Insurance'));
   });
 
   test('one goal follows the Savings account and one is filled in by hand', () async {
@@ -110,7 +124,8 @@ void main() {
 
   test('six accounts across the groups; the card and the loan are the liabilities, nothing else is overdrawn', () async {
     final db = await seeded();
-    final accounts = await DriftAccountRepository(db).watchAccounts().first;
+    final planAccounts = {for (final p in await db.select(db.plans).get()) p.accountId};
+    final accounts = [for (final a in await DriftAccountRepository(db).watchAccounts().first) if (!planAccounts.contains(a.id)) a]; // the plans' own accounts are checked elsewhere
     final groups = {for (final g in await DriftAccountRepository(db).watchGroups().first) g.id: g};
     // Listed in group order: Cash, Accounts, Card, Savings, then Loan and Insurance.
     expect(accounts.map((a) => a.name), ['Wallet', 'Sample Bank', 'E-Wallet', 'Sample Card', 'Sample Savings', 'Personal loan']);
@@ -137,7 +152,8 @@ void main() {
 
   test('no ordinary account is ever overdrawn along the way, and the card never passes its limit', () async {
     final db = await seeded();
-    final accounts = await DriftAccountRepository(db).watchAccounts().first;
+    final planAccounts = {for (final p in await db.select(db.plans).get()) p.accountId};
+    final accounts = [for (final a in await DriftAccountRepository(db).watchAccounts().first) if (!planAccounts.contains(a.id)) a];
     final groups = {for (final g in await DriftAccountRepository(db).watchGroups().first) g.id: g};
     final txs = [for (final t in await allTx(db)) record(t)];
     for (final a in accounts) {

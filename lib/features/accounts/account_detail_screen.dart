@@ -9,6 +9,7 @@ import '../../core/db/tables.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/balance.dart';
 import '../../core/utils/card_billing.dart';
+import '../../core/utils/plan_accounts.dart';
 import '../../l10n/app_localizations.dart';
 import 'account_widgets.dart';
 
@@ -25,6 +26,9 @@ class AccountDetailScreen extends ConsumerWidget {
     final account = accounts.where((a) => a.id == accountId).firstOrNull;
     if (account == null) return Scaffold(appBar: AppBar(), body: const SizedBox());
     final groups = ref.watch(groupsProvider).value ?? const <AccountGroupInfo>[];
+    final planOf = planByAccount(ref.watch(plansProvider).value ?? const <PlanInfo>[]);
+    final plan = planOf[accountId];
+    final legacy = needsPlanSetup(account, groups, planOf);
     final isCard = groups.where((g) => g.id == account.groupId).firstOrNull?.kind == AccountKind.card;
     final txs = ref.watch(accountTransactionsProvider(accountId)).value ?? const <TxRecord>[];
     final cats = {for (final c in ref.watch(allCategoriesProvider).value ?? const <CategoryInfo>[]) c.id: c.name};
@@ -51,6 +55,18 @@ class AccountDetailScreen extends ConsumerWidget {
         if (isCard) ...[
           const SizedBox(height: 12),
           CardBillingInfo(billing: computeCardBilling(account: account, txs: txs, today: DateTime.now())),
+        ],
+        if (legacy) ...[
+          const SizedBox(height: 8),
+          Text(l.accountPlanSetup, key: const Key('account-plan-setup'), style: TextStyle(color: mc.expense, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 2),
+          Text(l.accountPlanSetupHelp, style: TextStyle(color: mc.muted)),
+          TextButton(
+            key: const Key('account-adopt'),
+            // Money you owe is a negative balance; a positive one is money owed to you.
+            onPressed: () => context.push('/plans/new-loan?adopt=${account.id}&kind=${account.balance > 0 ? 'lent' : 'borrowed'}'),
+            child: Text(l.accountPlanSetupAction),
+          ),
         ],
         if ((account.description ?? '').isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -80,6 +96,9 @@ final emptyNote = Padding(padding: const EdgeInsets.all(24), child: Center(child
       appBar: AppBar(
         title: Text(account.name),
         actions: [
+          if (plan != null)
+            TextButton(key: const Key('account-open-plan'), onPressed: () => context.push('/plans/${plan.id}'), child: Text(l.plansTitle))
+          else ...[
           IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: () => context.push('/accounts/$accountId/edit')),
           IconButton(
             tooltip: l.delete,
@@ -90,6 +109,7 @@ final emptyNote = Padding(padding: const EdgeInsets.all(24), child: Center(child
               if (!still && context.mounted) context.pop();
             },
           ),
+          ],
         ],
       ),
       // Rows are built only as they scroll into view: a busy account can have tens of thousands.

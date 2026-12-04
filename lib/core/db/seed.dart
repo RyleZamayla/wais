@@ -4,9 +4,12 @@ import 'package:drift/drift.dart';
 
 import '../utils/money.dart';
 import '../utils/period.dart';
+import '../utils/plan_accounts.dart';
 import '../utils/recurrence.dart';
 import 'database.dart';
 import 'defaults.dart';
+import 'drift_repositories.dart';
+import 'repositories.dart';
 import 'tables.dart';
 
 /// One row to be saved, kept in memory until everything has been worked out.
@@ -62,6 +65,9 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     await db.delete(db.budgets).go();
     await db.delete(db.goalContributions).go();
     await db.delete(db.goals).go();
+    await db.delete(db.planEntries).go();
+    await db.delete(db.planMembers).go();
+    await db.delete(db.plans).go();
     await db.delete(db.eventItems).go();
     await db.delete(db.events).go();
     await db.delete(db.tags).go();
@@ -71,6 +77,10 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     await insertDefaultGroups(db);
     await insertDefaultCategories(db);
 
+    // The retired loan group is not a default any more. The sample keeps one old-style loan in it, so
+    // the "Plan in need to setup" marking can be seen.
+    await db.into(db.accountGroups).insert(AccountGroupsCompanion.insert(
+        name: kLegacyLoanGroupName, kind: AccountKind.asset, sortOrder: Value(kDefaultGroups.length)));
     final groups = await db.select(db.accountGroups).get();
     int group(String n) => groups.firstWhere((x) => x.name == n).id;
     Future<int> account(String group_, String name, int openingPesos, {int? stmt, int? due, int? limitPesos}) =>
@@ -83,7 +93,7 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     final ewallet = await account('Accounts', 'E-Wallet', 2000);
     final savings = await account('Savings', 'Sample Savings', 150000);
     final card = await account('Card', 'Sample Card', -15000, stmt: 20, due: 10, limitPesos: 120000);
-    final loan = await account('Loan and Insurance', 'Personal loan', -60000); // owed: a second liability next to the card
+    final loan = await account(kLegacyLoanGroupName, 'Personal loan', -60000); // owed: a second liability next to the card
     final bal = <int, int>{wallet: 300000, bank: 8000000, ewallet: 200000, savings: 15000000, card: -1500000, loan: -6000000};
 
     // Categories: the starting set, plus subcategories so Stats has a second level to show.
@@ -443,5 +453,30 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? today, int seed = 2026}) 
     }
     await goal('Emergency fund', 300000, 8, 0xFF2EC4B6, 2, linkedAccount: savings, due: DateTime(year + 1, 3, 31));
     await goal('New laptop', 60000, 5, 0xFF6C7BFF, 1, monthlyPesos: 6000, due: DateTime(year, 12, 31));
+
+    // Plans, one of each kind, already running so they post no transactions of their own: a phone
+    // loan, a savings circle where you take the pot in round 8, and a coop membership.
+    final plans = DriftPlanRepository(db);
+    final phoneLoan = await plans.createLoan(LoanDraft(
+      kind: PlanKind.loanBorrowed, name: 'Phone loan', counterparty: 'Sample Lending', principal: 3000000, terms: 12,
+      frequency: PlanFrequency.monthly, firstDueDate: DateTime(year, 9, 20), interestType: InterestType.flat, annualRate: 12,
+      existing: true, paidCount: 3, iconIndex: 8,
+    ));
+    // Two more instalments paid ahead today with part of the interest waived (a rebate), so the rebate
+    // shows on the schedule, the Plans sheet and the loan's interest total.
+    await plans.payAhead(phoneLoan, count: 2, rebate: 30000, accountId: bank, date: end);
+    // A small loan to a friend: money owed to you, two payments in.
+    await plans.createLoan(LoanDraft(
+      kind: PlanKind.loanLent, name: 'Loan to Ana', counterparty: 'Ana', principal: 1200000, terms: 6,
+      frequency: PlanFrequency.monthly, firstDueDate: DateTime(year, 10, 5), existing: true, paidCount: 2, iconIndex: 9,
+    ));
+    await plans.createCircle(CircleDraft(
+      name: 'Office paluwagan', members: 10, contribution: 200000, frequency: PlanFrequency.monthly,
+      firstDate: DateTime(year, 5, 15), myTurn: 8, existing: true, doneRounds: 7,
+    ));
+    await plans.createCoop(CoopDraft(
+      name: 'Sample Coop', coopName: 'Sample Employees Coop', contribution: 100000, contributionBucket: PlanBucket.savings,
+      frequency: PlanFrequency.monthly, firstDate: DateTime(year, end.month, 28), openingShare: 1500000, openingSavings: 800000,
+    ));
   });
 }
