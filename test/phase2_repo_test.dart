@@ -26,7 +26,7 @@ void main() {
     final groups = await accounts.watchGroups().first;
     expect(groups.map((g) => g.name), [
       'Cash', 'Accounts', 'Card', 'Debit Card', 'Savings', 'Top-up/Prepaid',
-      'Investments', 'Overdrafts', 'Loan and Insurance', 'Others',
+      'Investments', 'Overdrafts', 'Others',
     ]);
     expect(groups[2].kind, AccountKind.card);
     expect(groups.where((g) => g.kind == AccountKind.card).length, 1);
@@ -116,7 +116,7 @@ void main() {
     await addMissingDefaultGroups(db);
     final names = (await accounts.watchGroups().first).map((g) => g.name).toList();
     expect(names.take(3), ['My Wallet', 'Accounts', 'Card']);
-    expect(names.skip(3), ['Debit Card', 'Savings', 'Top-up/Prepaid', 'Investments', 'Overdrafts', 'Loan and Insurance', 'Others']);
+    expect(names.skip(3), ['Debit Card', 'Savings', 'Top-up/Prepaid', 'Investments', 'Overdrafts', 'Others']);
     expect(names.length, names.toSet().length);
   });
 }

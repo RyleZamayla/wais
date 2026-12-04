@@ -1,6 +1,10 @@
 import 'package:drift/drift.dart';
 
 import '../services/attachment_files.dart';
+import '../utils/circle.dart';
+import '../utils/coop.dart';
+import '../utils/loan.dart';
+import '../utils/plan_accounts.dart';
 import '../utils/recurrence.dart';
 import 'database.dart';
 import 'repositories.dart';
@@ -131,6 +135,9 @@ class DriftAccountRepository implements AccountRepository {
 
   @override
   Future<void> deleteAccount(int id) => db.transaction(() async {
+        final doomed = await (db.select(db.transactions)..where((t) => t.accountId.equals(id) | t.toAccountId.equals(id))).get();
+        await unlinkPlanEntries(db, [for (final t in doomed) t.id]);
+        await (db.delete(db.plans)..where((p) => p.accountId.equals(id))).go();
         await (db.delete(db.transactions)..where((t) => t.accountId.equals(id) | t.toAccountId.equals(id))).go();
         await (db.delete(db.recurringRules)..where((r) => r.accountId.equals(id) | r.toAccountId.equals(id))).go();
         await (db.delete(db.accounts)..where((a) => a.id.equals(id))).go();
@@ -377,7 +384,10 @@ class DriftTransactionRepository implements TransactionRepository {
   @override
   Future<void> delete(int id) async {
     final photos = await (db.select(db.attachments)..where((a) => a.transactionId.equals(id))).get();
-    await (db.delete(db.transactions)..where((t) => t.id.equals(id))).go(); // tags and attachment rows cascade
+    await db.transaction(() async {
+      await (db.delete(db.transactions)..where((t) => t.id.equals(id))).go(); // tags and attachment rows cascade
+      await unlinkPlanEntries(db, [id]);
+    });
     for (final a in photos) {
       await files.delete(a.localPath);
     }
@@ -649,6 +659,7 @@ class DriftEventRepository implements EventRepository {
     if (ids.isEmpty) return const [];
     final photos = await (db.select(db.attachments)..where((a) => a.transactionId.isIn(ids))).get();
     await (db.delete(db.transactions)..where((t) => t.id.isIn(ids))).go();
+    await unlinkPlanEntries(db, ids);
     return [for (final a in photos) a.localPath];
   }
 }
@@ -707,4 +718,544 @@ class DriftGoalRepository implements GoalRepository {
 
   @override
   Future<void> deleteContribution(int id) => (db.delete(db.goalContributions)..where((c) => c.id.equals(id))).go();
+}
+
+const _loanInterestCategory = 'Loan interest';
+
+/// Steps that exist only because money moved: taking the transaction back removes the step.
+bool _isOneOff(PlanEntryKind k) =>
+    k == PlanEntryKind.extra || k == PlanEntryKind.rebate || k == PlanEntryKind.deposit || k == PlanEntryKind.withdrawal || k == PlanEntryKind.dividend;
+
+/// When transactions [txIds] are deleted, the plan steps they paid go back to due. The other half
+/// of a step (its interest transaction) goes with the principal one; an extra payment's step is
+/// removed (the schedule it shortened stays as it is).
+Future<void> unlinkPlanEntries(AppDatabase db, Iterable<int> txIds) async {
+  final ids = txIds.toList();
+  if (ids.isEmpty) return;
+  final hit = await (db.select(db.planEntries)..where((e) => e.transactionId.isIn(ids) | e.interestTransactionId.isIn(ids))).get();
+  for (final e in hit) {
+    final mainGone = e.transactionId != null && ids.contains(e.transactionId);
+    final sibling = e.interestTransactionId;
+    if (!mainGone) {
+      if (e.covered && e.paid) {
+        // The repayment of a member you covered went: they owe you again.
+        await (db.update(db.planEntries)..where((x) => x.id.equals(e.id)))
+            .write(const PlanEntriesCompanion(paid: Value(false), paidDate: Value(null), interestTransactionId: Value(null)));
+      } else {
+        await (db.update(db.planEntries)..where((x) => x.id.equals(e.id))).write(const PlanEntriesCompanion(interestTransactionId: Value(null)));
+      }
+      continue;
+    }
+    if (sibling != null && !ids.contains(sibling)) {
+      await (db.delete(db.transactions)..where((t) => t.id.equals(sibling))).go();
+    }
+    if (_isOneOff(e.kind)) {
+      await (db.delete(db.planEntries)..where((x) => x.id.equals(e.id))).go();
+    } else {
+      await (db.update(db.planEntries)..where((x) => x.id.equals(e.id))).write(const PlanEntriesCompanion(
+        paid: Value(false), covered: Value(false), paidDate: Value(null), transactionId: Value(null), interestTransactionId: Value(null),
+      ));
+    }
+  }
+}
+
+class DriftPlanRepository implements PlanRepository {
+  DriftPlanRepository(this.db);
+  final AppDatabase db;
+
+  @override
+  Stream<List<PlanInfo>> watchAll() =>
+      (db.select(db.plans)..orderBy([(p) => OrderingTerm(expression: p.id)])).watch().map((rows) => [
+            for (final p in rows)
+              PlanInfo(
+                id: p.id, kind: p.kind, name: p.name, counterparty: p.counterparty, note: p.note,
+                accountId: p.accountId, principal: p.principal, interestType: p.interestType,
+                annualRate: p.annualRate, termCount: p.termCount, frequency: p.frequency,
+                startDate: p.startDate, upfrontFee: p.upfrontFee, iconIndex: p.iconIndex,
+                colorValue: p.colorValue, createdAt: p.createdAt, contribution: p.contribution,
+                myTurn: p.myTurn, isOrganiser: p.isOrganiser, receiverPays: p.receiverPays,
+                contributionBucket: p.contributionBucket,
+              )
+          ]);
+
+  @override
+  Stream<List<PlanEntryInfo>> watchEntries() =>
+      (db.select(db.planEntries)..orderBy([(e) => OrderingTerm(expression: e.planId), (e) => OrderingTerm(expression: e.seq)]))
+          .watch()
+          .map((rows) => [
+                for (final e in rows)
+                  PlanEntryInfo(
+                    id: e.id, planId: e.planId, seq: e.seq, kind: e.kind, dueDate: e.dueDate, amount: e.amount,
+                    principalPart: e.principalPart, interestPart: e.interestPart, paid: e.paid,
+                    paidDate: e.paidDate, transactionId: e.transactionId, memberId: e.memberId, covered: e.covered, bucket: e.bucket,
+                  )
+              ]);
+
+  @override
+  Stream<List<PlanMemberInfo>> watchMembers() =>
+      (db.select(db.planMembers)..orderBy([(m) => OrderingTerm(expression: m.planId), (m) => OrderingTerm(expression: m.turn)]))
+          .watch()
+          .map((rows) => [for (final m in rows) PlanMemberInfo(id: m.id, planId: m.planId, name: m.name, turn: m.turn)]);
+
+  /// Every plan's account lives in one group, [kPlansGroupName].
+  Future<int> _plansGroupId() => _groupId(kPlansGroupName, kPlansGroupName);
+
+  /// The group called [name] if it still exists, else a new one called [fallback].
+  Future<int> _groupId(String name, String fallback) async {
+    final groups = await db.select(db.accountGroups).get();
+    final found = groups.where((g) => g.name == name).firstOrNull;
+    if (found != null) return found.id;
+    final maxOrder = groups.fold<int>(-1, (m, g) => g.sortOrder > m ? g.sortOrder : m);
+    return db.into(db.accountGroups).insert(
+        AccountGroupsCompanion.insert(name: fallback, kind: AccountKind.asset, sortOrder: Value(maxOrder + 1)));
+  }
+
+  Future<int> _interestCategory(TxType type) => _namedCategory(_loanInterestCategory, type);
+
+  /// The top-level category called [name] of this [type], created (with a colour of its own) if it is missing.
+  Future<int> _namedCategory(String name, TxType type) async {
+    final existing = await (db.select(db.categories)..where((c) => c.name.equals(name) & c.type.equalsValue(type))).getSingleOrNull();
+    if (existing != null) return existing.id;
+    final maxOrder = await (db.selectOnly(db.categories)
+          ..addColumns([db.categories.sortOrder.max()])
+          ..where(db.categories.type.equalsValue(type) & db.categories.parentId.isNull()))
+        .map((r) => r.read(db.categories.sortOrder.max()))
+        .getSingle();
+    return db.into(db.categories).insert(CategoriesCompanion.insert(
+        name: name, type: type, iconCode: const Value(3), colorValue: const Value(0xFFF0647E),
+        sortOrder: Value((maxOrder ?? -1) + 1)));
+  }
+
+  Future<int> _tx(TxType type, DateTime date, int amount, int accountId, {int? to, int? category, int fee = 0, String? note}) =>
+      db.into(db.transactions).insert(TransactionsCompanion.insert(
+            type: type, date: DateTime(date.year, date.month, date.day), amount: amount, accountId: accountId,
+            toAccountId: Value(to), categoryId: Value(category), feeMinor: Value(fee), note: Value(note),
+          ));
+
+  @override
+  Future<int> createLoan(LoanDraft d) => db.transaction(() async {
+        final borrowed = d.kind == PlanKind.loanBorrowed;
+        final schedule = buildLoanSchedule(
+          principal: d.principal, terms: d.terms, frequency: d.frequency, first: d.firstDueDate,
+          interestType: d.interestType, annualRate: d.annualRate,
+        );
+        final adopt = d.adoptAccountId;
+        final running = d.existing || adopt != null; // nothing is posted for a loan that is already under way
+        final paidCount = running ? d.paidCount.clamp(0, schedule.steps.length) : 0;
+        final remaining = schedule.steps.skip(paidCount).fold<int>(0, (s, e) => s + e.principal);
+        final owed = running ? remaining : 0;
+
+        final groupId = await _plansGroupId();
+        final maxOrder = await (db.selectOnly(db.accounts)
+              ..addColumns([db.accounts.sortOrder.max()])
+              ..where(db.accounts.groupId.equals(groupId)))
+            .map((r) => r.read(db.accounts.sortOrder.max()))
+            .getSingle();
+        final int accountId;
+        if (adopt != null) {
+          // An account from before plans existed: it keeps its balance and history and moves into the plans group.
+          final account = await (db.select(db.accounts)..where((a) => a.id.equals(adopt))).getSingleOrNull();
+          if (account == null) throw ArgumentError('That account no longer exists.');
+          final taken = await (db.select(db.plans)..where((p) => p.accountId.equals(adopt))).get();
+          if (taken.isNotEmpty) throw ArgumentError('That account already belongs to a plan.');
+          await (db.update(db.accounts)..where((a) => a.id.equals(adopt))).write(AccountsCompanion(
+            groupId: Value(groupId), sortOrder: Value((maxOrder ?? -1) + 1),
+          ));
+          accountId = adopt;
+        } else {
+          accountId = await db.into(db.accounts).insert(AccountsCompanion.insert(
+                groupId: groupId, name: d.name, openingBalance: Value(borrowed ? -owed : owed),
+                description: Value(borrowed ? 'Loan plan' : 'Loan plan (money owed to you)'),
+                sortOrder: Value((maxOrder ?? -1) + 1),
+              ));
+        }
+
+        final start = DateTime(d.firstDueDate.year, d.firstDueDate.month, d.firstDueDate.day);
+        final planId = await db.into(db.plans).insert(PlansCompanion.insert(
+              kind: d.kind, name: d.name, startDate: start,
+              counterparty: Value(_clean(d.counterparty)), note: Value(_clean(d.note)),
+              accountId: Value(accountId), principal: Value(d.principal), interestType: Value(d.interestType),
+              annualRate: Value(d.annualRate), termCount: Value(d.terms), frequency: Value(d.frequency),
+              upfrontFee: Value(d.upfrontFee), iconIndex: Value(d.iconIndex), colorValue: Value(d.colorValue),
+            ));
+
+        for (final s in schedule.steps) {
+          final done = s.seq <= paidCount;
+          await db.into(db.planEntries).insert(PlanEntriesCompanion.insert(
+                planId: planId, seq: s.seq, dueDate: s.dueDate, amount: s.total,
+                principalPart: Value(s.principal), interestPart: Value(s.interest),
+                paid: Value(done), paidDate: Value(done ? s.dueDate : null),
+              ));
+        }
+
+        if (!running && d.releaseAccountId != null) {
+          final date = d.releaseDate ?? start;
+          if (borrowed) {
+            // The loan account is debited the full principal (amount + fee, and any capital build-up);
+            // you receive it less those deductions.
+            final coop = d.coopPlanId == null ? null : await (db.select(db.plans)..where((p) => p.id.equals(d.coopPlanId!))).getSingleOrNull();
+            final buildUp = coop?.accountId == null ? 0 : d.capitalBuildUp.clamp(0, d.principal - d.upfrontFee - 1);
+            await _tx(TxType.transfer, date, d.principal - d.upfrontFee - buildUp, accountId,
+                to: d.releaseAccountId, fee: d.upfrontFee, note: 'Loan received: ${d.name}');
+            if (buildUp > 0) {
+              final id = await _tx(TxType.transfer, date, buildUp, accountId, to: coop!.accountId, note: 'Capital build-up: ${d.name}');
+              await _putCoopEntry(coop.id, PlanEntryKind.deposit, buildUp, PlanBucket.shareCapital, date, transactionId: id);
+            }
+          } else {
+            await _tx(TxType.transfer, date, d.principal, d.releaseAccountId!, to: accountId, note: 'Loan given: ${d.name}');
+          }
+        }
+        return planId;
+      });
+
+  String? _clean(String? s) {
+    final t = s?.trim();
+    return t == null || t.isEmpty ? null : t;
+  }
+
+  @override
+  Future<void> updateDetails(int id, {required String name, String? counterparty, String? note, required int iconIndex, required int colorValue}) =>
+      db.transaction(() async {
+        await (db.update(db.plans)..where((p) => p.id.equals(id))).write(PlansCompanion(
+          name: Value(name), counterparty: Value(_clean(counterparty)), note: Value(_clean(note)),
+          iconIndex: Value(iconIndex), colorValue: Value(colorValue),
+        ));
+        final accountId = (await (db.select(db.plans)..where((p) => p.id.equals(id))).getSingleOrNull())?.accountId;
+        if (accountId != null) await (db.update(db.accounts)..where((a) => a.id.equals(accountId))).write(AccountsCompanion(name: Value(name)));
+      });
+
+  /// Posts the money side of [principal] and [interest] between [accountId] and the plan's account.
+  /// Returns (main transaction id, interest transaction id).
+  Future<(int?, int?)> _post(Plan plan, int principal, int interest, int accountId, DateTime date, String label) async {
+    final borrowed = plan.kind == PlanKind.loanBorrowed;
+    int? main, extra;
+    if (principal > 0) {
+      main = borrowed
+          ? await _tx(TxType.transfer, date, principal, accountId, to: plan.accountId, note: label)
+          : await _tx(TxType.transfer, date, principal, plan.accountId!, to: accountId, note: label);
+    }
+    if (interest > 0) {
+      final t = borrowed ? TxType.expense : TxType.income;
+      final id = await _tx(t, date, interest, accountId, category: await _interestCategory(t), note: '$label (interest)');
+      if (main == null) {
+        main = id;
+      } else {
+        extra = id;
+      }
+    }
+    return (main, extra);
+  }
+
+  @override
+  Future<void> payEntry(int entryId, {required int accountId, required DateTime date}) => db.transaction(() async {
+        final e = await (db.select(db.planEntries)..where((x) => x.id.equals(entryId))).getSingleOrNull();
+        if (e == null || e.paid) return;
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(e.planId))).getSingle();
+        if (plan.accountId == null) return;
+        if (plan.kind == PlanKind.coop) {
+          final id = await _tx(TxType.transfer, date, e.amount, accountId, to: plan.accountId, note: '${plan.name} contribution');
+          await (db.update(db.planEntries)..where((x) => x.id.equals(entryId))).write(PlanEntriesCompanion(
+            paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day)), transactionId: Value(id),
+          ));
+          await _topUpCoop(plan.id);
+          return;
+        }
+        if (plan.kind == PlanKind.circle) {
+          // Your contribution goes into the circle's account; the pot you receive comes out of it.
+          final label = e.kind == PlanEntryKind.payout ? '${plan.name} (pot)' : '${plan.name} #${e.seq}';
+          final id = e.kind == PlanEntryKind.payout
+              ? await _tx(TxType.transfer, date, e.amount, plan.accountId!, to: accountId, note: label)
+              : await _tx(TxType.transfer, date, e.amount, accountId, to: plan.accountId, note: label);
+          await (db.update(db.planEntries)..where((x) => x.id.equals(entryId))).write(PlanEntriesCompanion(
+            paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day)), transactionId: Value(id),
+          ));
+          return;
+        }
+        final (main, extra) = await _post(plan, e.principalPart, e.interestPart, accountId, date, '${plan.name} #${e.seq}');
+        await (db.update(db.planEntries)..where((x) => x.id.equals(entryId))).write(PlanEntriesCompanion(
+          paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day)),
+          transactionId: Value(main), interestTransactionId: Value(extra),
+        ));
+      });
+
+  @override
+  Future<void> undoEntry(int entryId) => db.transaction(() async {
+        final e = await (db.select(db.planEntries)..where((x) => x.id.equals(entryId))).getSingleOrNull();
+        if (e == null || (!e.paid && !e.covered)) return;
+        // A member you covered and who then paid you back goes back to "covered": only the repayment is taken back.
+        final ids = e.covered && e.paid
+            ? [if (e.interestTransactionId != null) e.interestTransactionId!]
+            : [if (e.transactionId != null) e.transactionId!, if (e.interestTransactionId != null) e.interestTransactionId!];
+        if (ids.isEmpty) {
+          if (_isOneOff(e.kind)) return; // an opening balance has nothing to take back
+          await (db.update(db.planEntries)..where((x) => x.id.equals(entryId)))
+              .write(const PlanEntriesCompanion(paid: Value(false), covered: Value(false), paidDate: Value(null)));
+          return;
+        }
+        // Deleting the transactions reverts the step through the same path as deleting them by hand.
+        await (db.delete(db.transactions)..where((t) => t.id.isIn(ids))).go();
+        await unlinkPlanEntries(db, ids);
+      });
+
+  @override
+  Future<void> payExtra(int planId, {required int amount, required int accountId, required DateTime date}) => db.transaction(() async {
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(planId))).getSingleOrNull();
+        if (plan == null || plan.accountId == null) return;
+        final entries = await (db.select(db.planEntries)..where((e) => e.planId.equals(planId))..orderBy([(e) => OrderingTerm(expression: e.seq)])).get();
+        final unpaid = entries.where((e) => !e.paid && e.kind == PlanEntryKind.instalment).toList();
+        final owed = unpaid.fold<int>(0, (s, e) => s + e.principalPart);
+        final pay = amount.clamp(0, owed);
+        if (pay <= 0) return;
+
+        var left = pay;
+        for (final e in unpaid.reversed) {
+          if (left <= 0) break;
+          if (e.principalPart <= left) {
+            left -= e.principalPart;
+            await (db.delete(db.planEntries)..where((x) => x.id.equals(e.id))).go();
+          } else {
+            await (db.update(db.planEntries)..where((x) => x.id.equals(e.id))).write(PlanEntriesCompanion(
+              principalPart: Value(e.principalPart - left), amount: Value(e.amount - left),
+            ));
+            left = 0;
+          }
+        }
+        final (main, _) = await _post(plan, pay, 0, accountId, date, '${plan.name} (extra)');
+        final nextSeq = entries.fold<int>(0, (m, e) => e.seq > m ? e.seq : m) + 1;
+        await db.into(db.planEntries).insert(PlanEntriesCompanion.insert(
+              planId: planId, seq: nextSeq, kind: const Value(PlanEntryKind.extra),
+              dueDate: DateTime(date.year, date.month, date.day), amount: pay, principalPart: Value(pay),
+              paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day)),
+              transactionId: Value(main),
+            ));
+      });
+
+  @override
+  Future<void> payAhead(int planId, {required int count, required int rebate, required int accountId, required DateTime date}) => db.transaction(() async {
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(planId))).getSingleOrNull();
+        if (plan == null || plan.accountId == null) return;
+        if (plan.kind != PlanKind.loanBorrowed && plan.kind != PlanKind.loanLent) return;
+        final entries = await (db.select(db.planEntries)..where((e) => e.planId.equals(planId))..orderBy([(e) => OrderingTerm(expression: e.seq)])).get();
+        final chosen = entries.where((e) => !e.paid && e.kind == PlanEntryKind.instalment).take(count).toList();
+        if (chosen.isEmpty) return;
+        // A step with no principal would post only interest, leaving nothing for the rebate to hang on.
+        final waived = allocateRebate([for (final e in chosen) e.principalPart > 0 ? e.interestPart : 0], rebate);
+        final day = DateTime(date.year, date.month, date.day);
+        var nextSeq = entries.fold<int>(0, (m, e) => e.seq > m ? e.seq : m) + 1;
+        for (var i = 0; i < chosen.length; i++) {
+          final e = chosen[i];
+          final (main, extra) = await _post(plan, e.principalPart, e.interestPart - waived[i], accountId, date, '${plan.name} #${e.seq}');
+          await (db.update(db.planEntries)..where((x) => x.id.equals(e.id))).write(PlanEntriesCompanion(
+            paid: const Value(true), paidDate: Value(day), transactionId: Value(main), interestTransactionId: Value(extra),
+          ));
+          if (waived[i] > 0 && main != null) {
+            await db.into(db.planEntries).insert(PlanEntriesCompanion.insert(
+                  planId: planId, seq: nextSeq++, kind: const Value(PlanEntryKind.rebate), dueDate: day, amount: waived[i],
+                  paid: const Value(true), paidDate: Value(day), transactionId: Value(main),
+                ));
+          }
+        }
+      });
+
+  @override
+  Future<int> createCircle(CircleDraft d) => db.transaction(() async {
+        final rounds = buildCircleRounds(
+          members: d.members, contribution: d.contribution, myTurn: d.myTurn,
+          receiverPays: d.receiverPays, frequency: d.frequency, first: d.firstDate,
+        );
+        final done = d.existing ? d.doneRounds.clamp(0, rounds.length) : 0;
+        final groupId = await _plansGroupId();
+        final maxOrder = await (db.selectOnly(db.accounts)
+              ..addColumns([db.accounts.sortOrder.max()])
+              ..where(db.accounts.groupId.equals(groupId)))
+            .map((r) => r.read(db.accounts.sortOrder.max()))
+            .getSingle();
+        final accountId = await db.into(db.accounts).insert(AccountsCompanion.insert(
+              groupId: groupId, name: d.name, openingBalance: Value(circlePositionAfter(rounds, done)),
+              description: const Value('Savings circle plan'), sortOrder: Value((maxOrder ?? -1) + 1),
+            ));
+        final start = DateTime(d.firstDate.year, d.firstDate.month, d.firstDate.day);
+        final planId = await db.into(db.plans).insert(PlansCompanion.insert(
+              kind: PlanKind.circle, name: d.name, startDate: start,
+              counterparty: Value(_clean(d.organiser)), note: Value(_clean(d.note)), accountId: Value(accountId),
+              termCount: Value(d.members), frequency: Value(d.frequency), contribution: Value(d.contribution),
+              myTurn: Value(d.myTurn), isOrganiser: Value(d.isOrganiser), receiverPays: Value(d.receiverPays),
+              iconIndex: Value(d.iconIndex), colorValue: Value(d.colorValue),
+            ));
+
+        final memberIds = <int, int>{}; // round -> member id
+        if (d.isOrganiser) {
+          for (var k = 1; k <= d.members; k++) {
+            if (k == d.myTurn) continue;
+            final name = d.memberNames[k]?.trim();
+            memberIds[k] = await db.into(db.planMembers).insert(PlanMembersCompanion.insert(
+                  planId: planId, name: name == null || name.isEmpty ? 'Member $k' : name, turn: k));
+          }
+        }
+
+        Future<void> put(int round, DateTime date, PlanEntryKind kind, int amount, bool paid, {int? memberId}) =>
+            db.into(db.planEntries).insert(PlanEntriesCompanion.insert(
+                  planId: planId, seq: round, kind: Value(kind), dueDate: date, amount: amount,
+                  paid: Value(paid), paidDate: Value(paid ? date : null), memberId: Value(memberId),
+                ));
+        for (final r in rounds) {
+          final isDone = r.round <= done;
+          if (r.myContribution > 0) await put(r.round, r.date, PlanEntryKind.contribution, r.myContribution, isDone);
+          if (r.payout > 0) await put(r.round, r.date, PlanEntryKind.payout, r.payout, isDone);
+          if (d.isOrganiser) {
+            for (final e in memberIds.entries) {
+              if (e.key == r.round && !d.receiverPays) continue; // the receiver does not pay their own round
+              await put(r.round, r.date, PlanEntryKind.memberDue, d.contribution, isDone, memberId: e.value);
+            }
+          }
+        }
+        return planId;
+      });
+
+  @override
+  Future<void> markMemberPaid(int entryId, {required DateTime date}) =>
+      (db.update(db.planEntries)..where((e) => e.id.equals(entryId) & e.kind.equalsValue(PlanEntryKind.memberDue) & e.paid.equals(false) & e.covered.equals(false)))
+          .write(PlanEntriesCompanion(paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day))));
+
+  @override
+  Future<void> coverMember(int entryId, {required int accountId, required DateTime date}) => db.transaction(() async {
+        final e = await (db.select(db.planEntries)..where((x) => x.id.equals(entryId))).getSingleOrNull();
+        if (e == null || e.paid || e.covered || e.kind != PlanEntryKind.memberDue) return;
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(e.planId))).getSingle();
+        if (plan.accountId == null) return;
+        final name = await _memberName(e.memberId);
+        // Your own pocket goes into the circle's account: the member's share is now owed to you.
+        final id = await _tx(TxType.transfer, date, e.amount, accountId, to: plan.accountId, note: '${plan.name} #${e.seq}: covered for $name');
+        await (db.update(db.planEntries)..where((x) => x.id.equals(entryId)))
+            .write(PlanEntriesCompanion(covered: const Value(true), transactionId: Value(id)));
+      });
+
+  @override
+  Future<void> repayMember(int entryId, {required int accountId, required DateTime date}) => db.transaction(() async {
+        final e = await (db.select(db.planEntries)..where((x) => x.id.equals(entryId))).getSingleOrNull();
+        if (e == null || e.paid || !e.covered) return;
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(e.planId))).getSingle();
+        if (plan.accountId == null) return;
+        final name = await _memberName(e.memberId);
+        final id = await _tx(TxType.transfer, date, e.amount, plan.accountId!, to: accountId, note: '${plan.name} #${e.seq}: $name paid back');
+        await (db.update(db.planEntries)..where((x) => x.id.equals(entryId))).write(PlanEntriesCompanion(
+          paid: const Value(true), paidDate: Value(DateTime(date.year, date.month, date.day)), interestTransactionId: Value(id),
+        ));
+      });
+
+  Future<String> _memberName(int? id) async =>
+      id == null ? '' : ((await (db.select(db.planMembers)..where((m) => m.id.equals(id))).getSingleOrNull())?.name ?? '');
+
+  /// Adds a step to a coop plan, after its last one.
+  Future<void> _putCoopEntry(int planId, PlanEntryKind kind, int amount, int bucket, DateTime date, {int? transactionId, bool paid = true}) async {
+    final seq = (await (db.select(db.planEntries)..where((e) => e.planId.equals(planId))).get()).fold<int>(0, (m, e) => e.seq > m ? e.seq : m) + 1;
+    final day = DateTime(date.year, date.month, date.day);
+    await db.into(db.planEntries).insert(PlanEntriesCompanion.insert(
+          planId: planId, seq: seq, kind: Value(kind), dueDate: day, amount: amount, bucket: Value(bucket),
+          paid: Value(paid), paidDate: Value(paid ? day : null), transactionId: Value(transactionId),
+        ));
+  }
+
+  /// Keeps three regular contributions waiting in a coop plan, dated on from the last one.
+  Future<void> _topUpCoop(int planId) async {
+    final plan = await (db.select(db.plans)..where((p) => p.id.equals(planId))).getSingleOrNull();
+    if (plan == null || plan.kind != PlanKind.coop || plan.contribution <= 0) return;
+    final regular = (await (db.select(db.planEntries)..where((e) => e.planId.equals(planId) & e.kind.equalsValue(PlanEntryKind.contribution))).get());
+    var waiting = regular.where((e) => !e.paid).length;
+    var last = regular.fold<DateTime?>(null, (m, e) => m == null || e.dueDate.isAfter(m) ? e.dueDate : m);
+    var index = 0;
+    while (waiting < 3 && index < 5000) {
+      final due = loanDueDate(plan.startDate, plan.frequency, index++);
+      if (last != null && !due.isAfter(last)) continue;
+      await _putCoopEntry(planId, PlanEntryKind.contribution, plan.contribution, plan.contributionBucket, due, paid: false);
+      last = due;
+      waiting++;
+    }
+  }
+
+  @override
+  Future<int> createCoop(CoopDraft d) => db.transaction(() async {
+        final groupId = await _plansGroupId();
+        final maxOrder = await (db.selectOnly(db.accounts)
+              ..addColumns([db.accounts.sortOrder.max()])
+              ..where(db.accounts.groupId.equals(groupId)))
+            .map((r) => r.read(db.accounts.sortOrder.max()))
+            .getSingle();
+        final accountId = await db.into(db.accounts).insert(AccountsCompanion.insert(
+              groupId: groupId, name: d.name, openingBalance: Value(d.openingShare + d.openingSavings),
+              description: const Value('Coop plan'), sortOrder: Value((maxOrder ?? -1) + 1),
+            ));
+        final first = d.firstDate ?? DateTime.now();
+        final planId = await db.into(db.plans).insert(PlansCompanion.insert(
+              kind: PlanKind.coop, name: d.name, startDate: DateTime(first.year, first.month, first.day),
+              counterparty: Value(_clean(d.coopName)), note: Value(_clean(d.note)), accountId: Value(accountId),
+              frequency: Value(d.frequency), contribution: Value(d.contribution), contributionBucket: Value(d.contributionBucket),
+              iconIndex: Value(d.iconIndex), colorValue: Value(d.colorValue),
+            ));
+        final today = DateTime.now();
+        if (d.openingShare > 0) await _putCoopEntry(planId, PlanEntryKind.deposit, d.openingShare, PlanBucket.shareCapital, today);
+        if (d.openingSavings > 0) await _putCoopEntry(planId, PlanEntryKind.deposit, d.openingSavings, PlanBucket.savings, today);
+        await _topUpCoop(planId);
+        return planId;
+      });
+
+  Future<Plan?> _coop(int planId) async {
+    final plan = await (db.select(db.plans)..where((p) => p.id.equals(planId))).getSingleOrNull();
+    return plan == null || plan.kind != PlanKind.coop || plan.accountId == null ? null : plan;
+  }
+
+  @override
+  Future<void> coopDeposit(int planId, {required int amount, required int bucket, required int accountId, required DateTime date}) =>
+      db.transaction(() async {
+        final plan = await _coop(planId);
+        if (plan == null || amount <= 0) return;
+        final id = await _tx(TxType.transfer, date, amount, accountId, to: plan.accountId, note: '${plan.name} deposit');
+        await _putCoopEntry(planId, PlanEntryKind.deposit, amount, bucket, date, transactionId: id);
+      });
+
+  @override
+  Future<void> coopWithdraw(int planId, {required int amount, required int bucket, required int accountId, required DateTime date}) =>
+      db.transaction(() async {
+        final plan = await _coop(planId);
+        if (plan == null) return;
+        final held = coopBalances(await _entryInfos(planId)).of(bucket);
+        final pay = amount.clamp(0, held);
+        if (pay <= 0) return;
+        final id = await _tx(TxType.transfer, date, pay, plan.accountId!, to: accountId, note: '${plan.name} withdrawal');
+        await _putCoopEntry(planId, PlanEntryKind.withdrawal, pay, bucket, date, transactionId: id);
+      });
+
+  @override
+  Future<void> coopDividend(int planId, {required int amount, required int bucket, int? accountId, required DateTime date}) =>
+      db.transaction(() async {
+        final plan = await _coop(planId);
+        if (plan == null || amount <= 0) return;
+        final paidOut = bucket == PlanBucket.paidOut;
+        if (paidOut && accountId == null) return;
+        final id = await _tx(TxType.income, date, amount, paidOut ? accountId! : plan.accountId!,
+            category: await _namedCategory('Dividend', TxType.income), note: '${plan.name} dividend');
+        await _putCoopEntry(planId, PlanEntryKind.dividend, amount, bucket, date, transactionId: id);
+      });
+
+  @override
+  Future<void> skipEntry(int entryId) => db.transaction(() async {
+        final e = await (db.select(db.planEntries)..where((x) => x.id.equals(entryId))).getSingleOrNull();
+        if (e == null || e.paid || e.kind != PlanEntryKind.contribution) return;
+        final plan = await (db.select(db.plans)..where((p) => p.id.equals(e.planId))).getSingle();
+        if (plan.kind != PlanKind.coop) return;
+        await (db.delete(db.planEntries)..where((x) => x.id.equals(entryId))).go();
+        await _topUpCoop(plan.id);
+      });
+
+  Future<List<PlanEntryInfo>> _entryInfos(int planId) async => [
+        for (final e in await (db.select(db.planEntries)..where((x) => x.planId.equals(planId))).get())
+          PlanEntryInfo(
+            id: e.id, planId: e.planId, seq: e.seq, kind: e.kind, dueDate: e.dueDate, amount: e.amount,
+            principalPart: e.principalPart, interestPart: e.interestPart, paid: e.paid, paidDate: e.paidDate,
+            transactionId: e.transactionId, memberId: e.memberId, covered: e.covered, bucket: e.bucket,
+          )
+      ];
+
+  @override
+  Future<void> delete(int id) => (db.delete(db.plans)..where((p) => p.id.equals(id))).go(); // entries cascade
 }

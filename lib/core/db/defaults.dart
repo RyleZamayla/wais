@@ -31,7 +31,6 @@ const List<(String, AccountKind)> kDefaultGroups = [
   ('Top-up/Prepaid', AccountKind.asset),
   ('Investments', AccountKind.asset),
   ('Overdrafts', AccountKind.asset),
-  ('Loan and Insurance', AccountKind.asset),
   ('Others', AccountKind.asset),
 ];
 

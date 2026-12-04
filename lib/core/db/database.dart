@@ -9,7 +9,7 @@ part 'database.g.dart';
 
 @DriftDatabase(tables: [
   AccountGroups, Accounts, Categories, Tags, Transactions,
-  TransactionTags, Budgets, Events, EventItems, Goals, GoalContributions, RecurringRules, Attachments, AppSettings,
+  TransactionTags, Budgets, Events, EventItems, Goals, GoalContributions, Plans, PlanEntries, PlanMembers, RecurringRules, Attachments, AppSettings,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
@@ -18,7 +18,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump when tables change, and add a step in [migration].
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,6 +77,33 @@ class AppDatabase extends _$AppDatabase {
             await m.createIndex(idxTransactionsEvent);
             await m.createIndex(idxTransactionTagsTag);
             await m.createIndex(idxAttachmentsTransaction);
+          }
+          // v13: plans (loans first) and their schedules.
+          if (from < 13) {
+            await m.createTable(plans);
+            await m.createTable(planEntries);
+            await customStatement('CREATE INDEX IF NOT EXISTS idx_plan_entries_plan ON plan_entries (plan_id)');
+          }
+          // v14: savings circles: their settings, who is in them and who owes what. A database that
+          // is older than v13 gets the plan tables from the step above, which already have these
+          // columns (createTable uses the current definition), so only v13 needs them added.
+          if (from < 14) {
+            if (from >= 13) {
+              await m.addColumn(plans, plans.contribution);
+              await m.addColumn(plans, plans.myTurn);
+              await m.addColumn(plans, plans.isOrganiser);
+              await m.addColumn(plans, plans.receiverPays);
+              await m.addColumn(planEntries, planEntries.memberId);
+              await m.addColumn(planEntries, planEntries.covered);
+            }
+            await m.createTable(planMembers);
+            await customStatement('CREATE INDEX IF NOT EXISTS idx_plan_members_plan ON plan_members (plan_id)');
+          }
+          // v15: coops: which bucket a contribution goes to. Older files than v14 get these columns
+          // from the plan tables created above (createTable uses the current definition).
+          if (from < 15 && from >= 13) {
+            await m.addColumn(plans, plans.contributionBucket);
+            await m.addColumn(planEntries, planEntries.bucket);
           }
         },
         beforeOpen: (details) async {

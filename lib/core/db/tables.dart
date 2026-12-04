@@ -4,6 +4,50 @@ enum TxType { income, expense, transfer }
 
 enum AccountKind { asset, card }
 
+/// What a plan is. Loans come first; circles and coops are added in later phases.
+enum PlanKind { loanBorrowed, loanLent, circle, coop }
+
+/// How interest on a loan is worked out.
+enum InterestType { none, flat, reducing }
+
+/// How often a plan's instalments or contributions fall due.
+enum PlanFrequency { weekly, biweekly, monthly }
+
+/// What a [PlanEntries] row stands for.
+enum PlanEntryKind {
+  instalment,
+  extra,
+
+  /// Circle: what you put in for a round.
+  contribution,
+
+  /// Circle: the pot you receive on your turn.
+  payout,
+
+  /// Circle you run: what another member owes for a round.
+  memberDue,
+
+  /// Coop: money you put in outside the regular schedule.
+  deposit,
+
+  /// Coop: money you took out.
+  withdrawal,
+
+  /// Coop: a dividend or patronage refund; see [PlanBucket].
+  dividend,
+
+  /// Loans: interest the lender waived on instalments paid early. Shares the transaction of the
+  /// instalment it belongs to, so it goes when that payment is undone. Posts nothing itself.
+  rebate,
+}
+
+/// Where coop money sits. Dividends can also be [paidOut] to your own account instead.
+class PlanBucket {
+  static const shareCapital = 0;
+  static const savings = 1;
+  static const paidOut = 2;
+}
+
 class AccountGroups extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
@@ -194,4 +238,75 @@ class AppSettings extends Table {
   TextColumn get value => text()();
   @override
   Set<Column> get primaryKey => {key};
+}
+
+/// A guided plan (loan, savings circle, coop) that sits on top of a real account. Every paid step
+/// posts ordinary transactions, so balances and reports stay right.
+class Plans extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get kind => intEnum<PlanKind>()();
+  TextColumn get name => text()();
+  TextColumn get counterparty => text().nullable()(); // the lender, borrower or organiser
+  TextColumn get note => text().nullable()();
+
+  /// The account the plan keeps: what you owe (borrowed loan) or are owed (lent loan).
+  IntColumn get accountId => integer().nullable().references(Accounts, #id, onDelete: KeyAction.setNull)();
+  IntColumn get principal => integer().withDefault(const Constant(0))(); // minor units
+  IntColumn get interestType => intEnum<InterestType>().withDefault(const Constant(0))();
+  RealColumn get annualRate => real().withDefault(const Constant(0))(); // percent a year
+  IntColumn get termCount => integer().withDefault(const Constant(0))();
+  IntColumn get frequency => intEnum<PlanFrequency>().withDefault(const Constant(2))();
+  DateTimeColumn get startDate => dateTime()(); // date only; the first due date
+  IntColumn get upfrontFee => integer().withDefault(const Constant(0))(); // taken from the proceeds
+
+  /// Circles: what each member puts in per round (the number of members is [termCount]), the round
+  /// you take the pot in, whether you run the circle, and whether the receiver also pays that round.
+  IntColumn get contribution => integer().withDefault(const Constant(0))();
+  IntColumn get myTurn => integer().withDefault(const Constant(0))();
+  BoolColumn get isOrganiser => boolean().withDefault(const Constant(false))();
+  BoolColumn get receiverPays => boolean().withDefault(const Constant(true))();
+
+  /// Coops: which [PlanBucket] the regular contribution (the amount is [contribution], 0 = none) goes to.
+  IntColumn get contributionBucket => integer().withDefault(const Constant(0))();
+  IntColumn get iconIndex => integer().withDefault(const Constant(0))();
+  IntColumn get colorValue => integer().withDefault(const Constant(0xFF2EC4B6))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// One step of a plan's schedule. [amount] is the whole step; for a loan it splits into
+/// [principalPart] and [interestPart]. A step is paid once [paid] is true; [transactionId] is the
+/// transaction it posted (null for steps marked paid without one, e.g. an existing loan).
+@TableIndex(name: 'idx_plan_entries_plan', columns: {#planId})
+class PlanEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get planId => integer().references(Plans, #id, onDelete: KeyAction.cascade)();
+  IntColumn get seq => integer()(); // 1-based position in the schedule
+  IntColumn get kind => intEnum<PlanEntryKind>().withDefault(const Constant(0))();
+  DateTimeColumn get dueDate => dateTime()(); // date only
+  IntColumn get amount => integer()();
+  IntColumn get principalPart => integer().withDefault(const Constant(0))();
+  IntColumn get interestPart => integer().withDefault(const Constant(0))();
+  BoolColumn get paid => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get paidDate => dateTime().nullable()();
+  /// Plain ids (not foreign keys): deleting a transaction reverts the entry, see unlinkPlanEntries.
+  IntColumn get transactionId => integer().nullable()();
+  IntColumn get interestTransactionId => integer().nullable()();
+
+  /// Circle you run: the member this step is about (a [PlanMembers] id), and whether you covered it
+  /// out of your own pocket when they did not pay (then they owe you; [transactionId] is the cover and
+  /// [interestTransactionId] the repayment).
+  IntColumn get memberId => integer().nullable()();
+  BoolColumn get covered => boolean().withDefault(const Constant(false))();
+
+  /// Coops: the [PlanBucket] this step is for.
+  IntColumn get bucket => integer().withDefault(const Constant(0))();
+}
+
+/// Someone in a circle you run: their name and the round they take the pot.
+@TableIndex(name: 'idx_plan_members_plan', columns: {#planId})
+class PlanMembers extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get planId => integer().references(Plans, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get turn => integer()();
 }

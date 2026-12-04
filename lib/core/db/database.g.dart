@@ -5006,6 +5006,2321 @@ class GoalContributionsCompanion extends UpdateCompanion<GoalContribution> {
   }
 }
 
+class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PlanKind, int> kind =
+      GeneratedColumn<int>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<PlanKind>($PlansTable.$converterkind);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _counterpartyMeta = const VerificationMeta(
+    'counterparty',
+  );
+  @override
+  late final GeneratedColumn<String> counterparty = GeneratedColumn<String>(
+    'counterparty',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<int> accountId = GeneratedColumn<int>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _principalMeta = const VerificationMeta(
+    'principal',
+  );
+  @override
+  late final GeneratedColumn<int> principal = GeneratedColumn<int>(
+    'principal',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<InterestType, int> interestType =
+      GeneratedColumn<int>(
+        'interest_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      ).withConverter<InterestType>($PlansTable.$converterinterestType);
+  static const VerificationMeta _annualRateMeta = const VerificationMeta(
+    'annualRate',
+  );
+  @override
+  late final GeneratedColumn<double> annualRate = GeneratedColumn<double>(
+    'annual_rate',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _termCountMeta = const VerificationMeta(
+    'termCount',
+  );
+  @override
+  late final GeneratedColumn<int> termCount = GeneratedColumn<int>(
+    'term_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PlanFrequency, int> frequency =
+      GeneratedColumn<int>(
+        'frequency',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(2),
+      ).withConverter<PlanFrequency>($PlansTable.$converterfrequency);
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _upfrontFeeMeta = const VerificationMeta(
+    'upfrontFee',
+  );
+  @override
+  late final GeneratedColumn<int> upfrontFee = GeneratedColumn<int>(
+    'upfront_fee',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _contributionMeta = const VerificationMeta(
+    'contribution',
+  );
+  @override
+  late final GeneratedColumn<int> contribution = GeneratedColumn<int>(
+    'contribution',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _myTurnMeta = const VerificationMeta('myTurn');
+  @override
+  late final GeneratedColumn<int> myTurn = GeneratedColumn<int>(
+    'my_turn',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isOrganiserMeta = const VerificationMeta(
+    'isOrganiser',
+  );
+  @override
+  late final GeneratedColumn<bool> isOrganiser = GeneratedColumn<bool>(
+    'is_organiser',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_organiser" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _receiverPaysMeta = const VerificationMeta(
+    'receiverPays',
+  );
+  @override
+  late final GeneratedColumn<bool> receiverPays = GeneratedColumn<bool>(
+    'receiver_pays',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("receiver_pays" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _contributionBucketMeta =
+      const VerificationMeta('contributionBucket');
+  @override
+  late final GeneratedColumn<int> contributionBucket = GeneratedColumn<int>(
+    'contribution_bucket',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _iconIndexMeta = const VerificationMeta(
+    'iconIndex',
+  );
+  @override
+  late final GeneratedColumn<int> iconIndex = GeneratedColumn<int>(
+    'icon_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _colorValueMeta = const VerificationMeta(
+    'colorValue',
+  );
+  @override
+  late final GeneratedColumn<int> colorValue = GeneratedColumn<int>(
+    'color_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0xFF2EC4B6),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    name,
+    counterparty,
+    note,
+    accountId,
+    principal,
+    interestType,
+    annualRate,
+    termCount,
+    frequency,
+    startDate,
+    upfrontFee,
+    contribution,
+    myTurn,
+    isOrganiser,
+    receiverPays,
+    contributionBucket,
+    iconIndex,
+    colorValue,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plans';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Plan> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('counterparty')) {
+      context.handle(
+        _counterpartyMeta,
+        counterparty.isAcceptableOrUnknown(
+          data['counterparty']!,
+          _counterpartyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
+    if (data.containsKey('principal')) {
+      context.handle(
+        _principalMeta,
+        principal.isAcceptableOrUnknown(data['principal']!, _principalMeta),
+      );
+    }
+    if (data.containsKey('annual_rate')) {
+      context.handle(
+        _annualRateMeta,
+        annualRate.isAcceptableOrUnknown(data['annual_rate']!, _annualRateMeta),
+      );
+    }
+    if (data.containsKey('term_count')) {
+      context.handle(
+        _termCountMeta,
+        termCount.isAcceptableOrUnknown(data['term_count']!, _termCountMeta),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('upfront_fee')) {
+      context.handle(
+        _upfrontFeeMeta,
+        upfrontFee.isAcceptableOrUnknown(data['upfront_fee']!, _upfrontFeeMeta),
+      );
+    }
+    if (data.containsKey('contribution')) {
+      context.handle(
+        _contributionMeta,
+        contribution.isAcceptableOrUnknown(
+          data['contribution']!,
+          _contributionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('my_turn')) {
+      context.handle(
+        _myTurnMeta,
+        myTurn.isAcceptableOrUnknown(data['my_turn']!, _myTurnMeta),
+      );
+    }
+    if (data.containsKey('is_organiser')) {
+      context.handle(
+        _isOrganiserMeta,
+        isOrganiser.isAcceptableOrUnknown(
+          data['is_organiser']!,
+          _isOrganiserMeta,
+        ),
+      );
+    }
+    if (data.containsKey('receiver_pays')) {
+      context.handle(
+        _receiverPaysMeta,
+        receiverPays.isAcceptableOrUnknown(
+          data['receiver_pays']!,
+          _receiverPaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('contribution_bucket')) {
+      context.handle(
+        _contributionBucketMeta,
+        contributionBucket.isAcceptableOrUnknown(
+          data['contribution_bucket']!,
+          _contributionBucketMeta,
+        ),
+      );
+    }
+    if (data.containsKey('icon_index')) {
+      context.handle(
+        _iconIndexMeta,
+        iconIndex.isAcceptableOrUnknown(data['icon_index']!, _iconIndexMeta),
+      );
+    }
+    if (data.containsKey('color_value')) {
+      context.handle(
+        _colorValueMeta,
+        colorValue.isAcceptableOrUnknown(data['color_value']!, _colorValueMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Plan map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Plan(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: $PlansTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      counterparty: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}counterparty'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}account_id'],
+      ),
+      principal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}principal'],
+      )!,
+      interestType: $PlansTable.$converterinterestType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}interest_type'],
+        )!,
+      ),
+      annualRate: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}annual_rate'],
+      )!,
+      termCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}term_count'],
+      )!,
+      frequency: $PlansTable.$converterfrequency.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}frequency'],
+        )!,
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      upfrontFee: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}upfront_fee'],
+      )!,
+      contribution: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}contribution'],
+      )!,
+      myTurn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}my_turn'],
+      )!,
+      isOrganiser: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_organiser'],
+      )!,
+      receiverPays: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}receiver_pays'],
+      )!,
+      contributionBucket: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}contribution_bucket'],
+      )!,
+      iconIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}icon_index'],
+      )!,
+      colorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_value'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PlansTable createAlias(String alias) {
+    return $PlansTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<PlanKind, int, int> $converterkind =
+      const EnumIndexConverter<PlanKind>(PlanKind.values);
+  static JsonTypeConverter2<InterestType, int, int> $converterinterestType =
+      const EnumIndexConverter<InterestType>(InterestType.values);
+  static JsonTypeConverter2<PlanFrequency, int, int> $converterfrequency =
+      const EnumIndexConverter<PlanFrequency>(PlanFrequency.values);
+}
+
+class Plan extends DataClass implements Insertable<Plan> {
+  final int id;
+  final PlanKind kind;
+  final String name;
+  final String? counterparty;
+  final String? note;
+
+  /// The account the plan keeps: what you owe (borrowed loan) or are owed (lent loan).
+  final int? accountId;
+  final int principal;
+  final InterestType interestType;
+  final double annualRate;
+  final int termCount;
+  final PlanFrequency frequency;
+  final DateTime startDate;
+  final int upfrontFee;
+
+  /// Circles: what each member puts in per round (the number of members is [termCount]), the round
+  /// you take the pot in, whether you run the circle, and whether the receiver also pays that round.
+  final int contribution;
+  final int myTurn;
+  final bool isOrganiser;
+  final bool receiverPays;
+
+  /// Coops: which [PlanBucket] the regular contribution (the amount is [contribution], 0 = none) goes to.
+  final int contributionBucket;
+  final int iconIndex;
+  final int colorValue;
+  final DateTime createdAt;
+  const Plan({
+    required this.id,
+    required this.kind,
+    required this.name,
+    this.counterparty,
+    this.note,
+    this.accountId,
+    required this.principal,
+    required this.interestType,
+    required this.annualRate,
+    required this.termCount,
+    required this.frequency,
+    required this.startDate,
+    required this.upfrontFee,
+    required this.contribution,
+    required this.myTurn,
+    required this.isOrganiser,
+    required this.receiverPays,
+    required this.contributionBucket,
+    required this.iconIndex,
+    required this.colorValue,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['kind'] = Variable<int>($PlansTable.$converterkind.toSql(kind));
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || counterparty != null) {
+      map['counterparty'] = Variable<String>(counterparty);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<int>(accountId);
+    }
+    map['principal'] = Variable<int>(principal);
+    {
+      map['interest_type'] = Variable<int>(
+        $PlansTable.$converterinterestType.toSql(interestType),
+      );
+    }
+    map['annual_rate'] = Variable<double>(annualRate);
+    map['term_count'] = Variable<int>(termCount);
+    {
+      map['frequency'] = Variable<int>(
+        $PlansTable.$converterfrequency.toSql(frequency),
+      );
+    }
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['upfront_fee'] = Variable<int>(upfrontFee);
+    map['contribution'] = Variable<int>(contribution);
+    map['my_turn'] = Variable<int>(myTurn);
+    map['is_organiser'] = Variable<bool>(isOrganiser);
+    map['receiver_pays'] = Variable<bool>(receiverPays);
+    map['contribution_bucket'] = Variable<int>(contributionBucket);
+    map['icon_index'] = Variable<int>(iconIndex);
+    map['color_value'] = Variable<int>(colorValue);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PlansCompanion toCompanion(bool nullToAbsent) {
+    return PlansCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      name: Value(name),
+      counterparty: counterparty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(counterparty),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
+      principal: Value(principal),
+      interestType: Value(interestType),
+      annualRate: Value(annualRate),
+      termCount: Value(termCount),
+      frequency: Value(frequency),
+      startDate: Value(startDate),
+      upfrontFee: Value(upfrontFee),
+      contribution: Value(contribution),
+      myTurn: Value(myTurn),
+      isOrganiser: Value(isOrganiser),
+      receiverPays: Value(receiverPays),
+      contributionBucket: Value(contributionBucket),
+      iconIndex: Value(iconIndex),
+      colorValue: Value(colorValue),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Plan.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Plan(
+      id: serializer.fromJson<int>(json['id']),
+      kind: $PlansTable.$converterkind.fromJson(
+        serializer.fromJson<int>(json['kind']),
+      ),
+      name: serializer.fromJson<String>(json['name']),
+      counterparty: serializer.fromJson<String?>(json['counterparty']),
+      note: serializer.fromJson<String?>(json['note']),
+      accountId: serializer.fromJson<int?>(json['accountId']),
+      principal: serializer.fromJson<int>(json['principal']),
+      interestType: $PlansTable.$converterinterestType.fromJson(
+        serializer.fromJson<int>(json['interestType']),
+      ),
+      annualRate: serializer.fromJson<double>(json['annualRate']),
+      termCount: serializer.fromJson<int>(json['termCount']),
+      frequency: $PlansTable.$converterfrequency.fromJson(
+        serializer.fromJson<int>(json['frequency']),
+      ),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      upfrontFee: serializer.fromJson<int>(json['upfrontFee']),
+      contribution: serializer.fromJson<int>(json['contribution']),
+      myTurn: serializer.fromJson<int>(json['myTurn']),
+      isOrganiser: serializer.fromJson<bool>(json['isOrganiser']),
+      receiverPays: serializer.fromJson<bool>(json['receiverPays']),
+      contributionBucket: serializer.fromJson<int>(json['contributionBucket']),
+      iconIndex: serializer.fromJson<int>(json['iconIndex']),
+      colorValue: serializer.fromJson<int>(json['colorValue']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<int>($PlansTable.$converterkind.toJson(kind)),
+      'name': serializer.toJson<String>(name),
+      'counterparty': serializer.toJson<String?>(counterparty),
+      'note': serializer.toJson<String?>(note),
+      'accountId': serializer.toJson<int?>(accountId),
+      'principal': serializer.toJson<int>(principal),
+      'interestType': serializer.toJson<int>(
+        $PlansTable.$converterinterestType.toJson(interestType),
+      ),
+      'annualRate': serializer.toJson<double>(annualRate),
+      'termCount': serializer.toJson<int>(termCount),
+      'frequency': serializer.toJson<int>(
+        $PlansTable.$converterfrequency.toJson(frequency),
+      ),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'upfrontFee': serializer.toJson<int>(upfrontFee),
+      'contribution': serializer.toJson<int>(contribution),
+      'myTurn': serializer.toJson<int>(myTurn),
+      'isOrganiser': serializer.toJson<bool>(isOrganiser),
+      'receiverPays': serializer.toJson<bool>(receiverPays),
+      'contributionBucket': serializer.toJson<int>(contributionBucket),
+      'iconIndex': serializer.toJson<int>(iconIndex),
+      'colorValue': serializer.toJson<int>(colorValue),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Plan copyWith({
+    int? id,
+    PlanKind? kind,
+    String? name,
+    Value<String?> counterparty = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<int?> accountId = const Value.absent(),
+    int? principal,
+    InterestType? interestType,
+    double? annualRate,
+    int? termCount,
+    PlanFrequency? frequency,
+    DateTime? startDate,
+    int? upfrontFee,
+    int? contribution,
+    int? myTurn,
+    bool? isOrganiser,
+    bool? receiverPays,
+    int? contributionBucket,
+    int? iconIndex,
+    int? colorValue,
+    DateTime? createdAt,
+  }) => Plan(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    name: name ?? this.name,
+    counterparty: counterparty.present ? counterparty.value : this.counterparty,
+    note: note.present ? note.value : this.note,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    principal: principal ?? this.principal,
+    interestType: interestType ?? this.interestType,
+    annualRate: annualRate ?? this.annualRate,
+    termCount: termCount ?? this.termCount,
+    frequency: frequency ?? this.frequency,
+    startDate: startDate ?? this.startDate,
+    upfrontFee: upfrontFee ?? this.upfrontFee,
+    contribution: contribution ?? this.contribution,
+    myTurn: myTurn ?? this.myTurn,
+    isOrganiser: isOrganiser ?? this.isOrganiser,
+    receiverPays: receiverPays ?? this.receiverPays,
+    contributionBucket: contributionBucket ?? this.contributionBucket,
+    iconIndex: iconIndex ?? this.iconIndex,
+    colorValue: colorValue ?? this.colorValue,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Plan copyWithCompanion(PlansCompanion data) {
+    return Plan(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      name: data.name.present ? data.name.value : this.name,
+      counterparty: data.counterparty.present
+          ? data.counterparty.value
+          : this.counterparty,
+      note: data.note.present ? data.note.value : this.note,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      principal: data.principal.present ? data.principal.value : this.principal,
+      interestType: data.interestType.present
+          ? data.interestType.value
+          : this.interestType,
+      annualRate: data.annualRate.present
+          ? data.annualRate.value
+          : this.annualRate,
+      termCount: data.termCount.present ? data.termCount.value : this.termCount,
+      frequency: data.frequency.present ? data.frequency.value : this.frequency,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      upfrontFee: data.upfrontFee.present
+          ? data.upfrontFee.value
+          : this.upfrontFee,
+      contribution: data.contribution.present
+          ? data.contribution.value
+          : this.contribution,
+      myTurn: data.myTurn.present ? data.myTurn.value : this.myTurn,
+      isOrganiser: data.isOrganiser.present
+          ? data.isOrganiser.value
+          : this.isOrganiser,
+      receiverPays: data.receiverPays.present
+          ? data.receiverPays.value
+          : this.receiverPays,
+      contributionBucket: data.contributionBucket.present
+          ? data.contributionBucket.value
+          : this.contributionBucket,
+      iconIndex: data.iconIndex.present ? data.iconIndex.value : this.iconIndex,
+      colorValue: data.colorValue.present
+          ? data.colorValue.value
+          : this.colorValue,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Plan(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('note: $note, ')
+          ..write('accountId: $accountId, ')
+          ..write('principal: $principal, ')
+          ..write('interestType: $interestType, ')
+          ..write('annualRate: $annualRate, ')
+          ..write('termCount: $termCount, ')
+          ..write('frequency: $frequency, ')
+          ..write('startDate: $startDate, ')
+          ..write('upfrontFee: $upfrontFee, ')
+          ..write('contribution: $contribution, ')
+          ..write('myTurn: $myTurn, ')
+          ..write('isOrganiser: $isOrganiser, ')
+          ..write('receiverPays: $receiverPays, ')
+          ..write('contributionBucket: $contributionBucket, ')
+          ..write('iconIndex: $iconIndex, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    kind,
+    name,
+    counterparty,
+    note,
+    accountId,
+    principal,
+    interestType,
+    annualRate,
+    termCount,
+    frequency,
+    startDate,
+    upfrontFee,
+    contribution,
+    myTurn,
+    isOrganiser,
+    receiverPays,
+    contributionBucket,
+    iconIndex,
+    colorValue,
+    createdAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Plan &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.name == this.name &&
+          other.counterparty == this.counterparty &&
+          other.note == this.note &&
+          other.accountId == this.accountId &&
+          other.principal == this.principal &&
+          other.interestType == this.interestType &&
+          other.annualRate == this.annualRate &&
+          other.termCount == this.termCount &&
+          other.frequency == this.frequency &&
+          other.startDate == this.startDate &&
+          other.upfrontFee == this.upfrontFee &&
+          other.contribution == this.contribution &&
+          other.myTurn == this.myTurn &&
+          other.isOrganiser == this.isOrganiser &&
+          other.receiverPays == this.receiverPays &&
+          other.contributionBucket == this.contributionBucket &&
+          other.iconIndex == this.iconIndex &&
+          other.colorValue == this.colorValue &&
+          other.createdAt == this.createdAt);
+}
+
+class PlansCompanion extends UpdateCompanion<Plan> {
+  final Value<int> id;
+  final Value<PlanKind> kind;
+  final Value<String> name;
+  final Value<String?> counterparty;
+  final Value<String?> note;
+  final Value<int?> accountId;
+  final Value<int> principal;
+  final Value<InterestType> interestType;
+  final Value<double> annualRate;
+  final Value<int> termCount;
+  final Value<PlanFrequency> frequency;
+  final Value<DateTime> startDate;
+  final Value<int> upfrontFee;
+  final Value<int> contribution;
+  final Value<int> myTurn;
+  final Value<bool> isOrganiser;
+  final Value<bool> receiverPays;
+  final Value<int> contributionBucket;
+  final Value<int> iconIndex;
+  final Value<int> colorValue;
+  final Value<DateTime> createdAt;
+  const PlansCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.name = const Value.absent(),
+    this.counterparty = const Value.absent(),
+    this.note = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.principal = const Value.absent(),
+    this.interestType = const Value.absent(),
+    this.annualRate = const Value.absent(),
+    this.termCount = const Value.absent(),
+    this.frequency = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.upfrontFee = const Value.absent(),
+    this.contribution = const Value.absent(),
+    this.myTurn = const Value.absent(),
+    this.isOrganiser = const Value.absent(),
+    this.receiverPays = const Value.absent(),
+    this.contributionBucket = const Value.absent(),
+    this.iconIndex = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  PlansCompanion.insert({
+    this.id = const Value.absent(),
+    required PlanKind kind,
+    required String name,
+    this.counterparty = const Value.absent(),
+    this.note = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.principal = const Value.absent(),
+    this.interestType = const Value.absent(),
+    this.annualRate = const Value.absent(),
+    this.termCount = const Value.absent(),
+    this.frequency = const Value.absent(),
+    required DateTime startDate,
+    this.upfrontFee = const Value.absent(),
+    this.contribution = const Value.absent(),
+    this.myTurn = const Value.absent(),
+    this.isOrganiser = const Value.absent(),
+    this.receiverPays = const Value.absent(),
+    this.contributionBucket = const Value.absent(),
+    this.iconIndex = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  }) : kind = Value(kind),
+       name = Value(name),
+       startDate = Value(startDate);
+  static Insertable<Plan> custom({
+    Expression<int>? id,
+    Expression<int>? kind,
+    Expression<String>? name,
+    Expression<String>? counterparty,
+    Expression<String>? note,
+    Expression<int>? accountId,
+    Expression<int>? principal,
+    Expression<int>? interestType,
+    Expression<double>? annualRate,
+    Expression<int>? termCount,
+    Expression<int>? frequency,
+    Expression<DateTime>? startDate,
+    Expression<int>? upfrontFee,
+    Expression<int>? contribution,
+    Expression<int>? myTurn,
+    Expression<bool>? isOrganiser,
+    Expression<bool>? receiverPays,
+    Expression<int>? contributionBucket,
+    Expression<int>? iconIndex,
+    Expression<int>? colorValue,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (counterparty != null) 'counterparty': counterparty,
+      if (note != null) 'note': note,
+      if (accountId != null) 'account_id': accountId,
+      if (principal != null) 'principal': principal,
+      if (interestType != null) 'interest_type': interestType,
+      if (annualRate != null) 'annual_rate': annualRate,
+      if (termCount != null) 'term_count': termCount,
+      if (frequency != null) 'frequency': frequency,
+      if (startDate != null) 'start_date': startDate,
+      if (upfrontFee != null) 'upfront_fee': upfrontFee,
+      if (contribution != null) 'contribution': contribution,
+      if (myTurn != null) 'my_turn': myTurn,
+      if (isOrganiser != null) 'is_organiser': isOrganiser,
+      if (receiverPays != null) 'receiver_pays': receiverPays,
+      if (contributionBucket != null) 'contribution_bucket': contributionBucket,
+      if (iconIndex != null) 'icon_index': iconIndex,
+      if (colorValue != null) 'color_value': colorValue,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  PlansCompanion copyWith({
+    Value<int>? id,
+    Value<PlanKind>? kind,
+    Value<String>? name,
+    Value<String?>? counterparty,
+    Value<String?>? note,
+    Value<int?>? accountId,
+    Value<int>? principal,
+    Value<InterestType>? interestType,
+    Value<double>? annualRate,
+    Value<int>? termCount,
+    Value<PlanFrequency>? frequency,
+    Value<DateTime>? startDate,
+    Value<int>? upfrontFee,
+    Value<int>? contribution,
+    Value<int>? myTurn,
+    Value<bool>? isOrganiser,
+    Value<bool>? receiverPays,
+    Value<int>? contributionBucket,
+    Value<int>? iconIndex,
+    Value<int>? colorValue,
+    Value<DateTime>? createdAt,
+  }) {
+    return PlansCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      name: name ?? this.name,
+      counterparty: counterparty ?? this.counterparty,
+      note: note ?? this.note,
+      accountId: accountId ?? this.accountId,
+      principal: principal ?? this.principal,
+      interestType: interestType ?? this.interestType,
+      annualRate: annualRate ?? this.annualRate,
+      termCount: termCount ?? this.termCount,
+      frequency: frequency ?? this.frequency,
+      startDate: startDate ?? this.startDate,
+      upfrontFee: upfrontFee ?? this.upfrontFee,
+      contribution: contribution ?? this.contribution,
+      myTurn: myTurn ?? this.myTurn,
+      isOrganiser: isOrganiser ?? this.isOrganiser,
+      receiverPays: receiverPays ?? this.receiverPays,
+      contributionBucket: contributionBucket ?? this.contributionBucket,
+      iconIndex: iconIndex ?? this.iconIndex,
+      colorValue: colorValue ?? this.colorValue,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<int>($PlansTable.$converterkind.toSql(kind.value));
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (counterparty.present) {
+      map['counterparty'] = Variable<String>(counterparty.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<int>(accountId.value);
+    }
+    if (principal.present) {
+      map['principal'] = Variable<int>(principal.value);
+    }
+    if (interestType.present) {
+      map['interest_type'] = Variable<int>(
+        $PlansTable.$converterinterestType.toSql(interestType.value),
+      );
+    }
+    if (annualRate.present) {
+      map['annual_rate'] = Variable<double>(annualRate.value);
+    }
+    if (termCount.present) {
+      map['term_count'] = Variable<int>(termCount.value);
+    }
+    if (frequency.present) {
+      map['frequency'] = Variable<int>(
+        $PlansTable.$converterfrequency.toSql(frequency.value),
+      );
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (upfrontFee.present) {
+      map['upfront_fee'] = Variable<int>(upfrontFee.value);
+    }
+    if (contribution.present) {
+      map['contribution'] = Variable<int>(contribution.value);
+    }
+    if (myTurn.present) {
+      map['my_turn'] = Variable<int>(myTurn.value);
+    }
+    if (isOrganiser.present) {
+      map['is_organiser'] = Variable<bool>(isOrganiser.value);
+    }
+    if (receiverPays.present) {
+      map['receiver_pays'] = Variable<bool>(receiverPays.value);
+    }
+    if (contributionBucket.present) {
+      map['contribution_bucket'] = Variable<int>(contributionBucket.value);
+    }
+    if (iconIndex.present) {
+      map['icon_index'] = Variable<int>(iconIndex.value);
+    }
+    if (colorValue.present) {
+      map['color_value'] = Variable<int>(colorValue.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlansCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('note: $note, ')
+          ..write('accountId: $accountId, ')
+          ..write('principal: $principal, ')
+          ..write('interestType: $interestType, ')
+          ..write('annualRate: $annualRate, ')
+          ..write('termCount: $termCount, ')
+          ..write('frequency: $frequency, ')
+          ..write('startDate: $startDate, ')
+          ..write('upfrontFee: $upfrontFee, ')
+          ..write('contribution: $contribution, ')
+          ..write('myTurn: $myTurn, ')
+          ..write('isOrganiser: $isOrganiser, ')
+          ..write('receiverPays: $receiverPays, ')
+          ..write('contributionBucket: $contributionBucket, ')
+          ..write('iconIndex: $iconIndex, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanEntriesTable extends PlanEntries
+    with TableInfo<$PlanEntriesTable, PlanEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<int> planId = GeneratedColumn<int>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plans (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PlanEntryKind, int> kind =
+      GeneratedColumn<int>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      ).withConverter<PlanEntryKind>($PlanEntriesTable.$converterkind);
+  static const VerificationMeta _dueDateMeta = const VerificationMeta(
+    'dueDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> dueDate = GeneratedColumn<DateTime>(
+    'due_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<int> amount = GeneratedColumn<int>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _principalPartMeta = const VerificationMeta(
+    'principalPart',
+  );
+  @override
+  late final GeneratedColumn<int> principalPart = GeneratedColumn<int>(
+    'principal_part',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _interestPartMeta = const VerificationMeta(
+    'interestPart',
+  );
+  @override
+  late final GeneratedColumn<int> interestPart = GeneratedColumn<int>(
+    'interest_part',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _paidMeta = const VerificationMeta('paid');
+  @override
+  late final GeneratedColumn<bool> paid = GeneratedColumn<bool>(
+    'paid',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paid" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _paidDateMeta = const VerificationMeta(
+    'paidDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> paidDate = GeneratedColumn<DateTime>(
+    'paid_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta(
+    'transactionId',
+  );
+  @override
+  late final GeneratedColumn<int> transactionId = GeneratedColumn<int>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _interestTransactionIdMeta =
+      const VerificationMeta('interestTransactionId');
+  @override
+  late final GeneratedColumn<int> interestTransactionId = GeneratedColumn<int>(
+    'interest_transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _memberIdMeta = const VerificationMeta(
+    'memberId',
+  );
+  @override
+  late final GeneratedColumn<int> memberId = GeneratedColumn<int>(
+    'member_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coveredMeta = const VerificationMeta(
+    'covered',
+  );
+  @override
+  late final GeneratedColumn<bool> covered = GeneratedColumn<bool>(
+    'covered',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("covered" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _bucketMeta = const VerificationMeta('bucket');
+  @override
+  late final GeneratedColumn<int> bucket = GeneratedColumn<int>(
+    'bucket',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    planId,
+    seq,
+    kind,
+    dueDate,
+    amount,
+    principalPart,
+    interestPart,
+    paid,
+    paidDate,
+    transactionId,
+    interestTransactionId,
+    memberId,
+    covered,
+    bucket,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(
+        _planIdMeta,
+        planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_seqMeta);
+    }
+    if (data.containsKey('due_date')) {
+      context.handle(
+        _dueDateMeta,
+        dueDate.isAcceptableOrUnknown(data['due_date']!, _dueDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDateMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('principal_part')) {
+      context.handle(
+        _principalPartMeta,
+        principalPart.isAcceptableOrUnknown(
+          data['principal_part']!,
+          _principalPartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interest_part')) {
+      context.handle(
+        _interestPartMeta,
+        interestPart.isAcceptableOrUnknown(
+          data['interest_part']!,
+          _interestPartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paid')) {
+      context.handle(
+        _paidMeta,
+        paid.isAcceptableOrUnknown(data['paid']!, _paidMeta),
+      );
+    }
+    if (data.containsKey('paid_date')) {
+      context.handle(
+        _paidDateMeta,
+        paidDate.isAcceptableOrUnknown(data['paid_date']!, _paidDateMeta),
+      );
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(
+          data['transaction_id']!,
+          _transactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interest_transaction_id')) {
+      context.handle(
+        _interestTransactionIdMeta,
+        interestTransactionId.isAcceptableOrUnknown(
+          data['interest_transaction_id']!,
+          _interestTransactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('member_id')) {
+      context.handle(
+        _memberIdMeta,
+        memberId.isAcceptableOrUnknown(data['member_id']!, _memberIdMeta),
+      );
+    }
+    if (data.containsKey('covered')) {
+      context.handle(
+        _coveredMeta,
+        covered.isAcceptableOrUnknown(data['covered']!, _coveredMeta),
+      );
+    }
+    if (data.containsKey('bucket')) {
+      context.handle(
+        _bucketMeta,
+        bucket.isAcceptableOrUnknown(data['bucket']!, _bucketMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      kind: $PlanEntriesTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      dueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due_date'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      principalPart: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}principal_part'],
+      )!,
+      interestPart: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interest_part'],
+      )!,
+      paid: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paid'],
+      )!,
+      paidDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}paid_date'],
+      ),
+      transactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}transaction_id'],
+      ),
+      interestTransactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interest_transaction_id'],
+      ),
+      memberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}member_id'],
+      ),
+      covered: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}covered'],
+      )!,
+      bucket: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bucket'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanEntriesTable createAlias(String alias) {
+    return $PlanEntriesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<PlanEntryKind, int, int> $converterkind =
+      const EnumIndexConverter<PlanEntryKind>(PlanEntryKind.values);
+}
+
+class PlanEntry extends DataClass implements Insertable<PlanEntry> {
+  final int id;
+  final int planId;
+  final int seq;
+  final PlanEntryKind kind;
+  final DateTime dueDate;
+  final int amount;
+  final int principalPart;
+  final int interestPart;
+  final bool paid;
+  final DateTime? paidDate;
+
+  /// Plain ids (not foreign keys): deleting a transaction reverts the entry, see unlinkPlanEntries.
+  final int? transactionId;
+  final int? interestTransactionId;
+
+  /// Circle you run: the member this step is about (a [PlanMembers] id), and whether you covered it
+  /// out of your own pocket when they did not pay (then they owe you; [transactionId] is the cover and
+  /// [interestTransactionId] the repayment).
+  final int? memberId;
+  final bool covered;
+
+  /// Coops: the [PlanBucket] this step is for.
+  final int bucket;
+  const PlanEntry({
+    required this.id,
+    required this.planId,
+    required this.seq,
+    required this.kind,
+    required this.dueDate,
+    required this.amount,
+    required this.principalPart,
+    required this.interestPart,
+    required this.paid,
+    this.paidDate,
+    this.transactionId,
+    this.interestTransactionId,
+    this.memberId,
+    required this.covered,
+    required this.bucket,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['plan_id'] = Variable<int>(planId);
+    map['seq'] = Variable<int>(seq);
+    {
+      map['kind'] = Variable<int>($PlanEntriesTable.$converterkind.toSql(kind));
+    }
+    map['due_date'] = Variable<DateTime>(dueDate);
+    map['amount'] = Variable<int>(amount);
+    map['principal_part'] = Variable<int>(principalPart);
+    map['interest_part'] = Variable<int>(interestPart);
+    map['paid'] = Variable<bool>(paid);
+    if (!nullToAbsent || paidDate != null) {
+      map['paid_date'] = Variable<DateTime>(paidDate);
+    }
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<int>(transactionId);
+    }
+    if (!nullToAbsent || interestTransactionId != null) {
+      map['interest_transaction_id'] = Variable<int>(interestTransactionId);
+    }
+    if (!nullToAbsent || memberId != null) {
+      map['member_id'] = Variable<int>(memberId);
+    }
+    map['covered'] = Variable<bool>(covered);
+    map['bucket'] = Variable<int>(bucket);
+    return map;
+  }
+
+  PlanEntriesCompanion toCompanion(bool nullToAbsent) {
+    return PlanEntriesCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      seq: Value(seq),
+      kind: Value(kind),
+      dueDate: Value(dueDate),
+      amount: Value(amount),
+      principalPart: Value(principalPart),
+      interestPart: Value(interestPart),
+      paid: Value(paid),
+      paidDate: paidDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paidDate),
+      transactionId: transactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionId),
+      interestTransactionId: interestTransactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(interestTransactionId),
+      memberId: memberId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(memberId),
+      covered: Value(covered),
+      bucket: Value(bucket),
+    );
+  }
+
+  factory PlanEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanEntry(
+      id: serializer.fromJson<int>(json['id']),
+      planId: serializer.fromJson<int>(json['planId']),
+      seq: serializer.fromJson<int>(json['seq']),
+      kind: $PlanEntriesTable.$converterkind.fromJson(
+        serializer.fromJson<int>(json['kind']),
+      ),
+      dueDate: serializer.fromJson<DateTime>(json['dueDate']),
+      amount: serializer.fromJson<int>(json['amount']),
+      principalPart: serializer.fromJson<int>(json['principalPart']),
+      interestPart: serializer.fromJson<int>(json['interestPart']),
+      paid: serializer.fromJson<bool>(json['paid']),
+      paidDate: serializer.fromJson<DateTime?>(json['paidDate']),
+      transactionId: serializer.fromJson<int?>(json['transactionId']),
+      interestTransactionId: serializer.fromJson<int?>(
+        json['interestTransactionId'],
+      ),
+      memberId: serializer.fromJson<int?>(json['memberId']),
+      covered: serializer.fromJson<bool>(json['covered']),
+      bucket: serializer.fromJson<int>(json['bucket']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'planId': serializer.toJson<int>(planId),
+      'seq': serializer.toJson<int>(seq),
+      'kind': serializer.toJson<int>(
+        $PlanEntriesTable.$converterkind.toJson(kind),
+      ),
+      'dueDate': serializer.toJson<DateTime>(dueDate),
+      'amount': serializer.toJson<int>(amount),
+      'principalPart': serializer.toJson<int>(principalPart),
+      'interestPart': serializer.toJson<int>(interestPart),
+      'paid': serializer.toJson<bool>(paid),
+      'paidDate': serializer.toJson<DateTime?>(paidDate),
+      'transactionId': serializer.toJson<int?>(transactionId),
+      'interestTransactionId': serializer.toJson<int?>(interestTransactionId),
+      'memberId': serializer.toJson<int?>(memberId),
+      'covered': serializer.toJson<bool>(covered),
+      'bucket': serializer.toJson<int>(bucket),
+    };
+  }
+
+  PlanEntry copyWith({
+    int? id,
+    int? planId,
+    int? seq,
+    PlanEntryKind? kind,
+    DateTime? dueDate,
+    int? amount,
+    int? principalPart,
+    int? interestPart,
+    bool? paid,
+    Value<DateTime?> paidDate = const Value.absent(),
+    Value<int?> transactionId = const Value.absent(),
+    Value<int?> interestTransactionId = const Value.absent(),
+    Value<int?> memberId = const Value.absent(),
+    bool? covered,
+    int? bucket,
+  }) => PlanEntry(
+    id: id ?? this.id,
+    planId: planId ?? this.planId,
+    seq: seq ?? this.seq,
+    kind: kind ?? this.kind,
+    dueDate: dueDate ?? this.dueDate,
+    amount: amount ?? this.amount,
+    principalPart: principalPart ?? this.principalPart,
+    interestPart: interestPart ?? this.interestPart,
+    paid: paid ?? this.paid,
+    paidDate: paidDate.present ? paidDate.value : this.paidDate,
+    transactionId: transactionId.present
+        ? transactionId.value
+        : this.transactionId,
+    interestTransactionId: interestTransactionId.present
+        ? interestTransactionId.value
+        : this.interestTransactionId,
+    memberId: memberId.present ? memberId.value : this.memberId,
+    covered: covered ?? this.covered,
+    bucket: bucket ?? this.bucket,
+  );
+  PlanEntry copyWithCompanion(PlanEntriesCompanion data) {
+    return PlanEntry(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      seq: data.seq.present ? data.seq.value : this.seq,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      principalPart: data.principalPart.present
+          ? data.principalPart.value
+          : this.principalPart,
+      interestPart: data.interestPart.present
+          ? data.interestPart.value
+          : this.interestPart,
+      paid: data.paid.present ? data.paid.value : this.paid,
+      paidDate: data.paidDate.present ? data.paidDate.value : this.paidDate,
+      transactionId: data.transactionId.present
+          ? data.transactionId.value
+          : this.transactionId,
+      interestTransactionId: data.interestTransactionId.present
+          ? data.interestTransactionId.value
+          : this.interestTransactionId,
+      memberId: data.memberId.present ? data.memberId.value : this.memberId,
+      covered: data.covered.present ? data.covered.value : this.covered,
+      bucket: data.bucket.present ? data.bucket.value : this.bucket,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEntry(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('seq: $seq, ')
+          ..write('kind: $kind, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('amount: $amount, ')
+          ..write('principalPart: $principalPart, ')
+          ..write('interestPart: $interestPart, ')
+          ..write('paid: $paid, ')
+          ..write('paidDate: $paidDate, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('interestTransactionId: $interestTransactionId, ')
+          ..write('memberId: $memberId, ')
+          ..write('covered: $covered, ')
+          ..write('bucket: $bucket')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    planId,
+    seq,
+    kind,
+    dueDate,
+    amount,
+    principalPart,
+    interestPart,
+    paid,
+    paidDate,
+    transactionId,
+    interestTransactionId,
+    memberId,
+    covered,
+    bucket,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanEntry &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.seq == this.seq &&
+          other.kind == this.kind &&
+          other.dueDate == this.dueDate &&
+          other.amount == this.amount &&
+          other.principalPart == this.principalPart &&
+          other.interestPart == this.interestPart &&
+          other.paid == this.paid &&
+          other.paidDate == this.paidDate &&
+          other.transactionId == this.transactionId &&
+          other.interestTransactionId == this.interestTransactionId &&
+          other.memberId == this.memberId &&
+          other.covered == this.covered &&
+          other.bucket == this.bucket);
+}
+
+class PlanEntriesCompanion extends UpdateCompanion<PlanEntry> {
+  final Value<int> id;
+  final Value<int> planId;
+  final Value<int> seq;
+  final Value<PlanEntryKind> kind;
+  final Value<DateTime> dueDate;
+  final Value<int> amount;
+  final Value<int> principalPart;
+  final Value<int> interestPart;
+  final Value<bool> paid;
+  final Value<DateTime?> paidDate;
+  final Value<int?> transactionId;
+  final Value<int?> interestTransactionId;
+  final Value<int?> memberId;
+  final Value<bool> covered;
+  final Value<int> bucket;
+  const PlanEntriesCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.seq = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.principalPart = const Value.absent(),
+    this.interestPart = const Value.absent(),
+    this.paid = const Value.absent(),
+    this.paidDate = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.interestTransactionId = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.covered = const Value.absent(),
+    this.bucket = const Value.absent(),
+  });
+  PlanEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int planId,
+    required int seq,
+    this.kind = const Value.absent(),
+    required DateTime dueDate,
+    required int amount,
+    this.principalPart = const Value.absent(),
+    this.interestPart = const Value.absent(),
+    this.paid = const Value.absent(),
+    this.paidDate = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.interestTransactionId = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.covered = const Value.absent(),
+    this.bucket = const Value.absent(),
+  }) : planId = Value(planId),
+       seq = Value(seq),
+       dueDate = Value(dueDate),
+       amount = Value(amount);
+  static Insertable<PlanEntry> custom({
+    Expression<int>? id,
+    Expression<int>? planId,
+    Expression<int>? seq,
+    Expression<int>? kind,
+    Expression<DateTime>? dueDate,
+    Expression<int>? amount,
+    Expression<int>? principalPart,
+    Expression<int>? interestPart,
+    Expression<bool>? paid,
+    Expression<DateTime>? paidDate,
+    Expression<int>? transactionId,
+    Expression<int>? interestTransactionId,
+    Expression<int>? memberId,
+    Expression<bool>? covered,
+    Expression<int>? bucket,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (seq != null) 'seq': seq,
+      if (kind != null) 'kind': kind,
+      if (dueDate != null) 'due_date': dueDate,
+      if (amount != null) 'amount': amount,
+      if (principalPart != null) 'principal_part': principalPart,
+      if (interestPart != null) 'interest_part': interestPart,
+      if (paid != null) 'paid': paid,
+      if (paidDate != null) 'paid_date': paidDate,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (interestTransactionId != null)
+        'interest_transaction_id': interestTransactionId,
+      if (memberId != null) 'member_id': memberId,
+      if (covered != null) 'covered': covered,
+      if (bucket != null) 'bucket': bucket,
+    });
+  }
+
+  PlanEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? planId,
+    Value<int>? seq,
+    Value<PlanEntryKind>? kind,
+    Value<DateTime>? dueDate,
+    Value<int>? amount,
+    Value<int>? principalPart,
+    Value<int>? interestPart,
+    Value<bool>? paid,
+    Value<DateTime?>? paidDate,
+    Value<int?>? transactionId,
+    Value<int?>? interestTransactionId,
+    Value<int?>? memberId,
+    Value<bool>? covered,
+    Value<int>? bucket,
+  }) {
+    return PlanEntriesCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      seq: seq ?? this.seq,
+      kind: kind ?? this.kind,
+      dueDate: dueDate ?? this.dueDate,
+      amount: amount ?? this.amount,
+      principalPart: principalPart ?? this.principalPart,
+      interestPart: interestPart ?? this.interestPart,
+      paid: paid ?? this.paid,
+      paidDate: paidDate ?? this.paidDate,
+      transactionId: transactionId ?? this.transactionId,
+      interestTransactionId:
+          interestTransactionId ?? this.interestTransactionId,
+      memberId: memberId ?? this.memberId,
+      covered: covered ?? this.covered,
+      bucket: bucket ?? this.bucket,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<int>(planId.value);
+    }
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<int>(
+        $PlanEntriesTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (dueDate.present) {
+      map['due_date'] = Variable<DateTime>(dueDate.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (principalPart.present) {
+      map['principal_part'] = Variable<int>(principalPart.value);
+    }
+    if (interestPart.present) {
+      map['interest_part'] = Variable<int>(interestPart.value);
+    }
+    if (paid.present) {
+      map['paid'] = Variable<bool>(paid.value);
+    }
+    if (paidDate.present) {
+      map['paid_date'] = Variable<DateTime>(paidDate.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<int>(transactionId.value);
+    }
+    if (interestTransactionId.present) {
+      map['interest_transaction_id'] = Variable<int>(
+        interestTransactionId.value,
+      );
+    }
+    if (memberId.present) {
+      map['member_id'] = Variable<int>(memberId.value);
+    }
+    if (covered.present) {
+      map['covered'] = Variable<bool>(covered.value);
+    }
+    if (bucket.present) {
+      map['bucket'] = Variable<int>(bucket.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('seq: $seq, ')
+          ..write('kind: $kind, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('amount: $amount, ')
+          ..write('principalPart: $principalPart, ')
+          ..write('interestPart: $interestPart, ')
+          ..write('paid: $paid, ')
+          ..write('paidDate: $paidDate, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('interestTransactionId: $interestTransactionId, ')
+          ..write('memberId: $memberId, ')
+          ..write('covered: $covered, ')
+          ..write('bucket: $bucket')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanMembersTable extends PlanMembers
+    with TableInfo<$PlanMembersTable, PlanMember> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<int> planId = GeneratedColumn<int>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plans (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _turnMeta = const VerificationMeta('turn');
+  @override
+  late final GeneratedColumn<int> turn = GeneratedColumn<int>(
+    'turn',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, planId, name, turn];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_members';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanMember> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(
+        _planIdMeta,
+        planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('turn')) {
+      context.handle(
+        _turnMeta,
+        turn.isAcceptableOrUnknown(data['turn']!, _turnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_turnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanMember map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanMember(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      turn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}turn'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanMembersTable createAlias(String alias) {
+    return $PlanMembersTable(attachedDatabase, alias);
+  }
+}
+
+class PlanMember extends DataClass implements Insertable<PlanMember> {
+  final int id;
+  final int planId;
+  final String name;
+  final int turn;
+  const PlanMember({
+    required this.id,
+    required this.planId,
+    required this.name,
+    required this.turn,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['plan_id'] = Variable<int>(planId);
+    map['name'] = Variable<String>(name);
+    map['turn'] = Variable<int>(turn);
+    return map;
+  }
+
+  PlanMembersCompanion toCompanion(bool nullToAbsent) {
+    return PlanMembersCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      name: Value(name),
+      turn: Value(turn),
+    );
+  }
+
+  factory PlanMember.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanMember(
+      id: serializer.fromJson<int>(json['id']),
+      planId: serializer.fromJson<int>(json['planId']),
+      name: serializer.fromJson<String>(json['name']),
+      turn: serializer.fromJson<int>(json['turn']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'planId': serializer.toJson<int>(planId),
+      'name': serializer.toJson<String>(name),
+      'turn': serializer.toJson<int>(turn),
+    };
+  }
+
+  PlanMember copyWith({int? id, int? planId, String? name, int? turn}) =>
+      PlanMember(
+        id: id ?? this.id,
+        planId: planId ?? this.planId,
+        name: name ?? this.name,
+        turn: turn ?? this.turn,
+      );
+  PlanMember copyWithCompanion(PlanMembersCompanion data) {
+    return PlanMember(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      name: data.name.present ? data.name.value : this.name,
+      turn: data.turn.present ? data.turn.value : this.turn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanMember(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('name: $name, ')
+          ..write('turn: $turn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, planId, name, turn);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanMember &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.name == this.name &&
+          other.turn == this.turn);
+}
+
+class PlanMembersCompanion extends UpdateCompanion<PlanMember> {
+  final Value<int> id;
+  final Value<int> planId;
+  final Value<String> name;
+  final Value<int> turn;
+  const PlanMembersCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.turn = const Value.absent(),
+  });
+  PlanMembersCompanion.insert({
+    this.id = const Value.absent(),
+    required int planId,
+    required String name,
+    required int turn,
+  }) : planId = Value(planId),
+       name = Value(name),
+       turn = Value(turn);
+  static Insertable<PlanMember> custom({
+    Expression<int>? id,
+    Expression<int>? planId,
+    Expression<String>? name,
+    Expression<int>? turn,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (name != null) 'name': name,
+      if (turn != null) 'turn': turn,
+    });
+  }
+
+  PlanMembersCompanion copyWith({
+    Value<int>? id,
+    Value<int>? planId,
+    Value<String>? name,
+    Value<int>? turn,
+  }) {
+    return PlanMembersCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      name: name ?? this.name,
+      turn: turn ?? this.turn,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<int>(planId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (turn.present) {
+      map['turn'] = Variable<int>(turn.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanMembersCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('name: $name, ')
+          ..write('turn: $turn')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $RecurringRulesTable extends RecurringRules
     with TableInfo<$RecurringRulesTable, RecurringRule> {
   @override
@@ -6416,6 +8731,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GoalsTable goals = $GoalsTable(this);
   late final $GoalContributionsTable goalContributions =
       $GoalContributionsTable(this);
+  late final $PlansTable plans = $PlansTable(this);
+  late final $PlanEntriesTable planEntries = $PlanEntriesTable(this);
+  late final $PlanMembersTable planMembers = $PlanMembersTable(this);
   late final $RecurringRulesTable recurringRules = $RecurringRulesTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
@@ -6443,6 +8761,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_transaction_tags_tag',
     'CREATE INDEX idx_transaction_tags_tag ON transaction_tags (tag_id)',
   );
+  late final Index idxPlanEntriesPlan = Index(
+    'idx_plan_entries_plan',
+    'CREATE INDEX idx_plan_entries_plan ON plan_entries (plan_id)',
+  );
+  late final Index idxPlanMembersPlan = Index(
+    'idx_plan_members_plan',
+    'CREATE INDEX idx_plan_members_plan ON plan_members (plan_id)',
+  );
   late final Index idxAttachmentsTransaction = Index(
     'idx_attachments_transaction',
     'CREATE INDEX idx_attachments_transaction ON attachments (transaction_id)',
@@ -6463,6 +8789,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     eventItems,
     goals,
     goalContributions,
+    plans,
+    planEntries,
+    planMembers,
     recurringRules,
     attachments,
     appSettings,
@@ -6472,6 +8801,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxTransactionsCategory,
     idxTransactionsEvent,
     idxTransactionTagsTag,
+    idxPlanEntriesPlan,
+    idxPlanMembersPlan,
     idxAttachmentsTransaction,
   ];
   @override
@@ -6510,6 +8841,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('goal_contributions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('plans', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'plans',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('plan_entries', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'plans',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('plan_members', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -6877,6 +9229,25 @@ final class $$AccountsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PlansTable, List<Plan>> _plansRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.plans,
+    aliasName: $_aliasNameGenerator(db.accounts.id, db.plans.accountId),
+  );
+
+  $$PlansTableProcessedTableManager get plansRefs {
+    final manager = $$PlansTableTableManager(
+      $_db,
+      $_db.plans,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_plansRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$AccountsTableFilterComposer
@@ -6987,6 +9358,31 @@ class $$AccountsTableFilterComposer
           }) => $$GoalsTableFilterComposer(
             $db: $db,
             $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> plansRefs(
+    Expression<bool> Function($$PlansTableFilterComposer f) f,
+  ) {
+    final $$PlansTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableFilterComposer(
+            $db: $db,
+            $table: $db.plans,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7198,6 +9594,31 @@ class $$AccountsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> plansRefs<T extends Object>(
+    Expression<T> Function($$PlansTableAnnotationComposer a) f,
+  ) {
+    final $$PlansTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableAnnotationComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AccountsTableTableManager
@@ -7213,7 +9634,7 @@ class $$AccountsTableTableManager
           $$AccountsTableUpdateCompanionBuilder,
           (Account, $$AccountsTableReferences),
           Account,
-          PrefetchHooks Function({bool groupId, bool goalsRefs})
+          PrefetchHooks Function({bool groupId, bool goalsRefs, bool plansRefs})
         > {
   $$AccountsTableTableManager(_$AppDatabase db, $AccountsTable table)
     : super(
@@ -7294,59 +9715,94 @@ class $$AccountsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({groupId = false, goalsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (goalsRefs) db.goals],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (groupId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.groupId,
-                                referencedTable: $$AccountsTableReferences
-                                    ._groupIdTable(db),
-                                referencedColumn: $$AccountsTableReferences
-                                    ._groupIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({groupId = false, goalsRefs = false, plansRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (goalsRefs) db.goals,
+                    if (plansRefs) db.plans,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (groupId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.groupId,
+                                    referencedTable: $$AccountsTableReferences
+                                        ._groupIdTable(db),
+                                    referencedColumn: $$AccountsTableReferences
+                                        ._groupIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (goalsRefs)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          Goal
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._goalsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).goalsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.accountId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (plansRefs)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          Plan
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._plansRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).plansRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.accountId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (goalsRefs)
-                    await $_getPrefetchedData<Account, $AccountsTable, Goal>(
-                      currentTable: table,
-                      referencedTable: $$AccountsTableReferences
-                          ._goalsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$AccountsTableReferences(db, table, p0).goalsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.accountId == item.id),
-                      typedResults: items,
-                    ),
-                ];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -7363,7 +9819,7 @@ typedef $$AccountsTableProcessedTableManager =
       $$AccountsTableUpdateCompanionBuilder,
       (Account, $$AccountsTableReferences),
       Account,
-      PrefetchHooks Function({bool groupId, bool goalsRefs})
+      PrefetchHooks Function({bool groupId, bool goalsRefs, bool plansRefs})
     >;
 typedef $$CategoriesTableCreateCompanionBuilder =
     CategoriesCompanion Function({
@@ -11312,6 +13768,1635 @@ typedef $$GoalContributionsTableProcessedTableManager =
       GoalContribution,
       PrefetchHooks Function({bool goalId})
     >;
+typedef $$PlansTableCreateCompanionBuilder =
+    PlansCompanion Function({
+      Value<int> id,
+      required PlanKind kind,
+      required String name,
+      Value<String?> counterparty,
+      Value<String?> note,
+      Value<int?> accountId,
+      Value<int> principal,
+      Value<InterestType> interestType,
+      Value<double> annualRate,
+      Value<int> termCount,
+      Value<PlanFrequency> frequency,
+      required DateTime startDate,
+      Value<int> upfrontFee,
+      Value<int> contribution,
+      Value<int> myTurn,
+      Value<bool> isOrganiser,
+      Value<bool> receiverPays,
+      Value<int> contributionBucket,
+      Value<int> iconIndex,
+      Value<int> colorValue,
+      Value<DateTime> createdAt,
+    });
+typedef $$PlansTableUpdateCompanionBuilder =
+    PlansCompanion Function({
+      Value<int> id,
+      Value<PlanKind> kind,
+      Value<String> name,
+      Value<String?> counterparty,
+      Value<String?> note,
+      Value<int?> accountId,
+      Value<int> principal,
+      Value<InterestType> interestType,
+      Value<double> annualRate,
+      Value<int> termCount,
+      Value<PlanFrequency> frequency,
+      Value<DateTime> startDate,
+      Value<int> upfrontFee,
+      Value<int> contribution,
+      Value<int> myTurn,
+      Value<bool> isOrganiser,
+      Value<bool> receiverPays,
+      Value<int> contributionBucket,
+      Value<int> iconIndex,
+      Value<int> colorValue,
+      Value<DateTime> createdAt,
+    });
+
+final class $$PlansTableReferences
+    extends BaseReferences<_$AppDatabase, $PlansTable, Plan> {
+  $$PlansTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $AccountsTable _accountIdTable(_$AppDatabase db) => db.accounts
+      .createAlias($_aliasNameGenerator(db.plans.accountId, db.accounts.id));
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<int>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$PlanEntriesTable, List<PlanEntry>>
+  _planEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.planEntries,
+    aliasName: $_aliasNameGenerator(db.plans.id, db.planEntries.planId),
+  );
+
+  $$PlanEntriesTableProcessedTableManager get planEntriesRefs {
+    final manager = $$PlanEntriesTableTableManager(
+      $_db,
+      $_db.planEntries,
+    ).filter((f) => f.planId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planEntriesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PlanMembersTable, List<PlanMember>>
+  _planMembersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.planMembers,
+    aliasName: $_aliasNameGenerator(db.plans.id, db.planMembers.planId),
+  );
+
+  $$PlanMembersTableProcessedTableManager get planMembersRefs {
+    final manager = $$PlanMembersTableTableManager(
+      $_db,
+      $_db.planMembers,
+    ).filter((f) => f.planId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planMembersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PlansTableFilterComposer extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PlanKind, PlanKind, int> get kind =>
+      $composableBuilder(
+        column: $table.kind,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get principal => $composableBuilder(
+    column: $table.principal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<InterestType, InterestType, int>
+  get interestType => $composableBuilder(
+    column: $table.interestType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get annualRate => $composableBuilder(
+    column: $table.annualRate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get termCount => $composableBuilder(
+    column: $table.termCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PlanFrequency, PlanFrequency, int>
+  get frequency => $composableBuilder(
+    column: $table.frequency,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get upfrontFee => $composableBuilder(
+    column: $table.upfrontFee,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get contribution => $composableBuilder(
+    column: $table.contribution,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get myTurn => $composableBuilder(
+    column: $table.myTurn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isOrganiser => $composableBuilder(
+    column: $table.isOrganiser,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get receiverPays => $composableBuilder(
+    column: $table.receiverPays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get contributionBucket => $composableBuilder(
+    column: $table.contributionBucket,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get iconIndex => $composableBuilder(
+    column: $table.iconIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> planEntriesRefs(
+    Expression<bool> Function($$PlanEntriesTableFilterComposer f) f,
+  ) {
+    final $$PlanEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planEntries,
+      getReferencedColumn: (t) => t.planId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.planEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> planMembersRefs(
+    Expression<bool> Function($$PlanMembersTableFilterComposer f) f,
+  ) {
+    final $$PlanMembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planMembers,
+      getReferencedColumn: (t) => t.planId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanMembersTableFilterComposer(
+            $db: $db,
+            $table: $db.planMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlansTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get principal => $composableBuilder(
+    column: $table.principal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interestType => $composableBuilder(
+    column: $table.interestType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get annualRate => $composableBuilder(
+    column: $table.annualRate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get termCount => $composableBuilder(
+    column: $table.termCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get frequency => $composableBuilder(
+    column: $table.frequency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get upfrontFee => $composableBuilder(
+    column: $table.upfrontFee,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get contribution => $composableBuilder(
+    column: $table.contribution,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get myTurn => $composableBuilder(
+    column: $table.myTurn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isOrganiser => $composableBuilder(
+    column: $table.isOrganiser,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get receiverPays => $composableBuilder(
+    column: $table.receiverPays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get contributionBucket => $composableBuilder(
+    column: $table.contributionBucket,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get iconIndex => $composableBuilder(
+    column: $table.iconIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlansTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PlanKind, int> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get counterparty => $composableBuilder(
+    column: $table.counterparty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get principal =>
+      $composableBuilder(column: $table.principal, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<InterestType, int> get interestType =>
+      $composableBuilder(
+        column: $table.interestType,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<double> get annualRate => $composableBuilder(
+    column: $table.annualRate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get termCount =>
+      $composableBuilder(column: $table.termCount, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PlanFrequency, int> get frequency =>
+      $composableBuilder(column: $table.frequency, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get upfrontFee => $composableBuilder(
+    column: $table.upfrontFee,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get contribution => $composableBuilder(
+    column: $table.contribution,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get myTurn =>
+      $composableBuilder(column: $table.myTurn, builder: (column) => column);
+
+  GeneratedColumn<bool> get isOrganiser => $composableBuilder(
+    column: $table.isOrganiser,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get receiverPays => $composableBuilder(
+    column: $table.receiverPays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get contributionBucket => $composableBuilder(
+    column: $table.contributionBucket,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get iconIndex =>
+      $composableBuilder(column: $table.iconIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> planEntriesRefs<T extends Object>(
+    Expression<T> Function($$PlanEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$PlanEntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planEntries,
+      getReferencedColumn: (t) => t.planId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> planMembersRefs<T extends Object>(
+    Expression<T> Function($$PlanMembersTableAnnotationComposer a) f,
+  ) {
+    final $$PlanMembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planMembers,
+      getReferencedColumn: (t) => t.planId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanMembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlansTable,
+          Plan,
+          $$PlansTableFilterComposer,
+          $$PlansTableOrderingComposer,
+          $$PlansTableAnnotationComposer,
+          $$PlansTableCreateCompanionBuilder,
+          $$PlansTableUpdateCompanionBuilder,
+          (Plan, $$PlansTableReferences),
+          Plan,
+          PrefetchHooks Function({
+            bool accountId,
+            bool planEntriesRefs,
+            bool planMembersRefs,
+          })
+        > {
+  $$PlansTableTableManager(_$AppDatabase db, $PlansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<PlanKind> kind = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> counterparty = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int?> accountId = const Value.absent(),
+                Value<int> principal = const Value.absent(),
+                Value<InterestType> interestType = const Value.absent(),
+                Value<double> annualRate = const Value.absent(),
+                Value<int> termCount = const Value.absent(),
+                Value<PlanFrequency> frequency = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<int> upfrontFee = const Value.absent(),
+                Value<int> contribution = const Value.absent(),
+                Value<int> myTurn = const Value.absent(),
+                Value<bool> isOrganiser = const Value.absent(),
+                Value<bool> receiverPays = const Value.absent(),
+                Value<int> contributionBucket = const Value.absent(),
+                Value<int> iconIndex = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PlansCompanion(
+                id: id,
+                kind: kind,
+                name: name,
+                counterparty: counterparty,
+                note: note,
+                accountId: accountId,
+                principal: principal,
+                interestType: interestType,
+                annualRate: annualRate,
+                termCount: termCount,
+                frequency: frequency,
+                startDate: startDate,
+                upfrontFee: upfrontFee,
+                contribution: contribution,
+                myTurn: myTurn,
+                isOrganiser: isOrganiser,
+                receiverPays: receiverPays,
+                contributionBucket: contributionBucket,
+                iconIndex: iconIndex,
+                colorValue: colorValue,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required PlanKind kind,
+                required String name,
+                Value<String?> counterparty = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int?> accountId = const Value.absent(),
+                Value<int> principal = const Value.absent(),
+                Value<InterestType> interestType = const Value.absent(),
+                Value<double> annualRate = const Value.absent(),
+                Value<int> termCount = const Value.absent(),
+                Value<PlanFrequency> frequency = const Value.absent(),
+                required DateTime startDate,
+                Value<int> upfrontFee = const Value.absent(),
+                Value<int> contribution = const Value.absent(),
+                Value<int> myTurn = const Value.absent(),
+                Value<bool> isOrganiser = const Value.absent(),
+                Value<bool> receiverPays = const Value.absent(),
+                Value<int> contributionBucket = const Value.absent(),
+                Value<int> iconIndex = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PlansCompanion.insert(
+                id: id,
+                kind: kind,
+                name: name,
+                counterparty: counterparty,
+                note: note,
+                accountId: accountId,
+                principal: principal,
+                interestType: interestType,
+                annualRate: annualRate,
+                termCount: termCount,
+                frequency: frequency,
+                startDate: startDate,
+                upfrontFee: upfrontFee,
+                contribution: contribution,
+                myTurn: myTurn,
+                isOrganiser: isOrganiser,
+                receiverPays: receiverPays,
+                contributionBucket: contributionBucket,
+                iconIndex: iconIndex,
+                colorValue: colorValue,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) =>
+                    (e.readTable(table), $$PlansTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                accountId = false,
+                planEntriesRefs = false,
+                planMembersRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (planEntriesRefs) db.planEntries,
+                    if (planMembersRefs) db.planMembers,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (accountId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.accountId,
+                                    referencedTable: $$PlansTableReferences
+                                        ._accountIdTable(db),
+                                    referencedColumn: $$PlansTableReferences
+                                        ._accountIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (planEntriesRefs)
+                        await $_getPrefetchedData<Plan, $PlansTable, PlanEntry>(
+                          currentTable: table,
+                          referencedTable: $$PlansTableReferences
+                              ._planEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PlansTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).planEntriesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.planId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (planMembersRefs)
+                        await $_getPrefetchedData<
+                          Plan,
+                          $PlansTable,
+                          PlanMember
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PlansTableReferences
+                              ._planMembersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PlansTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).planMembersRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.planId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PlansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlansTable,
+      Plan,
+      $$PlansTableFilterComposer,
+      $$PlansTableOrderingComposer,
+      $$PlansTableAnnotationComposer,
+      $$PlansTableCreateCompanionBuilder,
+      $$PlansTableUpdateCompanionBuilder,
+      (Plan, $$PlansTableReferences),
+      Plan,
+      PrefetchHooks Function({
+        bool accountId,
+        bool planEntriesRefs,
+        bool planMembersRefs,
+      })
+    >;
+typedef $$PlanEntriesTableCreateCompanionBuilder =
+    PlanEntriesCompanion Function({
+      Value<int> id,
+      required int planId,
+      required int seq,
+      Value<PlanEntryKind> kind,
+      required DateTime dueDate,
+      required int amount,
+      Value<int> principalPart,
+      Value<int> interestPart,
+      Value<bool> paid,
+      Value<DateTime?> paidDate,
+      Value<int?> transactionId,
+      Value<int?> interestTransactionId,
+      Value<int?> memberId,
+      Value<bool> covered,
+      Value<int> bucket,
+    });
+typedef $$PlanEntriesTableUpdateCompanionBuilder =
+    PlanEntriesCompanion Function({
+      Value<int> id,
+      Value<int> planId,
+      Value<int> seq,
+      Value<PlanEntryKind> kind,
+      Value<DateTime> dueDate,
+      Value<int> amount,
+      Value<int> principalPart,
+      Value<int> interestPart,
+      Value<bool> paid,
+      Value<DateTime?> paidDate,
+      Value<int?> transactionId,
+      Value<int?> interestTransactionId,
+      Value<int?> memberId,
+      Value<bool> covered,
+      Value<int> bucket,
+    });
+
+final class $$PlanEntriesTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanEntriesTable, PlanEntry> {
+  $$PlanEntriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlansTable _planIdTable(_$AppDatabase db) => db.plans.createAlias(
+    $_aliasNameGenerator(db.planEntries.planId, db.plans.id),
+  );
+
+  $$PlansTableProcessedTableManager get planId {
+    final $_column = $_itemColumn<int>('plan_id')!;
+
+    final manager = $$PlansTableTableManager(
+      $_db,
+      $_db.plans,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PlanEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanEntriesTable> {
+  $$PlanEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PlanEntryKind, PlanEntryKind, int> get kind =>
+      $composableBuilder(
+        column: $table.kind,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get principalPart => $composableBuilder(
+    column: $table.principalPart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get interestPart => $composableBuilder(
+    column: $table.interestPart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paid => $composableBuilder(
+    column: $table.paid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get paidDate => $composableBuilder(
+    column: $table.paidDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get interestTransactionId => $composableBuilder(
+    column: $table.interestTransactionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get covered => $composableBuilder(
+    column: $table.covered,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bucket => $composableBuilder(
+    column: $table.bucket,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PlansTableFilterComposer get planId {
+    final $$PlansTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableFilterComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanEntriesTable> {
+  $$PlanEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get principalPart => $composableBuilder(
+    column: $table.principalPart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interestPart => $composableBuilder(
+    column: $table.interestPart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paid => $composableBuilder(
+    column: $table.paid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get paidDate => $composableBuilder(
+    column: $table.paidDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interestTransactionId => $composableBuilder(
+    column: $table.interestTransactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get memberId => $composableBuilder(
+    column: $table.memberId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get covered => $composableBuilder(
+    column: $table.covered,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bucket => $composableBuilder(
+    column: $table.bucket,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PlansTableOrderingComposer get planId {
+    final $$PlansTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableOrderingComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanEntriesTable> {
+  $$PlanEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PlanEntryKind, int> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get dueDate =>
+      $composableBuilder(column: $table.dueDate, builder: (column) => column);
+
+  GeneratedColumn<int> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<int> get principalPart => $composableBuilder(
+    column: $table.principalPart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get interestPart => $composableBuilder(
+    column: $table.interestPart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get paid =>
+      $composableBuilder(column: $table.paid, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get paidDate =>
+      $composableBuilder(column: $table.paidDate, builder: (column) => column);
+
+  GeneratedColumn<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get interestTransactionId => $composableBuilder(
+    column: $table.interestTransactionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get memberId =>
+      $composableBuilder(column: $table.memberId, builder: (column) => column);
+
+  GeneratedColumn<bool> get covered =>
+      $composableBuilder(column: $table.covered, builder: (column) => column);
+
+  GeneratedColumn<int> get bucket =>
+      $composableBuilder(column: $table.bucket, builder: (column) => column);
+
+  $$PlansTableAnnotationComposer get planId {
+    final $$PlansTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableAnnotationComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanEntriesTable,
+          PlanEntry,
+          $$PlanEntriesTableFilterComposer,
+          $$PlanEntriesTableOrderingComposer,
+          $$PlanEntriesTableAnnotationComposer,
+          $$PlanEntriesTableCreateCompanionBuilder,
+          $$PlanEntriesTableUpdateCompanionBuilder,
+          (PlanEntry, $$PlanEntriesTableReferences),
+          PlanEntry,
+          PrefetchHooks Function({bool planId})
+        > {
+  $$PlanEntriesTableTableManager(_$AppDatabase db, $PlanEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> planId = const Value.absent(),
+                Value<int> seq = const Value.absent(),
+                Value<PlanEntryKind> kind = const Value.absent(),
+                Value<DateTime> dueDate = const Value.absent(),
+                Value<int> amount = const Value.absent(),
+                Value<int> principalPart = const Value.absent(),
+                Value<int> interestPart = const Value.absent(),
+                Value<bool> paid = const Value.absent(),
+                Value<DateTime?> paidDate = const Value.absent(),
+                Value<int?> transactionId = const Value.absent(),
+                Value<int?> interestTransactionId = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                Value<bool> covered = const Value.absent(),
+                Value<int> bucket = const Value.absent(),
+              }) => PlanEntriesCompanion(
+                id: id,
+                planId: planId,
+                seq: seq,
+                kind: kind,
+                dueDate: dueDate,
+                amount: amount,
+                principalPart: principalPart,
+                interestPart: interestPart,
+                paid: paid,
+                paidDate: paidDate,
+                transactionId: transactionId,
+                interestTransactionId: interestTransactionId,
+                memberId: memberId,
+                covered: covered,
+                bucket: bucket,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int planId,
+                required int seq,
+                Value<PlanEntryKind> kind = const Value.absent(),
+                required DateTime dueDate,
+                required int amount,
+                Value<int> principalPart = const Value.absent(),
+                Value<int> interestPart = const Value.absent(),
+                Value<bool> paid = const Value.absent(),
+                Value<DateTime?> paidDate = const Value.absent(),
+                Value<int?> transactionId = const Value.absent(),
+                Value<int?> interestTransactionId = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                Value<bool> covered = const Value.absent(),
+                Value<int> bucket = const Value.absent(),
+              }) => PlanEntriesCompanion.insert(
+                id: id,
+                planId: planId,
+                seq: seq,
+                kind: kind,
+                dueDate: dueDate,
+                amount: amount,
+                principalPart: principalPart,
+                interestPart: interestPart,
+                paid: paid,
+                paidDate: paidDate,
+                transactionId: transactionId,
+                interestTransactionId: interestTransactionId,
+                memberId: memberId,
+                covered: covered,
+                bucket: bucket,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$PlanEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({planId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (planId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.planId,
+                                referencedTable: $$PlanEntriesTableReferences
+                                    ._planIdTable(db),
+                                referencedColumn: $$PlanEntriesTableReferences
+                                    ._planIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanEntriesTable,
+      PlanEntry,
+      $$PlanEntriesTableFilterComposer,
+      $$PlanEntriesTableOrderingComposer,
+      $$PlanEntriesTableAnnotationComposer,
+      $$PlanEntriesTableCreateCompanionBuilder,
+      $$PlanEntriesTableUpdateCompanionBuilder,
+      (PlanEntry, $$PlanEntriesTableReferences),
+      PlanEntry,
+      PrefetchHooks Function({bool planId})
+    >;
+typedef $$PlanMembersTableCreateCompanionBuilder =
+    PlanMembersCompanion Function({
+      Value<int> id,
+      required int planId,
+      required String name,
+      required int turn,
+    });
+typedef $$PlanMembersTableUpdateCompanionBuilder =
+    PlanMembersCompanion Function({
+      Value<int> id,
+      Value<int> planId,
+      Value<String> name,
+      Value<int> turn,
+    });
+
+final class $$PlanMembersTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanMembersTable, PlanMember> {
+  $$PlanMembersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlansTable _planIdTable(_$AppDatabase db) => db.plans.createAlias(
+    $_aliasNameGenerator(db.planMembers.planId, db.plans.id),
+  );
+
+  $$PlansTableProcessedTableManager get planId {
+    final $_column = $_itemColumn<int>('plan_id')!;
+
+    final manager = $$PlansTableTableManager(
+      $_db,
+      $_db.plans,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PlanMembersTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanMembersTable> {
+  $$PlanMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get turn => $composableBuilder(
+    column: $table.turn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PlansTableFilterComposer get planId {
+    final $$PlansTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableFilterComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanMembersTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanMembersTable> {
+  $$PlanMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get turn => $composableBuilder(
+    column: $table.turn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PlansTableOrderingComposer get planId {
+    final $$PlansTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableOrderingComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanMembersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanMembersTable> {
+  $$PlanMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get turn =>
+      $composableBuilder(column: $table.turn, builder: (column) => column);
+
+  $$PlansTableAnnotationComposer get planId {
+    final $$PlansTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlansTableAnnotationComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanMembersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanMembersTable,
+          PlanMember,
+          $$PlanMembersTableFilterComposer,
+          $$PlanMembersTableOrderingComposer,
+          $$PlanMembersTableAnnotationComposer,
+          $$PlanMembersTableCreateCompanionBuilder,
+          $$PlanMembersTableUpdateCompanionBuilder,
+          (PlanMember, $$PlanMembersTableReferences),
+          PlanMember,
+          PrefetchHooks Function({bool planId})
+        > {
+  $$PlanMembersTableTableManager(_$AppDatabase db, $PlanMembersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanMembersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanMembersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanMembersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> planId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> turn = const Value.absent(),
+              }) => PlanMembersCompanion(
+                id: id,
+                planId: planId,
+                name: name,
+                turn: turn,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int planId,
+                required String name,
+                required int turn,
+              }) => PlanMembersCompanion.insert(
+                id: id,
+                planId: planId,
+                name: name,
+                turn: turn,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$PlanMembersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({planId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (planId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.planId,
+                                referencedTable: $$PlanMembersTableReferences
+                                    ._planIdTable(db),
+                                referencedColumn: $$PlanMembersTableReferences
+                                    ._planIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanMembersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanMembersTable,
+      PlanMember,
+      $$PlanMembersTableFilterComposer,
+      $$PlanMembersTableOrderingComposer,
+      $$PlanMembersTableAnnotationComposer,
+      $$PlanMembersTableCreateCompanionBuilder,
+      $$PlanMembersTableUpdateCompanionBuilder,
+      (PlanMember, $$PlanMembersTableReferences),
+      PlanMember,
+      PrefetchHooks Function({bool planId})
+    >;
 typedef $$RecurringRulesTableCreateCompanionBuilder =
     RecurringRulesCompanion Function({
       Value<int> id,
@@ -12479,6 +16564,12 @@ class $AppDatabaseManager {
       $$GoalsTableTableManager(_db, _db.goals);
   $$GoalContributionsTableTableManager get goalContributions =>
       $$GoalContributionsTableTableManager(_db, _db.goalContributions);
+  $$PlansTableTableManager get plans =>
+      $$PlansTableTableManager(_db, _db.plans);
+  $$PlanEntriesTableTableManager get planEntries =>
+      $$PlanEntriesTableTableManager(_db, _db.planEntries);
+  $$PlanMembersTableTableManager get planMembers =>
+      $$PlanMembersTableTableManager(_db, _db.planMembers);
   $$RecurringRulesTableTableManager get recurringRules =>
       $$RecurringRulesTableTableManager(_db, _db.recurringRules);
   $$AttachmentsTableTableManager get attachments =>

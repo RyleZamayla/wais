@@ -56,6 +56,7 @@ final transactionRepoProvider = Provider<TransactionRepository>(
 final budgetRepoProvider = Provider<BudgetRepository>((ref) => DriftBudgetRepository(ref.watch(databaseProvider)));
 final eventRepoProvider = Provider<EventRepository>((ref) => DriftEventRepository(ref.watch(databaseProvider), ref.watch(attachmentFilesProvider)));
 final goalRepoProvider = Provider<GoalRepository>((ref) => DriftGoalRepository(ref.watch(databaseProvider)));
+final planRepoProvider = Provider<PlanRepository>((ref) => DriftPlanRepository(ref.watch(databaseProvider)));
 final recurringRepoProvider = Provider<RecurringRepository>((ref) => DriftRecurringRepository(ref.watch(databaseProvider)));
 final tagRepoProvider = Provider<TagRepository>((ref) => DriftTagRepository(ref.watch(databaseProvider)));
 final settingsRepoProvider = Provider<SettingsRepository>((ref) => DriftSettingsRepository(ref.watch(databaseProvider)));
@@ -79,6 +80,11 @@ class SettingKeys {
   static const inactivityEnabled = 'inactivity_enabled';
   static const inactivityHour = 'inactivity_hour';
   static const inactivityMinute = 'inactivity_minute';
+  /// Notifications for plan steps that are due (loan payments, circle rounds, coop contributions).
+  static const planRemindersEnabled = 'plan_reminders_enabled';
+  static const planReminderDays = 'plan_reminder_days'; // how many days ahead; 0 = on the day
+  static const planReminderHour = 'plan_reminder_hour';
+  static const planReminderMinute = 'plan_reminder_minute';
   static const accent = 'accent';
   /// 'dark' (default), 'light' or 'system'.
   static const themeMode = 'theme_mode';
@@ -107,6 +113,13 @@ class SettingKeys {
 // is shown again, it is recomputed in the middle of a build and Flutter raises "setState() called
 // during build". Widgets that watch the base providers directly are not affected.
 // ---------------------------------------------------------------------------------------------
+
+/// When plan reminders show: [days] before the due day (1 until chosen), at [hour]:[minute] (9:00).
+({int days, int hour, int minute}) planReminderSettingsOf(Map<String, String>? settings) => (
+      days: (int.tryParse(settings?[SettingKeys.planReminderDays] ?? '') ?? 1).clamp(0, 30),
+      hour: (int.tryParse(settings?[SettingKeys.planReminderHour] ?? '') ?? 9).clamp(0, 23),
+      minute: (int.tryParse(settings?[SettingKeys.planReminderMinute] ?? '') ?? 0).clamp(0, 59),
+    );
 
 AppCurrency currencyOf(Map<String, String>? settings) => AppCurrency.fromCode(settings?[SettingKeys.currency]);
 
@@ -177,6 +190,9 @@ final tagsProvider = StreamProvider<List<TagInfo>>((ref) => ref.watch(tagRepoPro
 final budgetsProvider = StreamProvider<List<BudgetInfo>>((ref) => ref.watch(budgetRepoProvider).watchAll());
 final recurringProvider = StreamProvider<List<RecurringInfo>>((ref) => ref.watch(recurringRepoProvider).watchAll());
 final goalsProvider = StreamProvider<List<GoalInfo>>((ref) => ref.watch(goalRepoProvider).watchAll());
+final plansProvider = StreamProvider<List<PlanInfo>>((ref) => ref.watch(planRepoProvider).watchAll());
+final planEntriesProvider = StreamProvider<List<PlanEntryInfo>>((ref) => ref.watch(planRepoProvider).watchEntries());
+final planMembersProvider = StreamProvider<List<PlanMemberInfo>>((ref) => ref.watch(planRepoProvider).watchMembers());
 final goalContributionsProvider = StreamProvider<List<GoalContributionInfo>>((ref) => ref.watch(goalRepoProvider).watchContributions());
 final eventsProvider = StreamProvider<List<EventInfo>>((ref) => ref.watch(eventRepoProvider).watchAll());
 final eventItemsProvider = StreamProvider<List<EventItemInfo>>((ref) => ref.watch(eventRepoProvider).watchAllItems());

@@ -390,3 +390,205 @@ class GoalContributionInfo {
   final DateTime date;
   final String? note;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Plans (loans now; circles and coops later)
+// ---------------------------------------------------------------------------------------------
+
+abstract class PlanRepository {
+  /// Oldest first.
+  Stream<List<PlanInfo>> watchAll();
+
+  /// Every step of every plan, by plan then position.
+  Stream<List<PlanEntryInfo>> watchEntries();
+
+  /// Creates the loan, its account and its schedule; returns the plan id. For a new loan this also
+  /// posts the release of the money, see [LoanDraft.existing].
+  Future<int> createLoan(LoanDraft draft);
+
+  /// Everyone in the circles you run.
+  Stream<List<PlanMemberInfo>> watchMembers();
+
+  /// Creates a savings circle, its account and its rounds; returns the plan id.
+  Future<int> createCircle(CircleDraft draft);
+
+  /// Circle you run: a member's payment for a round arrived in cash, nothing to post.
+  Future<void> markMemberPaid(int entryId, {required DateTime date});
+
+  /// Circle you run: the member did not pay, so you put the money in from [accountId]. They now owe you.
+  Future<void> coverMember(int entryId, {required int accountId, required DateTime date});
+
+  /// Circle you run: a member you covered pays you back into [accountId].
+  Future<void> repayMember(int entryId, {required int accountId, required DateTime date});
+
+  /// Creates a coop membership and its account; returns the plan id.
+  Future<int> createCoop(CoopDraft draft);
+
+  /// Coop: puts [amount] into [bucket] (a [PlanBucket]) from [accountId].
+  Future<void> coopDeposit(int planId, {required int amount, required int bucket, required int accountId, required DateTime date});
+
+  /// Coop: takes [amount] out of [bucket] into [accountId]. Capped at what the bucket holds.
+  Future<void> coopWithdraw(int planId, {required int amount, required int bucket, required int accountId, required DateTime date});
+
+  /// Coop: a dividend or patronage refund. [bucket] is where it goes: share capital or savings (it
+  /// stays in the coop, [accountId] is ignored) or [PlanBucket.paidOut] (it lands in [accountId]).
+  Future<void> coopDividend(int planId, {required int amount, required int bucket, int? accountId, required DateTime date});
+
+  /// Coop: leaves out a regular contribution that is due, without paying it.
+  Future<void> skipEntry(int entryId);
+
+  /// Name, lender or borrower, note, icon and colour. The schedule is not changed.
+  Future<void> updateDetails(int id, {required String name, String? counterparty, String? note, required int iconIndex, required int colorValue});
+
+  /// Posts the step as real transactions between [accountId] (your own account) and the plan's
+  /// account, and marks it paid. Does nothing if it is already paid.
+  Future<void> payEntry(int entryId, {required int accountId, required DateTime date});
+
+  /// Takes back a paid step (or a covered or repaid member round): its transactions are deleted and
+  /// it goes back one stage.
+  Future<void> undoEntry(int entryId);
+
+  /// Pays [amount] of principal early. It comes off the end of the schedule, so the loan finishes
+  /// sooner; steps that are no longer needed are removed. Capped at what is still owed.
+  Future<void> payExtra(int planId, {required int amount, required int accountId, required DateTime date});
+
+  /// Pays the next [count] unpaid instalments now (all of them settles the loan). [rebate] is interest
+  /// the lender waives for paying early: it is taken off the interest you pay (or receive), spread over
+  /// those instalments, and capped at their interest. The instalments are paid as scheduled otherwise.
+  Future<void> payAhead(int planId, {required int count, required int rebate, required int accountId, required DateTime date});
+
+  /// Deletes the plan and its schedule. Its account and every transaction stay.
+  Future<void> delete(int id);
+}
+
+/// A loan to create. [existing] = a loan that is already running: nothing is posted, the first
+/// [paidCount] steps are marked paid, and the account starts at what is still owed.
+class LoanDraft {
+  LoanDraft({
+    required this.kind, required this.name, required this.principal, required this.terms,
+    required this.frequency, required this.firstDueDate,
+    this.interestType = InterestType.none, this.annualRate = 0, this.upfrontFee = 0,
+    this.counterparty, this.note, this.iconIndex = 0, this.colorValue = 0xFF2EC4B6,
+    this.existing = false, this.paidCount = 0, this.releaseAccountId, this.releaseDate,
+    this.capitalBuildUp = 0, this.coopPlanId, this.adoptAccountId,
+  }) : assert(kind == PlanKind.loanBorrowed || kind == PlanKind.loanLent);
+  final PlanKind kind;
+  final String name;
+  final String? counterparty, note;
+  final int principal, terms, upfrontFee, iconIndex, colorValue;
+  final InterestType interestType;
+  final double annualRate;
+  final PlanFrequency frequency;
+  final DateTime firstDueDate;
+  final bool existing;
+  final int paidCount;
+
+  /// A loan from a coop: part of the proceeds goes to the coop plan [coopPlanId] as share capital
+  /// instead of to you (a "capital build-up" deduction). New borrowed loans only.
+  final int capitalBuildUp;
+  final int? coopPlanId;
+
+  /// Set up an account you already have (a loan from before plans existed) as this plan, instead of
+  /// making a new one. Its balance and transactions are left alone and nothing is posted: the loan
+  /// counts as already running, with [paidCount] instalments done. Not for loans from a coop.
+  final int? adoptAccountId;
+
+  /// New loans only: your account the money goes into (borrowed) or comes out of (lent), and when.
+  final int? releaseAccountId;
+  final DateTime? releaseDate;
+}
+
+/// A savings circle (paluwagan) to create. [members] people, one round each; [myTurn] is the round
+/// you take the pot. [memberNames] (circle you run) maps the other rounds to the member's name.
+/// [existing] = already running: nothing is posted, the first [doneRounds] rounds count as done.
+class CircleDraft {
+  CircleDraft({
+    required this.name, required this.members, required this.contribution, required this.frequency,
+    required this.firstDate, required this.myTurn,
+    this.receiverPays = true, this.isOrganiser = false, this.memberNames = const {},
+    this.organiser, this.note, this.iconIndex = 11, this.colorValue = 0xFF2EC4B6,
+    this.existing = false, this.doneRounds = 0,
+  });
+  final String name;
+  final int members, contribution, myTurn, iconIndex, colorValue, doneRounds;
+  final PlanFrequency frequency;
+  final DateTime firstDate;
+  final bool receiverPays, isOrganiser, existing;
+  final Map<int, String> memberNames; // round -> name
+  final String? organiser, note;
+}
+
+/// A coop membership to create. A regular contribution is optional ([contribution] 0 = none); what you
+/// already hold is entered as [openingShare] and [openingSavings] and posts nothing.
+class CoopDraft {
+  CoopDraft({
+    required this.name, this.coopName, this.contribution = 0, this.contributionBucket = PlanBucket.shareCapital,
+    this.frequency = PlanFrequency.monthly, this.firstDate, this.openingShare = 0, this.openingSavings = 0,
+    this.note, this.iconIndex = 10, this.colorValue = 0xFF2EC4B6,
+  });
+  final String name;
+  final String? coopName, note;
+  final int contribution, contributionBucket, openingShare, openingSavings, iconIndex, colorValue;
+  final PlanFrequency frequency;
+  final DateTime? firstDate;
+}
+
+class PlanMemberInfo {
+  const PlanMemberInfo({required this.id, required this.planId, required this.name, required this.turn});
+  final int id, planId, turn;
+  final String name;
+}
+
+class PlanInfo {
+  const PlanInfo({
+    required this.id, required this.kind, required this.name, required this.principal,
+    required this.interestType, required this.annualRate, required this.termCount,
+    required this.frequency, required this.startDate, required this.upfrontFee,
+    required this.iconIndex, required this.colorValue, required this.createdAt,
+    this.accountId, this.counterparty, this.note,
+    this.contribution = 0, this.myTurn = 0, this.isOrganiser = false, this.receiverPays = true,
+    this.contributionBucket = 0,
+  });
+  final int id, principal, termCount, upfrontFee, iconIndex, colorValue;
+
+  /// Circles only; see [CircleDraft]. [termCount] is the number of members.
+  final int contribution, myTurn;
+  final bool isOrganiser, receiverPays;
+
+  /// Coops: the [PlanBucket] the regular contribution goes to.
+  final int contributionBucket;
+  final PlanKind kind;
+  final String name;
+  final String? counterparty, note;
+  final int? accountId;
+  final InterestType interestType;
+  final double annualRate;
+  final PlanFrequency frequency;
+  final DateTime startDate, createdAt;
+
+  bool get isLoan => kind == PlanKind.loanBorrowed || kind == PlanKind.loanLent;
+  bool get isCircle => kind == PlanKind.circle;
+  bool get isCoop => kind == PlanKind.coop;
+}
+
+class PlanEntryInfo {
+  const PlanEntryInfo({
+    required this.id, required this.planId, required this.seq, required this.kind,
+    required this.dueDate, required this.amount, required this.principalPart,
+    required this.interestPart, required this.paid, this.paidDate, this.transactionId,
+    this.memberId, this.covered = false, this.bucket = 0,
+  });
+
+  /// Circle you run: the member this step is about, and whether you covered their share.
+  final int? memberId;
+  final bool covered;
+
+  /// Coops: the [PlanBucket] this step is for.
+  final int bucket;
+  final int id, planId, seq, amount, principalPart, interestPart;
+  final PlanEntryKind kind;
+  final DateTime dueDate;
+  final bool paid;
+  final DateTime? paidDate;
+  final int? transactionId;
+}
