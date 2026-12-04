@@ -7,7 +7,7 @@ import 'package:wais/features/tour/tour_targets.dart';
 
 import 'helpers/app_harness.dart';
 
-const total = 32; // steps in the tour
+const total = 33; // steps in the tour
 
 Finder get card => find.byKey(const Key('tour-card'));
 Finder cardText(String text) =>
@@ -156,6 +156,7 @@ void main() {
       );
       await nextTo(tester, 'Event budgets');
       await nextTo(tester, 'Savings goals');
+      await nextTo(tester, 'Loans, coops and circles');
       await nextTo(tester, 'Milestones');
       await nextTo(tester, 'Back up your data');
       await nextTo(tester, 'Passcode');

@@ -175,6 +175,11 @@ void main() {
             '/more/account-groups',
             '/more/categories/expense',
             '/more/categories/income',
+            '/plans',
+            '/plans/new-loan?kind=borrowed',
+            '/plans/new-loan?kind=lent',
+            '/plans/new-circle',
+            '/plans/new-coop',
           ]) {
             await go(path);
             await back();

@@ -3613,7 +3613,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_export_body.
   ///
   /// In en, this message translates to:
-  /// **'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.'**
+  /// **'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note. A month gets its own day-by-day and category sheets, a year or all time adds the comparisons, and your plans are included.'**
   String get tour_export_body;
 
   /// No description provided for @tour_openStats_title.
@@ -3673,7 +3673,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_accountsAdd_body.
   ///
   /// In en, this message translates to:
-  /// **'Add cash, bank, e-wallet, card or loan accounts.'**
+  /// **'Add cash, bank, e-wallet or card accounts. Loans, coops and paluwagan are set up as plans instead: use New plan on this form, or Plans under More.'**
   String get tour_accountsAdd_body;
 
   /// No description provided for @tour_accountsEdit_title.
@@ -3759,6 +3759,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set money aside for something you want.'**
   String get tour_goals_body;
+
+  /// No description provided for @tour_plans_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans, coops and circles'**
+  String get tour_plans_title;
+
+  /// No description provided for @tour_plans_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a loan, a coop or a paluwagan as a plan. It gets a schedule, due-date reminders, pay-ahead with rebates and its own account, so you do not have to enter it by hand.'**
+  String get tour_plans_body;
 
   /// No description provided for @tour_milestones_title.
   ///
@@ -4894,6 +4906,144 @@ abstract class AppLocalizations {
   /// **'Insights'**
   String get xl_sheetInsights;
 
+  /// No description provided for @xl_sheetByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by Category'**
+  String get xl_sheetByCategory;
+
+  /// No description provided for @xl_sheetDayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by Day'**
+  String get xl_sheetDayByDay;
+
+  /// No description provided for @xl_dByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the month\'s money went, with last month beside it.'**
+  String get xl_dByCategory;
+
+  /// No description provided for @xl_dDayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day of the month: what came in, what went out and the running total.'**
+  String get xl_dDayByDay;
+
+  /// No description provided for @xl_dBudgetMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets against what you spent this month.'**
+  String get xl_dBudgetMonth;
+
+  /// No description provided for @xl_catTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by Category'**
+  String get xl_catTitle;
+
+  /// No description provided for @xl_catHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending and income by category for this month. Last month comes from your full history.'**
+  String get xl_catHelp;
+
+  /// No description provided for @xl_catSpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get xl_catSpendTitle;
+
+  /// No description provided for @xl_catIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income by category'**
+  String get xl_catIncomeTitle;
+
+  /// No description provided for @xl_prevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get xl_prevMonth;
+
+  /// No description provided for @xl_dayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by Day'**
+  String get xl_dayTitle;
+
+  /// No description provided for @xl_dayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One row for each day of the month. The chart shows how much was spent each day.'**
+  String get xl_dayHelp;
+
+  /// No description provided for @xl_kpiAvgDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average a day'**
+  String get xl_kpiAvgDay;
+
+  /// No description provided for @xl_subAvgDay.
+  ///
+  /// In en, this message translates to:
+  /// **'spent per day so far'**
+  String get xl_subAvgDay;
+
+  /// No description provided for @xl_kpiBiggestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest day'**
+  String get xl_kpiBiggestDay;
+
+  /// No description provided for @xl_vs.
+  ///
+  /// In en, this message translates to:
+  /// **'vs'**
+  String get xl_vs;
+
+  /// No description provided for @xl_chartDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by day'**
+  String get xl_chartDaily;
+
+  /// No description provided for @xl_ovPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get xl_ovPlans;
+
+  /// No description provided for @xl_ovPlanOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get xl_ovPlanOwe;
+
+  /// No description provided for @xl_ovPlanOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get xl_ovPlanOwed;
+
+  /// No description provided for @xl_ovPlanCoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Held in coops'**
+  String get xl_ovPlanCoop;
+
+  /// No description provided for @xl_ovPlanDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due within 30 days'**
+  String get xl_ovPlanDue;
+
+  /// No description provided for @xl_abMonthOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This workbook covers one month. For trends across months and years, export a year or all time.'**
+  String get xl_abMonthOnly;
+
   /// No description provided for @xl_sheetDaily.
   ///
   /// In en, this message translates to:
@@ -5193,6 +5343,1320 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'found, added up per month'**
   String get xl_inFoundPerMonth;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansTitle;
+
+  /// No description provided for @plansHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans you pay or gave, and savings circles. Each plan keeps its own account and posts real transactions as you go, so your balances stay right.'**
+  String get plansHelp;
+
+  /// No description provided for @plansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans yet. Tap + to set one up.'**
+  String get plansEmpty;
+
+  /// No description provided for @plansCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None yet} =1{1 plan} other{{n} plans}}'**
+  String plansCount(int n);
+
+  /// No description provided for @newPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get newPlan;
+
+  /// No description provided for @planKindBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'A loan I\'m paying back'**
+  String get planKindBorrowed;
+
+  /// No description provided for @planKindBorrowedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I borrowed money and repay it in instalments: a bank, lending app, family, or a loan from my coop.'**
+  String get planKindBorrowedHint;
+
+  /// No description provided for @planKindLent.
+  ///
+  /// In en, this message translates to:
+  /// **'A loan I gave'**
+  String get planKindLent;
+
+  /// No description provided for @planKindLentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone borrowed money from me and pays me back.'**
+  String get planKindLentHint;
+
+  /// No description provided for @loanNewBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'New loan'**
+  String get loanNewBorrowed;
+
+  /// No description provided for @loanNewLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan you gave'**
+  String get loanNewLent;
+
+  /// No description provided for @planName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get planName;
+
+  /// No description provided for @planNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please name this plan'**
+  String get planNameRequired;
+
+  /// No description provided for @planLenderOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Lender (optional)'**
+  String get planLenderOptional;
+
+  /// No description provided for @planBorrowerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrower (optional)'**
+  String get planBorrowerOptional;
+
+  /// No description provided for @planNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get planNote;
+
+  /// No description provided for @loanPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount'**
+  String get loanPrincipal;
+
+  /// No description provided for @loanAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero'**
+  String get loanAmountRequired;
+
+  /// No description provided for @loanInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get loanInterest;
+
+  /// No description provided for @interestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get interestNone;
+
+  /// No description provided for @interestFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get interestFlat;
+
+  /// No description provided for @interestReducing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reducing'**
+  String get interestReducing;
+
+  /// No description provided for @interestFlatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat: the rate is charged on the original amount for every year of the loan.'**
+  String get interestFlatHelp;
+
+  /// No description provided for @interestReducingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reducing: the rate is charged on what is still owed.'**
+  String get interestReducingHelp;
+
+  /// No description provided for @loanRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest rate (% a year)'**
+  String get loanRate;
+
+  /// No description provided for @loanRateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate above zero'**
+  String get loanRateRequired;
+
+  /// No description provided for @loanTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of payments'**
+  String get loanTerms;
+
+  /// No description provided for @loanTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 600'**
+  String get loanTermsRequired;
+
+  /// No description provided for @loanFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment every'**
+  String get loanFrequency;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get freqWeekly;
+
+  /// No description provided for @freqBiweekly.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks'**
+  String get freqBiweekly;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get freqMonthly;
+
+  /// No description provided for @loanFirstDue.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment date'**
+  String get loanFirstDue;
+
+  /// No description provided for @loanUpfrontFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees taken from the loan (optional)'**
+  String get loanUpfrontFee;
+
+  /// No description provided for @loanFeeTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees must be less than the loan'**
+  String get loanFeeTooBig;
+
+  /// No description provided for @loanAlreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'This loan is already running'**
+  String get loanAlreadyRunning;
+
+  /// No description provided for @loanAlreadyRunningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is posted. Say how many payments you have already made and we carry on from there.'**
+  String get loanAlreadyRunningHelp;
+
+  /// No description provided for @loanPaidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already made'**
+  String get loanPaidSoFar;
+
+  /// No description provided for @loanPaidSoFarInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be less than the number of payments'**
+  String get loanPaidSoFarInvalid;
+
+  /// No description provided for @loanReceivedInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Money was received into'**
+  String get loanReceivedInto;
+
+  /// No description provided for @loanPaidOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Money was paid out of'**
+  String get loanPaidOutOf;
+
+  /// No description provided for @loanChooseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get loanChooseAccount;
+
+  /// No description provided for @loanAccountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get loanAccountRequired;
+
+  /// No description provided for @loanReleaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get loanReleaseDate;
+
+  /// No description provided for @loanPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{payment} a payment · {interest} interest in total'**
+  String loanPreview(String payment, String interest);
+
+  /// No description provided for @loanPreviewNoInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'{payment} a payment · no interest'**
+  String loanPreviewNoInterest(String payment);
+
+  /// No description provided for @loanAccountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new account with this name keeps the balance.'**
+  String get loanAccountNote;
+
+  /// No description provided for @planOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed'**
+  String get planOwed;
+
+  /// No description provided for @planOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed to you'**
+  String get planOwedToYou;
+
+  /// No description provided for @planPaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {total} payments'**
+  String planPaidOf(int paid, int total);
+
+  /// No description provided for @planNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date} · {amount}'**
+  String planNextDue(String date, String amount);
+
+  /// No description provided for @planAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully paid'**
+  String get planAllPaid;
+
+  /// No description provided for @planTotalInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest {amount}'**
+  String planTotalInterest(String amount);
+
+  /// No description provided for @planSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get planSchedule;
+
+  /// No description provided for @planPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get planPay;
+
+  /// No description provided for @planReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get planReceive;
+
+  /// No description provided for @planPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date}'**
+  String planPaidOn(String date);
+
+  /// No description provided for @planOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get planOverdue;
+
+  /// No description provided for @planPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment {n}'**
+  String planPayTitle(int n);
+
+  /// No description provided for @planPayFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from'**
+  String get planPayFrom;
+
+  /// No description provided for @planReceiveInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive into'**
+  String get planReceiveInto;
+
+  /// No description provided for @planSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{principal} principal + {interest} interest'**
+  String planSplit(String principal, String interest);
+
+  /// No description provided for @planUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo payment'**
+  String get planUndo;
+
+  /// No description provided for @planUndoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The transactions it posted will be deleted and the payment will be due again.'**
+  String get planUndoBody;
+
+  /// No description provided for @plansGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansGroup;
+
+  /// No description provided for @accountPlanSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan in need to setup'**
+  String get accountPlanSetup;
+
+  /// No description provided for @accountPlanSetupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This account was set up the old way, as a loan or insurance account. It still works. Set the loan up under More > Plans so it gets a schedule and reminders.'**
+  String get accountPlanSetupHelp;
+
+  /// No description provided for @accountPlanManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This account belongs to a plan. Open the plan to change or delete it.'**
+  String get accountPlanManaged;
+
+  /// No description provided for @planViewTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'View transactions'**
+  String get planViewTransactions;
+
+  /// No description provided for @xl_acPlanStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get xl_acPlanStatus;
+
+  /// No description provided for @xl_acPlanNeedsSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan in need to setup'**
+  String get xl_acPlanNeedsSetup;
+
+  /// No description provided for @accountPlanSetupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up as plan'**
+  String get accountPlanSetupAction;
+
+  /// No description provided for @loanAdoptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up as plan'**
+  String get loanAdoptTitle;
+
+  /// No description provided for @loanAdoptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking {account}. Its balance and transactions stay as they are and nothing new is posted. Enter the loan\'s original terms and how many payments are already made.'**
+  String loanAdoptNote(String account);
+
+  /// No description provided for @loanAdoptBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'On the account now: {amount}'**
+  String loanAdoptBalance(String amount);
+
+  /// No description provided for @loanAdoptMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'These terms leave {schedule} still to pay, but the account shows {account}. Check the amount, the number of payments and how many are made, or carry on if the difference is expected.'**
+  String loanAdoptMismatch(String schedule, String account);
+
+  /// No description provided for @accountPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A loan, coop or paluwagan? Set it up as a plan: it gets a schedule, reminders and its own account.'**
+  String get accountPlanHint;
+
+  /// No description provided for @planAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay ahead or settle'**
+  String get planAhead;
+
+  /// No description provided for @planAheadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay ahead'**
+  String get planAheadTitle;
+
+  /// No description provided for @planAheadHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How many instalments?'**
+  String get planAheadHow;
+
+  /// No description provided for @planAheadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String planAheadCount(int count);
+
+  /// No description provided for @planAheadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay it all off'**
+  String get planAheadAll;
+
+  /// No description provided for @planAheadScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'As scheduled'**
+  String get planAheadScheduled;
+
+  /// No description provided for @planAheadRebate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebate (interest waived)'**
+  String get planAheadRebate;
+
+  /// No description provided for @planAheadRebateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Some lenders take interest off when you pay early. Enter what yours agreed to, or leave it empty if there is none. It is their figure, so check it with them.'**
+  String get planAheadRebateHelp;
+
+  /// No description provided for @planAheadSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Unearned interest: {amount}'**
+  String planAheadSuggest(String amount);
+
+  /// No description provided for @planAheadRebateTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than the interest on these instalments'**
+  String get planAheadRebateTooMuch;
+
+  /// No description provided for @planAheadPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay'**
+  String get planAheadPay;
+
+  /// No description provided for @planAheadReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'You receive'**
+  String get planAheadReceive;
+
+  /// No description provided for @planAheadSettles.
+  ///
+  /// In en, this message translates to:
+  /// **'This settles the loan.'**
+  String get planAheadSettles;
+
+  /// No description provided for @planPaidOnRebate.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date} · rebate {amount}'**
+  String planPaidOnRebate(String date, String amount);
+
+  /// No description provided for @planExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay extra'**
+  String get planExtra;
+
+  /// No description provided for @planExtraHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An extra payment shortens the loan from the end of the schedule.'**
+  String get planExtraHelp;
+
+  /// No description provided for @planExtraTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than the principal still owed'**
+  String get planExtraTooMuch;
+
+  /// No description provided for @planExtraEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra payment'**
+  String get planExtraEntry;
+
+  /// No description provided for @planDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get planDelete;
+
+  /// No description provided for @planDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” and its schedule will be deleted. Its account and all transactions stay.'**
+  String planDeleteBody(String name);
+
+  /// No description provided for @planEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get planEdit;
+
+  /// No description provided for @planAccountIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {name}'**
+  String planAccountIs(String name);
+
+  /// No description provided for @planKindCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'A savings circle (paluwagan)'**
+  String get planKindCircle;
+
+  /// No description provided for @planKindCircleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A group where everyone pays in each round and one member takes the whole pot in turn.'**
+  String get planKindCircleHint;
+
+  /// No description provided for @circleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New savings circle'**
+  String get circleNew;
+
+  /// No description provided for @circleOrganiserOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser (optional)'**
+  String get circleOrganiserOptional;
+
+  /// No description provided for @circleRunIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I run this circle'**
+  String get circleRunIt;
+
+  /// No description provided for @circleRunItHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of what each member has paid you, and cover a short member when needed.'**
+  String get circleRunItHelp;
+
+  /// No description provided for @circleMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of members'**
+  String get circleMembers;
+
+  /// No description provided for @circleMembersInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 2 to 60'**
+  String get circleMembersInvalid;
+
+  /// No description provided for @circleContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member pays per round'**
+  String get circleContribution;
+
+  /// No description provided for @circleMyTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn (round number)'**
+  String get circleMyTurn;
+
+  /// No description provided for @circleMyTurnInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be between 1 and the number of members'**
+  String get circleMyTurnInvalid;
+
+  /// No description provided for @circleFirstRound.
+  ///
+  /// In en, this message translates to:
+  /// **'First round date'**
+  String get circleFirstRound;
+
+  /// No description provided for @circleReceiverPays.
+  ///
+  /// In en, this message translates to:
+  /// **'The member receiving also pays that round'**
+  String get circleReceiverPays;
+
+  /// No description provided for @circlePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'The pot is {pot}. You pay {pay} in all.'**
+  String circlePreview(String pot, String pay);
+
+  /// No description provided for @circleMemberNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Other members (optional)'**
+  String get circleMemberNames;
+
+  /// No description provided for @circleMemberRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n}: member name'**
+  String circleMemberRound(int n);
+
+  /// No description provided for @circleAlreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'This circle has already started'**
+  String get circleAlreadyRunning;
+
+  /// No description provided for @circleAlreadyRunningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is posted. Say how many rounds are done and we carry on from there.'**
+  String get circleAlreadyRunningHelp;
+
+  /// No description provided for @circleRoundsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds already done'**
+  String get circleRoundsDone;
+
+  /// No description provided for @circleRoundsDoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be less than the number of members'**
+  String get circleRoundsDoneInvalid;
+
+  /// No description provided for @circleStillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay in'**
+  String get circleStillToPay;
+
+  /// No description provided for @circleRoundsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {total} contributions paid'**
+  String circleRoundsPaid(int paid, int total);
+
+  /// No description provided for @circlePotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pot: {amount} on {date}'**
+  String circlePotOn(String amount, String date);
+
+  /// No description provided for @circlePotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'You received the pot of {amount}'**
+  String circlePotReceived(String amount);
+
+  /// No description provided for @circlePutIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve put in {amount} so far'**
+  String circlePutIn(String amount);
+
+  /// No description provided for @circleAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'You are {amount} ahead: you\'ve had the pot and still owe the later rounds'**
+  String circleAhead(String amount);
+
+  /// No description provided for @circleMembersOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'Members owe you {amount}'**
+  String circleMembersOwe(String amount);
+
+  /// No description provided for @circleRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n}'**
+  String circleRound(int n);
+
+  /// No description provided for @circleYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get circleYourTurn;
+
+  /// No description provided for @circleReceiverIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver: {name}'**
+  String circleReceiverIs(String name);
+
+  /// No description provided for @circleYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get circleYou;
+
+  /// No description provided for @circleYourContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contribution'**
+  String get circleYourContribution;
+
+  /// No description provided for @circleReceivePot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pot'**
+  String get circleReceivePot;
+
+  /// No description provided for @circleMemberPaidCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get circleMemberPaidCash;
+
+  /// No description provided for @circleMemberCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by you'**
+  String get circleMemberCovered;
+
+  /// No description provided for @circleMemberWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get circleMemberWaiting;
+
+  /// No description provided for @circleMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid me'**
+  String get circleMarkPaid;
+
+  /// No description provided for @circleCover.
+  ///
+  /// In en, this message translates to:
+  /// **'I covered it'**
+  String get circleCover;
+
+  /// No description provided for @circlePaidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid me back'**
+  String get circlePaidBack;
+
+  /// No description provided for @circleUndoCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get circleUndoCover;
+
+  /// No description provided for @circleCoverFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover from'**
+  String get circleCoverFrom;
+
+  /// No description provided for @circleRepayInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back into'**
+  String get circleRepayInto;
+
+  /// No description provided for @circleMemberUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get circleMemberUndo;
+
+  /// No description provided for @planOrganiserOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser (optional)'**
+  String get planOrganiserOptional;
+
+  /// No description provided for @planKindCoop.
+  ///
+  /// In en, this message translates to:
+  /// **'My coop membership'**
+  String get planKindCoop;
+
+  /// No description provided for @planKindCoopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep share capital or savings in a cooperative: deposits, withdrawals and dividends. (A loan from the coop goes under “A loan I\'m paying back”.)'**
+  String get planKindCoopHint;
+
+  /// No description provided for @coopNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New coop membership'**
+  String get coopNew;
+
+  /// No description provided for @coopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Coop name (optional)'**
+  String get coopName;
+
+  /// No description provided for @coopRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular contribution (optional)'**
+  String get coopRegular;
+
+  /// No description provided for @coopRegularHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if you only deposit now and then.'**
+  String get coopRegularHelp;
+
+  /// No description provided for @coopGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to'**
+  String get coopGoesTo;
+
+  /// No description provided for @bucketShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share capital'**
+  String get bucketShare;
+
+  /// No description provided for @bucketSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get bucketSavings;
+
+  /// No description provided for @bucketPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to my account'**
+  String get bucketPaidOut;
+
+  /// No description provided for @coopFirstDue.
+  ///
+  /// In en, this message translates to:
+  /// **'First contribution date'**
+  String get coopFirstDue;
+
+  /// No description provided for @coopOpeningShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share capital you already hold'**
+  String get coopOpeningShare;
+
+  /// No description provided for @coopOpeningSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings you already hold'**
+  String get coopOpeningSavings;
+
+  /// No description provided for @coopOpeningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'These become your starting balance. Nothing is posted.'**
+  String get coopOpeningHelp;
+
+  /// No description provided for @coopTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'In the coop'**
+  String get coopTotal;
+
+  /// No description provided for @coopSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Share capital {share} · Savings {savings}'**
+  String coopSplit(String share, String savings);
+
+  /// No description provided for @coopDividendsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividends received: {amount}'**
+  String coopDividendsTotal(String amount);
+
+  /// No description provided for @coopDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get coopDeposit;
+
+  /// No description provided for @coopWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get coopWithdraw;
+
+  /// No description provided for @coopDividend.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividend'**
+  String get coopDividend;
+
+  /// No description provided for @coopUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular contributions'**
+  String get coopUpcoming;
+
+  /// No description provided for @coopHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get coopHistory;
+
+  /// No description provided for @coopHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get coopHistoryEmpty;
+
+  /// No description provided for @coopSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this one'**
+  String get coopSkip;
+
+  /// No description provided for @coopContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution'**
+  String get coopContribution;
+
+  /// No description provided for @coopDepositEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get coopDepositEntry;
+
+  /// No description provided for @coopWithdrawalEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal'**
+  String get coopWithdrawalEntry;
+
+  /// No description provided for @coopDividendEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividend'**
+  String get coopDividendEntry;
+
+  /// No description provided for @coopDividendPaidOutEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividend, paid to you'**
+  String get coopDividendPaidOutEntry;
+
+  /// No description provided for @coopOpeningEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance'**
+  String get coopOpeningEntry;
+
+  /// No description provided for @coopTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than {name} holds ({amount})'**
+  String coopTooMuch(String name, String amount);
+
+  /// No description provided for @coopDepositFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit from'**
+  String get coopDepositFrom;
+
+  /// No description provided for @coopWithdrawInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw into'**
+  String get coopWithdrawInto;
+
+  /// No description provided for @coopDividendInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid into'**
+  String get coopDividendInto;
+
+  /// No description provided for @coopWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one'**
+  String get coopWhich;
+
+  /// No description provided for @loanCoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan from a coop (optional)'**
+  String get loanCoop;
+
+  /// No description provided for @loanCoopNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not from a coop'**
+  String get loanCoopNone;
+
+  /// No description provided for @loanBuildUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Capital build-up taken from the loan'**
+  String get loanBuildUp;
+
+  /// No description provided for @loanBuildUpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This part goes to your share capital in the coop instead of to you.'**
+  String get loanBuildUpHelp;
+
+  /// No description provided for @loanBuildUpTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and build-up must be less than the loan'**
+  String get loanBuildUpTooBig;
+
+  /// No description provided for @planSectionLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowing and lending'**
+  String get planSectionLoans;
+
+  /// No description provided for @planSectionSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving with others'**
+  String get planSectionSaving;
+
+  /// No description provided for @planTagBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan I owe'**
+  String get planTagBorrowed;
+
+  /// No description provided for @planTagLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan I gave'**
+  String get planTagLent;
+
+  /// No description provided for @planTagCoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Coop'**
+  String get planTagCoop;
+
+  /// No description provided for @planTagCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get planTagCircle;
+
+  /// No description provided for @planRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan reminders'**
+  String get planRemindersTitle;
+
+  /// No description provided for @planRemindersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification before a loan payment, a circle round, your pot or a coop contribution is due.'**
+  String get planRemindersIntro;
+
+  /// No description provided for @planRemindersEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me about plans'**
+  String get planRemindersEnable;
+
+  /// No description provided for @planRemindersWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get planRemindersWhen;
+
+  /// No description provided for @planRemindersTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get planRemindersTime;
+
+  /// No description provided for @planRemindersOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get planRemindersOnDay;
+
+  /// No description provided for @planRemindersDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day before} other{{n} days before}}'**
+  String planRemindersDaysBefore(int n);
+
+  /// No description provided for @planRemindersWhenPick.
+  ///
+  /// In en, this message translates to:
+  /// **'When should we remind you?'**
+  String get planRemindersWhenPick;
+
+  /// No description provided for @planRemindersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to remind you about yet. Set up a plan first.'**
+  String get planRemindersEmpty;
+
+  /// No description provided for @planRemindersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get planRemindersTooltip;
+
+  /// No description provided for @planNotifPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: payment due'**
+  String planNotifPay(String name);
+
+  /// No description provided for @planNotifExpect.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: payment expected'**
+  String planNotifExpect(String name);
+
+  /// No description provided for @planNotifPot.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: your pot is due'**
+  String planNotifPot(String name);
+
+  /// No description provided for @planNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · due {date}'**
+  String planNotifBody(String amount, String date);
+
+  /// No description provided for @planNotifBodyOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · was due {date}'**
+  String planNotifBodyOverdue(String amount, String date);
+
+  /// No description provided for @xl_sheetPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get xl_sheetPlans;
+
+  /// No description provided for @xl_dPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans, savings circles and coops, with what is paid and what is still to come.'**
+  String get xl_dPlans;
+
+  /// No description provided for @xl_plTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get xl_plTitle;
+
+  /// No description provided for @xl_planName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get xl_planName;
+
+  /// No description provided for @xl_planType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get xl_planType;
+
+  /// No description provided for @xl_planWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get xl_planWith;
+
+  /// No description provided for @xl_planAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get xl_planAmount;
+
+  /// No description provided for @xl_planPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get xl_planPaid;
+
+  /// No description provided for @xl_planToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get xl_planToPay;
+
+  /// No description provided for @xl_planNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due'**
+  String get xl_planNextDue;
+
+  /// No description provided for @xl_planNextAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Next amount'**
+  String get xl_planNextAmount;
+
+  /// No description provided for @xl_planTypeBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan I owe (amount = loan)'**
+  String get xl_planTypeBorrowed;
+
+  /// No description provided for @xl_planTypeLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan I gave (amount = loan)'**
+  String get xl_planTypeLent;
+
+  /// No description provided for @xl_planTypeCoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Coop (amount = in the coop now)'**
+  String get xl_planTypeCoop;
+
+  /// No description provided for @xl_planTypeCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle (amount = the pot)'**
+  String get xl_planTypeCircle;
 }
 
 class _AppLocalizationsDelegate

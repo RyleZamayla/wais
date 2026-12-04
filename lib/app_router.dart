@@ -13,6 +13,13 @@ import 'features/milestones/milestones_screen.dart';
 import 'features/goals/goal_detail_screen.dart';
 import 'features/goals/goal_form_screen.dart';
 import 'features/goals/goals_screen.dart';
+import 'features/plans/circle_form_screen.dart';
+import 'features/plans/coop_form_screen.dart';
+import 'features/plans/loan_form_screen.dart';
+import 'features/plans/plan_detail_screen.dart';
+import 'features/plans/plan_edit_screen.dart';
+import 'features/plans/plan_reminders_screen.dart';
+import 'features/plans/plans_screen.dart';
 import 'features/events/event_detail_screen.dart';
 import 'features/events/event_form_screen.dart';
 import 'features/events/events_screen.dart';
@@ -84,6 +91,20 @@ GoRouter createAppRouter() => GoRouter(
     GoRoute(path: '/goals/new', builder: (c, s) => const GoalFormScreen()),
     GoRoute(path: '/goals/:id', builder: (c, s) => GoalDetailScreen(goalId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/goals/:id/edit', builder: (c, s) => GoalFormScreen(goalId: int.parse(s.pathParameters['id']!))),
+    // Plans (loans, circles). '/plans/new-...' must precede '/plans/:id'.
+    GoRoute(path: '/plans', builder: (c, s) => const PlansScreen()),
+    GoRoute(
+      path: '/plans/new-loan',
+      builder: (c, s) => LoanFormScreen(
+        kind: s.uri.queryParameters['kind'] == 'lent' ? PlanKind.loanLent : PlanKind.loanBorrowed,
+        adoptAccountId: int.tryParse(s.uri.queryParameters['adopt'] ?? ''),
+      ),
+    ),
+    GoRoute(path: '/plans/reminders', builder: (c, s) => const PlanRemindersScreen()),
+    GoRoute(path: '/plans/new-circle', builder: (c, s) => const CircleFormScreen()),
+    GoRoute(path: '/plans/new-coop', builder: (c, s) => const CoopFormScreen()),
+    GoRoute(path: '/plans/:id', builder: (c, s) => PlanDetailScreen(planId: int.parse(s.pathParameters['id']!))),
+    GoRoute(path: '/plans/:id/edit', builder: (c, s) => PlanEditScreen(planId: int.parse(s.pathParameters['id']!))),
     // Full-screen routes (no bottom bar). '/accounts/add' must precede '/accounts/:id'.
     GoRoute(path: '/accounts/add', builder: (c, s) => const AccountFormScreen()),
     GoRoute(path: '/accounts/:id', builder: (c, s) => AccountDetailScreen(accountId: int.parse(s.pathParameters['id']!))),

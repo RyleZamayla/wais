@@ -74,6 +74,7 @@ class SettingsScreen extends ConsumerWidget {
         tile(Icons.price_check_outlined, l.budgetSetting, '/more/budget'),
         tile(Icons.celebration_outlined, l.eventsTitle, '/more/events', key: tourKey(TourTarget.moreEvents)),
         tile(Icons.savings_outlined, l.goalsTitle, '/goals', key: tourKey(TourTarget.moreGoals), subtitle: l.goalsCount(ref.watch(goalsProvider).value?.length ?? 0)),
+        tile(Icons.account_balance_outlined, l.plansTitle, '/plans', key: tourKey(TourTarget.morePlans), subtitle: l.plansCount(ref.watch(plansProvider).value?.length ?? 0)),
         ListTile(
           key: tourKey(TourTarget.moreMilestones),
           leading: Badge(isLabelVisible: unseen > 0, smallSize: 9, child: const Icon(Icons.emoji_events_outlined)),

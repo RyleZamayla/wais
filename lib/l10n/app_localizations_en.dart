@@ -2084,7 +2084,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_export_body =>
-      'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.';
+      'On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note. A month gets its own day-by-day and category sheets, a year or all time adds the comparisons, and your plans are included.';
 
   @override
   String get tour_openStats_title => 'Open Insights';
@@ -2117,7 +2117,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_accountsAdd_body =>
-      'Add cash, bank, e-wallet, card or loan accounts.';
+      'Add cash, bank, e-wallet or card accounts. Loans, coops and paluwagan are set up as plans instead: use New plan on this form, or Plans under More.';
 
   @override
   String get tour_accountsEdit_title => 'Rearrange';
@@ -2163,6 +2163,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_goals_body => 'Set money aside for something you want.';
+
+  @override
+  String get tour_plans_title => 'Loans, coops and circles';
+
+  @override
+  String get tour_plans_body =>
+      'Set up a loan, a coop or a paluwagan as a plan. It gets a schedule, due-date reminders, pay-ahead with rebates and its own account, so you do not have to enter it by hand.';
 
   @override
   String get tour_milestones_title => 'Milestones';
@@ -2795,6 +2802,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xl_sheetInsights => 'Insights';
 
   @override
+  String get xl_sheetByCategory => 'Spending by Category';
+
+  @override
+  String get xl_sheetDayByDay => 'Day by Day';
+
+  @override
+  String get xl_dByCategory =>
+      'Where the month\'s money went, with last month beside it.';
+
+  @override
+  String get xl_dDayByDay =>
+      'Each day of the month: what came in, what went out and the running total.';
+
+  @override
+  String get xl_dBudgetMonth => 'Budgets against what you spent this month.';
+
+  @override
+  String get xl_catTitle => 'Spending by Category';
+
+  @override
+  String get xl_catHelp =>
+      'Spending and income by category for this month. Last month comes from your full history.';
+
+  @override
+  String get xl_catSpendTitle => 'Spending by category';
+
+  @override
+  String get xl_catIncomeTitle => 'Income by category';
+
+  @override
+  String get xl_prevMonth => 'Last month';
+
+  @override
+  String get xl_dayTitle => 'Day by Day';
+
+  @override
+  String get xl_dayHelp =>
+      'One row for each day of the month. The chart shows how much was spent each day.';
+
+  @override
+  String get xl_kpiAvgDay => 'Average a day';
+
+  @override
+  String get xl_subAvgDay => 'spent per day so far';
+
+  @override
+  String get xl_kpiBiggestDay => 'Biggest day';
+
+  @override
+  String get xl_vs => 'vs';
+
+  @override
+  String get xl_chartDaily => 'Spending by day';
+
+  @override
+  String get xl_ovPlans => 'Plans';
+
+  @override
+  String get xl_ovPlanOwe => 'You owe';
+
+  @override
+  String get xl_ovPlanOwed => 'Owed to you';
+
+  @override
+  String get xl_ovPlanCoop => 'Held in coops';
+
+  @override
+  String get xl_ovPlanDue => 'Due within 30 days';
+
+  @override
+  String get xl_abMonthOnly =>
+      'This workbook covers one month. For trends across months and years, export a year or all time.';
+
+  @override
   String get xl_sheetDaily => 'Daily Map';
 
   @override
@@ -2947,4 +3028,778 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xl_inFoundPerMonth => 'found, added up per month';
+
+  @override
+  String get plansTitle => 'Plans';
+
+  @override
+  String get plansHelp =>
+      'Loans you pay or gave, and savings circles. Each plan keeps its own account and posts real transactions as you go, so your balances stay right.';
+
+  @override
+  String get plansEmpty => 'No plans yet. Tap + to set one up.';
+
+  @override
+  String plansCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n plans',
+      one: '1 plan',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newPlan => 'New plan';
+
+  @override
+  String get planKindBorrowed => 'A loan I\'m paying back';
+
+  @override
+  String get planKindBorrowedHint =>
+      'I borrowed money and repay it in instalments: a bank, lending app, family, or a loan from my coop.';
+
+  @override
+  String get planKindLent => 'A loan I gave';
+
+  @override
+  String get planKindLentHint =>
+      'Someone borrowed money from me and pays me back.';
+
+  @override
+  String get loanNewBorrowed => 'New loan';
+
+  @override
+  String get loanNewLent => 'Loan you gave';
+
+  @override
+  String get planName => 'Plan name';
+
+  @override
+  String get planNameRequired => 'Please name this plan';
+
+  @override
+  String get planLenderOptional => 'Lender (optional)';
+
+  @override
+  String get planBorrowerOptional => 'Borrower (optional)';
+
+  @override
+  String get planNote => 'Note (optional)';
+
+  @override
+  String get loanPrincipal => 'Loan amount';
+
+  @override
+  String get loanAmountRequired => 'Enter an amount above zero';
+
+  @override
+  String get loanInterest => 'Interest';
+
+  @override
+  String get interestNone => 'None';
+
+  @override
+  String get interestFlat => 'Flat';
+
+  @override
+  String get interestReducing => 'Reducing';
+
+  @override
+  String get interestFlatHelp =>
+      'Flat: the rate is charged on the original amount for every year of the loan.';
+
+  @override
+  String get interestReducingHelp =>
+      'Reducing: the rate is charged on what is still owed.';
+
+  @override
+  String get loanRate => 'Interest rate (% a year)';
+
+  @override
+  String get loanRateRequired => 'Enter a rate above zero';
+
+  @override
+  String get loanTerms => 'Number of payments';
+
+  @override
+  String get loanTermsRequired => 'Enter 1 to 600';
+
+  @override
+  String get loanFrequency => 'A payment every';
+
+  @override
+  String get freqWeekly => 'Week';
+
+  @override
+  String get freqBiweekly => '2 weeks';
+
+  @override
+  String get freqMonthly => 'Month';
+
+  @override
+  String get loanFirstDue => 'First payment date';
+
+  @override
+  String get loanUpfrontFee => 'Fees taken from the loan (optional)';
+
+  @override
+  String get loanFeeTooBig => 'Fees must be less than the loan';
+
+  @override
+  String get loanAlreadyRunning => 'This loan is already running';
+
+  @override
+  String get loanAlreadyRunningHelp =>
+      'Nothing is posted. Say how many payments you have already made and we carry on from there.';
+
+  @override
+  String get loanPaidSoFar => 'Payments already made';
+
+  @override
+  String get loanPaidSoFarInvalid => 'Must be less than the number of payments';
+
+  @override
+  String get loanReceivedInto => 'Money was received into';
+
+  @override
+  String get loanPaidOutOf => 'Money was paid out of';
+
+  @override
+  String get loanChooseAccount => 'Choose an account';
+
+  @override
+  String get loanAccountRequired => 'Choose an account';
+
+  @override
+  String get loanReleaseDate => 'Date';
+
+  @override
+  String loanPreview(String payment, String interest) {
+    return '$payment a payment · $interest interest in total';
+  }
+
+  @override
+  String loanPreviewNoInterest(String payment) {
+    return '$payment a payment · no interest';
+  }
+
+  @override
+  String get loanAccountNote =>
+      'A new account with this name keeps the balance.';
+
+  @override
+  String get planOwed => 'Still owed';
+
+  @override
+  String get planOwedToYou => 'Still owed to you';
+
+  @override
+  String planPaidOf(int paid, int total) {
+    return '$paid of $total payments';
+  }
+
+  @override
+  String planNextDue(String date, String amount) {
+    return 'Next: $date · $amount';
+  }
+
+  @override
+  String get planAllPaid => 'Fully paid';
+
+  @override
+  String planTotalInterest(String amount) {
+    return 'Total interest $amount';
+  }
+
+  @override
+  String get planSchedule => 'Schedule';
+
+  @override
+  String get planPay => 'Pay';
+
+  @override
+  String get planReceive => 'Receive';
+
+  @override
+  String planPaidOn(String date) {
+    return 'Paid $date';
+  }
+
+  @override
+  String get planOverdue => 'Overdue';
+
+  @override
+  String planPayTitle(int n) {
+    return 'Payment $n';
+  }
+
+  @override
+  String get planPayFrom => 'Pay from';
+
+  @override
+  String get planReceiveInto => 'Receive into';
+
+  @override
+  String planSplit(String principal, String interest) {
+    return '$principal principal + $interest interest';
+  }
+
+  @override
+  String get planUndo => 'Undo payment';
+
+  @override
+  String get planUndoBody =>
+      'The transactions it posted will be deleted and the payment will be due again.';
+
+  @override
+  String get plansGroup => 'Plans';
+
+  @override
+  String get accountPlanSetup => 'Plan in need to setup';
+
+  @override
+  String get accountPlanSetupHelp =>
+      'This account was set up the old way, as a loan or insurance account. It still works. Set the loan up under More > Plans so it gets a schedule and reminders.';
+
+  @override
+  String get accountPlanManaged =>
+      'This account belongs to a plan. Open the plan to change or delete it.';
+
+  @override
+  String get planViewTransactions => 'View transactions';
+
+  @override
+  String get xl_acPlanStatus => 'Plan';
+
+  @override
+  String get xl_acPlanNeedsSetup => 'Plan in need to setup';
+
+  @override
+  String get accountPlanSetupAction => 'Set up as plan';
+
+  @override
+  String get loanAdoptTitle => 'Set up as plan';
+
+  @override
+  String loanAdoptNote(String account) {
+    return 'Linking $account. Its balance and transactions stay as they are and nothing new is posted. Enter the loan\'s original terms and how many payments are already made.';
+  }
+
+  @override
+  String loanAdoptBalance(String amount) {
+    return 'On the account now: $amount';
+  }
+
+  @override
+  String loanAdoptMismatch(String schedule, String account) {
+    return 'These terms leave $schedule still to pay, but the account shows $account. Check the amount, the number of payments and how many are made, or carry on if the difference is expected.';
+  }
+
+  @override
+  String get accountPlanHint =>
+      'A loan, coop or paluwagan? Set it up as a plan: it gets a schedule, reminders and its own account.';
+
+  @override
+  String get planAhead => 'Pay ahead or settle';
+
+  @override
+  String get planAheadTitle => 'Pay ahead';
+
+  @override
+  String get planAheadHow => 'How many instalments?';
+
+  @override
+  String planAheadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count instalments',
+      one: '1 instalment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planAheadAll => 'Pay it all off';
+
+  @override
+  String get planAheadScheduled => 'As scheduled';
+
+  @override
+  String get planAheadRebate => 'Rebate (interest waived)';
+
+  @override
+  String get planAheadRebateHelp =>
+      'Some lenders take interest off when you pay early. Enter what yours agreed to, or leave it empty if there is none. It is their figure, so check it with them.';
+
+  @override
+  String planAheadSuggest(String amount) {
+    return 'Unearned interest: $amount';
+  }
+
+  @override
+  String get planAheadRebateTooMuch =>
+      'That is more than the interest on these instalments';
+
+  @override
+  String get planAheadPay => 'You pay';
+
+  @override
+  String get planAheadReceive => 'You receive';
+
+  @override
+  String get planAheadSettles => 'This settles the loan.';
+
+  @override
+  String planPaidOnRebate(String date, String amount) {
+    return 'Paid $date · rebate $amount';
+  }
+
+  @override
+  String get planExtra => 'Pay extra';
+
+  @override
+  String get planExtraHelp =>
+      'An extra payment shortens the loan from the end of the schedule.';
+
+  @override
+  String get planExtraTooMuch => 'That is more than the principal still owed';
+
+  @override
+  String get planExtraEntry => 'Extra payment';
+
+  @override
+  String get planDelete => 'Delete plan';
+
+  @override
+  String planDeleteBody(String name) {
+    return '“$name” and its schedule will be deleted. Its account and all transactions stay.';
+  }
+
+  @override
+  String get planEdit => 'Edit plan';
+
+  @override
+  String planAccountIs(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get planKindCircle => 'A savings circle (paluwagan)';
+
+  @override
+  String get planKindCircleHint =>
+      'A group where everyone pays in each round and one member takes the whole pot in turn.';
+
+  @override
+  String get circleNew => 'New savings circle';
+
+  @override
+  String get circleOrganiserOptional => 'Organiser (optional)';
+
+  @override
+  String get circleRunIt => 'I run this circle';
+
+  @override
+  String get circleRunItHelp =>
+      'Keep track of what each member has paid you, and cover a short member when needed.';
+
+  @override
+  String get circleMembers => 'Number of members';
+
+  @override
+  String get circleMembersInvalid => 'Enter 2 to 60';
+
+  @override
+  String get circleContribution => 'Each member pays per round';
+
+  @override
+  String get circleMyTurn => 'Your turn (round number)';
+
+  @override
+  String get circleMyTurnInvalid =>
+      'Must be between 1 and the number of members';
+
+  @override
+  String get circleFirstRound => 'First round date';
+
+  @override
+  String get circleReceiverPays => 'The member receiving also pays that round';
+
+  @override
+  String circlePreview(String pot, String pay) {
+    return 'The pot is $pot. You pay $pay in all.';
+  }
+
+  @override
+  String get circleMemberNames => 'Other members (optional)';
+
+  @override
+  String circleMemberRound(int n) {
+    return 'Round $n: member name';
+  }
+
+  @override
+  String get circleAlreadyRunning => 'This circle has already started';
+
+  @override
+  String get circleAlreadyRunningHelp =>
+      'Nothing is posted. Say how many rounds are done and we carry on from there.';
+
+  @override
+  String get circleRoundsDone => 'Rounds already done';
+
+  @override
+  String get circleRoundsDoneInvalid =>
+      'Must be less than the number of members';
+
+  @override
+  String get circleStillToPay => 'Still to pay in';
+
+  @override
+  String circleRoundsPaid(int paid, int total) {
+    return '$paid of $total contributions paid';
+  }
+
+  @override
+  String circlePotOn(String amount, String date) {
+    return 'Your pot: $amount on $date';
+  }
+
+  @override
+  String circlePotReceived(String amount) {
+    return 'You received the pot of $amount';
+  }
+
+  @override
+  String circlePutIn(String amount) {
+    return 'You\'ve put in $amount so far';
+  }
+
+  @override
+  String circleAhead(String amount) {
+    return 'You are $amount ahead: you\'ve had the pot and still owe the later rounds';
+  }
+
+  @override
+  String circleMembersOwe(String amount) {
+    return 'Members owe you $amount';
+  }
+
+  @override
+  String circleRound(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String get circleYourTurn => 'Your turn';
+
+  @override
+  String circleReceiverIs(String name) {
+    return 'Receiver: $name';
+  }
+
+  @override
+  String get circleYou => 'You';
+
+  @override
+  String get circleYourContribution => 'Your contribution';
+
+  @override
+  String get circleReceivePot => 'Your pot';
+
+  @override
+  String get circleMemberPaidCash => 'Paid';
+
+  @override
+  String get circleMemberCovered => 'Covered by you';
+
+  @override
+  String get circleMemberWaiting => 'Waiting';
+
+  @override
+  String get circleMarkPaid => 'Paid me';
+
+  @override
+  String get circleCover => 'I covered it';
+
+  @override
+  String get circlePaidBack => 'Paid me back';
+
+  @override
+  String get circleUndoCover => 'Undo';
+
+  @override
+  String get circleCoverFrom => 'Cover from';
+
+  @override
+  String get circleRepayInto => 'Paid back into';
+
+  @override
+  String get circleMemberUndo => 'Undo';
+
+  @override
+  String get planOrganiserOptional => 'Organiser (optional)';
+
+  @override
+  String get planKindCoop => 'My coop membership';
+
+  @override
+  String get planKindCoopHint =>
+      'I keep share capital or savings in a cooperative: deposits, withdrawals and dividends. (A loan from the coop goes under “A loan I\'m paying back”.)';
+
+  @override
+  String get coopNew => 'New coop membership';
+
+  @override
+  String get coopName => 'Coop name (optional)';
+
+  @override
+  String get coopRegular => 'Regular contribution (optional)';
+
+  @override
+  String get coopRegularHelp => 'Leave empty if you only deposit now and then.';
+
+  @override
+  String get coopGoesTo => 'Goes to';
+
+  @override
+  String get bucketShare => 'Share capital';
+
+  @override
+  String get bucketSavings => 'Savings';
+
+  @override
+  String get bucketPaidOut => 'Paid to my account';
+
+  @override
+  String get coopFirstDue => 'First contribution date';
+
+  @override
+  String get coopOpeningShare => 'Share capital you already hold';
+
+  @override
+  String get coopOpeningSavings => 'Savings you already hold';
+
+  @override
+  String get coopOpeningHelp =>
+      'These become your starting balance. Nothing is posted.';
+
+  @override
+  String get coopTotal => 'In the coop';
+
+  @override
+  String coopSplit(String share, String savings) {
+    return 'Share capital $share · Savings $savings';
+  }
+
+  @override
+  String coopDividendsTotal(String amount) {
+    return 'Dividends received: $amount';
+  }
+
+  @override
+  String get coopDeposit => 'Deposit';
+
+  @override
+  String get coopWithdraw => 'Withdraw';
+
+  @override
+  String get coopDividend => 'Dividend';
+
+  @override
+  String get coopUpcoming => 'Regular contributions';
+
+  @override
+  String get coopHistory => 'History';
+
+  @override
+  String get coopHistoryEmpty => 'Nothing yet';
+
+  @override
+  String get coopSkip => 'Skip this one';
+
+  @override
+  String get coopContribution => 'Contribution';
+
+  @override
+  String get coopDepositEntry => 'Deposit';
+
+  @override
+  String get coopWithdrawalEntry => 'Withdrawal';
+
+  @override
+  String get coopDividendEntry => 'Dividend';
+
+  @override
+  String get coopDividendPaidOutEntry => 'Dividend, paid to you';
+
+  @override
+  String get coopOpeningEntry => 'Starting balance';
+
+  @override
+  String coopTooMuch(String name, String amount) {
+    return 'That is more than $name holds ($amount)';
+  }
+
+  @override
+  String get coopDepositFrom => 'Deposit from';
+
+  @override
+  String get coopWithdrawInto => 'Withdraw into';
+
+  @override
+  String get coopDividendInto => 'Paid into';
+
+  @override
+  String get coopWhich => 'Which one';
+
+  @override
+  String get loanCoop => 'Loan from a coop (optional)';
+
+  @override
+  String get loanCoopNone => 'Not from a coop';
+
+  @override
+  String get loanBuildUp => 'Capital build-up taken from the loan';
+
+  @override
+  String get loanBuildUpHelp =>
+      'This part goes to your share capital in the coop instead of to you.';
+
+  @override
+  String get loanBuildUpTooBig =>
+      'Fees and build-up must be less than the loan';
+
+  @override
+  String get planSectionLoans => 'Borrowing and lending';
+
+  @override
+  String get planSectionSaving => 'Saving with others';
+
+  @override
+  String get planTagBorrowed => 'Loan I owe';
+
+  @override
+  String get planTagLent => 'Loan I gave';
+
+  @override
+  String get planTagCoop => 'Coop';
+
+  @override
+  String get planTagCircle => 'Circle';
+
+  @override
+  String get planRemindersTitle => 'Plan reminders';
+
+  @override
+  String get planRemindersIntro =>
+      'Get a notification before a loan payment, a circle round, your pot or a coop contribution is due.';
+
+  @override
+  String get planRemindersEnable => 'Remind me about plans';
+
+  @override
+  String get planRemindersWhen => 'Remind me';
+
+  @override
+  String get planRemindersTime => 'Time of day';
+
+  @override
+  String get planRemindersOnDay => 'On the day';
+
+  @override
+  String planRemindersDaysBefore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planRemindersWhenPick => 'When should we remind you?';
+
+  @override
+  String get planRemindersEmpty =>
+      'Nothing to remind you about yet. Set up a plan first.';
+
+  @override
+  String get planRemindersTooltip => 'Reminders';
+
+  @override
+  String planNotifPay(String name) {
+    return '$name: payment due';
+  }
+
+  @override
+  String planNotifExpect(String name) {
+    return '$name: payment expected';
+  }
+
+  @override
+  String planNotifPot(String name) {
+    return '$name: your pot is due';
+  }
+
+  @override
+  String planNotifBody(String amount, String date) {
+    return '$amount · due $date';
+  }
+
+  @override
+  String planNotifBodyOverdue(String amount, String date) {
+    return '$amount · was due $date';
+  }
+
+  @override
+  String get xl_sheetPlans => 'Plans';
+
+  @override
+  String get xl_dPlans =>
+      'Loans, savings circles and coops, with what is paid and what is still to come.';
+
+  @override
+  String get xl_plTitle => 'Plans';
+
+  @override
+  String get xl_planName => 'Plan';
+
+  @override
+  String get xl_planType => 'Type';
+
+  @override
+  String get xl_planWith => 'With';
+
+  @override
+  String get xl_planAmount => 'Amount';
+
+  @override
+  String get xl_planPaid => 'Paid so far';
+
+  @override
+  String get xl_planToPay => 'Still to pay';
+
+  @override
+  String get xl_planNextDue => 'Next due';
+
+  @override
+  String get xl_planNextAmount => 'Next amount';
+
+  @override
+  String get xl_planTypeBorrowed => 'Loan I owe (amount = loan)';
+
+  @override
+  String get xl_planTypeLent => 'Loan I gave (amount = loan)';
+
+  @override
+  String get xl_planTypeCoop => 'Coop (amount = in the coop now)';
+
+  @override
+  String get xl_planTypeCircle => 'Circle (amount = the pot)';
 }

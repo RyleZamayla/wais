@@ -1137,7 +1137,7 @@
   "tour_filter_title": "Filter",
   "tour_filter_body": "Show only some categories or accounts.",
   "tour_export_title": "Export to a spreadsheet",
-  "tour_export_body": "On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note, ready to share or keep.",
+  "tour_export_body": "On Overview, send any month, year or all time to Excel or CSV. Every entry comes with its category, account and note. A month gets its own day-by-day and category sheets, a year or all time adds the comparisons, and your plans are included.",
   "tour_openStats_title": "Open Insights",
   "tour_openStats_body": "Tap Insights to see where your money goes.",
   "tour_statsViews_title": "Three views",
@@ -1147,7 +1147,7 @@
   "tour_openAccounts_title": "Open Accounts",
   "tour_openAccounts_body": "Tap Accounts to see where your money is.",
   "tour_accountsAdd_title": "Add an account",
-  "tour_accountsAdd_body": "Add cash, bank, e-wallet, card or loan accounts.",
+  "tour_accountsAdd_body": "Add cash, bank, e-wallet or card accounts. Loans, coops and paluwagan are set up as plans instead: use New plan on this form, or Plans under More.",
   "tour_accountsEdit_title": "Rearrange",
   "tour_accountsEdit_body": "Tap the pencil to reorder.",
   "tour_openMore_title": "Open More",
@@ -1162,6 +1162,8 @@
   "tour_style_body": "Pick a dark or light look and an accent colour.",
   "tour_goals_title": "Savings goals",
   "tour_goals_body": "Set money aside for something you want.",
+  "tour_plans_title": "Loans, coops and circles",
+  "tour_plans_body": "Set up a loan, a coop or a paluwagan as a plan. It gets a schedule, due-date reminders, pay-ahead with rebates and its own account, so you do not have to enter it by hand.",
   "tour_milestones_title": "Milestones",
   "tour_milestones_body": "Small wins you earn as you use the app.",
   "tour_backup_title": "Back up your data",
@@ -1444,6 +1446,29 @@
   "xl_abPickers": "Budget vs Actual and Spending by Month have pickers: choose a month or year from the drop-down.",
   "xl_abMonthStart": "Months follow the month start day set in the app.",
   "xl_sheetInsights": "Insights",
+  "xl_sheetByCategory": "Spending by Category",
+  "xl_sheetDayByDay": "Day by Day",
+  "xl_dByCategory": "Where the month's money went, with last month beside it.",
+  "xl_dDayByDay": "Each day of the month: what came in, what went out and the running total.",
+  "xl_dBudgetMonth": "Budgets against what you spent this month.",
+  "xl_catTitle": "Spending by Category",
+  "xl_catHelp": "Spending and income by category for this month. Last month comes from your full history.",
+  "xl_catSpendTitle": "Spending by category",
+  "xl_catIncomeTitle": "Income by category",
+  "xl_prevMonth": "Last month",
+  "xl_dayTitle": "Day by Day",
+  "xl_dayHelp": "One row for each day of the month. The chart shows how much was spent each day.",
+  "xl_kpiAvgDay": "Average a day",
+  "xl_subAvgDay": "spent per day so far",
+  "xl_kpiBiggestDay": "Biggest day",
+  "xl_vs": "vs",
+  "xl_chartDaily": "Spending by day",
+  "xl_ovPlans": "Plans",
+  "xl_ovPlanOwe": "You owe",
+  "xl_ovPlanOwed": "Owed to you",
+  "xl_ovPlanCoop": "Held in coops",
+  "xl_ovPlanDue": "Due within 30 days",
+  "xl_abMonthOnly": "This workbook covers one month. For trends across months and years, export a year or all time.",
   "xl_sheetDaily": "Daily Map",
   "xl_dInsights": "Highlights, weekday habits, biggest expenses and bills that repeat.",
   "xl_dDaily": "A calendar heat map of a whole year, darker when you spent more.",
@@ -1493,5 +1518,473 @@
   "xl_dmBusiest": "Busiest day",
   "xl_bmAgainst": "Against budget",
   "xl_bmAgainstHelp": "How much of each category's monthly budget was used. Over 100% is red, over 80% amber.",
-  "xl_inFoundPerMonth": "found, added up per month"
+  "xl_inFoundPerMonth": "found, added up per month",
+  "plansTitle": "Plans",
+  "plansHelp": "Loans you pay or gave, and savings circles. Each plan keeps its own account and posts real transactions as you go, so your balances stay right.",
+  "plansEmpty": "No plans yet. Tap + to set one up.",
+  "plansCount": "{n, plural, =0{None yet} =1{1 plan} other{{n} plans}}",
+  "@plansCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newPlan": "New plan",
+  "planKindBorrowed": "A loan I'm paying back",
+  "planKindBorrowedHint": "I borrowed money and repay it in instalments: a bank, lending app, family, or a loan from my coop.",
+  "planKindLent": "A loan I gave",
+  "planKindLentHint": "Someone borrowed money from me and pays me back.",
+  "loanNewBorrowed": "New loan",
+  "loanNewLent": "Loan you gave",
+  "planName": "Plan name",
+  "planNameRequired": "Please name this plan",
+  "planLenderOptional": "Lender (optional)",
+  "planBorrowerOptional": "Borrower (optional)",
+  "planNote": "Note (optional)",
+  "loanPrincipal": "Loan amount",
+  "loanAmountRequired": "Enter an amount above zero",
+  "loanInterest": "Interest",
+  "interestNone": "None",
+  "interestFlat": "Flat",
+  "interestReducing": "Reducing",
+  "interestFlatHelp": "Flat: the rate is charged on the original amount for every year of the loan.",
+  "interestReducingHelp": "Reducing: the rate is charged on what is still owed.",
+  "loanRate": "Interest rate (% a year)",
+  "loanRateRequired": "Enter a rate above zero",
+  "loanTerms": "Number of payments",
+  "loanTermsRequired": "Enter 1 to 600",
+  "loanFrequency": "A payment every",
+  "freqWeekly": "Week",
+  "freqBiweekly": "2 weeks",
+  "freqMonthly": "Month",
+  "loanFirstDue": "First payment date",
+  "loanUpfrontFee": "Fees taken from the loan (optional)",
+  "loanFeeTooBig": "Fees must be less than the loan",
+  "loanAlreadyRunning": "This loan is already running",
+  "loanAlreadyRunningHelp": "Nothing is posted. Say how many payments you have already made and we carry on from there.",
+  "loanPaidSoFar": "Payments already made",
+  "loanPaidSoFarInvalid": "Must be less than the number of payments",
+  "loanReceivedInto": "Money was received into",
+  "loanPaidOutOf": "Money was paid out of",
+  "loanChooseAccount": "Choose an account",
+  "loanAccountRequired": "Choose an account",
+  "loanReleaseDate": "Date",
+  "loanPreview": "{payment} a payment · {interest} interest in total",
+  "@loanPreview": {
+    "placeholders": {
+      "payment": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "loanPreviewNoInterest": "{payment} a payment · no interest",
+  "@loanPreviewNoInterest": {
+    "placeholders": {
+      "payment": {
+        "type": "String"
+      }
+    }
+  },
+  "loanAccountNote": "A new account with this name keeps the balance.",
+  "planOwed": "Still owed",
+  "planOwedToYou": "Still owed to you",
+  "planPaidOf": "{paid} of {total} payments",
+  "@planPaidOf": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planNextDue": "Next: {date} · {amount}",
+  "@planNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planAllPaid": "Fully paid",
+  "planTotalInterest": "Total interest {amount}",
+  "@planTotalInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planSchedule": "Schedule",
+  "planPay": "Pay",
+  "planReceive": "Receive",
+  "planPaidOn": "Paid {date}",
+  "@planPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planOverdue": "Overdue",
+  "planPayTitle": "Payment {n}",
+  "@planPayTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planPayFrom": "Pay from",
+  "planReceiveInto": "Receive into",
+  "planSplit": "{principal} principal + {interest} interest",
+  "@planSplit": {
+    "placeholders": {
+      "principal": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "planUndo": "Undo payment",
+  "planUndoBody": "The transactions it posted will be deleted and the payment will be due again.",
+  "plansGroup": "Plans",
+  "accountPlanSetup": "Plan in need to setup",
+  "accountPlanSetupHelp": "This account was set up the old way, as a loan or insurance account. It still works. Set the loan up under More > Plans so it gets a schedule and reminders.",
+  "accountPlanManaged": "This account belongs to a plan. Open the plan to change or delete it.",
+  "planViewTransactions": "View transactions",
+  "xl_acPlanStatus": "Plan",
+  "xl_acPlanNeedsSetup": "Plan in need to setup",
+  "accountPlanSetupAction": "Set up as plan",
+  "loanAdoptTitle": "Set up as plan",
+  "loanAdoptNote": "Linking {account}. Its balance and transactions stay as they are and nothing new is posted. Enter the loan's original terms and how many payments are already made.",
+  "@loanAdoptNote": {"placeholders": {"account": {"type": "String"}}},
+  "loanAdoptBalance": "On the account now: {amount}",
+  "@loanAdoptBalance": {"placeholders": {"amount": {"type": "String"}}},
+  "loanAdoptMismatch": "These terms leave {schedule} still to pay, but the account shows {account}. Check the amount, the number of payments and how many are made, or carry on if the difference is expected.",
+  "@loanAdoptMismatch": {"placeholders": {"schedule": {"type": "String"}, "account": {"type": "String"}}},
+  "accountPlanHint": "A loan, coop or paluwagan? Set it up as a plan: it gets a schedule, reminders and its own account.",
+  "planAhead": "Pay ahead or settle",
+  "planAheadTitle": "Pay ahead",
+  "planAheadHow": "How many instalments?",
+  "planAheadCount": "{count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@planAheadCount": {"placeholders": {"count": {"type": "int"}}},
+  "planAheadAll": "Pay it all off",
+  "planAheadScheduled": "As scheduled",
+  "planAheadRebate": "Rebate (interest waived)",
+  "planAheadRebateHelp": "Some lenders take interest off when you pay early. Enter what yours agreed to, or leave it empty if there is none. It is their figure, so check it with them.",
+  "planAheadSuggest": "Unearned interest: {amount}",
+  "@planAheadSuggest": {"placeholders": {"amount": {"type": "String"}}},
+  "planAheadRebateTooMuch": "That is more than the interest on these instalments",
+  "planAheadPay": "You pay",
+  "planAheadReceive": "You receive",
+  "planAheadSettles": "This settles the loan.",
+  "planPaidOnRebate": "Paid {date} · rebate {amount}",
+  "@planPaidOnRebate": {"placeholders": {"date": {"type": "String"}, "amount": {"type": "String"}}},
+  "planExtra": "Pay extra",
+  "planExtraHelp": "An extra payment shortens the loan from the end of the schedule.",
+  "planExtraTooMuch": "That is more than the principal still owed",
+  "planExtraEntry": "Extra payment",
+  "planDelete": "Delete plan",
+  "planDeleteBody": "“{name}” and its schedule will be deleted. Its account and all transactions stay.",
+  "@planDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planEdit": "Edit plan",
+  "planAccountIs": "Account: {name}",
+  "@planAccountIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planKindCircle": "A savings circle (paluwagan)",
+  "planKindCircleHint": "A group where everyone pays in each round and one member takes the whole pot in turn.",
+  "circleNew": "New savings circle",
+  "circleOrganiserOptional": "Organiser (optional)",
+  "circleRunIt": "I run this circle",
+  "circleRunItHelp": "Keep track of what each member has paid you, and cover a short member when needed.",
+  "circleMembers": "Number of members",
+  "circleMembersInvalid": "Enter 2 to 60",
+  "circleContribution": "Each member pays per round",
+  "circleMyTurn": "Your turn (round number)",
+  "circleMyTurnInvalid": "Must be between 1 and the number of members",
+  "circleFirstRound": "First round date",
+  "circleReceiverPays": "The member receiving also pays that round",
+  "circlePreview": "The pot is {pot}. You pay {pay} in all.",
+  "@circlePreview": {
+    "placeholders": {
+      "pot": {
+        "type": "String"
+      },
+      "pay": {
+        "type": "String"
+      }
+    }
+  },
+  "circleMemberNames": "Other members (optional)",
+  "circleMemberRound": "Round {n}: member name",
+  "@circleMemberRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "circleAlreadyRunning": "This circle has already started",
+  "circleAlreadyRunningHelp": "Nothing is posted. Say how many rounds are done and we carry on from there.",
+  "circleRoundsDone": "Rounds already done",
+  "circleRoundsDoneInvalid": "Must be less than the number of members",
+  "circleStillToPay": "Still to pay in",
+  "circleRoundsPaid": "{paid} of {total} contributions paid",
+  "@circleRoundsPaid": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "circlePotOn": "Your pot: {amount} on {date}",
+  "@circlePotOn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "circlePotReceived": "You received the pot of {amount}",
+  "@circlePotReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "circlePutIn": "You've put in {amount} so far",
+  "@circlePutIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "circleAhead": "You are {amount} ahead: you've had the pot and still owe the later rounds",
+  "@circleAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "circleMembersOwe": "Members owe you {amount}",
+  "@circleMembersOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "circleRound": "Round {n}",
+  "@circleRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "circleYourTurn": "Your turn",
+  "circleReceiverIs": "Receiver: {name}",
+  "@circleReceiverIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "circleYou": "You",
+  "circleYourContribution": "Your contribution",
+  "circleReceivePot": "Your pot",
+  "circleMemberPaidCash": "Paid",
+  "circleMemberCovered": "Covered by you",
+  "circleMemberWaiting": "Waiting",
+  "circleMarkPaid": "Paid me",
+  "circleCover": "I covered it",
+  "circlePaidBack": "Paid me back",
+  "circleUndoCover": "Undo",
+  "circleCoverFrom": "Cover from",
+  "circleRepayInto": "Paid back into",
+  "circleMemberUndo": "Undo",
+  "planOrganiserOptional": "Organiser (optional)",
+  "planKindCoop": "My coop membership",
+  "planKindCoopHint": "I keep share capital or savings in a cooperative: deposits, withdrawals and dividends. (A loan from the coop goes under “A loan I'm paying back”.)",
+  "coopNew": "New coop membership",
+  "coopName": "Coop name (optional)",
+  "coopRegular": "Regular contribution (optional)",
+  "coopRegularHelp": "Leave empty if you only deposit now and then.",
+  "coopGoesTo": "Goes to",
+  "bucketShare": "Share capital",
+  "bucketSavings": "Savings",
+  "bucketPaidOut": "Paid to my account",
+  "coopFirstDue": "First contribution date",
+  "coopOpeningShare": "Share capital you already hold",
+  "coopOpeningSavings": "Savings you already hold",
+  "coopOpeningHelp": "These become your starting balance. Nothing is posted.",
+  "coopTotal": "In the coop",
+  "coopSplit": "Share capital {share} · Savings {savings}",
+  "@coopSplit": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "savings": {
+        "type": "String"
+      }
+    }
+  },
+  "coopDividendsTotal": "Dividends received: {amount}",
+  "@coopDividendsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "coopDeposit": "Deposit",
+  "coopWithdraw": "Withdraw",
+  "coopDividend": "Dividend",
+  "coopUpcoming": "Regular contributions",
+  "coopHistory": "History",
+  "coopHistoryEmpty": "Nothing yet",
+  "coopSkip": "Skip this one",
+  "coopContribution": "Contribution",
+  "coopDepositEntry": "Deposit",
+  "coopWithdrawalEntry": "Withdrawal",
+  "coopDividendEntry": "Dividend",
+  "coopDividendPaidOutEntry": "Dividend, paid to you",
+  "coopOpeningEntry": "Starting balance",
+  "coopTooMuch": "That is more than {name} holds ({amount})",
+  "@coopTooMuch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "coopDepositFrom": "Deposit from",
+  "coopWithdrawInto": "Withdraw into",
+  "coopDividendInto": "Paid into",
+  "coopWhich": "Which one",
+  "loanCoop": "Loan from a coop (optional)",
+  "loanCoopNone": "Not from a coop",
+  "loanBuildUp": "Capital build-up taken from the loan",
+  "loanBuildUpHelp": "This part goes to your share capital in the coop instead of to you.",
+  "loanBuildUpTooBig": "Fees and build-up must be less than the loan",
+  "planSectionLoans": "Borrowing and lending",
+  "planSectionSaving": "Saving with others",
+  "planTagBorrowed": "Loan I owe",
+  "planTagLent": "Loan I gave",
+  "planTagCoop": "Coop",
+  "planTagCircle": "Circle",
+  "planRemindersTitle": "Plan reminders",
+  "planRemindersIntro": "Get a notification before a loan payment, a circle round, your pot or a coop contribution is due.",
+  "planRemindersEnable": "Remind me about plans",
+  "planRemindersWhen": "Remind me",
+  "planRemindersTime": "Time of day",
+  "planRemindersOnDay": "On the day",
+  "planRemindersDaysBefore": "{n, plural, =1{1 day before} other{{n} days before}}",
+  "@planRemindersDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planRemindersWhenPick": "When should we remind you?",
+  "planRemindersEmpty": "Nothing to remind you about yet. Set up a plan first.",
+  "planRemindersTooltip": "Reminders",
+  "planNotifPay": "{name}: payment due",
+  "@planNotifPay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planNotifExpect": "{name}: payment expected",
+  "@planNotifExpect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planNotifPot": "{name}: your pot is due",
+  "@planNotifPot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planNotifBody": "{amount} · due {date}",
+  "@planNotifBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planNotifBodyOverdue": "{amount} · was due {date}",
+  "@planNotifBodyOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "xl_sheetPlans": "Plans",
+  "xl_dPlans": "Loans, savings circles and coops, with what is paid and what is still to come.",
+  "xl_plTitle": "Plans",
+  "xl_planName": "Plan",
+  "xl_planType": "Type",
+  "xl_planWith": "With",
+  "xl_planAmount": "Amount",
+  "xl_planPaid": "Paid so far",
+  "xl_planToPay": "Still to pay",
+  "xl_planNextDue": "Next due",
+  "xl_planNextAmount": "Next amount",
+  "xl_planTypeBorrowed": "Loan I owe (amount = loan)",
+  "xl_planTypeLent": "Loan I gave (amount = loan)",
+  "xl_planTypeCoop": "Coop (amount = in the coop now)",
+  "xl_planTypeCircle": "Circle (amount = the pot)"
 }

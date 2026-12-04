@@ -28,6 +28,7 @@ enum TourTarget {
   moreRepeat,
   moreEvents,
   moreGoals,
+  morePlans,
   moreMilestones,
   moreBackup,
   morePasscode,
