@@ -60,4 +60,14 @@ class FakeReminderScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancelInactivity() async => inactivityCancels++;
+
+  /// Each call to [schedulePlanReminders] (the full set it asked for), and how often they were cleared.
+  final List<List<PlanReminder>> planReminders = [];
+  int planReminderCancels = 0;
+
+  @override
+  Future<void> schedulePlanReminders(List<PlanReminder> reminders) async => planReminders.add(reminders);
+
+  @override
+  Future<void> cancelPlanReminders() async => planReminderCancels++;
 }

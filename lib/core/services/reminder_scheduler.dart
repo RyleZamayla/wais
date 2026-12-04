@@ -20,6 +20,21 @@ abstract class ReminderScheduler {
   Future<void> scheduleInactivity(List<InactivityAlert> alerts);
 
   Future<void> cancelInactivity();
+
+  /// Replaces every plan notification with [reminders] (an empty list clears them).
+  Future<void> schedulePlanReminders(List<PlanReminder> reminders);
+
+  Future<void> cancelPlanReminders();
+}
+
+/// One notification about a plan step that is due.
+class PlanReminder {
+  const PlanReminder({required this.entryId, required this.title, required this.body, required this.when});
+
+  /// The plan step it is about; also makes the notification's id, so a step has at most one.
+  final int entryId;
+  final String title, body;
+  final DateTime when;
 }
 
 /// One notification warning that an account has gone quiet.
@@ -40,6 +55,9 @@ class DeviceReminderScheduler implements ReminderScheduler {
 
   /// Inactive-account notifications use this id plus the account id, so they never clash with the daily reminder.
   static const _inactivityBase = 1000;
+
+  /// Plan notifications use this id plus the step id. Far above the account ids, so the two never meet.
+  static const _planBase = 1000000;
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
@@ -118,7 +136,33 @@ class DeviceReminderScheduler implements ReminderScheduler {
   Future<void> cancelInactivity() async {
     await _init();
     for (final p in await _plugin.pendingNotificationRequests()) {
-      if (p.id >= _inactivityBase) await _plugin.cancel(id: p.id);
+      if (p.id >= _inactivityBase && p.id < _planBase) await _plugin.cancel(id: p.id);
+    }
+  }
+
+  @override
+  Future<void> schedulePlanReminders(List<PlanReminder> reminders) async {
+    await cancelPlanReminders();
+    for (final r in reminders) {
+      await _plugin.zonedSchedule(
+        id: _planBase + r.entryId,
+        title: r.title,
+        body: r.body,
+        scheduledDate: tz.TZDateTime.from(r.when, tz.local),
+        notificationDetails: const NotificationDetails(
+          iOS: DarwinNotificationDetails(),
+          android: AndroidNotificationDetails('plan_reminders', 'Plan reminders', importance: Importance.defaultImportance),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    }
+  }
+
+  @override
+  Future<void> cancelPlanReminders() async {
+    await _init();
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (p.id >= _planBase) await _plugin.cancel(id: p.id);
     }
   }
 }
